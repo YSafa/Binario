@@ -56,7 +56,7 @@ void main() {
     final start = container.read(gameControllerProvider)!.board;
     expect(container.read(gameControllerProvider)!.canUndo, isFalse);
 
-    controller().tapCell(CellPosition(0, 0)); // sun
+    controller().tapCell(CellPosition(0, 0)); // star
     final afterFirst = container.read(gameControllerProvider)!.board;
     controller().tapCell(CellPosition(0, 0)); // moon
 

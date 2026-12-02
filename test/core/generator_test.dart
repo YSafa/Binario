@@ -93,10 +93,10 @@ void main() {
     test('weights each step by its technique', () {
       // Row 0 `SMSSM.` -> lineFull for (0,5); nothing else is forced.
       final puzzle = Puzzle(givens: {
-        CellPosition(0, 0): CellSymbol.sun,
+        CellPosition(0, 0): CellSymbol.star,
         CellPosition(0, 1): CellSymbol.moon,
-        CellPosition(0, 2): CellSymbol.sun,
-        CellPosition(0, 3): CellSymbol.sun,
+        CellPosition(0, 2): CellSymbol.star,
+        CellPosition(0, 3): CellSymbol.star,
         CellPosition(0, 4): CellSymbol.moon,
       });
       final result = solve(puzzle);

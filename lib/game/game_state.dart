@@ -95,9 +95,9 @@ class GameState {
       );
 }
 
-/// The symbol a tap moves a cell to: empty -> sun -> moon -> empty.
+/// The symbol a tap moves a cell to: empty -> star -> moon -> empty.
 CellSymbol nextSymbolOnTap(CellSymbol current) => switch (current) {
-      CellSymbol.empty => CellSymbol.sun,
-      CellSymbol.sun => CellSymbol.moon,
+      CellSymbol.empty => CellSymbol.star,
+      CellSymbol.star => CellSymbol.moon,
       CellSymbol.moon => CellSymbol.empty,
     };

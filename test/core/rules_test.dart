@@ -86,7 +86,7 @@ void main() {
   });
 
   group('too many in a line', () {
-    test('flags four suns in a row even without a run of three', () {
+    test('flags four stars in a row even without a run of three', () {
       final tooMany = Board.fromRows([
         'SSMSS.',
         '......',
@@ -136,7 +136,7 @@ void main() {
 
     test('broken = and × marks are reported with their cells', () {
       final board = Board.empty()
-          .withSymbol(_p(0, 0), CellSymbol.sun)
+          .withSymbol(_p(0, 0), CellSymbol.star)
           .withSymbol(_p(0, 1), CellSymbol.moon)
           .withSymbol(_p(1, 0), CellSymbol.moon)
           .withSymbol(_p(2, 0), CellSymbol.moon);
@@ -148,7 +148,7 @@ void main() {
 
     test('half-filled constraints are not broken', () {
       final board = Board.empty()
-          .withSymbol(_p(0, 0), CellSymbol.sun)
+          .withSymbol(_p(0, 0), CellSymbol.star)
           .withSymbol(_p(2, 0), CellSymbol.moon);
       expect(findViolations(puzzle, board), isEmpty);
     });
@@ -173,7 +173,7 @@ void main() {
     });
 
     test('a full board breaking a constraint is not solved', () {
-      // (0,0) and (0,1) are both suns in the solution.
+      // (0,0) and (0,1) are both stars in the solution.
       final puzzle = Puzzle(constraints: [
         Constraint(_p(0, 0), _p(0, 1), ConstraintType.different),
       ]);
@@ -187,7 +187,7 @@ void main() {
 
     test('a full board that respects givens and marks is solved', () {
       final puzzle = Puzzle(
-        givens: {_p(0, 0): CellSymbol.sun, _p(5, 5): CellSymbol.sun},
+        givens: {_p(0, 0): CellSymbol.star, _p(5, 5): CellSymbol.star},
         constraints: [
           Constraint(_p(0, 0), _p(0, 1), ConstraintType.same),
           Constraint(_p(0, 1), _p(0, 2), ConstraintType.different),

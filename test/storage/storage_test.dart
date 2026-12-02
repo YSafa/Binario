@@ -86,7 +86,7 @@ void main() {
       final second = containerWith(storage);
       final game = second.read(gameControllerProvider)!;
       expect(game.level, 4);
-      expect(game.board[CellPosition(0, 0)], CellSymbol.sun);
+      expect(game.board[CellPosition(0, 0)], CellSymbol.star);
       expect(game.history, hasLength(1));
       expect(game.hintsUsed, 1);
       expect(game.runningSince, isNull, reason: 'restored paused');

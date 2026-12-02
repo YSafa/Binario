@@ -32,12 +32,12 @@ void main() {
   });
 
   test('a wrong cell without a broken rule comes next', () {
-    // Rows 0 and 1 empty; (0,2) should be M, a sun there breaks no rule yet.
+    // Rows 0 and 1 empty; (0,2) should be M, a star there breaks no rule yet.
     final open = testLevel(empty: {
       for (var c = 0; c < 6; c++) ...[_p(0, c), _p(1, c)],
     });
     final board =
-        open.puzzle.initialBoard().withSymbol(_p(0, 2), CellSymbol.sun);
+        open.puzzle.initialBoard().withSymbol(_p(0, 2), CellSymbol.star);
     expect(findViolations(open.puzzle, board), isEmpty);
     final hint = findHint(open, board)!;
     expect(hint.kind, HintKind.wrongCell);

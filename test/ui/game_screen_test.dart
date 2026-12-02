@@ -32,7 +32,7 @@ void main() {
     await tester.tap(find.byKey(ValueKey(CellPosition(0, 0))));
     await tester.pump();
     expect(container.read(gameControllerProvider)!.board[CellPosition(0, 0)],
-        CellSymbol.sun);
+        CellSymbol.star);
   });
 
   testWidgets('solving shows the win panel and next level starts',

@@ -217,7 +217,7 @@ Deduction? _findLineFull(Board board, List<List<CellPosition>> lines) {
   for (final line in lines) {
     final empty = line.where((p) => board[p] == CellSymbol.empty);
     if (empty.isEmpty) continue;
-    for (final symbol in [CellSymbol.sun, CellSymbol.moon]) {
+    for (final symbol in [CellSymbol.star, CellSymbol.moon]) {
       final filled = line.where((p) => board[p] == symbol).toList();
       if (filled.length == line.length ~/ 2) {
         return Deduction(
@@ -279,15 +279,15 @@ List<List<CellSymbol>> _legalLineFills(
   final current = [for (final p in line) board[p]];
   final results = <List<CellSymbol>>[];
 
-  void fill(int i, int suns, int moons) {
-    if (suns > half || moons > half) return;
+  void fill(int i, int stars, int moons) {
+    if (stars > half || moons > half) return;
     if (i == line.length) {
       results.add(List.of(current));
       return;
     }
     final fixed = board[line[i]];
     final options = fixed == CellSymbol.empty
-        ? const [CellSymbol.sun, CellSymbol.moon]
+        ? const [CellSymbol.star, CellSymbol.moon]
         : [fixed];
     for (final s in options) {
       current[i] = s;
@@ -298,7 +298,7 @@ List<List<CellSymbol>> _legalLineFills(
         return type == ConstraintType.same ? current[a] != s : current[a] == s;
       });
       if (!makesRun && !breaksMark) {
-        fill(i + 1, suns + (s == CellSymbol.sun ? 1 : 0),
+        fill(i + 1, stars + (s == CellSymbol.star ? 1 : 0),
             moons + (s == CellSymbol.moon ? 1 : 0));
       }
     }

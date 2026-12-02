@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/model.dart';
 import '../palette.dart';
 
-/// Draws a sun or a moon (or nothing for an empty cell), scaled to its box.
+/// Draws a star or a moon (or nothing for an empty cell), scaled to its box.
 class SymbolView extends StatelessWidget {
   const SymbolView(this.symbol, {super.key});
 
@@ -30,13 +30,13 @@ class _SymbolPainter extends CustomPainter {
     switch (symbol) {
       case CellSymbol.empty:
         return;
-      case CellSymbol.sun:
-        canvas.drawCircle(center, radius, Paint()..color = Palette.sun);
+      case CellSymbol.star:
+        canvas.drawCircle(center, radius, Paint()..color = Palette.star);
         canvas.drawCircle(
           center,
           radius,
           Paint()
-            ..color = Palette.sunRim
+            ..color = Palette.starRim
             ..style = PaintingStyle.stroke
             ..strokeWidth = radius * 0.14,
         );

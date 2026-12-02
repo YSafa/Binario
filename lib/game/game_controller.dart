@@ -49,7 +49,7 @@ class GameController extends Notifier<GameState?> {
     ));
   }
 
-  /// Cycles the cell at [pos] (empty -> sun -> moon -> empty).
+  /// Cycles the cell at [pos] (empty -> star -> moon -> empty).
   /// Locked cells and finished levels are ignored.
   void tapCell(CellPosition pos) {
     final game = state;

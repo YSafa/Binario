@@ -152,7 +152,7 @@ Board generateSolution(SeededRandom random, [int size = defaultBoardSize]) {
       return true;
     }
     final pos = positions[i];
-    final first = random.nextBool() ? CellSymbol.sun : CellSymbol.moon;
+    final first = random.nextBool() ? CellSymbol.star : CellSymbol.moon;
     for (final symbol in [first, first.opposite]) {
       final next = board.withSymbol(pos, symbol);
       if (_linesOk(next, pos) && fill(next, i + 1)) return true;
@@ -170,10 +170,10 @@ bool _linesOk(Board board, CellPosition pos) {
   final row = [for (var c = 0; c < size; c++) CellPosition(pos.row, c)];
   final col = [for (var r = 0; r < size; r++) CellPosition(r, pos.col)];
   for (final line in [row, col]) {
-    var suns = 0, moons = 0;
+    var stars = 0, moons = 0;
     for (var i = 0; i < size; i++) {
       final s = board[line[i]];
-      if (s == CellSymbol.sun) suns++;
+      if (s == CellSymbol.star) stars++;
       if (s == CellSymbol.moon) moons++;
       if (s != CellSymbol.empty &&
           i >= 2 &&
@@ -182,7 +182,7 @@ bool _linesOk(Board board, CellPosition pos) {
         return false;
       }
     }
-    if (suns > size ~/ 2 || moons > size ~/ 2) return false;
+    if (stars > size ~/ 2 || moons > size ~/ 2) return false;
   }
   return true;
 }

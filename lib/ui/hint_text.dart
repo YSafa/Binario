@@ -14,7 +14,7 @@ String hintText(Hint hint, Puzzle puzzle) {
         ViolationType.threeInARow =>
           'Yan yana üç aynı sembol olamaz. İşaretli hücrelerden birini değiştir.',
         ViolationType.tooManyInLine =>
-          'Her satır ve sütunda 3 güneş ve 3 ay olmalı. İşaretli '
+          'Her satır ve sütunda 3 yıldız ve 3 ay olmalı. İşaretli '
               '${_lineName(v.cells)} bu sembolden fazla var.',
         ViolationType.constraintBroken => _markOf(puzzle, v.cells) ==
                 ConstraintType.same
@@ -58,7 +58,7 @@ String _deductionText(Deduction d) {
 }
 
 String _name(CellSymbol s) => switch (s) {
-      CellSymbol.sun => 'güneş',
+      CellSymbol.star => 'yıldız',
       CellSymbol.moon => 'ay',
       CellSymbol.empty => 'boş',
     };

@@ -3,7 +3,7 @@
 ///
 /// The rules (same as LinkedIn Tango):
 /// 1. No three equal symbols next to each other in a row or column.
-/// 2. Each row and column holds the same number of suns and moons, so a line
+/// 2. Each row and column holds the same number of stars and moons, so a line
 ///    may never contain more than `size / 2` of one symbol.
 /// 3. Cells joined by `=` hold the same symbol; cells joined by `×` differ.
 ///
@@ -122,7 +122,7 @@ Iterable<Violation> _runViolations(Board board, List<CellPosition> line) sync* {
 Iterable<Violation> _countViolations(
     Board board, List<CellPosition> line) sync* {
   final limit = line.length ~/ 2;
-  for (final symbol in [CellSymbol.sun, CellSymbol.moon]) {
+  for (final symbol in [CellSymbol.star, CellSymbol.moon]) {
     final cells = line.where((p) => board[p] == symbol).toList();
     if (cells.length > limit) {
       yield Violation(ViolationType.tooManyInLine, cells);

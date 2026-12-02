@@ -47,17 +47,17 @@ void main() {
           Puzzle(constraints: [same]), _row('S.....'))!;
       expect(step.technique, Technique.constraint);
       expect(step.position, _p(1, 0));
-      expect(step.symbol, CellSymbol.sun);
+      expect(step.symbol, CellSymbol.star);
       expect(step.reasons, [_p(0, 0)]);
       expect(step.constraint, same);
 
       step = nextDeduction(Puzzle(constraints: [diff]), _row('.....M'))!;
       expect(step.position, _p(1, 5));
-      expect(step.symbol, CellSymbol.sun);
+      expect(step.symbol, CellSymbol.star);
       expect(step.constraint, diff);
     });
 
-    test('lineFull: a line with three suns gets moons elsewhere', () {
+    test('lineFull: a line with three stars gets moons elsewhere', () {
       final step = nextDeduction(plain, _row('SMSSM.'))!;
       expect(step.technique, Technique.lineFull);
       expect(step.position, _p(0, 5));
@@ -68,7 +68,7 @@ void main() {
 
     test('lineAnalysis: two × pairs force the middle cells to differ', () {
       final puzzle = Puzzle(
-        givens: {_p(0, 2): CellSymbol.sun},
+        givens: {_p(0, 2): CellSymbol.star},
         constraints: [
           Constraint(_p(0, 0), _p(0, 1), ConstraintType.different),
           Constraint(_p(0, 4), _p(0, 5), ConstraintType.different),
@@ -86,7 +86,7 @@ void main() {
     test('an easy technique wins over a harder one', () {
       final puzzle = Puzzle(
         givens: {
-          _p(0, 2): CellSymbol.sun,
+          _p(0, 2): CellSymbol.star,
           _p(3, 0): CellSymbol.moon,
           _p(3, 1): CellSymbol.moon,
         },
@@ -98,7 +98,7 @@ void main() {
       final step = nextDeduction(puzzle, puzzle.initialBoard())!;
       expect(step.technique, Technique.pair);
       expect(step.position, _p(3, 2));
-      expect(step.symbol, CellSymbol.sun);
+      expect(step.symbol, CellSymbol.star);
     });
   });
 
@@ -145,18 +145,18 @@ void main() {
 
     test('reports an invalid starting board', () {
       final puzzle = Puzzle(givens: {
-        _p(0, 0): CellSymbol.sun,
-        _p(0, 1): CellSymbol.sun,
-        _p(0, 2): CellSymbol.sun,
+        _p(0, 0): CellSymbol.star,
+        _p(0, 1): CellSymbol.star,
+        _p(0, 2): CellSymbol.star,
       });
       expect(solve(puzzle).status, SolveStatus.invalid);
     });
 
     test('reports a contradiction that no single rule shows yet', () {
-      // Row 0: `S.S` is fine so far, but marks force (0,1) to be both a sun
+      // Row 0: `S.S` is fine so far, but marks force (0,1) to be both a star
       // (= with (0,0)) and a moon (sandwich) -> invalid after the steps.
       final puzzle = Puzzle(
-        givens: {_p(0, 0): CellSymbol.sun, _p(0, 2): CellSymbol.sun},
+        givens: {_p(0, 0): CellSymbol.star, _p(0, 2): CellSymbol.star},
         constraints: [
           Constraint(_p(0, 0), _p(0, 1), ConstraintType.same),
         ],

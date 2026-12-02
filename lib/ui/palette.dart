@@ -3,8 +3,8 @@ import 'package:material_ui/material_ui.dart';
 /// Colours used across the game, in one place so the look can be tuned
 /// without touching widget code.
 abstract final class Palette {
-  static const sun = Color(0xFFF5A623);
-  static const sunRim = Color(0xFFE08A00);
+  static const star = Color(0xFFF5A623);
+  static const starRim = Color(0xFFE08A00);
   static const moon = Color(0xFF4A6CF7);
   static const moonRim = Color(0xFF2F4FD6);
 

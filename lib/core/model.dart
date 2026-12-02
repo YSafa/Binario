@@ -13,27 +13,27 @@ const int defaultBoardSize = 6;
 /// [Symbol] class.
 enum CellSymbol {
   empty,
-  sun,
+  star,
   moon;
 
   /// The other non-empty symbol. Returns [empty] for [empty].
   CellSymbol get opposite => switch (this) {
-        CellSymbol.sun => CellSymbol.moon,
-        CellSymbol.moon => CellSymbol.sun,
+        CellSymbol.star => CellSymbol.moon,
+        CellSymbol.moon => CellSymbol.star,
         CellSymbol.empty => CellSymbol.empty,
       };
 
   /// One-character code used by [Board.fromRows] and [Board.toString]:
-  /// `S` = sun, `M` = moon, `.` = empty.
+  /// `S` = star, `M` = moon, `.` = empty.
   String get code => switch (this) {
-        CellSymbol.sun => 'S',
+        CellSymbol.star => 'S',
         CellSymbol.moon => 'M',
         CellSymbol.empty => '.',
       };
 
   /// Parses a code produced by [code]. Throws [FormatException] otherwise.
   static CellSymbol fromCode(String c) => switch (c) {
-        'S' => CellSymbol.sun,
+        'S' => CellSymbol.star,
         'M' => CellSymbol.moon,
         '.' => CellSymbol.empty,
         _ => throw FormatException('Unknown cell code: "$c"'),

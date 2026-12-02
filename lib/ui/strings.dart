@@ -35,10 +35,10 @@ abstract final class Strings {
   static const statNoHints = 'İpucusuz';
 
   static const rules = [
-    'Her hücreye bir güneş ya da ay koy. Dokundukça boş → güneş → ay → boş '
+    'Her hücreye bir yıldız ya da ay koy. Dokundukça boş → yıldız → ay → boş '
         'olarak değişir.',
     'Bir satırda veya sütunda yan yana en fazla iki aynı sembol olabilir.',
-    'Her satır ve sütunda 3 güneş ve 3 ay bulunur.',
+    'Her satır ve sütunda 3 yıldız ve 3 ay bulunur.',
     '= ile bağlı hücreler aynı, × ile bağlı hücreler farklı olmalı.',
     'Her bulmaca tahmin yapmadan, sadece mantıkla çözülebilir. Takılırsan '
         'İpucu sana bir sonraki adımı ve nedenini gösterir.',

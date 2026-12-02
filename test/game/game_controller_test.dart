@@ -31,12 +31,12 @@ void main() {
     expect(game.board[CellPosition(5, 5)], testSolution[CellPosition(5, 5)]);
   });
 
-  test('tapping cycles empty -> sun -> moon -> empty', () {
+  test('tapping cycles empty -> star -> moon -> empty', () {
     controller().startLevel(1);
     final pos = CellPosition(0, 0);
     CellSymbol at() => container.read(gameControllerProvider)!.board[pos];
     controller().tapCell(pos);
-    expect(at(), CellSymbol.sun);
+    expect(at(), CellSymbol.star);
     controller().tapCell(pos);
     expect(at(), CellSymbol.moon);
     controller().tapCell(pos);
@@ -46,7 +46,7 @@ void main() {
   test('broken rules are reported live with their cells', () {
     // Row 0 starts as `..MSMM` (solution SSMSMM).
     controller().startLevel(1);
-    controller().tapCell(CellPosition(0, 1)); // sun: correct
+    controller().tapCell(CellPosition(0, 1)); // star: correct
     var game = container.read(gameControllerProvider)!;
     expect(game.violations, isEmpty);
     controller().tapCell(CellPosition(0, 1)); // moon: row has 4 moons
@@ -58,13 +58,13 @@ void main() {
 
   test('filling the solution wins and locks the board', () {
     controller().startLevel(1);
-    controller().tapCell(CellPosition(0, 0)); // sun
-    controller().tapCell(CellPosition(0, 1)); // sun
+    controller().tapCell(CellPosition(0, 0)); // star
+    controller().tapCell(CellPosition(0, 1)); // star
     var game = container.read(gameControllerProvider)!;
     expect(game.isWon, isTrue);
     controller().tapCell(CellPosition(0, 0));
     game = container.read(gameControllerProvider)!;
-    expect(game.board[CellPosition(0, 0)], CellSymbol.sun);
+    expect(game.board[CellPosition(0, 0)], CellSymbol.star);
   });
 
   test('showHint then applyHint places the forced symbol', () {

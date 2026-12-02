@@ -3,9 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('CellSymbol', () {
-    test('opposite swaps sun and moon, keeps empty', () {
-      expect(CellSymbol.sun.opposite, CellSymbol.moon);
-      expect(CellSymbol.moon.opposite, CellSymbol.sun);
+    test('opposite swaps star and moon, keeps empty', () {
+      expect(CellSymbol.star.opposite, CellSymbol.moon);
+      expect(CellSymbol.moon.opposite, CellSymbol.star);
       expect(CellSymbol.empty.opposite, CellSymbol.empty);
     });
 
@@ -128,11 +128,11 @@ void main() {
 
   group('Puzzle', () {
     final given = CellPosition(0, 0);
-    final puzzle = Puzzle(givens: {given: CellSymbol.sun});
+    final puzzle = Puzzle(givens: {given: CellSymbol.star});
 
     test('initial board contains only the givens', () {
       final board = puzzle.initialBoard();
-      expect(board[given], CellSymbol.sun);
+      expect(board[given], CellSymbol.star);
       expect(board.positions.where((p) => board[p] != CellSymbol.empty),
           [given]);
     });
@@ -153,7 +153,7 @@ void main() {
     });
 
     test('rejects invalid givens and constraints', () {
-      expect(() => Puzzle(givens: {CellPosition(6, 0): CellSymbol.sun}),
+      expect(() => Puzzle(givens: {CellPosition(6, 0): CellSymbol.star}),
           throwsArgumentError);
       expect(() => Puzzle(givens: {CellPosition(0, 0): CellSymbol.empty}),
           throwsArgumentError);

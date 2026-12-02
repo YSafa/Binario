@@ -46,7 +46,7 @@ class HomeScreen extends ConsumerWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     SizedBox.square(
-                        dimension: 56, child: SymbolView(CellSymbol.sun)),
+                        dimension: 56, child: SymbolView(CellSymbol.star)),
                     SizedBox.square(
                         dimension: 56, child: SymbolView(CellSymbol.moon)),
                   ],
