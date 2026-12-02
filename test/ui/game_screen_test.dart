@@ -9,54 +9,71 @@ import '../helpers.dart';
 
 void main() {
   testWidgets('shows marks and cycles a cell on tap', (tester) async {
-    final container = ProviderContainer(overrides: [
-      levelGeneratorProvider.overrideWithValue((_) => testLevel(
+    final container = ProviderContainer(
+      overrides: [
+        levelGeneratorProvider.overrideWithValue(
+          (_) => testLevel(
             empty: {CellPosition(0, 0), CellPosition(0, 1)},
             constraints: [
-              Constraint(CellPosition(0, 0), CellPosition(0, 1),
-                  ConstraintType.same),
+              Constraint(
+                CellPosition(0, 0),
+                CellPosition(0, 1),
+                ConstraintType.same,
+              ),
             ],
-          )),
-    ]);
+          ),
+        ),
+      ],
+    );
     addTearDown(container.dispose);
     container.read(gameControllerProvider.notifier).startLevel(1);
 
-    await tester.pumpWidget(UncontrolledProviderScope(
-      container: container,
-      child: const MaterialApp(home: GameScreen()),
-    ));
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: const MaterialApp(home: GameScreen()),
+      ),
+    );
 
-    expect(find.text('Bölüm 1'), findsOneWidget);
+    expect(tester.widget<Text>(find.byKey(const ValueKey('level'))).data, '1');
     expect(find.text('='), findsOneWidget);
 
     await tester.tap(find.byKey(ValueKey(CellPosition(0, 0))));
     await tester.pump();
-    expect(container.read(gameControllerProvider)!.board[CellPosition(0, 0)],
-        CellSymbol.star);
+    expect(
+      container.read(gameControllerProvider)!.board[CellPosition(0, 0)],
+      CellSymbol.star,
+    );
   });
 
-  testWidgets('solving shows the win panel and next level starts',
-      (tester) async {
-    final container = ProviderContainer(overrides: [
-      levelGeneratorProvider
-          .overrideWithValue((_) => testLevel(empty: {CellPosition(0, 0)})),
-    ]);
+  testWidgets('solving shows the win panel and next level starts', (
+    tester,
+  ) async {
+    final container = ProviderContainer(
+      overrides: [
+        levelGeneratorProvider.overrideWithValue(
+          (_) => testLevel(empty: {CellPosition(0, 0)}),
+        ),
+      ],
+    );
     addTearDown(container.dispose);
     container.read(gameControllerProvider.notifier).startLevel(1);
 
-    await tester.pumpWidget(UncontrolledProviderScope(
-      container: container,
-      child: const MaterialApp(home: GameScreen()),
-    ));
-    expect(find.text('Tebrikler!'), findsNothing);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: const MaterialApp(home: GameScreen()),
+      ),
+    );
+    expect(find.byKey(const ValueKey('win-panel')), findsNothing);
 
     await tester.tap(find.byKey(ValueKey(CellPosition(0, 0))));
     await tester.pump();
-    expect(find.text('Tebrikler!'), findsOneWidget);
+    expect(find.byKey(const ValueKey('win-panel')), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('next-level')));
     await tester.pump();
-    expect(find.text('Bölüm 2'), findsOneWidget);
-    expect(find.text('Tebrikler!'), findsNothing);
+    expect(tester.widget<Text>(find.byKey(const ValueKey('level'))).data, '2');
+    expect(find.byKey(const ValueKey('win-panel')), findsNothing);
   });
 }

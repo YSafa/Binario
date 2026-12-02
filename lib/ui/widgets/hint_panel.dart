@@ -4,9 +4,12 @@ import '../../core/model.dart';
 import '../../game/hints.dart';
 import '../hint_text.dart';
 import '../strings.dart';
+import '../theme/app_colors.dart';
+import '../theme/app_theme.dart';
+import 'glass.dart';
 
-/// Explains the current hint under the board, with buttons to apply or
-/// dismiss it.
+/// Glass card under the board that explains the current hint, with buttons
+/// to apply or dismiss it.
 class HintPanel extends StatelessWidget {
   const HintPanel({
     super.key,
@@ -23,38 +26,69 @@ class HintPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final c = context.colors;
     final mistake =
         hint.kind == HintKind.ruleBroken || hint.kind == HintKind.wrongCell;
-    return Card(
+    final accent = mistake ? c.rose : c.amber;
+    return GlassCard(
       key: const ValueKey('hint-panel'),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 12, 8, 8),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              mistake ? Strings.hintMistakeTitle : Strings.hintTitle,
-              style: theme.textTheme.titleMedium,
+      padding: const EdgeInsets.fromLTRB(18, 16, 12, 10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(
+                mistake ? Icons.error_outline : Icons.lightbulb_outline,
+                size: 18,
+                color: accent,
+              ),
+              const SizedBox(width: 8),
+              Text(
+                Strings.upper(
+                  mistake ? Strings.hintMistakeTitle : Strings.hintTitle,
+                ),
+                style: AppTheme.label(size: 12, color: accent),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Text(
+            hintText(hint, puzzle),
+            style: AppTheme.text(
+              size: 14,
+              weight: 300,
+              height: 1.45,
+              color: c.text,
             ),
-            const SizedBox(height: 6),
-            Text(hintText(hint, puzzle), style: theme.textTheme.bodyMedium),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                TextButton(onPressed: onClose, child: const Text(Strings.close)),
-                if (hint.canApply)
-                  FilledButton.tonal(
-                    key: const ValueKey('apply-hint'),
-                    onPressed: onApply,
-                    child: Text(hint.kind == HintKind.wrongCell
-                        ? Strings.clearCell
-                        : Strings.applyHint),
+          ),
+          const SizedBox(height: 6),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              TextButton(
+                onPressed: onClose,
+                child: Text(
+                  Strings.upper(Strings.close),
+                  style: AppTheme.label(color: c.textMuted),
+                ),
+              ),
+              if (hint.canApply)
+                TextButton(
+                  key: const ValueKey('apply-hint'),
+                  onPressed: onApply,
+                  child: Text(
+                    Strings.upper(
+                      hint.kind == HintKind.wrongCell
+                          ? Strings.clearCell
+                          : Strings.applyHint,
+                    ),
+                    style: AppTheme.label(color: c.cyan),
                   ),
-              ],
-            ),
-          ],
-        ),
+                ),
+            ],
+          ),
+        ],
       ),
     );
   }

@@ -9,33 +9,37 @@ import '../helpers.dart';
 
 void main() {
   Future<ProviderContainer> pumpApp(WidgetTester tester) async {
-    final container = ProviderContainer(overrides: [
-      levelGeneratorProvider.overrideWithValue((_) =>
-          testLevel(empty: {CellPosition(0, 0), CellPosition(0, 1)})),
-    ]);
+    final container = ProviderContainer(
+      overrides: [
+        levelGeneratorProvider.overrideWithValue(
+          (_) => testLevel(empty: {CellPosition(0, 0), CellPosition(0, 1)}),
+        ),
+      ],
+    );
     addTearDown(container.dispose);
-    await tester.pumpWidget(UncontrolledProviderScope(
-      container: container,
-      child: const BinarioApp(),
-    ));
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: const BinarioApp(),
+      ),
+    );
     return container;
   }
 
-  testWidgets('play opens level 1, back offers to continue it',
-      (tester) async {
+  testWidgets('play opens level 1, back offers to continue it', (tester) async {
     await pumpApp(tester);
-    expect(find.text('Oyna · Bölüm 1'), findsOneWidget);
+    expect(find.text('OYNA · BÖLÜM 1'), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('play-button')));
     await tester.pumpAndSettle();
-    expect(find.text('Bölüm 1'), findsOneWidget);
+    expect(tester.widget<Text>(find.byKey(const ValueKey('level'))).data, '1');
     expect(find.byKey(const ValueKey('hard-banner')), findsNothing);
 
     await tester.tap(find.byKey(ValueKey(CellPosition(0, 0))));
     await tester.pump();
-    await tester.pageBack();
+    await tester.tap(find.byKey(const ValueKey('game-back')));
     await tester.pumpAndSettle();
-    expect(find.text('Devam et · Bölüm 1'), findsOneWidget);
+    expect(find.text('DEVAM ET · BÖLÜM 1'), findsOneWidget);
   });
 
   testWidgets('winning moves the menu to the next level', (tester) async {
@@ -46,11 +50,11 @@ void main() {
     controller.tapCell(CellPosition(0, 0));
     controller.tapCell(CellPosition(0, 1));
     await tester.pump();
-    expect(find.text('Tebrikler!'), findsOneWidget);
+    expect(find.byKey(const ValueKey('win-panel')), findsOneWidget);
 
-    await tester.pageBack();
+    await tester.tap(find.byKey(const ValueKey('game-back')));
     await tester.pumpAndSettle();
-    expect(find.text('Oyna · Bölüm 2'), findsOneWidget);
+    expect(find.text('OYNA · BÖLÜM 2'), findsOneWidget);
   });
 
   testWidgets('hard levels show a warning', (tester) async {

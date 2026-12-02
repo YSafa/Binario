@@ -1,32 +1,47 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../game/settings.dart';
 import 'home_screen.dart';
-import 'palette.dart';
 import 'strings.dart';
+import 'theme/app_theme.dart';
+import 'widgets/celestial_background.dart';
 
-/// Root widget of the Binario application: theme and the main menu.
-class BinarioApp extends StatelessWidget {
+/// Root widget of Celestial Grid: theme (dark or light, from the settings),
+/// the shared starry background and the main menu.
+class BinarioApp extends ConsumerWidget {
   const BinarioApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final dark = ref.watch(settingsProvider.select((s) => s.darkMode));
     return MaterialApp(
       title: Strings.appTitle,
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: Palette.seed,
-          surface: Palette.background,
-        ),
-        scaffoldBackgroundColor: Palette.background,
-        appBarTheme: const AppBarTheme(
-          backgroundColor: Palette.background,
-          centerTitle: true,
-          scrolledUnderElevation: 0,
-        ),
-        cardTheme: const CardThemeData(color: Colors.white),
-      ),
+      theme: AppTheme.build(dark: dark),
+      builder: (context, child) =>
+          CelestialBackground(child: child ?? const SizedBox()),
       home: const HomeScreen(),
     );
   }
 }
+
+/// Page transition of the design: a short fade with a slight zoom.
+Route<T> fadeRoute<T>(Widget page) => PageRouteBuilder<T>(
+  transitionDuration: const Duration(milliseconds: 450),
+  reverseTransitionDuration: const Duration(milliseconds: 300),
+  pageBuilder: (_, _, _) => page,
+  transitionsBuilder: (_, animation, _, child) {
+    final curved = CurvedAnimation(
+      parent: animation,
+      curve: Curves.easeOutCubic,
+    );
+    return FadeTransition(
+      opacity: curved,
+      child: ScaleTransition(
+        scale: Tween(begin: 0.98, end: 1.0).animate(curved),
+        child: child,
+      ),
+    );
+  },
+);

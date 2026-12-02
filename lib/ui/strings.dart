@@ -1,24 +1,30 @@
-/// All player-facing text, kept in one place (Turkish for the first release)
-/// so it can be translated later without hunting through widgets.
+/// All player-facing text, kept in one place (Turkish, except the game's
+/// name) so it can be translated later without hunting through widgets.
 abstract final class Strings {
-  static const appTitle = 'Binario';
+  static const appTitle = 'Celestial Grid';
+  static const subtitle = 'Yıldızlar ve aylarla bir mantık bulmacası';
   static const play = 'Oyna';
   static const continueGame = 'Devam et';
   static const howToPlay = 'Nasıl oynanır?';
   static const ok = 'Tamam';
+  static const back = 'Geri';
 
   static String level(int n) => 'Bölüm $n';
   static String playLevel(int n) => 'Oyna · Bölüm $n';
+  static String continueLevel(int n) => 'Devam et · Bölüm $n';
 
   static const hardLevel = 'Zor bölüm!';
   static const hardLevelBody =
       'Bu bölümde bir satırı veya sütunu bütün olarak düşünmen gerekecek.';
 
-  static const winTitle = 'Tebrikler!';
-  static String winBody(int n) => 'Bölüm $n tamamlandı.';
+  static const time = 'Süre';
+  static const moves = 'Hamle';
+  static const levelLabel = 'Bölüm';
+  static const hints = 'İpucu';
+
+  static const winTitle = 'Bulmaca çözüldü';
   static const nextLevel = 'Sonraki bölüm';
-  static String winTime(Duration d) => 'Süre: ${duration(d)}';
-  static String winHints(int n) => n == 0 ? 'İpucusuz!' : 'Kullanılan ipucu: $n';
+  static const mainMenu = 'Ana menü';
 
   static const hint = 'İpucu';
   static const hintTitle = 'İpucu';
@@ -27,6 +33,15 @@ abstract final class Strings {
   static const clearCell = 'Temizle';
   static const close = 'Kapat';
   static const undo = 'Geri al';
+  static const restart = 'Baştan';
+
+  static const leftClick = 'Sol tık';
+  static const rightClick = 'Sağ tık';
+
+  static const settings = 'Ayarlar';
+  static const sfxVolume = 'Efekt sesi';
+  static const darkTheme = 'Karanlık tema';
+  static const backToMenu = 'Ana menüye dön';
 
   static const statsTitle = 'İstatistikler';
   static const statSolved = 'Çözülen';
@@ -36,7 +51,7 @@ abstract final class Strings {
 
   static const rules = [
     'Her hücreye bir yıldız ya da ay koy. Dokundukça boş → yıldız → ay → boş '
-        'olarak değişir.',
+        'olarak değişir (bilgisayarda sağ tık ters yönde döner).',
     'Bir satırda veya sütunda yan yana en fazla iki aynı sembol olabilir.',
     'Her satır ve sütunda 3 yıldız ve 3 ay bulunur.',
     '= ile bağlı hücreler aynı, × ile bağlı hücreler farklı olmalı.',
@@ -50,4 +65,9 @@ abstract final class Strings {
     final h = d.inHours, m = d.inMinutes % 60, s = d.inSeconds % 60;
     return h > 0 ? '$h:${two(m)}:${two(s)}' : '${two(m)}:${two(s)}';
   }
+
+  /// Turkish-aware upper case (`i` -> `İ`, `ı` -> `I`), for the design's
+  /// all-caps labels.
+  static String upper(String s) =>
+      s.replaceAll('i', 'İ').replaceAll('ı', 'I').toUpperCase();
 }

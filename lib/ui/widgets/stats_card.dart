@@ -2,8 +2,11 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../storage/game_storage.dart';
 import '../strings.dart';
+import '../theme/app_colors.dart';
+import '../theme/app_theme.dart';
+import 'glass.dart';
 
-/// Small summary of the player's statistics for the main menu.
+/// Glass summary of the player's statistics for the main menu.
 class StatsCard extends StatelessWidget {
   const StatsCard({super.key, required this.progress});
 
@@ -11,43 +14,51 @@ class StatsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final c = context.colors;
     final p = progress;
+    String time(Duration? d) => d == null ? '-' : Strings.duration(d);
     final items = [
-      (Strings.statSolved, '${p.solvedCount}'),
-      (Strings.statBest, p.bestTime == null ? '-' : Strings.duration(p.bestTime!)),
-      (
-        Strings.statAverage,
-        p.averageTime == null ? '-' : Strings.duration(p.averageTime!)
-      ),
-      (Strings.statNoHints, '${p.solvedWithoutHints}'),
+      (Strings.statSolved, '${p.solvedCount}', c.cyan),
+      (Strings.statBest, time(p.bestTime), c.purple),
+      (Strings.statAverage, time(p.averageTime), c.amber),
+      (Strings.statNoHints, '${p.solvedWithoutHints}', c.emerald),
     ];
-    return Card(
+    return GlassCard(
       key: const ValueKey('stats-card'),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 8),
-        child: Column(
-          children: [
-            Text(Strings.statsTitle, style: theme.textTheme.titleSmall),
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                for (final (label, value) in items)
-                  Expanded(
-                    child: Column(
-                      children: [
-                        Text(value, style: theme.textTheme.titleLarge),
-                        const SizedBox(height: 2),
-                        Text(label,
-                            textAlign: TextAlign.center,
-                            style: theme.textTheme.bodySmall),
-                      ],
-                    ),
+      padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 8),
+      child: Column(
+        children: [
+          Text(
+            Strings.upper(Strings.statsTitle),
+            style: AppTheme.label(color: c.textMuted),
+          ),
+          const SizedBox(height: 14),
+          Row(
+            children: [
+              for (final (label, value, color) in items)
+                Expanded(
+                  child: Column(
+                    children: [
+                      Text(
+                        value,
+                        style: AppTheme.monoText(size: 18, color: color),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        label,
+                        textAlign: TextAlign.center,
+                        style: AppTheme.text(
+                          size: 11,
+                          weight: 300,
+                          color: c.textMuted,
+                        ),
+                      ),
+                    ],
                   ),
-              ],
-            ),
-          ],
-        ),
+                ),
+            ],
+          ),
+        ],
       ),
     );
   }
