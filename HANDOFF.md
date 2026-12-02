@@ -2,7 +2,7 @@
 _Son güncelleme: 2026-12-02_
 
 ## Şu anki hedef
-Celestial Grid telefonda çalışıyor; arkadaş testi başladı. Sırada: zorluk eğrisi kararı.
+Sürüm 1.1.0 (kazanma ekranı, süre rekoru, yeni zorluk eğrisi). Sırada: arkadaş geri bildirimi, ilerletme fikirleri.
 
 ## Son oturumda yapılanlar
 - Adım 2-12 (core, oyun, UI, kayıt, ikon, Android yayın hazırlığı) bitti ve push'landı
@@ -18,11 +18,8 @@ Celestial Grid telefonda çalışıyor; arkadaş testi başladı. Sırada: zorlu
 - 122 test geçiyor; Windows ve Galaxy A35 (release) üzerinde çalıştı
 
 ## Sıradaki adım
-- Zorluk eğrisi: 21+ bölümlerin ~%90ı satır analizi istiyor, puan ~53te sabit;
-  "Zor bölüm" ayırt edici değil → eğriyi yeniden ayarla (kullanıcı onayıyla)
 - Uygulamayı ilerletme fikirlerini kullanıcıyla konuş
-- Arkadaş testinde APK eski (kazanma ekranı değişmeden önceki); yeni APK gerekirse derle
-- Arkadaş testi: CelestialGrid-1.0.0.apk telefonda Download/ içinde (debug anahtarlı release)
+- Arkadaş testi: 1.0.0 telefonda Download/; 1.1.0 hazır: `dist/CelestialGrid-1.1.0.apk` (telefona koyulmadı)
 - Yayın: `docs/release-android.md`; öne çıkan görsel + ekran görüntüleri eksik
 
 ## Denenen ve işe yaramayanlar
