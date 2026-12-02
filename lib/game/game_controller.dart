@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/generator.dart';
 import '../core/levels.dart';
 import '../core/model.dart';
+import '../storage/game_storage.dart';
 import 'game_state.dart';
 import 'hints.dart';
 import 'progress.dart';
@@ -15,28 +16,37 @@ final levelGeneratorProvider =
 /// The current time. A provider so tests can control the clock.
 final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
 
-/// The level currently being played, or `null` before one is started.
+/// The level currently being played, or `null` when there is none.
 final gameControllerProvider =
     NotifierProvider<GameController, GameState?>(GameController.new);
 
 /// Owns the [GameState] of the level in progress and applies player actions:
-/// moves, undo, hints and the play clock.
+/// moves, undo, hints and the play clock. Every change is saved, so an
+/// unfinished level survives an app restart.
 class GameController extends Notifier<GameState?> {
+  /// Restores the saved unfinished level (with the clock paused), if any.
   @override
-  GameState? build() => null;
+  GameState? build() {
+    final storage = ref.read(storageProvider);
+    final saved = storage.loadGame();
+    if (saved == null) return null;
+    final restored = _restore(saved);
+    if (restored == null) storage.clearGame();
+    return restored;
+  }
 
   DateTime _now() => ref.read(clockProvider)();
 
   /// Starts level [level] from its initial board, with the clock running.
   void startLevel(int level) {
     final generated = ref.read(levelGeneratorProvider)(level);
-    state = GameState(
+    _set(GameState(
       level: level,
       isHard: levelInfo(level).isHard,
       generated: generated,
       board: generated.puzzle.initialBoard(),
       runningSince: _now(),
-    );
+    ));
   }
 
   /// Cycles the cell at [pos] (empty -> sun -> moon -> empty).
@@ -52,11 +62,11 @@ class GameController extends Notifier<GameState?> {
   void undo() {
     final game = state;
     if (game == null || !game.canUndo) return;
-    state = game.copyWith(
+    _set(game.copyWith(
       board: game.history.last,
       history: game.history.sublist(0, game.history.length - 1),
       clearHint: true,
-    );
+    ));
   }
 
   /// Looks for a hint (mistakes first, then the next logical step) and shows
@@ -66,7 +76,7 @@ class GameController extends Notifier<GameState?> {
     if (game == null || game.isWon) return;
     final hint = findHint(game.generated, game.board);
     if (hint == null) return;
-    state = game.copyWith(hint: hint, hintsUsed: game.hintsUsed + 1);
+    _set(game.copyWith(hint: hint, hintsUsed: game.hintsUsed + 1));
   }
 
   /// Performs the move the current hint suggests (place the forced symbol or
@@ -82,24 +92,24 @@ class GameController extends Notifier<GameState?> {
   void dismissHint() {
     final game = state;
     if (game?.hint == null) return;
-    state = game!.copyWith(clearHint: true);
+    _set(game!.copyWith(clearHint: true));
   }
 
   /// Stops the clock (app in background, screen left).
   void pause() {
     final game = state;
     if (game == null || game.runningSince == null) return;
-    state = game.copyWith(
+    _set(game.copyWith(
       elapsedBefore: game.elapsedAt(_now()),
       runningSince: null,
-    );
+    ));
   }
 
   /// Restarts the clock unless the level is already won.
   void resume() {
     final game = state;
     if (game == null || game.isWon || game.runningSince != null) return;
-    state = game.copyWith(runningSince: _now());
+    _set(game.copyWith(runningSince: _now()));
   }
 
   /// Applies a new board as one undoable move; stops the clock and records
@@ -115,8 +125,58 @@ class GameController extends Notifier<GameState?> {
         elapsedBefore: next.elapsedAt(_now()),
         runningSince: null,
       );
-      ref.read(progressProvider.notifier).levelCompleted(game.level);
+      ref.read(progressProvider.notifier).levelCompleted(
+            game.level,
+            time: next.elapsedBefore,
+            hints: next.hintsUsed,
+          );
     }
-    state = next;
+    _set(next);
+  }
+
+  /// Publishes [game] and saves it (or clears the save once it is won).
+  void _set(GameState game) {
+    state = game;
+    final storage = ref.read(storageProvider);
+    if (game.isWon) {
+      storage.clearGame();
+    } else {
+      storage.saveGame(SavedGame(
+        level: game.level,
+        board: game.board.toString(),
+        history: [for (final b in game.history) b.toString()],
+        elapsed: game.elapsedAt(_now()),
+        hintsUsed: game.hintsUsed,
+      ));
+    }
+  }
+
+  /// Rebuilds a game from [saved]; `null` if the save no longer matches the
+  /// level (e.g. the generator changed) or is corrupt.
+  GameState? _restore(SavedGame saved) {
+    try {
+      final generated = ref.read(levelGeneratorProvider)(saved.level);
+      final puzzle = generated.puzzle;
+      Board parse(String text) {
+        final board = Board.fromRows(text.split('\n'));
+        final fits = board.size == puzzle.size &&
+            puzzle.givens.entries.every((e) => board[e.key] == e.value);
+        if (!fits) throw const FormatException('Save does not match level');
+        return board;
+      }
+
+      final game = GameState(
+        level: saved.level,
+        isHard: levelInfo(saved.level).isHard,
+        generated: generated,
+        board: parse(saved.board),
+        history: [for (final b in saved.history) parse(b)],
+        hintsUsed: saved.hintsUsed,
+        elapsedBefore: saved.elapsed,
+      );
+      return game.isWon ? null : game;
+    } on Object {
+      return null;
+    }
   }
 }

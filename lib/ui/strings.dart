@@ -28,6 +28,12 @@ abstract final class Strings {
   static const close = 'Kapat';
   static const undo = 'Geri al';
 
+  static const statsTitle = 'İstatistikler';
+  static const statSolved = 'Çözülen';
+  static const statBest = 'En iyi süre';
+  static const statAverage = 'Ortalama';
+  static const statNoHints = 'İpucusuz';
+
   static const rules = [
     'Her hücreye bir güneş ya da ay koy. Dokundukça boş → güneş → ay → boş '
         'olarak değişir.',

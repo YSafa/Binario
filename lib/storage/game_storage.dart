@@ -1,0 +1,197 @@
+import 'dart:convert';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+/// Long-term player data: level progress and statistics.
+class Progress {
+  const Progress({
+    this.currentLevel = 1,
+    this.solvedCount = 0,
+    this.totalTime = Duration.zero,
+    this.bestTime,
+    this.hintsUsed = 0,
+    this.solvedWithoutHints = 0,
+  });
+
+  /// The level the main menu offers next (highest unlocked level).
+  final int currentLevel;
+
+  /// How many levels have been solved (replays included).
+  final int solvedCount;
+
+  /// Total play time of all solved levels.
+  final Duration totalTime;
+
+  /// Fastest solve, or `null` before the first one.
+  final Duration? bestTime;
+
+  /// Hints requested across all solved levels.
+  final int hintsUsed;
+
+  /// Levels solved without asking for a hint.
+  final int solvedWithoutHints;
+
+  /// Average solve time, or `null` before the first solve.
+  Duration? get averageTime =>
+      solvedCount == 0 ? null : totalTime ~/ solvedCount;
+
+  Map<String, Object?> toJson() => {
+        'currentLevel': currentLevel,
+        'solvedCount': solvedCount,
+        'totalSeconds': totalTime.inSeconds,
+        'bestSeconds': bestTime?.inSeconds,
+        'hintsUsed': hintsUsed,
+        'solvedWithoutHints': solvedWithoutHints,
+      };
+
+  factory Progress.fromJson(Map<String, Object?> json) {
+    final best = json['bestSeconds'] as int?;
+    return Progress(
+      currentLevel: json['currentLevel'] as int? ?? 1,
+      solvedCount: json['solvedCount'] as int? ?? 0,
+      totalTime: Duration(seconds: json['totalSeconds'] as int? ?? 0),
+      bestTime: best == null ? null : Duration(seconds: best),
+      hintsUsed: json['hintsUsed'] as int? ?? 0,
+      solvedWithoutHints: json['solvedWithoutHints'] as int? ?? 0,
+    );
+  }
+}
+
+/// An unfinished level, saved so it can be resumed after the app restarts.
+///
+/// Only the level number is stored for the puzzle itself: levels are
+/// deterministic, so the puzzle is regenerated from it.
+class SavedGame {
+  const SavedGame({
+    required this.level,
+    required this.board,
+    this.history = const [],
+    this.elapsed = Duration.zero,
+    this.hintsUsed = 0,
+  });
+
+  final int level;
+
+  /// The board as text rows (see `Board.toString`).
+  final String board;
+
+  /// Undo history, oldest first, in the same text format.
+  final List<String> history;
+
+  final Duration elapsed;
+  final int hintsUsed;
+
+  Map<String, Object?> toJson() => {
+        'level': level,
+        'board': board,
+        'history': history,
+        'elapsedSeconds': elapsed.inSeconds,
+        'hintsUsed': hintsUsed,
+      };
+
+  factory SavedGame.fromJson(Map<String, Object?> json) => SavedGame(
+        level: json['level']! as int,
+        board: json['board']! as String,
+        history: [
+          for (final b in json['history'] as List<Object?>? ?? const [])
+            b! as String,
+        ],
+        elapsed: Duration(seconds: json['elapsedSeconds'] as int? ?? 0),
+        hintsUsed: json['hintsUsed'] as int? ?? 0,
+      );
+}
+
+/// Where progress and the unfinished game are kept.
+///
+/// Reads are synchronous (data is loaded once at start-up); writes are
+/// fire-and-forget.
+abstract interface class GameStorage {
+  Progress loadProgress();
+  Future<void> saveProgress(Progress progress);
+
+  SavedGame? loadGame();
+  Future<void> saveGame(SavedGame game);
+  Future<void> clearGame();
+}
+
+/// The storage used by the app. Defaults to an in-memory store; `main`
+/// overrides it with [SharedPreferencesStorage].
+final storageProvider = Provider<GameStorage>((ref) => MemoryStorage());
+
+/// Keeps everything in memory; used by tests and as a safe default.
+class MemoryStorage implements GameStorage {
+  // Private fields cannot be named parameters, so no initializing formals.
+  MemoryStorage({Progress progress = const Progress(), SavedGame? game})
+      // ignore: prefer_initializing_formals
+      : _progress = progress,
+        // ignore: prefer_initializing_formals
+        _game = game;
+
+  Progress _progress;
+  SavedGame? _game;
+
+  @override
+  Progress loadProgress() => _progress;
+
+  @override
+  Future<void> saveProgress(Progress progress) async => _progress = progress;
+
+  @override
+  SavedGame? loadGame() => _game;
+
+  @override
+  Future<void> saveGame(SavedGame game) async => _game = game;
+
+  @override
+  Future<void> clearGame() async => _game = null;
+}
+
+/// Persists data as JSON strings in shared_preferences.
+class SharedPreferencesStorage implements GameStorage {
+  SharedPreferencesStorage(this._prefs);
+
+  static const _progressKey = 'progress.v1';
+  static const _gameKey = 'savedGame.v1';
+
+  final SharedPreferencesWithCache _prefs;
+
+  /// Opens the store and loads its keys into memory.
+  static Future<SharedPreferencesStorage> open() async =>
+      SharedPreferencesStorage(await SharedPreferencesWithCache.create(
+        cacheOptions: const SharedPreferencesWithCacheOptions(
+          allowList: {_progressKey, _gameKey},
+        ),
+      ));
+
+  @override
+  Progress loadProgress() =>
+      _decode(_prefs.getString(_progressKey), Progress.fromJson) ??
+      const Progress();
+
+  @override
+  Future<void> saveProgress(Progress progress) =>
+      _prefs.setString(_progressKey, jsonEncode(progress.toJson()));
+
+  @override
+  SavedGame? loadGame() =>
+      _decode(_prefs.getString(_gameKey), SavedGame.fromJson);
+
+  @override
+  Future<void> saveGame(SavedGame game) =>
+      _prefs.setString(_gameKey, jsonEncode(game.toJson()));
+
+  @override
+  Future<void> clearGame() => _prefs.remove(_gameKey);
+
+  /// Decodes [raw], returning `null` for missing or corrupt data.
+  static T? _decode<T>(
+      String? raw, T Function(Map<String, Object?>) fromJson) {
+    if (raw == null) return null;
+    try {
+      return fromJson(jsonDecode(raw) as Map<String, Object?>);
+    } on Object {
+      return null;
+    }
+  }
+}

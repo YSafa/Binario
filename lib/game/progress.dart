@@ -1,26 +1,32 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// The player's progress through the endless level sequence.
-class Progress {
-  const Progress({this.currentLevel = 1});
+import '../storage/game_storage.dart';
 
-  /// The level the main menu offers next (highest unlocked level).
-  final int currentLevel;
-}
+export '../storage/game_storage.dart' show Progress;
 
-/// The player's progress; updated when a level is won.
+/// The player's progress and statistics, loaded from and saved to storage.
 final progressProvider =
     NotifierProvider<ProgressController, Progress>(ProgressController.new);
 
-/// Keeps [Progress] up to date.
+/// Keeps [Progress] up to date and persisted.
 class ProgressController extends Notifier<Progress> {
   @override
-  Progress build() => const Progress();
+  Progress build() => ref.read(storageProvider).loadProgress();
 
-  /// Records that [level] was solved, unlocking the following level.
-  void levelCompleted(int level) {
-    if (level >= state.currentLevel) {
-      state = Progress(currentLevel: level + 1);
-    }
+  /// Records that [level] was solved in [time] using [hints] hints, and
+  /// unlocks the following level.
+  void levelCompleted(int level,
+      {Duration time = Duration.zero, int hints = 0}) {
+    final p = state;
+    final best = p.bestTime;
+    state = Progress(
+      currentLevel: level >= p.currentLevel ? level + 1 : p.currentLevel,
+      solvedCount: p.solvedCount + 1,
+      totalTime: p.totalTime + time,
+      bestTime: best == null || time < best ? time : best,
+      hintsUsed: p.hintsUsed + hints,
+      solvedWithoutHints: p.solvedWithoutHints + (hints == 0 ? 1 : 0),
+    );
+    ref.read(storageProvider).saveProgress(state);
   }
 }

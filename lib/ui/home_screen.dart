@@ -6,6 +6,7 @@ import '../game/game_controller.dart';
 import '../game/progress.dart';
 import 'game_screen.dart';
 import 'strings.dart';
+import 'widgets/stats_card.dart';
 import 'widgets/symbol_view.dart';
 
 /// Main menu: title, a button that continues the endless level sequence and
@@ -36,7 +37,7 @@ class HomeScreen extends ConsumerWidget {
     return Scaffold(
       body: SafeArea(
         child: Center(
-          child: Padding(
+          child: SingleChildScrollView(
             padding: const EdgeInsets.all(24),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -69,6 +70,13 @@ class HomeScreen extends ConsumerWidget {
                   onPressed: () => showRulesDialog(context),
                   child: const Text(Strings.howToPlay),
                 ),
+                if (progress.solvedCount > 0) ...[
+                  const SizedBox(height: 24),
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 420),
+                    child: StatsCard(progress: progress),
+                  ),
+                ],
               ],
             ),
           ),
