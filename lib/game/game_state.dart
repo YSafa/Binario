@@ -3,6 +3,8 @@ import '../core/model.dart';
 import '../core/rules.dart';
 import 'hints.dart';
 
+const Object _keep = Object();
+
 /// Immutable snapshot of one level being played.
 ///
 /// The [GameController] replaces it on every change; widgets rebuild from it.
@@ -12,8 +14,11 @@ class GameState {
     required this.isHard,
     required this.generated,
     required this.board,
+    this.history = const [],
     this.hint,
     this.hintsUsed = 0,
+    this.elapsedBefore = Duration.zero,
+    this.runningSince,
   });
 
   /// 1-based level number.
@@ -28,13 +33,29 @@ class GameState {
   /// The player's current board.
   final Board board;
 
+  /// Earlier boards, oldest first; the last one is restored by undo.
+  final List<Board> history;
+
   /// The hint currently shown, if any.
   final Hint? hint;
 
   /// How many hints were requested in this level.
   final int hintsUsed;
 
+  /// Play time accumulated before the clock was last started.
+  final Duration elapsedBefore;
+
+  /// When the clock was last started; `null` while paused or after a win.
+  final DateTime? runningSince;
+
   Puzzle get puzzle => generated.puzzle;
+
+  /// Total play time as of [now].
+  Duration elapsedAt(DateTime now) => runningSince == null
+      ? elapsedBefore
+      : elapsedBefore + now.difference(runningSince!);
+
+  bool get canUndo => history.isNotEmpty && !isWon;
 
   /// Every rule the current board breaks (shown live on the board).
   late final List<Violation> violations = findViolations(puzzle, board);
@@ -48,20 +69,29 @@ class GameState {
   late final bool isWon = isSolved(puzzle, board);
 
   /// Returns a copy with the given fields replaced. The hint is kept unless
-  /// [hint] is given or [clearHint] is true.
+  /// [hint] is given or [clearHint] is true. Pass `runningSince: null` to
+  /// stop the clock.
   GameState copyWith({
     Board? board,
+    List<Board>? history,
     Hint? hint,
     bool clearHint = false,
     int? hintsUsed,
+    Duration? elapsedBefore,
+    Object? runningSince = _keep,
   }) =>
       GameState(
         level: level,
         isHard: isHard,
         generated: generated,
         board: board ?? this.board,
+        history: history ?? this.history,
         hint: clearHint ? null : (hint ?? this.hint),
         hintsUsed: hintsUsed ?? this.hintsUsed,
+        elapsedBefore: elapsedBefore ?? this.elapsedBefore,
+        runningSince: identical(runningSince, _keep)
+            ? this.runningSince
+            : runningSince as DateTime?,
       );
 }
 

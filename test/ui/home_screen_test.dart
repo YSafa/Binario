@@ -1,0 +1,71 @@
+import 'package:binario/core/model.dart';
+import 'package:binario/game/game_controller.dart';
+import 'package:binario/ui/app.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../helpers.dart';
+
+void main() {
+  Future<ProviderContainer> pumpApp(WidgetTester tester) async {
+    final container = ProviderContainer(overrides: [
+      levelGeneratorProvider.overrideWithValue((_) =>
+          testLevel(empty: {CellPosition(0, 0), CellPosition(0, 1)})),
+    ]);
+    addTearDown(container.dispose);
+    await tester.pumpWidget(UncontrolledProviderScope(
+      container: container,
+      child: const BinarioApp(),
+    ));
+    return container;
+  }
+
+  testWidgets('play opens level 1, back offers to continue it',
+      (tester) async {
+    await pumpApp(tester);
+    expect(find.text('Oyna · Bölüm 1'), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('play-button')));
+    await tester.pumpAndSettle();
+    expect(find.text('Bölüm 1'), findsOneWidget);
+    expect(find.byKey(const ValueKey('hard-banner')), findsNothing);
+
+    await tester.tap(find.byKey(ValueKey(CellPosition(0, 0))));
+    await tester.pump();
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.text('Devam et · Bölüm 1'), findsOneWidget);
+  });
+
+  testWidgets('winning moves the menu to the next level', (tester) async {
+    final container = await pumpApp(tester);
+    await tester.tap(find.byKey(const ValueKey('play-button')));
+    await tester.pumpAndSettle();
+    final controller = container.read(gameControllerProvider.notifier);
+    controller.tapCell(CellPosition(0, 0));
+    controller.tapCell(CellPosition(0, 1));
+    await tester.pump();
+    expect(find.text('Tebrikler!'), findsOneWidget);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.text('Oyna · Bölüm 2'), findsOneWidget);
+  });
+
+  testWidgets('hard levels show a warning', (tester) async {
+    final container = await pumpApp(tester);
+    container.read(gameControllerProvider.notifier).startLevel(10);
+    await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('play-button')));
+    await tester.pumpAndSettle();
+    expect(find.text('Zor bölüm!'), findsOneWidget);
+  });
+
+  testWidgets('rules dialog opens', (tester) async {
+    await pumpApp(tester);
+    await tester.tap(find.text('Nasıl oynanır?'));
+    await tester.pumpAndSettle();
+    expect(find.byType(AlertDialog), findsOneWidget);
+  });
+}
