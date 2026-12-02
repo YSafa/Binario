@@ -19,7 +19,7 @@ bulmaca oyunu. Eski Java sürümü (referans): https://github.com/YSafa/Java-Bin
 - Not: Flutter 3.50'de Material `package:material_ui/material_ui.dart` paketinden gelir
 
 ## Çalıştırma
-- Windows: `flutter run -d windows`
+- Windows: `flutter run -d windows` (telefon boyutunda pencere: `--dart-entrypoint-args=--phone`)
 - Android: `flutter run -d <cihaz>` (`flutter devices`)
 - Test: `flutter test` — Analiz: `flutter analyze`
 
@@ -54,6 +54,9 @@ bulmaca oyunu. Eski Java sürümü (referans): https://github.com/YSafa/Java-Bin
   fontlar Outfit (variable, `AppTheme.text` ile wght) + Space Mono, `assets/fonts`
 - Ses: `audioplayers`, WAV dosyaları `tool/make_sounds.dart` ile üretilir; testte `SilentSound`
 - Büyük harf: Türkçe etiketlerde `Strings.upper` (i→İ), İngilizce başlıkta normal
+- Sürüm: paylaşılan her APK/AAB öncesi artır (düzeltme → patch, özellik → minor, `+build` her
+  derlemede +1); `pubspec.yaml` + `lib/version.dart` + `CHANGELOG.md` birlikte (test kontrol eder).
+  Arada yapılan değişiklikler CHANGELOG "Unreleased" altına yazılır. Etiket: `v<sürüm>`
 
 ## Ortam notları
 - PowerShell'de script çalıştırma kapalı (ExecutionPolicy); .ps1 yerine komutları doğrudan çalıştır

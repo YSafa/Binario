@@ -42,6 +42,7 @@ abstract final class Strings {
   static const sfxVolume = 'Efekt sesi';
   static const darkTheme = 'Karanlık tema';
   static const backToMenu = 'Ana menüye dön';
+  static String versionLabel(String v) => '$appTitle · Sürüm $v';
 
   static const statsTitle = 'İstatistikler';
   static const statSolved = 'Çözülen';

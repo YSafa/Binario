@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../game/settings.dart';
+import '../../version.dart';
 import '../sound.dart';
 import '../strings.dart';
 import '../theme/app_colors.dart';
@@ -177,6 +178,17 @@ class _SettingsDialog extends ConsumerWidget {
                       ),
                     ),
                   ],
+                  const SizedBox(height: 16),
+                  Text(
+                    Strings.versionLabel(appVersion),
+                    key: const ValueKey('app-version'),
+                    textAlign: TextAlign.center,
+                    style: AppTheme.text(
+                      size: 11,
+                      weight: 300,
+                      color: c.textMuted,
+                    ),
+                  ),
                 ],
               ),
             ),

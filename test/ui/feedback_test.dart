@@ -4,6 +4,7 @@ import 'package:binario/storage/game_storage.dart';
 import 'package:binario/ui/app.dart';
 import 'package:binario/ui/game_screen.dart';
 import 'package:binario/ui/widgets/board_view.dart';
+import 'package:binario/version.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -105,5 +106,15 @@ void main() {
     expect(find.byKey(const ValueKey('stats-dialog')), findsOneWidget);
     expect(find.text('00:40'), findsOneWidget);
     expect(find.text('01:00'), findsOneWidget); // average of 3 min / 3
+  });
+
+  testWidgets('the settings window shows the app version', (tester) async {
+    await tester.pumpWidget(const ProviderScope(child: BinarioApp()));
+    await tester.tap(find.byKey(const ValueKey('home-settings')));
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<Text>(find.byKey(const ValueKey('app-version'))).data,
+      'Celestial Grid · Sürüm $appVersion',
+    );
   });
 }
