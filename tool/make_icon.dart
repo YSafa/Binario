@@ -1,16 +1,14 @@
-// Draws the Binario app icon (a sun and a moon on a cream tile) without any
-// image library and writes it to the Android mipmaps and the Windows .ico.
+// Draws the Celestial Grid app icon (a golden star and a violet moon on a
+// deep night-blue tile, after the Figma design) without any image library
+// and writes it to the Android mipmaps, the Windows .ico and the store.
 // Run with: dart run tool/make_icon.dart
 // ignore_for_file: avoid_print
 import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
-const _background = 0xFFFFF4E0;
-const _sun = 0xFFF5A623;
-const _sunRim = 0xFFE08A00;
-const _moon = 0xFF4A6CF7;
-const _moonRim = 0xFF2F4FD6;
+const _star = 0xFFF2C94C;
+const _moon = 0xFFB692F6;
 
 void main() {
   const android = {
@@ -41,20 +39,55 @@ int _colorAt(double x, double y) {
   final cx = x.clamp(r, 1 - r), cy = y.clamp(r, 1 - r);
   if (_dist(x, y, cx, cy) > r) return 0;
 
-  // Sun (top left).
-  const sx = 0.36, sy = 0.37, sr = 0.19;
-  final ds = _dist(x, y, sx, sy);
-  if (ds <= sr) return ds > sr * 0.86 ? _sunRim : _sun;
-
-  // Moon (bottom right): disc minus a shifted disc.
-  const mx = 0.64, my = 0.63, mr = 0.19;
-  const bx = mx + mr * 0.55, by = my - mr * 0.35, br = mr * 0.85;
-  final dm = _dist(x, y, mx, my), db = _dist(x, y, bx, by);
-  if (dm <= mr && db > br) {
-    final edge = math.min(mr - dm, db - br);
-    return edge < mr * 0.1 ? _moonRim : _moon;
+  // Star (top left): five-pointed, like the board's stars.
+  if (_inStar(x, y, cx: 0.36, cy: 0.38, outer: 0.2, inner: 0.092)) {
+    return _star;
   }
-  return _background;
+
+  // Moon (bottom right): lucide crescent, a disc minus an offset disc.
+  // In lucide's 24 grid: inside circle (12,12) r9, outside (16.5,7.5) r6.36.
+  const s = 0.4 / 18, ox = 0.645 - 12 * s, oy = 0.64 - 12 * s;
+  if (_dist(x, y, ox + 12 * s, oy + 12 * s) <= 9 * s &&
+      _dist(x, y, ox + 16.5 * s, oy + 7.5 * s) > 6.36 * s) {
+    return _moon;
+  }
+
+  // Night gradient from the top centre, as in the design's background.
+  final t = (_dist(x, y, 0.5, 0) / 1.1).clamp(0.0, 1.0);
+  return _lerpColor(0xFF1E1B4B, 0xFF080A1A, t);
+}
+
+/// Even-odd point-in-polygon test against a five-pointed star.
+bool _inStar(double x, double y,
+    {required double cx,
+    required double cy,
+    required double outer,
+    required double inner}) {
+  final pts = [
+    for (var i = 0; i < 10; i++)
+      (
+        cx + (i.isEven ? outer : inner) * math.cos(-math.pi / 2 + i * math.pi / 5),
+        cy + (i.isEven ? outer : inner) * math.sin(-math.pi / 2 + i * math.pi / 5),
+      ),
+  ];
+  var inside = false;
+  for (var i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+    final (xi, yi) = pts[i];
+    final (xj, yj) = pts[j];
+    if ((yi > y) != (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) {
+      inside = !inside;
+    }
+  }
+  return inside;
+}
+
+int _lerpColor(int a, int b, double t) {
+  int ch(int shift) {
+    final ca = (a >> shift) & 0xFF, cb = (b >> shift) & 0xFF;
+    return (ca + (cb - ca) * t).round() & 0xFF;
+  }
+
+  return 0xFF000000 | ch(16) << 16 | ch(8) << 8 | ch(0);
 }
 
 double _dist(double x1, double y1, double x2, double y2) =>

@@ -90,12 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "com.ysafa" "\0"
-            VALUE "FileDescription", "Binario" "\0"
+            VALUE "FileDescription", "Celestial Grid" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "binario" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2026 com.ysafa. All rights reserved." "\0"
             VALUE "OriginalFilename", "binario.exe" "\0"
-            VALUE "ProductName", "Binario" "\0"
+            VALUE "ProductName", "Celestial Grid" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

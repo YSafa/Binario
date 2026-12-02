@@ -49,7 +49,7 @@ Play bir URL ister. En kolayı: GitHub reposunda Pages'i aç
 ## 5. Play Console
 
 1. Geliştirici hesabı aç (tek seferlik ücret) ve uygulamayı oluştur:
-   ad "Binario", varsayılan dil Türkçe, Oyun, Ücretsiz.
+   ad "Celestial Grid", varsayılan dil Türkçe, Oyun, Ücretsiz.
 2. Uygulama içeriği: gizlilik politikası URL'si, reklam yok, içerik
    derecelendirme anketi, hedef kitle, veri güvenliği formu ("veri
    toplanmıyor").

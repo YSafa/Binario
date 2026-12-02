@@ -1,16 +1,17 @@
-# Binario — Privacy Policy / Gizlilik Politikası
+# Celestial Grid — Privacy Policy / Gizlilik Politikası
 
 _Last updated / Son güncelleme: 2026-12-02_
 
 ## English
 
-Binario is an offline puzzle game. It does **not** collect, transmit or share
+Celestial Grid is an offline puzzle game. It does **not** collect, transmit or share
 any personal data.
 
 - **No accounts, no servers.** The app has no sign-in and does not connect to
   the internet.
 - **Local data only.** Your level progress, the level you are currently
-  playing and your statistics (solve times, hints used) are stored only on
+  playing, your statistics (solve times, hints used) and your settings
+  (theme, effect volume) are stored only on
   your device, using the operating system's app storage. Uninstalling the app
   deletes them.
 - **No ads, no analytics, no tracking.** The app contains no advertising,
@@ -22,12 +23,13 @@ Contact: open an issue at https://github.com/YSafa/Binario
 
 ## Türkçe
 
-Binario çevrimdışı bir bulmaca oyunudur. Hiçbir kişisel veri **toplamaz,
+Celestial Grid çevrimdışı bir bulmaca oyunudur. Hiçbir kişisel veri **toplamaz,
 göndermez ve paylaşmaz**.
 
 - **Hesap ve sunucu yok.** Uygulamada giriş yoktur ve internete bağlanmaz.
 - **Veriler yalnızca cihazda.** Bölüm ilerlemen, yarım kalan oyunun ve
-  istatistiklerin (çözüm süreleri, kullanılan ipuçları) yalnızca cihazında,
+  istatistiklerin (çözüm süreleri, kullanılan ipuçları) ve ayarların (tema,
+  efekt sesi) yalnızca cihazında,
   işletim sisteminin uygulama depolamasında tutulur. Uygulamayı silmek bu
   verileri de siler.
 - **Reklam, analiz veya takip yok.** Uygulamada reklam, analiz ya da hata

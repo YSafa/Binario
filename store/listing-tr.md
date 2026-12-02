@@ -1,27 +1,28 @@
 # Google Play mağaza metni (TR)
 
-**Uygulama adı (30):** Binario: Güneş ve Ay Bulmacası
+**Uygulama adı (30):** Celestial Grid: Yıldız ve Ay
 
-**Kısa açıklama (80):** Sonsuz mantık bulmacası: güneş ve ayları yerleştir, tahmin yok, akıllı ipucu var.
+**Kısa açıklama (80):** Sonsuz mantık bulmacası: yıldız ve ayları yerleştir, tahmin yok, akıllı ipucu var.
 
 **Tam açıklama:**
 
-Binario, kuralları basit ama her bölümü ayrı bir mantık oyunu olan sonsuz bir
+Celestial Grid, kuralları basit ama her bölümü ayrı bir mantık oyunu olan sonsuz bir
 bulmaca oyunudur.
 
-6x6 tahtayı güneş ve aylarla doldur:
+6x6 tahtayı yıldız ve aylarla doldur:
 • Yan yana en fazla iki aynı sembol olabilir.
-• Her satır ve sütunda 3 güneş ve 3 ay bulunur.
+• Her satır ve sütunda 3 yıldız ve 3 ay bulunur.
 • = ile bağlı hücreler aynı, × ile bağlı hücreler farklıdır.
 
-Neden Binario?
+Neden Celestial Grid?
 • Sonsuz bölüm: her bölüm numarası her zaman aynı bulmacayı üretir.
 • Tahmin yok: her bulmaca yalnızca mantıkla çözülebilir; bilgisayar bunu her
   bölüm için kontrol eder.
 • Öğreten ipuçları: ipucu önce hatanı gösterir, sonra bir sonraki adımı ve
   NEDEN doğru olduğunu açıklar.
 • Artan zorluk ve "Zor bölüm!" meydan okumaları.
-• Canlı kural kontrolü, geri al, süre ve istatistikler.
+• Canlı kural kontrolü, geri al, baştan başla, süre, hamle ve istatistikler.
+• Karanlık ve açık tema, ses efektleri.
 • Reklamsız, hesapsız, internetsiz. Verilerin yalnızca cihazında kalır.
 
 **Kategori:** Oyunlar › Bulmaca

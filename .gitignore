@@ -46,3 +46,6 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Figma Make export archive (the extracted folder is kept)
+design/figma-make/*.zip
