@@ -51,6 +51,11 @@ abstract final class Strings {
   static const statLevel = 'Şu anki bölüm';
   static const statTotal = 'Toplam süre';
   static const statHintsUsed = 'Kullanılan ipucu';
+  static const statFewestMoves = 'En az hamle';
+  static const statAverageMoves = 'Ortalama hamle';
+  static String fewestMovesValue(int moves, int? level) =>
+      level == null ? '$moves' : '$moves (B$level)';
+  static const newRecord = 'Yeni rekor!';
   static const statsEmpty =
       'Henüz çözülmüş bölüm yok. İlk bölümü bitirince istatistiklerin '
       'burada görünecek.';

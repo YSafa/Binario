@@ -69,11 +69,23 @@ class _GameScreenState extends ConsumerState<GameScreen> {
       setState(() => _shownErrors = {});
     }
     _syncErrors(after);
-    if (before == null || after == null || before.level != after.level) return;
-    if (after.moves > before.moves) {
-      playSfx(ref, after.isWon ? Sfx.win : Sfx.move);
-    } else if (after.moves < before.moves) {
-      playSfx(ref, Sfx.click);
+    if (before != null &&
+        after != null &&
+        before.level == after.level &&
+        !before.isWon &&
+        after.isWon) {
+      playSfx(ref, Sfx.win);
+    }
+  }
+
+  /// Taps a cell and plays the move sound if the board changed (the win
+  /// sound comes from [_onGameChanged]).
+  void _tap(CellPosition pos, {bool reverse = false}) {
+    final before = ref.read(gameControllerProvider)?.board;
+    ref.read(gameControllerProvider.notifier).tapCell(pos, reverse: reverse);
+    final after = ref.read(gameControllerProvider);
+    if (after != null && !after.isWon && after.board != before) {
+      playSfx(ref, Sfx.move);
     }
   }
 
@@ -156,15 +168,16 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                     hintTarget: hint?.target,
                     hintTargetIsMistake: hint?.kind == HintKind.wrongCell,
                     hintReasons: hint?.highlight ?? const {},
-                    onCellTap: game.isWon ? null : controller.tapCell,
+                    onCellTap: game.isWon ? null : _tap,
                     onCellSecondaryTap: game.isWon
                         ? null
-                        : (pos) => controller.tapCell(pos, reverse: true),
+                        : (pos) => _tap(pos, reverse: true),
                     overlay: game.isWon
                         ? WinPanel(
                             time: game.elapsedBefore,
                             moves: game.moves,
                             hints: game.hintsUsed,
+                            newMoveRecord: game.newMoveRecord,
                             onNext: () => click(
                               () => controller.startLevel(game.level + 1),
                             ),
@@ -177,7 +190,11 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                     HintPanel(
                       hint: hint,
                       puzzle: game.puzzle,
-                      onApply: controller.applyHint,
+                      onApply: () {
+                        controller.applyHint();
+                        final g = ref.read(gameControllerProvider);
+                        if (g != null && !g.isWon) playSfx(ref, Sfx.move);
+                      },
                       onClose: () => click(controller.dismissHint),
                     ),
                     const SizedBox(height: 16),
@@ -206,7 +223,9 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                             key: const ValueKey('undo-button'),
                             icon: Icons.undo,
                             label: Strings.undo,
-                            onPressed: game.canUndo ? controller.undo : null,
+                            onPressed: game.canUndo
+                                ? () => click(controller.undo)
+                                : null,
                           ),
                         ),
                         const SizedBox(width: 10),
@@ -218,7 +237,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                             variant: ActionVariant.danger,
                             onPressed: game.board == game.puzzle.initialBoard()
                                 ? null
-                                : controller.restart,
+                                : () => click(controller.restart),
                           ),
                         ),
                       ],

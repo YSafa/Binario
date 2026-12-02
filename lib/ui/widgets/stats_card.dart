@@ -29,7 +29,7 @@ Future<void> showStatsDialog(BuildContext context, Progress progress) =>
                     Strings.statsEmpty,
                     style: AppTheme.text(weight: 300, color: c.textMuted),
                   )
-                : StatsGrid(progress: progress),
+                : SingleChildScrollView(child: StatsGrid(progress: progress)),
           ),
           actions: [
             TextButton(
@@ -60,6 +60,20 @@ class StatsGrid extends StatelessWidget {
       (Icons.hourglass_bottom, Strings.statTotal, time(p.totalTime), c.textMuted),
       (Icons.auto_awesome, Strings.statNoHints, '${p.solvedWithoutHints}', c.emerald),
       (Icons.lightbulb_outline, Strings.statHintsUsed, '${p.hintsUsed}', c.amber),
+      (
+        Icons.emoji_events_outlined,
+        Strings.statFewestMoves,
+        p.fewestMoves == null
+            ? '-'
+            : Strings.fewestMovesValue(p.fewestMoves!, p.fewestMovesLevel),
+        c.purple,
+      ),
+      (
+        Icons.tag,
+        Strings.statAverageMoves,
+        p.averageMoves == null ? '-' : p.averageMoves!.toStringAsFixed(1),
+        c.purple,
+      ),
     ];
     return Column(
       mainAxisSize: MainAxisSize.min,

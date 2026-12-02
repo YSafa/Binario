@@ -17,6 +17,7 @@ class WinPanel extends StatefulWidget {
     required this.time,
     required this.moves,
     required this.hints,
+    this.newMoveRecord = false,
     required this.onNext,
     required this.onMenu,
   });
@@ -24,6 +25,9 @@ class WinPanel extends StatefulWidget {
   final Duration time;
   final int moves;
   final int hints;
+
+  /// Shows a "new record" badge (fewest moves so far).
+  final bool newMoveRecord;
   final VoidCallback onNext;
   final VoidCallback onMenu;
 
@@ -107,6 +111,25 @@ class _WinPanelState extends State<WinPanel> with TickerProviderStateMixin {
                     color: c.textStrong,
                   ),
                 ),
+                if (widget.newMoveRecord) ...[
+                  const SizedBox(height: 10),
+                  Container(
+                    key: const ValueKey('new-record'),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: c.purple.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(999),
+                      border: Border.all(color: c.purple.withValues(alpha: 0.4)),
+                    ),
+                    child: Text(
+                      Strings.upper(Strings.newRecord),
+                      style: AppTheme.label(size: 10, color: c.purple),
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 20),
                 for (final (icon, label, value, color) in rows)
                   Container(
