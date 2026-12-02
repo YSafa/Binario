@@ -41,37 +41,47 @@ class LevelInfo {
   final bool isHard;
 }
 
+/// Chance (percent) that a normal level from 21 on may need full line
+/// analysis: 15 % at level 21, one point more per level, capped at 85 %.
+int lineAnalysisChance(int number) =>
+    number <= 20 ? 0 : (15 + (number - 21)).clamp(15, 85);
+
 /// Describes level [number] (1-based) along the difficulty curve:
 ///
 /// * levels 1-5: only pair, sandwich and mark deductions;
 /// * levels 6-20: also "line already has three" deductions;
-/// * later levels: any technique, including full line analysis;
-/// * hard levels (10, 15, 20, ...): line analysis is always required and
-///   more marks are placed, so the puzzle leans on them.
+/// * levels 21+: full line analysis is allowed with a chance that grows
+///   from 15 % to 85 % (see [lineAnalysisChance]), so difficulty keeps
+///   rising instead of jumping at level 21;
+/// * hard levels (10, 15, 20, ...): line analysis is always required, more
+///   marks are placed, and the hardest of several candidates is chosen.
 LevelInfo levelInfo(int number) {
   if (number < 1) throw RangeError.value(number, 'number', 'must be >= 1');
-  final isHard =
-      number >= firstHardLevel && number % hardLevelInterval == 0;
+  final seed = SeededRandom.deriveSeed(levelBaseSeed, number);
+  final isHard = number >= firstHardLevel && number % hardLevelInterval == 0;
   final GeneratorConfig config;
   if (isHard) {
     config = const GeneratorConfig(
       minTechnique: Technique.lineAnalysis,
       maxTechnique: Technique.lineAnalysis,
       constraintCount: 10,
+      candidates: 4,
     );
   } else if (number <= 5) {
     config = const GeneratorConfig(maxTechnique: Technique.constraint);
   } else if (number <= 20) {
     config = const GeneratorConfig(maxTechnique: Technique.lineFull);
   } else {
-    config = const GeneratorConfig();
+    // A separate, reproducible draw decides whether this level may use the
+    // hardest technique.
+    final draw = SeededRandom(
+      SeededRandom.deriveSeed(seed, 0xC0FFEE),
+    ).nextInt(100);
+    config = draw < lineAnalysisChance(number)
+        ? const GeneratorConfig()
+        : const GeneratorConfig(maxTechnique: Technique.lineFull);
   }
-  return LevelInfo(
-    number: number,
-    seed: SeededRandom.deriveSeed(levelBaseSeed, number),
-    config: config,
-    isHard: isHard,
-  );
+  return LevelInfo(number: number, seed: seed, config: config, isHard: isHard);
 }
 
 /// Generates the puzzle of level [number].

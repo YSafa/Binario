@@ -77,6 +77,20 @@ void main() {
       }
     });
 
+    test('more candidates never give an easier puzzle', () {
+      const one = GeneratorConfig(minTechnique: Technique.lineAnalysis);
+      const four = GeneratorConfig(
+        minTechnique: Technique.lineAnalysis,
+        candidates: 4,
+      );
+      for (var seed = 0; seed < 10; seed++) {
+        final a = generatePuzzle(seed, one), b = generatePuzzle(seed, four);
+        expect(b.difficulty.score, greaterThanOrEqualTo(a.difficulty.score));
+        expect(b.difficulty.needsLineAnalysis, isTrue);
+        expect(solve(b.puzzle).board, b.solution);
+      }
+    });
+
     test('rejects a config whose max is easier than its min', () {
       expect(
         () => generatePuzzle(

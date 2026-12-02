@@ -20,6 +20,7 @@ class GeneratorConfig {
     this.minTechnique = Technique.pair,
     this.constraintCount = 6,
     this.maxAttempts = 20,
+    this.candidates = 1,
   });
 
   /// Board edge length.
@@ -37,6 +38,11 @@ class GeneratorConfig {
 
   /// How many reproducible retries are made to meet [minTechnique].
   final int maxAttempts;
+
+  /// How many puzzles meeting [minTechnique] to collect before returning
+  /// the one with the highest difficulty score. 1 returns the first one;
+  /// larger values make harder puzzles (used for hard levels).
+  final int candidates;
 }
 
 /// A generated level: the puzzle, its unique solution and its difficulty.
@@ -66,24 +72,33 @@ class GeneratedPuzzle {
 /// keeping a removal only if the solver still solves the puzzle without
 /// guessing and without exceeding [GeneratorConfig.maxTechnique]. If the
 /// result does not need [GeneratorConfig.minTechnique], retry with a derived
-/// seed; after [GeneratorConfig.maxAttempts] the hardest result is returned.
+/// seed. Once [GeneratorConfig.candidates] attempts qualify, the one with the
+/// highest score is returned; after [GeneratorConfig.maxAttempts] the best
+/// result found so far is returned.
 GeneratedPuzzle generatePuzzle(int seed,
     [GeneratorConfig config = const GeneratorConfig()]) {
   if (config.maxTechnique.index < config.minTechnique.index) {
     throw ArgumentError('maxTechnique is easier than minTechnique');
   }
-  GeneratedPuzzle? best;
+  GeneratedPuzzle? best, bestQualified;
+  var qualified = 0;
   for (var attempt = 0; attempt < config.maxAttempts; attempt++) {
     final attemptSeed =
         attempt == 0 ? seed : SeededRandom.deriveSeed(seed, attempt);
     final candidate = _generateOnce(seed, SeededRandom(attemptSeed), config);
     final hardest = candidate.difficulty.hardest?.index ?? -1;
-    if (hardest >= config.minTechnique.index) return candidate;
-    if (best == null || _isHarder(candidate.difficulty, best.difficulty)) {
+    if (hardest >= config.minTechnique.index) {
+      if (bestQualified == null ||
+          candidate.difficulty.score > bestQualified.difficulty.score) {
+        bestQualified = candidate;
+      }
+      if (++qualified >= config.candidates) return bestQualified;
+    } else if (best == null ||
+        _isHarder(candidate.difficulty, best.difficulty)) {
       best = candidate;
     }
   }
-  return best!;
+  return bestQualified ?? best!;
 }
 
 bool _isHarder(DifficultyScore a, DifficultyScore b) {

@@ -45,4 +45,43 @@ void main() {
       }
     }
   });
+
+  test('the line analysis chance grows from 15 % to 85 %', () {
+    expect(lineAnalysisChance(20), 0);
+    expect(lineAnalysisChance(21), 15);
+    expect(lineAnalysisChance(51), 45);
+    expect(lineAnalysisChance(91), 85);
+    expect(lineAnalysisChance(500), 85);
+  });
+
+  test('normal levels need line analysis more often later on', () {
+    double share(int from, int to) {
+      var normal = 0, analysis = 0;
+      for (var n = from; n <= to; n++) {
+        if (levelInfo(n).isHard) continue;
+        normal++;
+        if (generateLevel(n).difficulty.hardest == Technique.lineAnalysis) {
+          analysis++;
+        }
+      }
+      return analysis / normal;
+    }
+
+    expect(share(21, 60), lessThan(share(121, 160)));
+  });
+
+  test('hard levels score higher than the normal levels around them', () {
+    var hard = 0, hardCount = 0, normal = 0, normalCount = 0;
+    for (var n = 21; n <= 80; n++) {
+      final score = generateLevel(n).difficulty.score;
+      if (levelInfo(n).isHard) {
+        hard += score;
+        hardCount++;
+      } else {
+        normal += score;
+        normalCount++;
+      }
+    }
+    expect(hard / hardCount, greaterThan(normal / normalCount + 10));
+  });
 }
