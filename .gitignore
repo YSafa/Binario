@@ -49,3 +49,6 @@ app.*.map.json
 
 # Figma Make export archive (the extracted folder is kept)
 design/figma-make/*.zip
+
+# Built APKs to share (see CHANGELOG.md)
+/dist/
