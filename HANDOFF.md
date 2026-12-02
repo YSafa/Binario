@@ -2,7 +2,7 @@
 _Son güncelleme: 2026-12-02_
 
 ## Şu anki hedef
-Celestial Grid telefonda çalışıyor; arkadaş testi başladı. Sırada: kazanma ekranı ve süre rekoru.
+Celestial Grid telefonda çalışıyor; arkadaş testi başladı. Sırada: zorluk eğrisi kararı.
 
 ## Son oturumda yapılanlar
 - Adım 2-12 (core, oyun, UI, kayıt, ikon, Android yayın hazırlığı) bitti ve push'landı
@@ -18,9 +18,10 @@ Celestial Grid telefonda çalışıyor; arkadaş testi başladı. Sırada: kazan
 - 122 test geçiyor; Windows ve Galaxy A35 (release) üzerinde çalıştı
 
 ## Sıradaki adım
-- Kazanma ekranı: yazılar büyüsün; "Sonraki bölüm" ve "Ana menü" karenin altında olsun
-- En kısa süre için de "Yeni rekor!" (bestTime zaten tutuluyor)
+- Zorluk eğrisi: 21+ bölümlerin ~%90ı satır analizi istiyor, puan ~53te sabit;
+  "Zor bölüm" ayırt edici değil → eğriyi yeniden ayarla (kullanıcı onayıyla)
 - Uygulamayı ilerletme fikirlerini kullanıcıyla konuş
+- Arkadaş testinde APK eski (kazanma ekranı değişmeden önceki); yeni APK gerekirse derle
 - Arkadaş testi: CelestialGrid-1.0.0.apk telefonda Download/ içinde (debug anahtarlı release)
 - Yayın: `docs/release-android.md`; öne çıkan görsel + ekran görüntüleri eksik
 
