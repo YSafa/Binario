@@ -1,14 +1,15 @@
-# Binario
+# Binario (oyun adı: Celestial Grid)
 
 ## Ne yapıyor
-LinkedIn Tango kurallarıyla (güneş/ay, =/×) oynanan, sonsuz bölümlü, her bulmacası
+LinkedIn Tango kurallarıyla (yıldız/ay, =/×) oynanan, sonsuz bölümlü, her bulmacası
 tahminsiz mantıkla çözülebilen ve adım adım açıklamalı ipucu veren mobil öncelikli
 bulmaca oyunu. Eski Java sürümü (referans): https://github.com/YSafa/Java-Binario-clone
 
 ## İlk sürüm kapsamı
 - Var: sonsuz bölüm (bölüm no → seed, deterministik), artan zorluk + "Zor bölüm!" uyarısı,
   açıklamalı ipucu (önce hatayı gösterir), canlı kural ihlali, geri al, süre, kazanma ekranı,
-  yerel kayıt (bölüm, yarım oyun, istatistik), Figma görünümü
+  yerel kayıt (bölüm, yarım oyun, istatistik, ayarlar), Figma görünümü (koyu/açık tema),
+  hamle sayacı, baştan başla, sağ tık ters döngü, ses efektleri
 - Yok (bilerek): zorluk seçimi, hesap/sunucu, liderlik tablosu, reklam/satın alma,
   farklı tahta boyutları, günlük bulmaca
 
@@ -29,7 +30,7 @@ bulmaca oyunu. Eski Java sürümü (referans): https://github.com/YSafa/Java-Bin
 - `storage/`: bölüm ilerlemesi, yarım oyun, istatistik
 - `tool/`: üretim süresi ölçümü, ikon çizici (`dart run tool/make_icon.dart`)
 - `docs/`: gizlilik politikası, Android yayın rehberi; `store/`: mağaza metni + 512 ikon
-- `design/figma-make/` (proje kökü): Figma Make kodu, henüz eklenmedi
+- `design/figma-make/`: Figma Make tasarımı (React), görsel referans; `ui/theme/` renkleri buradan
 
 ## Kurallar
 - Kodu tamamen Claude yazar. Kod ve yorumlar İngilizce (CV/GitHub için); her sınıf ve
@@ -47,11 +48,16 @@ bulmaca oyunu. Eski Java sürümü (referans): https://github.com/YSafa/Java-Bin
 - Kendi PRNG'miz (`core/seeded_random.dart`, mulberry32): `dart:math` Random sürümler arası
   sabit değil. Solver/generator/levels değişirse bölümler değişir → yarım kayıtlar atılır.
 - Core metin üretmez; oyuncu metinleri Türkçe, hepsi `ui/strings.dart` + `ui/hint_text.dart`
-- Kayıt: `GameStorage` arayüzü (testte `MemoryStorage`), anahtarlar `progress.v1`, `savedGame.v1`
+- Kayıt: `GameStorage` arayüzü (testte `MemoryStorage`), anahtarlar `progress.v1`, `savedGame.v1`, `settings.v1`
 - Süre: controller'da Timer yok; `elapsedBefore` + `runningSince`, sayaç widget'ta
+- Görünüm: Figma renkleri `ui/theme/app_colors.dart` (ThemeExtension, `context.colors`);
+  fontlar Outfit (variable, `AppTheme.text` ile wght) + Space Mono, `assets/fonts`
+- Ses: `audioplayers`, WAV dosyaları `tool/make_sounds.dart` ile üretilir; testte `SilentSound`
+- Büyük harf: Türkçe etiketlerde `Strings.upper` (i→İ), İngilizce başlıkta normal
 
 ## Ortam notları
 - PowerShell'de script çalıştırma kapalı (ExecutionPolicy); .ps1 yerine komutları doğrudan çalıştır
+- Kullanıcının eski terminal sekmesinde `flutter` PATH.te yok; `& C:srclutterbinlutter.bat` kullan
 - Android SDK: `%LOCALAPPDATA%\Android\Sdk`; paketler yeni CLI ile:
   `...\Sdk\cmdline-tools\latest\bin\android.exe sdk install ndk/28.2.13676358` (NDK kurulu)
 - Sandbox'ta ağ yok: SDK/paket indirme ve `flutter build` kullanıcının terminalinde
