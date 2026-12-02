@@ -14,6 +14,7 @@ class BoardView extends StatelessWidget {
     this.onCellTap,
     this.errorCells = const {},
     this.hintTarget,
+    this.hintTargetIsMistake = false,
     this.hintReasons = const {},
   });
 
@@ -28,6 +29,9 @@ class BoardView extends StatelessWidget {
 
   /// The cell a hint is about; drawn with a green frame.
   final CellPosition? hintTarget;
+
+  /// Frames [hintTarget] in red instead of green (a wrong cell).
+  final bool hintTargetIsMistake;
 
   /// Cells a hint's explanation relies on; drawn with a purple frame.
   final Set<CellPosition> hintReasons;
@@ -63,6 +67,7 @@ class BoardView extends StatelessWidget {
                     locked: puzzle.isLocked(pos),
                     error: errorCells.contains(pos),
                     hintTarget: hintTarget == pos,
+                    mistake: hintTargetIsMistake,
                     hintReason: hintReasons.contains(pos),
                     onTap: onCellTap == null ? null : () => onCellTap!(pos),
                   ),
@@ -122,6 +127,7 @@ class _CellView extends StatelessWidget {
     required this.locked,
     required this.error,
     required this.hintTarget,
+    required this.mistake,
     required this.hintReason,
     required this.onTap,
   });
@@ -131,13 +137,14 @@ class _CellView extends StatelessWidget {
   final bool locked;
   final bool error;
   final bool hintTarget;
+  final bool mistake;
   final bool hintReason;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final Color? frame = hintTarget
-        ? Palette.hint
+        ? (mistake ? Palette.error : Palette.hint)
         : hintReason
             ? Palette.hintReason
             : null;
@@ -149,7 +156,7 @@ class _CellView extends StatelessWidget {
         onTap: locked ? null : onTap,
         child: Container(
           decoration: BoxDecoration(
-            color: error
+            color: error || (hintTarget && mistake)
                 ? Palette.errorFill
                 : hintTarget
                     ? Palette.hintFill

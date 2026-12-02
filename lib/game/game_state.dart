@@ -1,6 +1,7 @@
 import '../core/generator.dart';
 import '../core/model.dart';
 import '../core/rules.dart';
+import 'hints.dart';
 
 /// Immutable snapshot of one level being played.
 ///
@@ -11,6 +12,8 @@ class GameState {
     required this.isHard,
     required this.generated,
     required this.board,
+    this.hint,
+    this.hintsUsed = 0,
   });
 
   /// 1-based level number.
@@ -25,6 +28,12 @@ class GameState {
   /// The player's current board.
   final Board board;
 
+  /// The hint currently shown, if any.
+  final Hint? hint;
+
+  /// How many hints were requested in this level.
+  final int hintsUsed;
+
   Puzzle get puzzle => generated.puzzle;
 
   /// Every rule the current board breaks (shown live on the board).
@@ -38,11 +47,21 @@ class GameState {
   /// Whether the board is a complete, correct solution.
   late final bool isWon = isSolved(puzzle, board);
 
-  GameState copyWith({Board? board}) => GameState(
+  /// Returns a copy with the given fields replaced. The hint is kept unless
+  /// [hint] is given or [clearHint] is true.
+  GameState copyWith({
+    Board? board,
+    Hint? hint,
+    bool clearHint = false,
+    int? hintsUsed,
+  }) =>
+      GameState(
         level: level,
         isHard: isHard,
         generated: generated,
         board: board ?? this.board,
+        hint: clearHint ? null : (hint ?? this.hint),
+        hintsUsed: hintsUsed ?? this.hintsUsed,
       );
 }
 

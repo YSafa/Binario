@@ -67,6 +67,28 @@ void main() {
     expect(game.board[CellPosition(0, 0)], CellSymbol.sun);
   });
 
+  test('showHint then applyHint places the forced symbol', () {
+    controller().startLevel(1);
+    controller().showHint();
+    var game = container.read(gameControllerProvider)!;
+    final hint = game.hint!;
+    expect(game.hintsUsed, 1);
+    controller().applyHint();
+    game = container.read(gameControllerProvider)!;
+    expect(game.hint, isNull);
+    expect(game.board[hint.target!], testSolution[hint.target!]);
+  });
+
+  test('a tap or dismiss hides the hint', () {
+    controller().startLevel(1);
+    controller().showHint();
+    controller().dismissHint();
+    expect(container.read(gameControllerProvider)!.hint, isNull);
+    controller().showHint();
+    controller().tapCell(CellPosition(0, 0));
+    expect(container.read(gameControllerProvider)!.hint, isNull);
+  });
+
   test('tapping a locked cell does nothing', () {
     controller().startLevel(1);
     final before = container.read(gameControllerProvider)!.board;
