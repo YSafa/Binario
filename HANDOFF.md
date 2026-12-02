@@ -2,7 +2,7 @@
 _Son güncelleme: 2026-12-02_
 
 ## Şu anki hedef
-Figma uyarlaması tamam ("Celestial Grid"). Sırada: kullanıcı denemesi, ince ayar, test yayını.
+Celestial Grid telefonda çalışıyor; arkadaş testi başladı. Sırada: kazanma ekranı ve süre rekoru.
 
 ## Son oturumda yapılanlar
 - Adım 2-12 (core, oyun, UI, kayıt, ikon, Android yayın hazırlığı) bitti ve push'landı
@@ -13,11 +13,15 @@ Figma uyarlaması tamam ("Celestial Grid"). Sırada: kullanıcı denemesi, ince 
     bulanık kazanma katmanı, durum hapları, masaüstünde fare yardımı
   - hamle sayacı, baştan başla (geri alınabilir), sağ tık ters döngü
   - ses efektleri (audioplayers, WAV'lar tool/make_sounds.dart ile üretildi)
-- 112 test geçiyor, analyze temiz; Windows'ta çalıştırıldı (hatasız)
+- Telefon geri bildirimi: hata 1 sn gecikmeli, kayma düzeltildi, istatistik penceresi,
+  oyunda başlık yok, hamle = hücre başına 1, en az hamle rekoru
+- 122 test geçiyor; Windows ve Galaxy A35 (release) üzerinde çalıştı
 
 ## Sıradaki adım
-- Kullanıcı geri bildirimi: renk/ölçü, ses seviyesi, zorluk eğrisi (21+ bölümler zor mu?)
-- Telefonda dene (`flutter run -d <cihaz>`); Android'de ses ve fontları kontrol et
+- Kazanma ekranı: yazılar büyüsün; "Sonraki bölüm" ve "Ana menü" karenin altında olsun
+- En kısa süre için de "Yeni rekor!" (bestTime zaten tutuluyor)
+- Uygulamayı ilerletme fikirlerini kullanıcıyla konuş
+- Arkadaş testi: CelestialGrid-1.0.0.apk telefonda Download/ içinde (debug anahtarlı release)
 - Yayın: `docs/release-android.md`; öne çıkan görsel + ekran görüntüleri eksik
 
 ## Denenen ve işe yaramayanlar
