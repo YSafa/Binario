@@ -8,6 +8,7 @@ abstract final class Palette {
   static const moon = Color(0xFF4A6CF7);
   static const moonRim = Color(0xFF2F4FD6);
 
+  static const background = Color(0xFFFFF8EE);
   static const boardBackground = Color(0xFFFFFFFF);
   static const gridLine = Color(0xFFDDDDE3);
   static const lockedCell = Color(0xFFEEEEF2);

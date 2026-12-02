@@ -154,7 +154,8 @@ class _CellView extends StatelessWidget {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: locked ? null : onTap,
-        child: Container(
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
           decoration: BoxDecoration(
             color: error || (hintTarget && mistake)
                 ? Palette.errorFill
@@ -168,7 +169,15 @@ class _CellView extends StatelessWidget {
           foregroundDecoration: frame == null
               ? null
               : BoxDecoration(border: Border.all(color: frame, width: 3)),
-          child: SymbolView(symbol),
+          child: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 160),
+            transitionBuilder: (child, animation) => ScaleTransition(
+              scale: CurvedAnimation(
+                  parent: animation, curve: Curves.easeOutBack),
+              child: child,
+            ),
+            child: SymbolView(symbol, key: ValueKey(symbol)),
+          ),
         ),
       ),
     );

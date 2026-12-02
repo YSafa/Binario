@@ -22,6 +22,19 @@ class WinPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 350),
+      curve: Curves.easeOutBack,
+      builder: (context, t, child) => Opacity(
+        opacity: t.clamp(0, 1),
+        child: Transform.scale(scale: 0.8 + 0.2 * t, child: child),
+      ),
+      child: _card(theme),
+    );
+  }
+
+  Widget _card(ThemeData theme) {
     return Card(
       elevation: 8,
       child: Padding(

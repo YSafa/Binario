@@ -14,7 +14,17 @@ class BinarioApp extends StatelessWidget {
       title: Strings.appTitle,
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Palette.seed),
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: Palette.seed,
+          surface: Palette.background,
+        ),
+        scaffoldBackgroundColor: Palette.background,
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Palette.background,
+          centerTitle: true,
+          scrolledUnderElevation: 0,
+        ),
+        cardTheme: const CardThemeData(color: Colors.white),
       ),
       home: const HomeScreen(),
     );
