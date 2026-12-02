@@ -52,11 +52,11 @@ void main() {
     expect(storage.loadGame()!.moves, 1);
   });
 
-  test('restart clears the board as one undoable move', () {
+  test('restart clears the board and the moves, and can be undone', () {
     controller().tapCell(a);
     controller().restart();
     expect(at(a), CellSymbol.empty);
-    expect(moves(), 2);
+    expect(moves(), 0);
     controller().undo();
     expect(at(a), CellSymbol.star);
   });

@@ -80,14 +80,19 @@ class GameController extends Notifier<GameState?> {
     );
   }
 
-  /// Puts the level back to its initial board as one undoable move. The
-  /// clock keeps running.
+  /// Puts the level back to its initial board and the move counter to zero.
+  /// The board can still be brought back with undo; the clock keeps running.
   void restart() {
     final game = state;
     if (game == null || game.isWon) return;
     final initial = game.puzzle.initialBoard();
     if (game.board == initial) return;
-    _move(game, initial);
+    _set(game.copyWith(
+      board: initial,
+      history: [...game.history, game.board],
+      moves: 0,
+      clearHint: true,
+    ));
   }
 
   /// Looks for a hint (mistakes first, then the next logical step) and shows
