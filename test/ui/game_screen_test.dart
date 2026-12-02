@@ -34,4 +34,29 @@ void main() {
     expect(container.read(gameControllerProvider)!.board[CellPosition(0, 0)],
         CellSymbol.sun);
   });
+
+  testWidgets('solving shows the win panel and next level starts',
+      (tester) async {
+    final container = ProviderContainer(overrides: [
+      levelGeneratorProvider
+          .overrideWithValue((_) => testLevel(empty: {CellPosition(0, 0)})),
+    ]);
+    addTearDown(container.dispose);
+    container.read(gameControllerProvider.notifier).startLevel(1);
+
+    await tester.pumpWidget(UncontrolledProviderScope(
+      container: container,
+      child: const MaterialApp(home: GameScreen()),
+    ));
+    expect(find.text('Tebrikler!'), findsNothing);
+
+    await tester.tap(find.byKey(ValueKey(CellPosition(0, 0))));
+    await tester.pump();
+    expect(find.text('Tebrikler!'), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('next-level')));
+    await tester.pump();
+    expect(find.text('Bölüm 2'), findsOneWidget);
+    expect(find.text('Tebrikler!'), findsNothing);
+  });
 }

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../game/game_controller.dart';
 import 'strings.dart';
 import 'widgets/board_view.dart';
+import 'widgets/win_panel.dart';
 
 /// The screen where a level is played. Expects a level to be started in
 /// [gameControllerProvider] before it is shown.
@@ -25,10 +26,21 @@ class GameScreen extends ConsumerWidget {
             constraints: const BoxConstraints(maxWidth: 520),
             child: Padding(
               padding: const EdgeInsets.all(16),
-              child: BoardView(
-                puzzle: game.puzzle,
-                board: game.board,
-                onCellTap: controller.tapCell,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  BoardView(
+                    puzzle: game.puzzle,
+                    board: game.board,
+                    errorCells: game.errorCells,
+                    onCellTap: game.isWon ? null : controller.tapCell,
+                  ),
+                  if (game.isWon)
+                    WinPanel(
+                      level: game.level,
+                      onNext: () => controller.startLevel(game.level + 1),
+                    ),
+                ],
               ),
             ),
           ),

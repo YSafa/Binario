@@ -31,10 +31,10 @@ class GameController extends Notifier<GameState?> {
   }
 
   /// Cycles the cell at [pos] (empty -> sun -> moon -> empty).
-  /// Locked cells are ignored.
+  /// Locked cells and finished levels are ignored.
   void tapCell(CellPosition pos) {
     final game = state;
-    if (game == null || game.puzzle.isLocked(pos)) return;
+    if (game == null || game.isWon || game.puzzle.isLocked(pos)) return;
     final next = nextSymbolOnTap(game.board[pos]);
     state = game.copyWith(board: game.puzzle.place(game.board, pos, next));
   }

@@ -43,6 +43,30 @@ void main() {
     expect(at(), CellSymbol.empty);
   });
 
+  test('broken rules are reported live with their cells', () {
+    // Row 0 starts as `..MSMM` (solution SSMSMM).
+    controller().startLevel(1);
+    controller().tapCell(CellPosition(0, 1)); // sun: correct
+    var game = container.read(gameControllerProvider)!;
+    expect(game.violations, isEmpty);
+    controller().tapCell(CellPosition(0, 1)); // moon: row has 4 moons
+    game = container.read(gameControllerProvider)!;
+    expect(game.violations, isNotEmpty);
+    expect(game.errorCells, contains(CellPosition(0, 1)));
+    expect(game.isWon, isFalse);
+  });
+
+  test('filling the solution wins and locks the board', () {
+    controller().startLevel(1);
+    controller().tapCell(CellPosition(0, 0)); // sun
+    controller().tapCell(CellPosition(0, 1)); // sun
+    var game = container.read(gameControllerProvider)!;
+    expect(game.isWon, isTrue);
+    controller().tapCell(CellPosition(0, 0));
+    game = container.read(gameControllerProvider)!;
+    expect(game.board[CellPosition(0, 0)], CellSymbol.sun);
+  });
+
   test('tapping a locked cell does nothing', () {
     controller().startLevel(1);
     final before = container.read(gameControllerProvider)!.board;

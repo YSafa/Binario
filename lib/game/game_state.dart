@@ -1,11 +1,12 @@
 import '../core/generator.dart';
 import '../core/model.dart';
+import '../core/rules.dart';
 
 /// Immutable snapshot of one level being played.
 ///
 /// The [GameController] replaces it on every change; widgets rebuild from it.
 class GameState {
-  const GameState({
+  GameState({
     required this.level,
     required this.isHard,
     required this.generated,
@@ -25,6 +26,17 @@ class GameState {
   final Board board;
 
   Puzzle get puzzle => generated.puzzle;
+
+  /// Every rule the current board breaks (shown live on the board).
+  late final List<Violation> violations = findViolations(puzzle, board);
+
+  /// Every cell involved in at least one broken rule.
+  late final Set<CellPosition> errorCells = {
+    for (final v in violations) ...v.cells,
+  };
+
+  /// Whether the board is a complete, correct solution.
+  late final bool isWon = isSolved(puzzle, board);
 
   GameState copyWith({Board? board}) => GameState(
         level: level,

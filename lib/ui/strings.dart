@@ -5,4 +5,8 @@ abstract final class Strings {
   static const play = 'Oyna';
 
   static String level(int n) => 'Bölüm $n';
+
+  static const winTitle = 'Tebrikler!';
+  static String winBody(int n) => 'Bölüm $n tamamlandı.';
+  static const nextLevel = 'Sonraki bölüm';
 }
