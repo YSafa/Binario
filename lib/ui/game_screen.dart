@@ -81,10 +81,12 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     }
     final controller = ref.read(gameControllerProvider.notifier);
     final hint = game.hint;
+    // Mouse help only makes sense with a mouse: desktop platforms, and only
+    // when the window is wider than a phone screen.
     final desktop = switch (defaultTargetPlatform) {
       TargetPlatform.windows ||
       TargetPlatform.macOS ||
-      TargetPlatform.linux => true,
+      TargetPlatform.linux => MediaQuery.sizeOf(context).width >= 600,
       _ => false,
     };
 
