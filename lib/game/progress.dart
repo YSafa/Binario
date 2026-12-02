@@ -13,12 +13,14 @@ class ProgressController extends Notifier<Progress> {
   @override
   Progress build() => ref.read(storageProvider).loadProgress();
 
-  /// Records that [level] was solved in [time] using [hints] hints, and
-  /// unlocks the following level.
+  /// Records that [level] was solved in [time] with [moves] moves using
+  /// [hints] hints, and unlocks the following level.
   void levelCompleted(int level,
-      {Duration time = Duration.zero, int hints = 0}) {
+      {Duration time = Duration.zero, int hints = 0, int? moves}) {
     final p = state;
     final best = p.bestTime;
+    final record =
+        moves != null && (p.fewestMoves == null || moves < p.fewestMoves!);
     state = Progress(
       currentLevel: level >= p.currentLevel ? level + 1 : p.currentLevel,
       solvedCount: p.solvedCount + 1,
@@ -26,6 +28,10 @@ class ProgressController extends Notifier<Progress> {
       bestTime: best == null || time < best ? time : best,
       hintsUsed: p.hintsUsed + hints,
       solvedWithoutHints: p.solvedWithoutHints + (hints == 0 ? 1 : 0),
+      fewestMoves: record ? moves : p.fewestMoves,
+      fewestMovesLevel: record ? level : p.fewestMovesLevel,
+      totalMoves: p.totalMoves + (moves ?? 0),
+      movesRecorded: p.movesRecorded + (moves == null ? 0 : 1),
     );
     ref.read(storageProvider).saveProgress(state);
   }

@@ -12,6 +12,10 @@ class Progress {
     this.bestTime,
     this.hintsUsed = 0,
     this.solvedWithoutHints = 0,
+    this.fewestMoves,
+    this.fewestMovesLevel,
+    this.totalMoves = 0,
+    this.movesRecorded = 0,
   });
 
   /// The level the main menu offers next (highest unlocked level).
@@ -32,9 +36,25 @@ class Progress {
   /// Levels solved without asking for a hint.
   final int solvedWithoutHints;
 
+  /// Fewest moves any level was solved in, or `null` before the first one.
+  final int? fewestMoves;
+
+  /// The level of the [fewestMoves] record.
+  final int? fewestMovesLevel;
+
+  /// Moves summed over the solves in [movesRecorded].
+  final int totalMoves;
+
+  /// Solves whose moves were counted (solves before move tracking are not).
+  final int movesRecorded;
+
   /// Average solve time, or `null` before the first solve.
   Duration? get averageTime =>
       solvedCount == 0 ? null : totalTime ~/ solvedCount;
+
+  /// Average moves per solve, or `null` before the first counted solve.
+  double? get averageMoves =>
+      movesRecorded == 0 ? null : totalMoves / movesRecorded;
 
   Map<String, Object?> toJson() => {
     'currentLevel': currentLevel,
@@ -43,6 +63,10 @@ class Progress {
     'bestSeconds': bestTime?.inSeconds,
     'hintsUsed': hintsUsed,
     'solvedWithoutHints': solvedWithoutHints,
+    'fewestMoves': fewestMoves,
+    'fewestMovesLevel': fewestMovesLevel,
+    'totalMoves': totalMoves,
+    'movesRecorded': movesRecorded,
   };
 
   factory Progress.fromJson(Map<String, Object?> json) {
@@ -54,6 +78,10 @@ class Progress {
       bestTime: best == null ? null : Duration(seconds: best),
       hintsUsed: json['hintsUsed'] as int? ?? 0,
       solvedWithoutHints: json['solvedWithoutHints'] as int? ?? 0,
+      fewestMoves: json['fewestMoves'] as int?,
+      fewestMovesLevel: json['fewestMovesLevel'] as int?,
+      totalMoves: json['totalMoves'] as int? ?? 0,
+      movesRecorded: json['movesRecorded'] as int? ?? 0,
     );
   }
 }

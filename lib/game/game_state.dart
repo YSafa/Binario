@@ -19,6 +19,7 @@ class GameState {
     this.hintsUsed = 0,
     this.moves = 0,
     this.lastMove,
+    this.newMoveRecord = false,
     this.elapsedBefore = Duration.zero,
     this.runningSince,
   });
@@ -44,13 +45,17 @@ class GameState {
   /// How many hints were requested in this level.
   final int hintsUsed;
 
-  /// Moves made in this level (taps, applied hints, restarts; undo takes
-  /// one back).
+  /// Moves made in this level. Consecutive taps on one cell are one move, an
+  /// applied hint is one move, undo takes one back and restart resets it.
   final int moves;
 
-  /// The cell changed by the latest move, for move feedback (sound). Not
-  /// saved, and cleared by any other change.
+  /// The cell the latest tap changed, so a further tap on it continues the
+  /// same move. Not saved, and cleared by any other change.
   final CellPosition? lastMove;
+
+  /// Set on the winning state when [moves] beats the player's fewest-moves
+  /// record.
+  final bool newMoveRecord;
 
   /// Play time accumulated before the clock was last started.
   final Duration elapsedBefore;
@@ -89,6 +94,7 @@ class GameState {
     int? hintsUsed,
     int? moves,
     CellPosition? lastMove,
+    bool? newMoveRecord,
     Duration? elapsedBefore,
     Object? runningSince = _keep,
   }) => GameState(
@@ -101,6 +107,7 @@ class GameState {
     hintsUsed: hintsUsed ?? this.hintsUsed,
     moves: moves ?? this.moves,
     lastMove: lastMove,
+    newMoveRecord: newMoveRecord ?? this.newMoveRecord,
     elapsedBefore: elapsedBefore ?? this.elapsedBefore,
     runningSince: identical(runningSince, _keep)
         ? this.runningSince

@@ -56,6 +56,10 @@ class GameController extends Notifier<GameState?> {
   /// Cycles the cell at [pos] (empty -> star -> moon -> empty), or the other
   /// way round when [reverse] is true (right click). Locked cells and
   /// finished levels are ignored.
+  ///
+  /// Consecutive taps on the same cell form a single move: they share one
+  /// undo step and count once. Cycling the cell back to where that move
+  /// started cancels the move altogether.
   void tapCell(CellPosition pos, {bool reverse = false}) {
     final game = state;
     if (game == null || game.isWon || game.puzzle.isLocked(pos)) return;
@@ -63,7 +67,20 @@ class GameController extends Notifier<GameState?> {
     final next = reverse
         ? previousSymbolOnTap(current)
         : nextSymbolOnTap(current);
-    _move(game, game.puzzle.place(game.board, pos, next), cell: pos);
+    final board = game.puzzle.place(game.board, pos, next);
+    final continuing = game.lastMove == pos && game.history.isNotEmpty;
+    if (continuing && board == game.history.last) {
+      _set(
+        game.copyWith(
+          board: board,
+          history: game.history.sublist(0, game.history.length - 1),
+          moves: game.moves > 0 ? game.moves - 1 : 0,
+          clearHint: true,
+        ),
+      );
+      return;
+    }
+    _move(game, board, tappedCell: pos, continuing: continuing);
   }
 
   /// Restores the board before the last move.
@@ -111,11 +128,7 @@ class GameController extends Notifier<GameState?> {
     final game = state;
     final hint = game?.hint;
     if (game == null || hint == null || !hint.canApply) return;
-    _move(
-      game,
-      game.puzzle.place(game.board, hint.target!, hint.symbol!),
-      cell: hint.target,
-    );
+    _move(game, game.puzzle.place(game.board, hint.target!, hint.symbol!));
   }
 
   /// Hides the current hint.
@@ -141,30 +154,37 @@ class GameController extends Notifier<GameState?> {
     _set(game.copyWith(runningSince: _now()));
   }
 
-  /// Applies a new board as one undoable move ([cell] is the cell it
-  /// changed, if a single one); stops the clock and records progress when it
-  /// solves the level.
-  void _move(GameState game, Board board, {CellPosition? cell}) {
+  /// Applies a new board as a move: a new undoable step, or — when
+  /// [continuing] the move on [tappedCell] — an update of the current one.
+  /// Stops the clock and records progress when it solves the level.
+  void _move(
+    GameState game,
+    Board board, {
+    CellPosition? tappedCell,
+    bool continuing = false,
+  }) {
     var next = game.copyWith(
       board: board,
-      history: [...game.history, game.board],
-      moves: game.moves + 1,
-      lastMove: cell,
+      history: continuing ? game.history : [...game.history, game.board],
+      moves: continuing ? game.moves : game.moves + 1,
+      lastMove: tappedCell,
       clearHint: true,
     );
     if (next.isWon) {
+      final progress = ref.read(progressProvider.notifier);
+      final best = ref.read(progressProvider).fewestMoves;
       next = next.copyWith(
         elapsedBefore: next.elapsedAt(_now()),
         runningSince: null,
-        lastMove: cell,
+        lastMove: tappedCell,
+        newMoveRecord: best == null || next.moves < best,
       );
-      ref
-          .read(progressProvider.notifier)
-          .levelCompleted(
-            game.level,
-            time: next.elapsedBefore,
-            hints: next.hintsUsed,
-          );
+      progress.levelCompleted(
+        game.level,
+        time: next.elapsedBefore,
+        hints: next.hintsUsed,
+        moves: next.moves,
+      );
     }
     _set(next);
   }
