@@ -37,13 +37,13 @@ class Progress {
       solvedCount == 0 ? null : totalTime ~/ solvedCount;
 
   Map<String, Object?> toJson() => {
-        'currentLevel': currentLevel,
-        'solvedCount': solvedCount,
-        'totalSeconds': totalTime.inSeconds,
-        'bestSeconds': bestTime?.inSeconds,
-        'hintsUsed': hintsUsed,
-        'solvedWithoutHints': solvedWithoutHints,
-      };
+    'currentLevel': currentLevel,
+    'solvedCount': solvedCount,
+    'totalSeconds': totalTime.inSeconds,
+    'bestSeconds': bestTime?.inSeconds,
+    'hintsUsed': hintsUsed,
+    'solvedWithoutHints': solvedWithoutHints,
+  };
 
   factory Progress.fromJson(Map<String, Object?> json) {
     final best = json['bestSeconds'] as int?;
@@ -58,6 +58,32 @@ class Progress {
   }
 }
 
+/// Player preferences.
+class AppSettings {
+  const AppSettings({this.darkMode = true, this.sfxVolume = 55});
+
+  /// Dark theme (the design's default) or light theme.
+  final bool darkMode;
+
+  /// Sound effect volume, 0-100.
+  final int sfxVolume;
+
+  AppSettings copyWith({bool? darkMode, int? sfxVolume}) => AppSettings(
+    darkMode: darkMode ?? this.darkMode,
+    sfxVolume: sfxVolume ?? this.sfxVolume,
+  );
+
+  Map<String, Object?> toJson() => {
+    'darkMode': darkMode,
+    'sfxVolume': sfxVolume,
+  };
+
+  factory AppSettings.fromJson(Map<String, Object?> json) => AppSettings(
+    darkMode: json['darkMode'] as bool? ?? true,
+    sfxVolume: (json['sfxVolume'] as int? ?? 55).clamp(0, 100),
+  );
+}
+
 /// An unfinished level, saved so it can be resumed after the app restarts.
 ///
 /// Only the level number is stored for the puzzle itself: levels are
@@ -69,6 +95,7 @@ class SavedGame {
     this.history = const [],
     this.elapsed = Duration.zero,
     this.hintsUsed = 0,
+    this.moves = 0,
   });
 
   final int level;
@@ -82,24 +109,29 @@ class SavedGame {
   final Duration elapsed;
   final int hintsUsed;
 
+  /// Moves made so far (taps and applied hints).
+  final int moves;
+
   Map<String, Object?> toJson() => {
-        'level': level,
-        'board': board,
-        'history': history,
-        'elapsedSeconds': elapsed.inSeconds,
-        'hintsUsed': hintsUsed,
-      };
+    'level': level,
+    'board': board,
+    'history': history,
+    'elapsedSeconds': elapsed.inSeconds,
+    'hintsUsed': hintsUsed,
+    'moves': moves,
+  };
 
   factory SavedGame.fromJson(Map<String, Object?> json) => SavedGame(
-        level: json['level']! as int,
-        board: json['board']! as String,
-        history: [
-          for (final b in json['history'] as List<Object?>? ?? const [])
-            b! as String,
-        ],
-        elapsed: Duration(seconds: json['elapsedSeconds'] as int? ?? 0),
-        hintsUsed: json['hintsUsed'] as int? ?? 0,
-      );
+    level: json['level']! as int,
+    board: json['board']! as String,
+    history: [
+      for (final b in json['history'] as List<Object?>? ?? const [])
+        b! as String,
+    ],
+    elapsed: Duration(seconds: json['elapsedSeconds'] as int? ?? 0),
+    hintsUsed: json['hintsUsed'] as int? ?? 0,
+    moves: json['moves'] as int? ?? 0,
+  );
 }
 
 /// Where progress and the unfinished game are kept.
@@ -109,6 +141,9 @@ class SavedGame {
 abstract interface class GameStorage {
   Progress loadProgress();
   Future<void> saveProgress(Progress progress);
+
+  AppSettings loadSettings();
+  Future<void> saveSettings(AppSettings settings);
 
   SavedGame? loadGame();
   Future<void> saveGame(SavedGame game);
@@ -122,20 +157,33 @@ final storageProvider = Provider<GameStorage>((ref) => MemoryStorage());
 /// Keeps everything in memory; used by tests and as a safe default.
 class MemoryStorage implements GameStorage {
   // Private fields cannot be named parameters, so no initializing formals.
-  MemoryStorage({Progress progress = const Progress(), SavedGame? game})
-      // ignore: prefer_initializing_formals
-      : _progress = progress,
-        // ignore: prefer_initializing_formals
-        _game = game;
+  MemoryStorage({
+    Progress progress = const Progress(),
+    SavedGame? game,
+    AppSettings settings = const AppSettings(),
+  })
+    // ignore: prefer_initializing_formals
+    : _progress = progress,
+       // ignore: prefer_initializing_formals
+       _game = game,
+       // ignore: prefer_initializing_formals
+       _settings = settings;
 
   Progress _progress;
   SavedGame? _game;
+  AppSettings _settings;
 
   @override
   Progress loadProgress() => _progress;
 
   @override
   Future<void> saveProgress(Progress progress) async => _progress = progress;
+
+  @override
+  AppSettings loadSettings() => _settings;
+
+  @override
+  Future<void> saveSettings(AppSettings settings) async => _settings = settings;
 
   @override
   SavedGame? loadGame() => _game;
@@ -153,16 +201,28 @@ class SharedPreferencesStorage implements GameStorage {
 
   static const _progressKey = 'progress.v1';
   static const _gameKey = 'savedGame.v1';
+  static const _settingsKey = 'settings.v1';
 
   final SharedPreferencesWithCache _prefs;
 
   /// Opens the store and loads its keys into memory.
   static Future<SharedPreferencesStorage> open() async =>
-      SharedPreferencesStorage(await SharedPreferencesWithCache.create(
-        cacheOptions: const SharedPreferencesWithCacheOptions(
-          allowList: {_progressKey, _gameKey},
+      SharedPreferencesStorage(
+        await SharedPreferencesWithCache.create(
+          cacheOptions: const SharedPreferencesWithCacheOptions(
+            allowList: {_progressKey, _gameKey, _settingsKey},
+          ),
         ),
-      ));
+      );
+
+  @override
+  AppSettings loadSettings() =>
+      _decode(_prefs.getString(_settingsKey), AppSettings.fromJson) ??
+      const AppSettings();
+
+  @override
+  Future<void> saveSettings(AppSettings settings) =>
+      _prefs.setString(_settingsKey, jsonEncode(settings.toJson()));
 
   @override
   Progress loadProgress() =>
@@ -185,8 +245,7 @@ class SharedPreferencesStorage implements GameStorage {
   Future<void> clearGame() => _prefs.remove(_gameKey);
 
   /// Decodes [raw], returning `null` for missing or corrupt data.
-  static T? _decode<T>(
-      String? raw, T Function(Map<String, Object?>) fromJson) {
+  static T? _decode<T>(String? raw, T Function(Map<String, Object?>) fromJson) {
     if (raw == null) return null;
     try {
       return fromJson(jsonDecode(raw) as Map<String, Object?>);

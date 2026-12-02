@@ -17,6 +17,8 @@ class GameState {
     this.history = const [],
     this.hint,
     this.hintsUsed = 0,
+    this.moves = 0,
+    this.lastMove,
     this.elapsedBefore = Duration.zero,
     this.runningSince,
   });
@@ -41,6 +43,14 @@ class GameState {
 
   /// How many hints were requested in this level.
   final int hintsUsed;
+
+  /// Moves made in this level (taps, applied hints, restarts; undo takes
+  /// one back).
+  final int moves;
+
+  /// The cell changed by the latest move, for move feedback (sound). Not
+  /// saved, and cleared by any other change.
+  final CellPosition? lastMove;
 
   /// Play time accumulated before the clock was last started.
   final Duration elapsedBefore;
@@ -77,27 +87,37 @@ class GameState {
     Hint? hint,
     bool clearHint = false,
     int? hintsUsed,
+    int? moves,
+    CellPosition? lastMove,
     Duration? elapsedBefore,
     Object? runningSince = _keep,
-  }) =>
-      GameState(
-        level: level,
-        isHard: isHard,
-        generated: generated,
-        board: board ?? this.board,
-        history: history ?? this.history,
-        hint: clearHint ? null : (hint ?? this.hint),
-        hintsUsed: hintsUsed ?? this.hintsUsed,
-        elapsedBefore: elapsedBefore ?? this.elapsedBefore,
-        runningSince: identical(runningSince, _keep)
-            ? this.runningSince
-            : runningSince as DateTime?,
-      );
+  }) => GameState(
+    level: level,
+    isHard: isHard,
+    generated: generated,
+    board: board ?? this.board,
+    history: history ?? this.history,
+    hint: clearHint ? null : (hint ?? this.hint),
+    hintsUsed: hintsUsed ?? this.hintsUsed,
+    moves: moves ?? this.moves,
+    lastMove: lastMove,
+    elapsedBefore: elapsedBefore ?? this.elapsedBefore,
+    runningSince: identical(runningSince, _keep)
+        ? this.runningSince
+        : runningSince as DateTime?,
+  );
 }
 
 /// The symbol a tap moves a cell to: empty -> star -> moon -> empty.
 CellSymbol nextSymbolOnTap(CellSymbol current) => switch (current) {
-      CellSymbol.empty => CellSymbol.star,
-      CellSymbol.star => CellSymbol.moon,
-      CellSymbol.moon => CellSymbol.empty,
-    };
+  CellSymbol.empty => CellSymbol.star,
+  CellSymbol.star => CellSymbol.moon,
+  CellSymbol.moon => CellSymbol.empty,
+};
+
+/// The symbol a right click moves a cell to: empty -> moon -> star -> empty.
+CellSymbol previousSymbolOnTap(CellSymbol current) => switch (current) {
+  CellSymbol.empty => CellSymbol.moon,
+  CellSymbol.moon => CellSymbol.star,
+  CellSymbol.star => CellSymbol.empty,
+};

@@ -10,15 +10,17 @@ import 'progress.dart';
 
 /// Builds the puzzle for a level number. A provider so tests can swap in
 /// hand-made puzzles.
-final levelGeneratorProvider =
-    Provider<GeneratedPuzzle Function(int level)>((ref) => generateLevel);
+final levelGeneratorProvider = Provider<GeneratedPuzzle Function(int level)>(
+  (ref) => generateLevel,
+);
 
 /// The current time. A provider so tests can control the clock.
 final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
 
 /// The level currently being played, or `null` when there is none.
-final gameControllerProvider =
-    NotifierProvider<GameController, GameState?>(GameController.new);
+final gameControllerProvider = NotifierProvider<GameController, GameState?>(
+  GameController.new,
+);
 
 /// Owns the [GameState] of the level in progress and applies player actions:
 /// moves, undo, hints and the play clock. Every change is saved, so an
@@ -40,33 +42,52 @@ class GameController extends Notifier<GameState?> {
   /// Starts level [level] from its initial board, with the clock running.
   void startLevel(int level) {
     final generated = ref.read(levelGeneratorProvider)(level);
-    _set(GameState(
-      level: level,
-      isHard: levelInfo(level).isHard,
-      generated: generated,
-      board: generated.puzzle.initialBoard(),
-      runningSince: _now(),
-    ));
+    _set(
+      GameState(
+        level: level,
+        isHard: levelInfo(level).isHard,
+        generated: generated,
+        board: generated.puzzle.initialBoard(),
+        runningSince: _now(),
+      ),
+    );
   }
 
-  /// Cycles the cell at [pos] (empty -> star -> moon -> empty).
-  /// Locked cells and finished levels are ignored.
-  void tapCell(CellPosition pos) {
+  /// Cycles the cell at [pos] (empty -> star -> moon -> empty), or the other
+  /// way round when [reverse] is true (right click). Locked cells and
+  /// finished levels are ignored.
+  void tapCell(CellPosition pos, {bool reverse = false}) {
     final game = state;
     if (game == null || game.isWon || game.puzzle.isLocked(pos)) return;
-    final next = nextSymbolOnTap(game.board[pos]);
-    _move(game, game.puzzle.place(game.board, pos, next));
+    final current = game.board[pos];
+    final next = reverse
+        ? previousSymbolOnTap(current)
+        : nextSymbolOnTap(current);
+    _move(game, game.puzzle.place(game.board, pos, next), cell: pos);
   }
 
   /// Restores the board before the last move.
   void undo() {
     final game = state;
     if (game == null || !game.canUndo) return;
-    _set(game.copyWith(
-      board: game.history.last,
-      history: game.history.sublist(0, game.history.length - 1),
-      clearHint: true,
-    ));
+    _set(
+      game.copyWith(
+        board: game.history.last,
+        history: game.history.sublist(0, game.history.length - 1),
+        moves: game.moves > 0 ? game.moves - 1 : 0,
+        clearHint: true,
+      ),
+    );
+  }
+
+  /// Puts the level back to its initial board as one undoable move. The
+  /// clock keeps running.
+  void restart() {
+    final game = state;
+    if (game == null || game.isWon) return;
+    final initial = game.puzzle.initialBoard();
+    if (game.board == initial) return;
+    _move(game, initial);
   }
 
   /// Looks for a hint (mistakes first, then the next logical step) and shows
@@ -85,7 +106,11 @@ class GameController extends Notifier<GameState?> {
     final game = state;
     final hint = game?.hint;
     if (game == null || hint == null || !hint.canApply) return;
-    _move(game, game.puzzle.place(game.board, hint.target!, hint.symbol!));
+    _move(
+      game,
+      game.puzzle.place(game.board, hint.target!, hint.symbol!),
+      cell: hint.target,
+    );
   }
 
   /// Hides the current hint.
@@ -99,10 +124,9 @@ class GameController extends Notifier<GameState?> {
   void pause() {
     final game = state;
     if (game == null || game.runningSince == null) return;
-    _set(game.copyWith(
-      elapsedBefore: game.elapsedAt(_now()),
-      runningSince: null,
-    ));
+    _set(
+      game.copyWith(elapsedBefore: game.elapsedAt(_now()), runningSince: null),
+    );
   }
 
   /// Restarts the clock unless the level is already won.
@@ -112,20 +136,26 @@ class GameController extends Notifier<GameState?> {
     _set(game.copyWith(runningSince: _now()));
   }
 
-  /// Applies a new board as one undoable move; stops the clock and records
-  /// progress when it solves the level.
-  void _move(GameState game, Board board) {
+  /// Applies a new board as one undoable move ([cell] is the cell it
+  /// changed, if a single one); stops the clock and records progress when it
+  /// solves the level.
+  void _move(GameState game, Board board, {CellPosition? cell}) {
     var next = game.copyWith(
       board: board,
       history: [...game.history, game.board],
+      moves: game.moves + 1,
+      lastMove: cell,
       clearHint: true,
     );
     if (next.isWon) {
       next = next.copyWith(
         elapsedBefore: next.elapsedAt(_now()),
         runningSince: null,
+        lastMove: cell,
       );
-      ref.read(progressProvider.notifier).levelCompleted(
+      ref
+          .read(progressProvider.notifier)
+          .levelCompleted(
             game.level,
             time: next.elapsedBefore,
             hints: next.hintsUsed,
@@ -141,13 +171,16 @@ class GameController extends Notifier<GameState?> {
     if (game.isWon) {
       storage.clearGame();
     } else {
-      storage.saveGame(SavedGame(
-        level: game.level,
-        board: game.board.toString(),
-        history: [for (final b in game.history) b.toString()],
-        elapsed: game.elapsedAt(_now()),
-        hintsUsed: game.hintsUsed,
-      ));
+      storage.saveGame(
+        SavedGame(
+          level: game.level,
+          board: game.board.toString(),
+          history: [for (final b in game.history) b.toString()],
+          elapsed: game.elapsedAt(_now()),
+          hintsUsed: game.hintsUsed,
+          moves: game.moves,
+        ),
+      );
     }
   }
 
@@ -159,7 +192,8 @@ class GameController extends Notifier<GameState?> {
       final puzzle = generated.puzzle;
       Board parse(String text) {
         final board = Board.fromRows(text.split('\n'));
-        final fits = board.size == puzzle.size &&
+        final fits =
+            board.size == puzzle.size &&
             puzzle.givens.entries.every((e) => board[e.key] == e.value);
         if (!fits) throw const FormatException('Save does not match level');
         return board;
@@ -172,6 +206,7 @@ class GameController extends Notifier<GameState?> {
         board: parse(saved.board),
         history: [for (final b in saved.history) parse(b)],
         hintsUsed: saved.hintsUsed,
+        moves: saved.moves,
         elapsedBefore: saved.elapsed,
       );
       return game.isWon ? null : game;
