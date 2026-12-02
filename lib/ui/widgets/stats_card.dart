@@ -4,11 +4,46 @@ import '../../storage/game_storage.dart';
 import '../strings.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
-import 'glass.dart';
 
-/// Glass summary of the player's statistics for the main menu.
-class StatsCard extends StatelessWidget {
-  const StatsCard({super.key, required this.progress});
+/// Opens the statistics window from the main menu.
+Future<void> showStatsDialog(BuildContext context, Progress progress) =>
+    showDialog<void>(
+      context: context,
+      builder: (context) {
+        final c = context.colors;
+        return AlertDialog(
+          key: const ValueKey('stats-dialog'),
+          title: Text(
+            Strings.upper(Strings.statsTitle),
+            style: AppTheme.text(
+              size: 18,
+              weight: 300,
+              spacing: 0.15,
+              color: c.textStrong,
+            ),
+          ),
+          content: SizedBox(
+            width: 340,
+            child: progress.solvedCount == 0
+                ? Text(
+                    Strings.statsEmpty,
+                    style: AppTheme.text(weight: 300, color: c.textMuted),
+                  )
+                : StatsGrid(progress: progress),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: Text(Strings.ok, style: AppTheme.text(color: c.cyan)),
+            ),
+          ],
+        );
+      },
+    );
+
+/// The player's statistics as label / value rows.
+class StatsGrid extends StatelessWidget {
+  const StatsGrid({super.key, required this.progress});
 
   final Progress progress;
 
@@ -17,49 +52,42 @@ class StatsCard extends StatelessWidget {
     final c = context.colors;
     final p = progress;
     String time(Duration? d) => d == null ? '-' : Strings.duration(d);
-    final items = [
-      (Strings.statSolved, '${p.solvedCount}', c.cyan),
-      (Strings.statBest, time(p.bestTime), c.purple),
-      (Strings.statAverage, time(p.averageTime), c.amber),
-      (Strings.statNoHints, '${p.solvedWithoutHints}', c.emerald),
+    final rows = [
+      (Icons.flag_outlined, Strings.statLevel, '${p.currentLevel}', c.amber),
+      (Icons.check_circle_outline, Strings.statSolved, '${p.solvedCount}', c.cyan),
+      (Icons.bolt, Strings.statBest, time(p.bestTime), c.purple),
+      (Icons.timer_outlined, Strings.statAverage, time(p.averageTime), c.cyan),
+      (Icons.hourglass_bottom, Strings.statTotal, time(p.totalTime), c.textMuted),
+      (Icons.auto_awesome, Strings.statNoHints, '${p.solvedWithoutHints}', c.emerald),
+      (Icons.lightbulb_outline, Strings.statHintsUsed, '${p.hintsUsed}', c.amber),
     ];
-    return GlassCard(
-      key: const ValueKey('stats-card'),
-      padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 8),
-      child: Column(
-        children: [
-          Text(
-            Strings.upper(Strings.statsTitle),
-            style: AppTheme.label(color: c.textMuted),
-          ),
-          const SizedBox(height: 14),
-          Row(
-            children: [
-              for (final (label, value, color) in items)
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (final (icon, label, value, color) in rows)
+          Container(
+            margin: const EdgeInsets.only(bottom: 8),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            decoration: BoxDecoration(
+              color: c.glassFill,
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: c.glassBorder),
+            ),
+            child: Row(
+              children: [
+                Icon(icon, size: 16, color: c.textMuted),
+                const SizedBox(width: 10),
                 Expanded(
-                  child: Column(
-                    children: [
-                      Text(
-                        value,
-                        style: AppTheme.monoText(size: 18, color: color),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        label,
-                        textAlign: TextAlign.center,
-                        style: AppTheme.text(
-                          size: 11,
-                          weight: 300,
-                          color: c.textMuted,
-                        ),
-                      ),
-                    ],
+                  child: Text(
+                    label,
+                    style: AppTheme.text(weight: 300, color: c.text),
                   ),
                 ),
-            ],
+                Text(value, style: AppTheme.monoText(size: 15, color: color)),
+              ],
+            ),
           ),
-        ],
-      ),
+      ],
     );
   }
 }

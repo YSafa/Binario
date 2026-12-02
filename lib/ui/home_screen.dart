@@ -80,21 +80,44 @@ class HomeScreen extends ConsumerWidget {
                           onPressed: open,
                         ),
                         const SizedBox(height: 16),
-                        TextButton(
-                          onPressed: () => showRulesDialog(context),
-                          child: Text(
-                            Strings.howToPlay,
-                            style: AppTheme.text(
-                              size: 14,
-                              weight: 400,
-                              color: c.textMuted,
+                        Wrap(
+                          alignment: WrapAlignment.center,
+                          spacing: 8,
+                          children: [
+                            TextButton.icon(
+                              onPressed: () => showRulesDialog(context),
+                              icon: Icon(
+                                Icons.help_outline,
+                                size: 18,
+                                color: c.textMuted,
+                              ),
+                              label: Text(
+                                Strings.howToPlay,
+                                style: AppTheme.text(
+                                  size: 14,
+                                  color: c.textMuted,
+                                ),
+                              ),
                             ),
-                          ),
+                            TextButton.icon(
+                              key: const ValueKey('stats-button'),
+                              onPressed: () =>
+                                  showStatsDialog(context, progress),
+                              icon: Icon(
+                                Icons.bar_chart_rounded,
+                                size: 18,
+                                color: c.textMuted,
+                              ),
+                              label: Text(
+                                Strings.statsTitle,
+                                style: AppTheme.text(
+                                  size: 14,
+                                  color: c.textMuted,
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
-                        if (progress.solvedCount > 0) ...[
-                          const SizedBox(height: 24),
-                          StatsCard(progress: progress),
-                        ],
                       ],
                     ),
                   ),

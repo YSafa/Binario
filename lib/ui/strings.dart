@@ -47,7 +47,13 @@ abstract final class Strings {
   static const statSolved = 'Çözülen';
   static const statBest = 'En iyi süre';
   static const statAverage = 'Ortalama';
-  static const statNoHints = 'İpucusuz';
+  static const statNoHints = 'İpucusuz çözülen';
+  static const statLevel = 'Şu anki bölüm';
+  static const statTotal = 'Toplam süre';
+  static const statHintsUsed = 'Kullanılan ipucu';
+  static const statsEmpty =
+      'Henüz çözülmüş bölüm yok. İlk bölümü bitirince istatistiklerin '
+      'burada görünecek.';
 
   static const rules = [
     'Her hücreye bir yıldız ya da ay koy. Dokundukça boş → yıldız → ay → boş '

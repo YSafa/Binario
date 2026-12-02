@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -32,7 +34,15 @@ class GameScreen extends ConsumerStatefulWidget {
 }
 
 class _GameScreenState extends ConsumerState<GameScreen> {
+  /// How long a new rule break waits before it is shown, so the player can
+  /// fix a slip (or finish a two-tap change) without being flagged.
+  static const errorDelay = Duration(seconds: 1);
+
   late final AppLifecycleListener _lifecycle;
+
+  /// Error cells currently highlighted (a delayed copy of the game's).
+  Set<CellPosition> _shownErrors = {};
+  Timer? _errorTimer;
 
   @override
   void initState() {
@@ -41,30 +51,49 @@ class _GameScreenState extends ConsumerState<GameScreen> {
       onHide: () => ref.read(gameControllerProvider.notifier).pause(),
       onShow: () => ref.read(gameControllerProvider.notifier).resume(),
     );
+    // A restored game shows its existing mistakes right away.
+    _shownErrors = {...?ref.read(gameControllerProvider)?.errorCells};
   }
 
   @override
   void dispose() {
+    _errorTimer?.cancel();
     _lifecycle.dispose();
     super.dispose();
   }
 
-  /// Plays the matching sound when a move lands.
+  /// Plays the matching sound when a move lands and schedules error display.
   void _onGameChanged(GameState? before, GameState? after) {
+    if (before?.level != after?.level) {
+      _errorTimer?.cancel();
+      setState(() => _shownErrors = {});
+    }
+    _syncErrors(after);
     if (before == null || after == null || before.level != after.level) return;
     if (after.moves > before.moves) {
-      final cell = after.lastMove;
-      playSfx(
-        ref,
-        after.isWon
-            ? Sfx.win
-            : cell != null && after.errorCells.contains(cell)
-            ? Sfx.error
-            : Sfx.move,
-      );
+      playSfx(ref, after.isWon ? Sfx.win : Sfx.move);
     } else if (after.moves < before.moves) {
       playSfx(ref, Sfx.click);
     }
+  }
+
+  /// Fixed errors disappear at once; new ones appear (with the error sound)
+  /// only after [errorDelay] without further changes.
+  void _syncErrors(GameState? game) {
+    final current = game?.errorCells ?? const <CellPosition>{};
+    final kept = _shownErrors.intersection(current);
+    if (kept.length != _shownErrors.length) {
+      setState(() => _shownErrors = kept);
+    }
+    _errorTimer?.cancel();
+    if (current.difference(_shownErrors).isEmpty) return;
+    _errorTimer = Timer(errorDelay, () {
+      if (!mounted) return;
+      final now = ref.read(gameControllerProvider)?.errorCells ?? const {};
+      if (now.difference(_shownErrors).isEmpty) return;
+      playSfx(ref, Sfx.error);
+      setState(() => _shownErrors = {...now});
+    });
   }
 
   void _backToMenu() {
@@ -108,6 +137,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
                 children: [
                   _Header(
+                    level: game.level,
                     onBack: () => Navigator.of(context).maybePop(),
                     onSettings: () =>
                         showSettingsDialog(context, onBackToMenu: _backToMenu),
@@ -122,7 +152,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                   BoardView(
                     puzzle: game.puzzle,
                     board: game.board,
-                    errorCells: game.errorCells,
+                    errorCells: _shownErrors,
                     hintTarget: hint?.target,
                     hintTargetIsMistake: hint?.kind == HintKind.wrongCell,
                     hintReasons: hint?.highlight ?? const {},
@@ -188,7 +218,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                             variant: ActionVariant.danger,
                             onPressed: game.board == game.puzzle.initialBoard()
                                 ? null
-                                : () => click(controller.restart),
+                                : controller.restart,
                           ),
                         ),
                       ],
@@ -203,10 +233,16 @@ class _GameScreenState extends ConsumerState<GameScreen> {
   }
 }
 
-/// Back button, the game's title and the settings button.
+/// Back button, the level number and the settings button. The game's big
+/// title is left to the main menu so the board gets the space.
 class _Header extends StatelessWidget {
-  const _Header({required this.onBack, required this.onSettings});
+  const _Header({
+    required this.level,
+    required this.onBack,
+    required this.onSettings,
+  });
 
+  final int level;
   final VoidCallback onBack;
   final VoidCallback onSettings;
 
@@ -222,22 +258,18 @@ class _Header extends StatelessWidget {
           icon: Icon(Icons.chevron_left, color: c.textMuted),
         ),
         Expanded(
-          child: Column(
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const FittedBox(
-                fit: BoxFit.scaleDown,
-                child: GradientTitle(Strings.appTitle, size: 28),
-              ),
-              const SizedBox(height: 6),
               Text(
-                Strings.upper(Strings.subtitle),
-                textAlign: TextAlign.center,
-                style: AppTheme.text(
-                  size: 10,
-                  weight: 300,
-                  spacing: 0.15,
-                  color: c.subtitle,
-                ),
+                Strings.upper(Strings.levelLabel),
+                style: AppTheme.label(size: 13, color: c.textMuted),
+              ),
+              const SizedBox(width: 10),
+              Text(
+                '$level',
+                key: const ValueKey('level'),
+                style: AppTheme.monoText(size: 20, color: c.amber),
               ),
             ],
           ),
@@ -253,7 +285,8 @@ class _Header extends StatelessWidget {
   }
 }
 
-/// Time, moves and level pills.
+/// Time and moves pills, in two equal columns so growing numbers never
+/// re-flow the row (and push the board down).
 class _StatusBar extends ConsumerWidget {
   const _StatusBar({required this.game});
 
@@ -263,28 +296,25 @@ class _StatusBar extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final c = context.colors;
     final clock = ref.read(clockProvider);
-    return Wrap(
-      alignment: WrapAlignment.center,
-      spacing: 10,
-      runSpacing: 10,
+    return Row(
       children: [
-        StatPill(
-          label: Strings.time,
-          valueColor: c.cyan,
-          value: TimerText(
-            elapsed: () => game.elapsedAt(clock()),
-            running: game.runningSince != null,
+        Expanded(
+          child: StatPill(
+            label: Strings.time,
+            valueColor: c.cyan,
+            value: TimerText(
+              elapsed: () => game.elapsedAt(clock()),
+              running: game.runningSince != null,
+            ),
           ),
         ),
-        StatPill(
-          label: Strings.moves,
-          valueColor: c.purple,
-          value: Text('${game.moves}', key: const ValueKey('moves')),
-        ),
-        StatPill(
-          label: Strings.levelLabel,
-          valueColor: c.amber,
-          value: Text('${game.level}', key: const ValueKey('level')),
+        const SizedBox(width: 10),
+        Expanded(
+          child: StatPill(
+            label: Strings.moves,
+            valueColor: c.purple,
+            value: Text('${game.moves}', key: const ValueKey('moves')),
+          ),
         ),
       ],
     );

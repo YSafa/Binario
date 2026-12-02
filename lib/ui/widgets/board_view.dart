@@ -136,11 +136,17 @@ class BoardView extends StatelessWidget {
         : (mark.first.row + 1) * cell;
     final a = board[mark.first], b = board[mark.second];
     final filled = a != CellSymbol.empty && b != CellSymbol.empty;
+    // A broken mark only turns red once its cells are shown as errors, so it
+    // follows the same delay as the cells.
+    final shownBroken =
+        errorCells.contains(mark.first) && errorCells.contains(mark.second);
     final state = !filled
         ? _BadgeState.open
         : mark.isSatisfiedBy(board)
         ? _BadgeState.ok
-        : _BadgeState.broken;
+        : shownBroken
+        ? _BadgeState.broken
+        : _BadgeState.open;
     return Positioned(
       left: cx - size / 2,
       top: cy - size / 2,
