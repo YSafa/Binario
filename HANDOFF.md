@@ -31,6 +31,8 @@ _Son güncelleme: 2026-12-02_
 ## Denenen ve işe yaramayanlar
 - `.ps1` script çalıştırma — ExecutionPolicy kapalı
 - `sdkmanager --licenses` — yeni cmdline-tools'ta artık gerekmiyor; `android sdk` CLI kullan
+- Sandbox'lı kabukta `flutter pub get` — paketler kullanıcı tarafında bulunamadı, build kırıldı;
+  kullanıcının terminalinde `flutter pub get` çalıştırınca düzeldi
 
 ## Açık sorular
 - 

@@ -46,6 +46,8 @@ bulmaca oyunu. Eski Java sürümü (referans): https://github.com/YSafa/Java-Bin
 ## Ortam notları
 - PowerShell'de script çalıştırma kapalı (ExecutionPolicy); .ps1 yerine komutları doğrudan çalıştır
 - Android SDK: `%LOCALAPPDATA%\Android\Sdk`; paketler yeni `android sdk install` CLI ile kuruldu
+- Claude'un kabuğu sandbox'lı: oradan yapılan `flutter pub get/add` pub cache'i kullanıcıya görünmez.
+  Paket ekledikten sonra `flutter pub get` ve `flutter run`'ı kullanıcının terminal sekmesinde çalıştır.
 
 ## Oturum kuralları
 - Oturum başında HANDOFF.md'yi oku.
