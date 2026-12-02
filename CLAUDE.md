@@ -14,7 +14,7 @@ bulmaca oyunu. Eski Java sürümü (referans): https://github.com/YSafa/Java-Bin
 
 ## Teknoloji
 - Flutter 3.50 / Dart 3.14 (SDK: `C:\src\flutter`), hedef: Android + Windows
-- Riverpod (`flutter_riverpod`), kayıt: `shared_preferences` (10. adımda), test: Dart unit test
+- Riverpod (`flutter_riverpod`), kayıt: `shared_preferences`, test: Dart unit + widget test
 - Not: Flutter 3.50'de Material `package:material_ui/material_ui.dart` paketinden gelir
 
 ## Çalıştırma
@@ -27,7 +27,9 @@ bulmaca oyunu. Eski Java sürümü (referans): https://github.com/YSafa/Java-Bin
 - `game/`: oyun durumu (hamleler, geri al, süre, ipucu), core'u kullanır
 - `ui/`: ana menü, oyun ekranı, ipucu paneli, kazanma ekranı
 - `storage/`: bölüm ilerlemesi, yarım oyun, istatistik
-- `design/figma-make/` (proje kökü): Figma Make kodu, 6. adımda kullanıcı ekleyecek
+- `tool/`: üretim süresi ölçümü, ikon çizici (`dart run tool/make_icon.dart`)
+- `docs/`: gizlilik politikası, Android yayın rehberi; `store/`: mağaza metni + 512 ikon
+- `design/figma-make/` (proje kökü): Figma Make kodu, henüz eklenmedi
 
 ## Kurallar
 - Kodu tamamen Claude yazar. Kod ve yorumlar İngilizce (CV/GitHub için); her sınıf ve
@@ -42,10 +44,17 @@ bulmaca oyunu. Eski Java sürümü (referans): https://github.com/YSafa/Java-Bin
 - Riverpod durum yönetimi — plan kararı
 - Bölüm no → seed (deterministik); generator tahmin gerektiren bulmacayı reddeder
 - org `com.ysafa`, paket adı `binario` (Android: `com.ysafa.binario`)
+- Kendi PRNG'miz (`core/seeded_random.dart`, mulberry32): `dart:math` Random sürümler arası
+  sabit değil. Solver/generator/levels değişirse bölümler değişir → yarım kayıtlar atılır.
+- Core metin üretmez; oyuncu metinleri Türkçe, hepsi `ui/strings.dart` + `ui/hint_text.dart`
+- Kayıt: `GameStorage` arayüzü (testte `MemoryStorage`), anahtarlar `progress.v1`, `savedGame.v1`
+- Süre: controller'da Timer yok; `elapsedBefore` + `runningSince`, sayaç widget'ta
 
 ## Ortam notları
 - PowerShell'de script çalıştırma kapalı (ExecutionPolicy); .ps1 yerine komutları doğrudan çalıştır
-- Android SDK: `%LOCALAPPDATA%\Android\Sdk`; paketler yeni `android sdk install` CLI ile kuruldu
+- Android SDK: `%LOCALAPPDATA%\Android\Sdk`; paketler yeni CLI ile:
+  `...\Sdk\cmdline-tools\latest\bin\android.exe sdk install ndk/28.2.13676358` (NDK kurulu)
+- Sandbox'ta ağ yok: SDK/paket indirme ve `flutter build` kullanıcının terminalinde
 - Claude'un kabuğu sandbox'lı: oradan yapılan `flutter pub get/add` pub cache'i kullanıcıya görünmez.
   Paket ekledikten sonra `flutter pub get` ve `flutter run`'ı kullanıcının terminal sekmesinde çalıştır.
 

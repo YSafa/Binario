@@ -2,37 +2,33 @@
 _Son güncelleme: 2026-12-02_
 
 ## Şu anki hedef
-İş listesinin 2. adımı: core model + kurallar (Java'dan port) + testler.
+İlk sürüm kodu tamam (adım 2-12). Sırada: kullanıcı testi + Play Console'da test yayını.
 
 ## Son oturumda yapılanlar
-- Ortam: gh, Flutter 3.50.1 (`C:\src\flutter`, PATH'te), Android Studio, Android SDK
-  (platform 36, build-tools 36.1.0), VS 2026 C++ bileşenleri
-- Flutter projesi (android, windows), lib/ altında core/game/ui/storage, Riverpod
-- Yer tutucu ana ekran; widget smoke test geçiyor; ilk commit + GitHub "Binario"
-
-## İş listesi (her biri tek oturum)
-1. ~~Proje + klasör yapısı + git + GitHub; Windows'ta boş uygulama~~ ✔
-2. core: model + kurallar (Java'dan port) + testler
-3. core: logic_solver (kurallar kolaydan zora, açıklamalı adım) + testler
-4. core: generator (seed'li, tahminsiz çözülebilirlik) + difficulty + testler
-5. core: levels (zorluk eğrisi, zor bölüm) + üretim süresi ölçümü
-6. UI: tahta, dokununca boş→güneş→ay, =/× işaretleri (Figma'ya yakın)
-7. Canlı hata gösterimi + kazanma tespiti + kazanma ekranı
-8. İpucu arayüzü: hücre vurgulama + açıklama, önce hata
-9. Oyun akışı: süre, geri al, sonraki bölüm, "Zor bölüm!" uyarısı, ana menü
-10. Yerel kayıt: bölüm, yarım oyun, istatistik
-11. Görsel cila: Figma renkleri, animasyonlar, ikon
-12. Android yayını: imzalama, mağaza sayfası, gizlilik politikası, test yayını
+- core: model, rules, logic_solver (5 teknik), seeded_random, difficulty, generator, levels
+- game: GameController (hamle, geri al, ipucu, duraklatılabilir süre, otomatik kayıt),
+  hints (önce kural ihlali → yanlış hücre → mantık adımı → göster), progress (istatistik)
+- ui: ana menü + istatistik, oyun ekranı, ipucu paneli, kazanma paneli, "Zor bölüm!" şeridi,
+  animasyonlar, sıcak tema, ikon (Android + Windows + store/icon-512.png)
+- storage: shared_preferences (SharedPreferencesWithCache)
+- Android: key.properties ile imzalama, gizlilik politikası, mağaza metni, yayın rehberi
+- 107 test geçiyor, analyze temiz; Windows debug ve Android release (.aab) derlendi
+- Ölçüm: bölüm üretimi medyan ~8 ms, en kötü ~46 ms
 
 ## Sıradaki adım
-- Java reposunu incele (Board/Cell/Symbol/Constraint + kural kontrolü), port planını
-  kullanıcıya anlat, onay al, sonra `lib/core/` + `test/core/` yaz.
+- Kullanıcı Windows ve telefonda oynasın; geri bildirime göre ayar (zorluk eğrisi,
+  ipucu metinleri, renkler). Figma tasarımı gelirse 11. adım görselleri ona uyarlanır.
+- Yayın: `docs/release-android.md` (anahtar oluştur, key.properties, Pages'te gizlilik
+  politikası, Play Console dahili test). Öne çıkan görsel + ekran görüntüleri eksik.
 
 ## Denenen ve işe yaramayanlar
 - `.ps1` script çalıştırma — ExecutionPolicy kapalı
-- `sdkmanager --licenses` — yeni cmdline-tools'ta artık gerekmiyor; `android sdk` CLI kullan
-- Sandbox'lı kabukta `flutter pub get` — paketler kullanıcı tarafında bulunamadı, build kırıldı;
-  kullanıcının terminalinde `flutter pub get` çalıştırınca düzeldi
+- Sandbox'lı kabukta `flutter pub add/get` — paketler kullanıcı tarafında görünmez;
+  kullanıcının terminalinde çalıştır (sonra sandbox'ta da `flutter pub get`)
+- `android sdk list ndk` — kalıp eşleşmiyor; `sdk list --all` çıktısında paket adı `ndk/<sürüm>`
+- shared_preferences async API testte `setMockInitialValues` ile çalışmaz;
+  `SharedPreferencesAsyncPlatform.instance = InMemorySharedPreferencesAsync.empty()` gerekir
 
 ## Açık sorular
-- 
+- UI dili Türkçe seçildi (kullanıcı yokken); İngilizce de istenir mi?
+- Varsayılan ayarda bölümlerin %79'u satır analizi istiyor; 21+ bölümler fazla zor mu?

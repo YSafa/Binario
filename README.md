@@ -8,7 +8,7 @@ constraints between cells.
 - Every puzzle is solvable by pure logic — no guessing required
 - Step-by-step hints that explain *why* a cell must be a sun or a moon
 
-> Work in progress. A rewrite of an earlier [Java version](https://github.com/YSafa/Java-Binario-clone).
+> A rewrite of an earlier [Java version](https://github.com/YSafa/Java-Binario-clone).
 
 ## Tech
 Flutter (Android + Windows), Riverpod, shared_preferences.
