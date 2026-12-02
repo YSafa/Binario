@@ -112,7 +112,7 @@ class _ActionButtonState extends State<ActionButton> {
           scale: _pressed ? 0.97 : 1,
           duration: const Duration(milliseconds: 120),
           child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 14),
             decoration: BoxDecoration(
               color: colors.glassFill,
               borderRadius: BorderRadius.circular(12),
@@ -123,13 +123,16 @@ class _ActionButtonState extends State<ActionButton> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(widget.icon, size: 18, color: fg),
-                const SizedBox(width: 8),
+                const SizedBox(width: 6),
+                // Shrink rather than cut the label on narrow phones.
                 Flexible(
-                  child: Text(
-                    Strings.upper(widget.label),
-                    overflow: TextOverflow.fade,
-                    softWrap: false,
-                    style: AppTheme.label(color: fg),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      Strings.upper(widget.label),
+                      softWrap: false,
+                      style: AppTheme.label(color: fg),
+                    ),
                   ),
                 ),
               ],
