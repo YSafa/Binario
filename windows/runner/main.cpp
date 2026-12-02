@@ -22,11 +22,20 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   std::vector<std::string> command_line_arguments =
       GetCommandLineArguments();
 
+  // `--phone` opens a window the size of a typical phone screen (Galaxy A35:
+  // 393x852 logical pixels) to try the mobile layout on the desktop:
+  //   flutter run -d windows --dart-entrypoint-args=--phone
+  bool phone_size = false;
+  for (const std::string& arg : command_line_arguments) {
+    if (arg == "--phone") phone_size = true;
+  }
+
   project.set_dart_entrypoint_arguments(std::move(command_line_arguments));
 
   FlutterWindow window(project);
   Win32Window::Point origin(10, 10);
-  Win32Window::Size size(1280, 720);
+  Win32Window::Size size = phone_size ? Win32Window::Size(393, 852)
+                                      : Win32Window::Size(1280, 720);
   if (!window.Create(L"Celestial Grid", origin, size)) {
     return EXIT_FAILURE;
   }
