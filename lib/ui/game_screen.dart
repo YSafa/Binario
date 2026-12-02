@@ -42,6 +42,9 @@ class _GameScreenState extends ConsumerState<GameScreen> {
 
   /// Error cells currently highlighted (a delayed copy of the game's).
   Set<CellPosition> _shownErrors = {};
+
+  /// Scrolls the page back to the top when a new level starts.
+  final _scroll = ScrollController();
   Timer? _errorTimer;
 
   @override
@@ -59,6 +62,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
   void dispose() {
     _errorTimer?.cancel();
     _lifecycle.dispose();
+    _scroll.dispose();
     super.dispose();
   }
 
@@ -67,6 +71,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     if (before?.level != after?.level) {
       _errorTimer?.cancel();
       setState(() => _shownErrors = {});
+      if (_scroll.hasClients) _scroll.jumpTo(0);
     }
     _syncErrors(after);
     if (before != null &&
@@ -146,6 +151,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 500),
               child: ListView(
+                controller: _scroll,
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
                 children: [
                   _Header(
@@ -177,15 +183,18 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                             time: game.elapsedBefore,
                             moves: game.moves,
                             hints: game.hintsUsed,
+                            newTimeRecord: game.newTimeRecord,
                             newMoveRecord: game.newMoveRecord,
-                            onNext: () => click(
-                              () => controller.startLevel(game.level + 1),
-                            ),
-                            onMenu: () => click(_backToMenu),
                           )
                         : null,
                   ),
                   const SizedBox(height: 24),
+                  if (game.isWon)
+                    WinActions(
+                      onNext: () =>
+                          click(() => controller.startLevel(game.level + 1)),
+                      onMenu: () => click(_backToMenu),
+                    ),
                   if (hint != null) ...[
                     HintPanel(
                       hint: hint,

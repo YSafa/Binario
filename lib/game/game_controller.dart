@@ -172,12 +172,15 @@ class GameController extends Notifier<GameState?> {
     );
     if (next.isWon) {
       final progress = ref.read(progressProvider.notifier);
-      final best = ref.read(progressProvider).fewestMoves;
+      final before = ref.read(progressProvider);
+      final time = next.elapsedAt(_now());
       next = next.copyWith(
-        elapsedBefore: next.elapsedAt(_now()),
+        elapsedBefore: time,
         runningSince: null,
         lastMove: tappedCell,
-        newMoveRecord: best == null || next.moves < best,
+        newMoveRecord:
+            before.fewestMoves == null || next.moves < before.fewestMoves!,
+        newTimeRecord: before.bestTime == null || time < before.bestTime!,
       );
       progress.levelCompleted(
         game.level,

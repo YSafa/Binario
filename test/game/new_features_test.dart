@@ -102,6 +102,23 @@ void main() {
     expect(p.averageMoves, 2);
   });
 
+  test('the first solve is a time record, a slower one is not', () {
+    controller()
+      ..tapCell(a)
+      ..tapCell(b);
+    expect(container.read(gameControllerProvider)!.newTimeRecord, isTrue);
+
+    // A best time of zero can never be beaten.
+    container
+        .read(progressProvider.notifier)
+        .levelCompleted(9, time: Duration.zero);
+    controller()
+      ..startLevel(2)
+      ..tapCell(a)
+      ..tapCell(b);
+    expect(container.read(gameControllerProvider)!.newTimeRecord, isFalse);
+  });
+
   test('a solve with more moves keeps the old record', () {
     container.read(progressProvider.notifier).levelCompleted(7, moves: 1);
     controller()

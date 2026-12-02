@@ -71,6 +71,10 @@ void main() {
     await tester.pump();
     expect(find.byKey(const ValueKey('win-panel')), findsOneWidget);
 
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('next-level')),
+      200,
+    );
     await tester.tap(find.byKey(const ValueKey('next-level')));
     await tester.pump();
     expect(tester.widget<Text>(find.byKey(const ValueKey('level'))).data, '2');

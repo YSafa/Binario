@@ -20,6 +20,7 @@ class GameState {
     this.moves = 0,
     this.lastMove,
     this.newMoveRecord = false,
+    this.newTimeRecord = false,
     this.elapsedBefore = Duration.zero,
     this.runningSince,
   });
@@ -56,6 +57,10 @@ class GameState {
   /// Set on the winning state when [moves] beats the player's fewest-moves
   /// record.
   final bool newMoveRecord;
+
+  /// Set on the winning state when the solve time beats the player's fastest
+  /// solve.
+  final bool newTimeRecord;
 
   /// Play time accumulated before the clock was last started.
   final Duration elapsedBefore;
@@ -95,6 +100,7 @@ class GameState {
     int? moves,
     CellPosition? lastMove,
     bool? newMoveRecord,
+    bool? newTimeRecord,
     Duration? elapsedBefore,
     Object? runningSince = _keep,
   }) => GameState(
@@ -108,6 +114,7 @@ class GameState {
     moves: moves ?? this.moves,
     lastMove: lastMove,
     newMoveRecord: newMoveRecord ?? this.newMoveRecord,
+    newTimeRecord: newTimeRecord ?? this.newTimeRecord,
     elapsedBefore: elapsedBefore ?? this.elapsedBefore,
     runningSince: identical(runningSince, _keep)
         ? this.runningSince

@@ -56,6 +56,7 @@ abstract final class Strings {
   static String fewestMovesValue(int moves, int? level) =>
       level == null ? '$moves' : '$moves (B$level)';
   static const newRecord = 'Yeni rekor!';
+  static const record = 'Rekor';
   static const statsEmpty =
       'Henüz çözülmüş bölüm yok. İlk bölümü bitirince istatistiklerin '
       'burada görünecek.';
