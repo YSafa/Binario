@@ -1,0 +1,37 @@
+import 'package:binario/core/model.dart';
+import 'package:binario/game/game_controller.dart';
+import 'package:binario/ui/game_screen.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../helpers.dart';
+
+void main() {
+  testWidgets('shows marks and cycles a cell on tap', (tester) async {
+    final container = ProviderContainer(overrides: [
+      levelGeneratorProvider.overrideWithValue((_) => testLevel(
+            empty: {CellPosition(0, 0), CellPosition(0, 1)},
+            constraints: [
+              Constraint(CellPosition(0, 0), CellPosition(0, 1),
+                  ConstraintType.same),
+            ],
+          )),
+    ]);
+    addTearDown(container.dispose);
+    container.read(gameControllerProvider.notifier).startLevel(1);
+
+    await tester.pumpWidget(UncontrolledProviderScope(
+      container: container,
+      child: const MaterialApp(home: GameScreen()),
+    ));
+
+    expect(find.text('Bölüm 1'), findsOneWidget);
+    expect(find.text('='), findsOneWidget);
+
+    await tester.tap(find.byKey(ValueKey(CellPosition(0, 0))));
+    await tester.pump();
+    expect(container.read(gameControllerProvider)!.board[CellPosition(0, 0)],
+        CellSymbol.sun);
+  });
+}

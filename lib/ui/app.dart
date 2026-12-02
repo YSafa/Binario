@@ -1,4 +1,10 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../game/game_controller.dart';
+import 'game_screen.dart';
+import 'palette.dart';
+import 'strings.dart';
 
 /// Root widget of the Binario application.
 ///
@@ -14,7 +20,7 @@ class BinarioApp extends StatelessWidget {
       title: 'Binario',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.amber),
+        colorScheme: ColorScheme.fromSeed(seedColor: Palette.seed),
       ),
       home: const PlaceholderHomeScreen(),
     );
@@ -23,17 +29,32 @@ class BinarioApp extends StatelessWidget {
 
 /// Temporary start screen used until the real main menu exists.
 ///
-/// It only proves that the app boots on every target platform.
-class PlaceholderHomeScreen extends StatelessWidget {
+/// Shows the title and a button that starts level 1.
+class PlaceholderHomeScreen extends ConsumerWidget {
   const PlaceholderHomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       body: Center(
-        child: Text(
-          'Binario',
-          style: Theme.of(context).textTheme.displayMedium,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              Strings.appTitle,
+              style: Theme.of(context).textTheme.displayMedium,
+            ),
+            const SizedBox(height: 32),
+            FilledButton(
+              onPressed: () {
+                ref.read(gameControllerProvider.notifier).startLevel(1);
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => const GameScreen()),
+                );
+              },
+              child: const Text(Strings.play),
+            ),
+          ],
         ),
       ),
     );
