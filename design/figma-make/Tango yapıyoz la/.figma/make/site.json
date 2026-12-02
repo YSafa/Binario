@@ -1,0 +1,10 @@
+{
+  "description": "Engage in a captivating celestial-themed logic puzzle game featuring an elegant dark mode interface, intuitive controls, and challenging constraints for puzzle enthusiasts.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
