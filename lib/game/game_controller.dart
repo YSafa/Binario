@@ -5,9 +5,11 @@ import '../core/levels.dart';
 import '../core/model.dart';
 import '../storage/game_storage.dart';
 import 'game_state.dart';
+import 'economy.dart';
 import 'hints.dart';
 import 'level_records.dart';
 import 'progress.dart';
+import 'wallet.dart';
 
 /// Builds the puzzle for a level number. A provider so tests can swap in
 /// hand-made puzzles.
@@ -17,6 +19,22 @@ final levelGeneratorProvider = Provider<GeneratedPuzzle Function(int level)>(
 
 /// The current time. A provider so tests can control the clock.
 final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
+
+/// What a paid action (undo, hint, "Hatasız") did, so the screen can tell
+/// the player.
+enum PaidResult {
+  /// Done (and paid, if it was not free).
+  done,
+
+  /// Not done: the player has too little dust.
+  notEnoughDust,
+
+  /// "Hatasız" was paid but the board had no mistake, so nothing changed.
+  noMistakes,
+
+  /// Nothing to do (no undo step, no hint, level won); nothing was paid.
+  unavailable,
+}
 
 /// The level currently being played, or `null` when there is none.
 final gameControllerProvider = NotifierProvider<GameController, GameState?>(
@@ -84,30 +102,50 @@ class GameController extends Notifier<GameState?> {
     _move(game, board, tappedCell: pos, continuing: continuing);
   }
 
-  /// Restores the board before the last move.
-  void undo() {
+  /// Restores the board before the last move. The first undos of a level
+  /// are free, then an undo token or dust pays for it (see [Economy]).
+  PaidResult undo() {
     final game = state;
-    if (game == null || !game.canUndo) return;
+    if (game == null || !game.canUndo) return PaidResult.unavailable;
+    final cost = Economy.undoCost(game.undosUsed, ref.read(walletProvider));
+    if (!ref.read(walletProvider.notifier).pay(cost, hint: false)) {
+      return PaidResult.notEnoughDust;
+    }
     _set(
       game.copyWith(
         board: game.history.last,
         history: game.history.sublist(0, game.history.length - 1),
         moves: game.moves > 0 ? game.moves - 1 : 0,
+        undosUsed: game.undosUsed + 1,
         clearHint: true,
       ),
     );
+    return PaidResult.done;
   }
 
-  /// Goes back to the most recent board in the undo history whose filled
-  /// cells are all correct ("Hatasız"), as if undo were pressed that many
-  /// times: the later boards are dropped and the move counter goes down by
-  /// the same number of steps. Does nothing while the board has no wrong
-  /// cell.
-  void rewindToLastCorrect() {
+  /// "Hatasız": goes back to the most recent board in the undo history whose
+  /// filled cells are all correct, as if undo were pressed that many times
+  /// (the later boards are dropped and the move counter goes down by the
+  /// same number of steps).
+  ///
+  /// Available whenever there is something to undo and always paid, also
+  /// when the board has no mistake (then it stays as it is and
+  /// [PaidResult.noMistakes] is returned). Otherwise the button itself would
+  /// tell for free whether the board is still correct.
+  PaidResult rewindToLastCorrect() {
     final game = state;
-    if (game == null || !game.hasWrongCells) return;
+    if (game == null || !game.canUndo) return PaidResult.unavailable;
+    final wallet = ref.read(walletProvider.notifier);
+    if (!wallet.pay(Economy.rewindCost, hint: false)) {
+      return PaidResult.notEnoughDust;
+    }
+    if (!game.hasWrongCells) return PaidResult.noMistakes;
     final index = game.history.lastIndexWhere(game.isCorrectSoFar);
-    if (index < 0) return;
+    if (index < 0) {
+      // Cannot happen (the first board is always correct); refund anyway.
+      wallet.add(const Reward(dust: Economy.rewindPrice));
+      return PaidResult.unavailable;
+    }
     final steps = game.history.length - index;
     _set(
       game.copyWith(
@@ -117,6 +155,7 @@ class GameController extends Notifier<GameState?> {
         clearHint: true,
       ),
     );
+    return PaidResult.done;
   }
 
   /// Puts the level back to its initial board and the move counter to zero.
@@ -135,13 +174,21 @@ class GameController extends Notifier<GameState?> {
   }
 
   /// Looks for a hint (mistakes first, then the next logical step) and shows
-  /// it. Does nothing once the level is won.
-  void showHint() {
+  /// it. The first hint of a level is free, then a hint token or dust pays
+  /// for it. Nothing is charged when there is no hint to give.
+  PaidResult showHint() {
     final game = state;
-    if (game == null || game.isWon) return;
+    if (game == null || game.isWon || game.hint != null) {
+      return PaidResult.unavailable;
+    }
     final hint = findHint(game.generated, game.board);
-    if (hint == null) return;
+    if (hint == null) return PaidResult.unavailable;
+    final cost = Economy.hintCost(game.hintsUsed, ref.read(walletProvider));
+    if (!ref.read(walletProvider.notifier).pay(cost, hint: true)) {
+      return PaidResult.notEnoughDust;
+    }
     _set(game.copyWith(hint: hint, hintsUsed: game.hintsUsed + 1));
+    return PaidResult.done;
   }
 
   /// Performs the move the current hint suggests (place the forced symbol or
@@ -197,6 +244,13 @@ class GameController extends Notifier<GameState?> {
       // level counts (a first solve has nothing to beat).
       final before = ref.read(levelRecordsProvider)[game.level];
       final time = next.elapsedAt(_now());
+      final reward = Economy.rewardFor(
+        level: game.level,
+        firstSolve: game.level >= ref.read(progressProvider).currentLevel,
+        challenge: game.isChallenge,
+        hintsUsed: next.hintsUsed,
+      );
+      ref.read(walletProvider.notifier).add(reward);
       next = next.copyWith(
         elapsedBefore: time,
         runningSince: null,
@@ -204,6 +258,7 @@ class GameController extends Notifier<GameState?> {
         newMoveRecord: before != null && next.moves < before.fewestMoves,
         newTimeRecord:
             before != null && time.inSeconds < before.bestTime.inSeconds,
+        reward: reward,
       );
       ref
           .read(levelRecordsProvider.notifier)
@@ -240,6 +295,7 @@ class GameController extends Notifier<GameState?> {
           elapsed: game.elapsedAt(_now()),
           hintsUsed: game.hintsUsed,
           moves: game.moves,
+          undosUsed: game.undosUsed,
         ),
       );
     }
@@ -267,6 +323,7 @@ class GameController extends Notifier<GameState?> {
         board: parse(saved.board),
         history: [for (final b in saved.history) parse(b)],
         hintsUsed: saved.hintsUsed,
+        undosUsed: saved.undosUsed,
         moves: saved.moves,
         elapsedBefore: saved.elapsed,
       );

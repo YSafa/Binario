@@ -157,6 +157,37 @@ class LevelRecord {
   }
 }
 
+/// The player's in-game currency ("yıldız tozu", star dust) and the free
+/// hint / undo tokens won every tenth level.
+class Wallet {
+  const Wallet({this.dust = 0, this.hintTokens = 0, this.undoTokens = 0});
+
+  /// What a player starts with (also given once to players who updated).
+  static const initial = Wallet(dust: 50);
+
+  final int dust;
+  final int hintTokens;
+  final int undoTokens;
+
+  Wallet copyWith({int? dust, int? hintTokens, int? undoTokens}) => Wallet(
+    dust: dust ?? this.dust,
+    hintTokens: hintTokens ?? this.hintTokens,
+    undoTokens: undoTokens ?? this.undoTokens,
+  );
+
+  Map<String, Object?> toJson() => {
+    'dust': dust,
+    'hintTokens': hintTokens,
+    'undoTokens': undoTokens,
+  };
+
+  factory Wallet.fromJson(Map<String, Object?> json) => Wallet(
+    dust: json['dust'] as int? ?? 0,
+    hintTokens: json['hintTokens'] as int? ?? 0,
+    undoTokens: json['undoTokens'] as int? ?? 0,
+  );
+}
+
 /// Player preferences.
 class AppSettings {
   const AppSettings({
@@ -206,6 +237,7 @@ class SavedGame {
     this.elapsed = Duration.zero,
     this.hintsUsed = 0,
     this.moves = 0,
+    this.undosUsed = 0,
   });
 
   final int level;
@@ -222,6 +254,9 @@ class SavedGame {
   /// Moves made so far (taps and applied hints).
   final int moves;
 
+  /// Undos pressed in this level (the first ones are free).
+  final int undosUsed;
+
   Map<String, Object?> toJson() => {
     'level': level,
     'board': board,
@@ -229,6 +264,7 @@ class SavedGame {
     'elapsedSeconds': elapsed.inSeconds,
     'hintsUsed': hintsUsed,
     'moves': moves,
+    'undosUsed': undosUsed,
   };
 
   factory SavedGame.fromJson(Map<String, Object?> json) => SavedGame(
@@ -241,6 +277,7 @@ class SavedGame {
     elapsed: Duration(seconds: json['elapsedSeconds'] as int? ?? 0),
     hintsUsed: json['hintsUsed'] as int? ?? 0,
     moves: json['moves'] as int? ?? 0,
+    undosUsed: json['undosUsed'] as int? ?? 0,
   );
 }
 
@@ -262,6 +299,10 @@ abstract interface class GameStorage {
   /// Best results per level number.
   Map<int, LevelRecord> loadLevelRecords();
   Future<void> saveLevelRecords(Map<int, LevelRecord> records);
+
+  /// The currency and tokens; [Wallet.initial] before anything was saved.
+  Wallet loadWallet();
+  Future<void> saveWallet(Wallet wallet);
 }
 
 /// The storage used by the app. Defaults to an in-memory store; `main`
@@ -276,6 +317,7 @@ class MemoryStorage implements GameStorage {
     SavedGame? game,
     AppSettings settings = const AppSettings(),
     Map<int, LevelRecord> levelRecords = const {},
+    Wallet wallet = Wallet.initial,
   })
     // ignore: prefer_initializing_formals
     : _progress = progress,
@@ -284,12 +326,21 @@ class MemoryStorage implements GameStorage {
        // ignore: prefer_initializing_formals
        _settings = settings,
        // ignore: prefer_initializing_formals
-       _levelRecords = levelRecords;
+       _levelRecords = levelRecords,
+       // ignore: prefer_initializing_formals
+       _wallet = wallet;
 
   Progress _progress;
   SavedGame? _game;
   AppSettings _settings;
   Map<int, LevelRecord> _levelRecords;
+  Wallet _wallet;
+
+  @override
+  Wallet loadWallet() => _wallet;
+
+  @override
+  Future<void> saveWallet(Wallet wallet) async => _wallet = wallet;
 
   @override
   Progress loadProgress() => _progress;
@@ -328,6 +379,7 @@ class SharedPreferencesStorage implements GameStorage {
   static const _gameKey = 'savedGame.v1';
   static const _settingsKey = 'settings.v1';
   static const _levelRecordsKey = 'levelRecords.v1';
+  static const _walletKey = 'wallet.v1';
 
   final SharedPreferencesWithCache _prefs;
 
@@ -336,7 +388,13 @@ class SharedPreferencesStorage implements GameStorage {
       SharedPreferencesStorage(
         await SharedPreferencesWithCache.create(
           cacheOptions: const SharedPreferencesWithCacheOptions(
-            allowList: {_progressKey, _gameKey, _settingsKey, _levelRecordsKey},
+            allowList: {
+              _progressKey,
+              _gameKey,
+              _settingsKey,
+              _levelRecordsKey,
+              _walletKey,
+            },
           ),
         ),
       );
@@ -369,6 +427,14 @@ class SharedPreferencesStorage implements GameStorage {
 
   @override
   Future<void> clearGame() => _prefs.remove(_gameKey);
+
+  @override
+  Wallet loadWallet() =>
+      _decode(_prefs.getString(_walletKey), Wallet.fromJson) ?? Wallet.initial;
+
+  @override
+  Future<void> saveWallet(Wallet wallet) =>
+      _prefs.setString(_walletKey, jsonEncode(wallet.toJson()));
 
   @override
   Map<int, LevelRecord> loadLevelRecords() =>

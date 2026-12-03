@@ -52,6 +52,8 @@ bulmaca oyunu. Eski Java sürümü (referans): https://github.com/YSafa/Java-Bin
   `settings.v1`, `levelRecords.v1` (bölüm → en iyi süre/en az hamle/ipucusuz)
 - REKOR etiketi bölüm rekoruna göre: sadece aynı bölümün önceki çözümünü geçince (ilk çözüm rekor değil).
   Çözülmüş bölüm = `< currentLevel`. "Hatasız": geçmişte tüm dolu hücreleri doğru son tahtaya döner
+- Ekonomi (C1): tüm sayılar `game/economy.dart`; cüzdan `wallet.v1` (başlangıç 50 toz). Ödül sadece
+  ilk çözümde. "Hatasız" geri alınacak hamle varken hep aktif ve hep ücretli (doğruluğu bedava ele vermesin)
 - Zorluk eğrisi (`core/levels.dart`): 1-10 çok verili hücre + işaretler korunur, satır analizi 41'den
   sonra (%10→%70), meydan okuma 25/35/45 sonra 100'e kadar 5'te, 200'e kadar 4'te, sonra 3'te bir
 - Hamle: aynı hücreye ardışık dokunuşlar tek hamle; geri al hamleyi azaltır; baştan → 0

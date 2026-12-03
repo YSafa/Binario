@@ -3,9 +3,11 @@ import 'dart:ui' show ImageFilter;
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/model.dart';
+import '../../game/economy.dart';
 import '../strings.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import 'dust_counter.dart';
 import 'symbol_view.dart';
 
 /// Victory overlay drawn over the board: blurred veil, slowly turning star,
@@ -19,11 +21,15 @@ class WinPanel extends StatefulWidget {
     required this.hints,
     this.newTimeRecord = false,
     this.newMoveRecord = false,
+    this.reward = Reward.none,
   });
 
   final Duration time;
   final int moves;
   final int hints;
+
+  /// Dust and tokens the solve earned (nothing for replays).
+  final Reward reward;
 
   /// The time beats an earlier solve of this level.
   final bool newTimeRecord;
@@ -169,6 +175,42 @@ class _WinPanelState extends State<WinPanel> with TickerProviderStateMixin {
                         ],
                       ),
                     ),
+                  if (widget.reward.dust > 0) ...[
+                    const SizedBox(height: 4),
+                    Row(
+                      key: const ValueKey('win-reward'),
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          '+${widget.reward.dust}',
+                          style: AppTheme.monoText(size: 20, color: c.amber),
+                        ),
+                        const SizedBox(width: 6),
+                        const DustIcon(size: 18),
+                        const SizedBox(width: 8),
+                        Text(
+                          Strings.dust,
+                          style: AppTheme.text(weight: 300, color: c.text),
+                        ),
+                      ],
+                    ),
+                  ],
+                  if (widget.reward.hintTokens > 0 ||
+                      widget.reward.undoTokens > 0) ...[
+                    const SizedBox(height: 6),
+                    Text(
+                      Strings.rewardTokens(
+                        widget.reward.hintTokens,
+                        widget.reward.undoTokens,
+                      ),
+                      textAlign: TextAlign.center,
+                      style: AppTheme.text(
+                        size: 13,
+                        weight: 500,
+                        color: c.emerald,
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),
@@ -200,13 +242,22 @@ class _RecordChip extends StatelessWidget {
   );
 }
 
-/// The win screen's buttons, shown under the board: a large "next level"
-/// button and a smaller "main menu" one.
+/// The win screen's buttons, shown under the board, one per row: a large
+/// "next level" button, "watch an ad for 2x star dust" under it (only when
+/// the solve earned dust) and "main menu" at the bottom.
 class WinActions extends StatelessWidget {
-  const WinActions({super.key, required this.onNext, required this.onMenu});
+  const WinActions({
+    super.key,
+    required this.onNext,
+    required this.onMenu,
+    this.onWatchAd,
+  });
 
   final VoidCallback onNext;
   final VoidCallback onMenu;
+
+  /// Doubles the solve's dust by watching an ad; `null` hides the button.
+  final VoidCallback? onWatchAd;
 
   @override
   Widget build(BuildContext context) {
@@ -214,52 +265,69 @@ class WinActions extends StatelessWidget {
     final shape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(14),
     );
-    return Row(
+    final onWatchAd = this.onWatchAd;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Expanded(
-          flex: 3,
-          child: OutlinedButton.icon(
-            key: const ValueKey('next-level'),
-            style: OutlinedButton.styleFrom(
-              backgroundColor: c.cyan.withValues(alpha: 0.10),
-              side: BorderSide(color: c.cyanBorder),
-              padding: const EdgeInsets.symmetric(vertical: 18),
-              shape: shape,
-            ),
-            onPressed: onNext,
-            iconAlignment: IconAlignment.end,
-            icon: Icon(Icons.arrow_forward, size: 20, color: c.cyan),
-            label: Text(
-              Strings.upper(Strings.nextLevel),
-              style: AppTheme.text(
-                size: 15,
-                weight: 500,
-                spacing: 0.12,
-                color: c.textStrong,
-              ),
+        OutlinedButton.icon(
+          key: const ValueKey('next-level'),
+          style: OutlinedButton.styleFrom(
+            backgroundColor: c.cyan.withValues(alpha: 0.10),
+            side: BorderSide(color: c.cyanBorder),
+            padding: const EdgeInsets.symmetric(vertical: 18),
+            shape: shape,
+          ),
+          onPressed: onNext,
+          iconAlignment: IconAlignment.end,
+          icon: Icon(Icons.arrow_forward, size: 20, color: c.cyan),
+          label: Text(
+            Strings.upper(Strings.nextLevel),
+            style: AppTheme.text(
+              size: 15,
+              weight: 500,
+              spacing: 0.12,
+              color: c.textStrong,
             ),
           ),
         ),
-        const SizedBox(width: 10),
-        Expanded(
-          flex: 2,
-          child: OutlinedButton(
-            key: const ValueKey('win-menu'),
+        if (onWatchAd != null) ...[
+          const SizedBox(height: 10),
+          OutlinedButton.icon(
+            key: const ValueKey('watch-ad'),
             style: OutlinedButton.styleFrom(
-              backgroundColor: c.glassFill,
-              side: BorderSide(color: c.glassBorder),
-              padding: const EdgeInsets.symmetric(vertical: 18),
+              backgroundColor: c.amber.withValues(alpha: 0.08),
+              side: BorderSide(color: c.amber.withValues(alpha: 0.45)),
+              padding: const EdgeInsets.symmetric(vertical: 14),
               shape: shape,
             ),
-            onPressed: onMenu,
-            child: Text(
-              Strings.upper(Strings.mainMenu),
-              style: AppTheme.text(
-                size: 14,
-                weight: 500,
-                spacing: 0.1,
-                color: c.textMuted,
+            onPressed: onWatchAd,
+            icon: Icon(Icons.ondemand_video_rounded, size: 20, color: c.amber),
+            label: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                Strings.watchAdDouble,
+                style: AppTheme.text(size: 14, weight: 500, color: c.amber),
               ),
+            ),
+          ),
+        ],
+        const SizedBox(height: 10),
+        OutlinedButton(
+          key: const ValueKey('win-menu'),
+          style: OutlinedButton.styleFrom(
+            backgroundColor: c.glassFill,
+            side: BorderSide(color: c.glassBorder),
+            padding: const EdgeInsets.symmetric(vertical: 14),
+            shape: shape,
+          ),
+          onPressed: onMenu,
+          child: Text(
+            Strings.upper(Strings.mainMenu),
+            style: AppTheme.text(
+              size: 14,
+              weight: 500,
+              spacing: 0.1,
+              color: c.textMuted,
             ),
           ),
         ),

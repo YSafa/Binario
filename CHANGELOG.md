@@ -8,6 +8,29 @@ computer. Work that is not in a shared build yet goes under *Unreleased*.
 
 ## Unreleased
 
+## 1.4.0 — 2026-12-03
+
+### Added
+- Star dust ("yıldız tozu"), the in-game currency, shown on the main menu
+  and in the game. Every player gets 50 to start. Solving a level for the
+  first time earns 10, plus 5 without hints; challenge levels earn double.
+  Replays earn nothing.
+- Every 10th level (first solve) also gives 1 hint token and 2 undo tokens.
+- Prices, shown as small tags on the buttons: 10 free undos per level, then
+  an undo token or 1 dust; 1 free hint per level, then a hint token or
+  5 dust; "Hatasız" 5 dust per press. Restart stays free. The hint and
+  undo buttons show the free uses left ("10 ÜCRETSİZ") or tokens left.
+- Win screen: a "2x yıldız tozu · Reklam izle" button under "next level"
+  (ads are not in the game yet; it only says they are coming).
+
+### Changed
+- Bigger hint and undo buttons; "Hatasız" and restart moved to a second
+  row below them. The win screen buttons are stacked, one per row.
+- "Hatasız" is now available whenever there is a move to take back, not
+  only when the board has a mistake, so it no longer tells you for free
+  whether you are right. Pressed on a correct board it says so and still
+  costs 5 dust.
+
 ## 1.3.0 — 2026-12-03
 
 ### Added

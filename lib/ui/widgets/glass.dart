@@ -75,6 +75,8 @@ class ActionButton extends StatefulWidget {
     required this.label,
     required this.onPressed,
     this.variant = ActionVariant.normal,
+    this.badge,
+    this.large = false,
   });
 
   final IconData icon;
@@ -83,6 +85,12 @@ class ActionButton extends StatefulWidget {
   /// `null` disables the button.
   final VoidCallback? onPressed;
   final ActionVariant variant;
+
+  /// Optional small tag on the top right corner (e.g. a price).
+  final Widget? badge;
+
+  /// A taller button with a bigger icon and label, for the main actions.
+  final bool large;
 
   @override
   State<ActionButton> createState() => _ActionButtonState();
@@ -101,7 +109,7 @@ class _ActionButtonState extends State<ActionButton> {
       ActionVariant.success => (colors.emerald, colors.cyanBorder),
     };
     final enabled = widget.onPressed != null;
-    return Opacity(
+    final button = Opacity(
       opacity: enabled ? 1 : 0.5,
       child: GestureDetector(
         onTapDown: enabled ? (_) => setState(() => _pressed = true) : null,
@@ -112,18 +120,21 @@ class _ActionButtonState extends State<ActionButton> {
           scale: _pressed ? 0.97 : 1,
           duration: const Duration(milliseconds: 120),
           child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 14),
+            padding: EdgeInsets.symmetric(
+              horizontal: 8,
+              vertical: widget.large ? 20 : 14,
+            ),
             decoration: BoxDecoration(
               color: colors.glassFill,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(widget.large ? 16 : 12),
               border: Border.all(color: border),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(widget.icon, size: 18, color: fg),
-                const SizedBox(width: 6),
+                Icon(widget.icon, size: widget.large ? 26 : 18, color: fg),
+                SizedBox(width: widget.large ? 10 : 6),
                 // Shrink rather than cut the label on narrow phones.
                 Flexible(
                   child: FittedBox(
@@ -131,7 +142,7 @@ class _ActionButtonState extends State<ActionButton> {
                     child: Text(
                       Strings.upper(widget.label),
                       softWrap: false,
-                      style: AppTheme.label(color: fg),
+                      style: AppTheme.label(size: widget.large ? 15 : 11, color: fg),
                     ),
                   ),
                 ),
@@ -140,6 +151,17 @@ class _ActionButtonState extends State<ActionButton> {
           ),
         ),
       ),
+    );
+    final badge = widget.badge;
+    if (badge == null) return button;
+    return Stack(
+      // Keep the width the parent gives (e.g. Expanded) for the button.
+      fit: StackFit.passthrough,
+      clipBehavior: Clip.none,
+      children: [
+        button,
+        Positioned(top: -9, right: -4, child: badge),
+      ],
     );
   }
 }

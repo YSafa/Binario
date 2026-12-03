@@ -52,6 +52,19 @@ abstract final class Strings {
   static const restart = 'Baştan';
   static const rewind = 'Hatasız';
 
+  static const dust = 'Yıldız tozu';
+  static const token = 'Hak';
+  static const free = 'Ücretsiz';
+  static const watchAdDouble = '2x yıldız tozu · Reklam izle';
+  static const adsSoon = 'Reklamlar yakında geliyor.';
+  static const notEnoughDust = 'Yeterli yıldız tozun yok. Bölüm çözerek '
+      'kazanabilirsin.';
+  static const noMistakes = 'Hata yok, tahtan doğru gidiyor.';
+  static String dustBalance(int dust, int hintTokens, int undoTokens) =>
+      '$dust yıldız tozu · $hintTokens ipucu hakkı · $undoTokens geri al hakkı';
+  static String rewardTokens(int hints, int undos) =>
+      '+$hints ipucu hakkı, +$undos geri al hakkı';
+
   static const leftClick = 'Sol tık';
   static const rightClick = 'Sağ tık';
 

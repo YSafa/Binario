@@ -5,14 +5,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/model.dart';
+import '../game/economy.dart';
 import '../game/game_controller.dart';
 import '../game/game_state.dart';
 import '../game/hints.dart';
+import '../game/wallet.dart';
 import 'sound.dart';
 import 'strings.dart';
 import 'theme/app_colors.dart';
 import 'theme/app_theme.dart';
 import 'widgets/board_view.dart';
+import 'widgets/dust_counter.dart';
 import 'widgets/glass.dart';
 import 'widgets/hint_panel.dart';
 import 'widgets/settings_dialog.dart';
@@ -141,6 +144,33 @@ class _GameScreenState extends ConsumerState<GameScreen> {
       action();
     }
 
+    final wallet = ref.watch(walletProvider);
+
+    /// Shows a short message at the bottom of the screen.
+    void say(String message) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(
+            content: Text(message),
+            duration: const Duration(seconds: 2),
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
+    }
+
+    /// Runs a paid action and tells the player when it did not do anything
+    /// useful (too little dust, or "Hatasız" found no mistake).
+    void paid(PaidResult Function() action) {
+      playSfx(ref, Sfx.click);
+      final message = switch (action()) {
+        PaidResult.notEnoughDust => Strings.notEnoughDust,
+        PaidResult.noMistakes => Strings.noMistakes,
+        PaidResult.done || PaidResult.unavailable => null,
+      };
+      if (message != null) say(message);
+    }
+
     return PopScope(
       onPopInvokedWithResult: (didPop, _) {
         if (didPop) controller.pause();
@@ -185,6 +215,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                             hints: game.hintsUsed,
                             newTimeRecord: game.newTimeRecord,
                             newMoveRecord: game.newMoveRecord,
+                            reward: game.reward,
                           )
                         : null,
                   ),
@@ -194,6 +225,11 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                       onNext: () =>
                           click(() => controller.startLevel(game.level + 1)),
                       onMenu: () => click(_backToMenu),
+                      // Ads are not in the game yet (stage C3): the button
+                      // is shown but only says so.
+                      onWatchAd: game.reward.dust > 0
+                          ? () => click(() => say(Strings.adsSoon))
+                          : null,
                     ),
                   if (hint != null) ...[
                     HintPanel(
@@ -212,7 +248,8 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                     const _MouseHelp(),
                     const SizedBox(height: 16),
                   ],
-                  if (!game.isWon)
+                  if (!game.isWon) ...[
+                    // Main actions: big, with what is left for free.
                     Row(
                       children: [
                         Expanded(
@@ -221,35 +258,57 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                             icon: Icons.lightbulb_outline,
                             label: Strings.hint,
                             variant: ActionVariant.primary,
+                            large: true,
+                            badge: CostBadge(
+                              Economy.hintCost(game.hintsUsed, wallet),
+                              freeLeft:
+                                  Economy.freeHintsPerLevel - game.hintsUsed,
+                              tokens: wallet.hintTokens,
+                            ),
                             onPressed: hint == null
-                                ? () => click(controller.showHint)
+                                ? () => paid(controller.showHint)
                                 : null,
                           ),
                         ),
-                        const SizedBox(width: 10),
+                        const SizedBox(width: 12),
                         Expanded(
                           child: ActionButton(
                             key: const ValueKey('undo-button'),
                             icon: Icons.undo,
                             label: Strings.undo,
+                            large: true,
+                            badge: CostBadge(
+                              Economy.undoCost(game.undosUsed, wallet),
+                              freeLeft:
+                                  Economy.freeUndosPerLevel - game.undosUsed,
+                              tokens: wallet.undoTokens,
+                            ),
                             onPressed: game.canUndo
-                                ? () => click(controller.undo)
+                                ? () => paid(controller.undo)
                                 : null,
                           ),
                         ),
-                        const SizedBox(width: 10),
+                      ],
+                    ),
+                    const SizedBox(height: 16),
+                    Row(
+                      children: [
+                        // Enabled whenever there is a move to take back, not
+                        // only when the board has a mistake, so the button
+                        // does not give away whether the board is correct.
                         Expanded(
                           child: ActionButton(
                             key: const ValueKey('rewind-button'),
                             icon: Icons.verified_outlined,
                             label: Strings.rewind,
                             variant: ActionVariant.success,
-                            onPressed: game.hasWrongCells
-                                ? () => click(controller.rewindToLastCorrect)
+                            badge: const CostBadge(Economy.rewindCost),
+                            onPressed: game.canUndo
+                                ? () => paid(controller.rewindToLastCorrect)
                                 : null,
                           ),
                         ),
-                        const SizedBox(width: 10),
+                        const SizedBox(width: 12),
                         Expanded(
                           child: ActionButton(
                             key: const ValueKey('restart-button'),
@@ -263,6 +322,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                         ),
                       ],
                     ),
+                  ],
                 ],
               ),
             ),
@@ -314,6 +374,7 @@ class _Header extends StatelessWidget {
             ],
           ),
         ),
+        const DustCounter(),
         IconButton(
           key: const ValueKey('game-settings'),
           tooltip: Strings.settings,

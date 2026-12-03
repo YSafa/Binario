@@ -36,6 +36,9 @@ level is generated so that pure logic solves it, and the hint button explains
   (best time, fewest moves, solved without hints); any level can be replayed.
 - Undo, "back to the last correct board", restart, timer, move counter (taps
   on one cell count as one move), statistics.
+- **Star dust** — an in-game currency earned by solving new levels; undo
+  and hints have a free allowance per level, then cost dust or reward
+  tokens.
 - Dark and light themes, sound effects, offline local saves; the unfinished
   level is restored after a restart.
 

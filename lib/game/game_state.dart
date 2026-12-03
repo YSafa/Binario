@@ -1,6 +1,7 @@
 import '../core/generator.dart';
 import '../core/model.dart';
 import '../core/rules.dart';
+import 'economy.dart';
 import 'hints.dart';
 
 const Object _keep = Object();
@@ -18,6 +19,8 @@ class GameState {
     this.hint,
     this.hintsUsed = 0,
     this.moves = 0,
+    this.undosUsed = 0,
+    this.reward = Reward.none,
     this.lastMove,
     this.newMoveRecord = false,
     this.newTimeRecord = false,
@@ -49,6 +52,13 @@ class GameState {
   /// Moves made in this level. Consecutive taps on one cell are one move, an
   /// applied hint is one move, undo takes one back and restart resets it.
   final int moves;
+
+  /// Undos pressed in this level; the first ones are free.
+  final int undosUsed;
+
+  /// What the winning move earned (dust and tokens); empty for replays and
+  /// before the win.
+  final Reward reward;
 
   /// The cell the latest tap changed, so a further tap on it continues the
   /// same move. Not saved, and cleared by any other change.
@@ -108,6 +118,8 @@ class GameState {
     bool clearHint = false,
     int? hintsUsed,
     int? moves,
+    int? undosUsed,
+    Reward? reward,
     CellPosition? lastMove,
     bool? newMoveRecord,
     bool? newTimeRecord,
@@ -122,6 +134,8 @@ class GameState {
     hint: clearHint ? null : (hint ?? this.hint),
     hintsUsed: hintsUsed ?? this.hintsUsed,
     moves: moves ?? this.moves,
+    undosUsed: undosUsed ?? this.undosUsed,
+    reward: reward ?? this.reward,
     lastMove: lastMove,
     newMoveRecord: newMoveRecord ?? this.newMoveRecord,
     newTimeRecord: newTimeRecord ?? this.newTimeRecord,

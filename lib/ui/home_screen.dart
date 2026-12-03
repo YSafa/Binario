@@ -12,6 +12,7 @@ import 'strings.dart';
 import 'theme/app_colors.dart';
 import 'theme/app_theme.dart';
 import 'tutorial_screen.dart';
+import 'widgets/dust_counter.dart';
 import 'widgets/glass.dart';
 import 'widgets/settings_dialog.dart';
 import 'widgets/stats_card.dart';
@@ -163,6 +164,7 @@ class HomeScreen extends ConsumerWidget {
                 ),
               ),
             ),
+            const Positioned(top: 16, left: 16, child: DustCounter()),
             Positioned(
               top: 8,
               right: 8,

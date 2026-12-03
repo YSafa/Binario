@@ -2,21 +2,23 @@
 _Son güncelleme: 2026-12-03_
 
 ## Şu anki hedef
-B aşaması (1.3.0) kodlandı; kullanıcı deneyip onaylayınca commit + etiket + APK.
+C aşaması. C1 (yıldız tozu) kodlandı, 1.4.0; kullanıcı deneyince commit + etiket + APK.
 
 ## Son oturumda yapılanlar
-- B planı kodlandı (commit'lenmedi): `ui/levels_screen.dart` (Bölümler ızgarası, bölüm
-  rekor penceresi, yarım bölümü bırakma onayı), `game/level_records.dart` + `LevelRecord`
-  (`levelRecords.v1`), "Hatasız" butonu (`rewindToLastCorrect`), REKOR artık bölüm bazlı
-- Sürüm 1.3.0+4'e çıkarıldı, CHANGELOG yazıldı; 155 test geçiyor, analyze temiz
-- Önceki: 1.2.0 yayınlandı (etiket v1.2.0, `dist/CelestialGrid-1.2.0.apk`)
+- 1.3.0 yayınlandı (v1.3.0, `dist/CelestialGrid-1.3.0.apk`): bölüm listesi, bölüm rekorları,
+  "Hatasız" butonu
+- C1 kodlandı (commit'lenmedi): `game/economy.dart` (kurallar), `game/wallet.dart`,
+  `ui/widgets/dust_counter.dart` (sayaç + fiyat etiketi), `PaidResult` (undo/hint/rewind
+  sonucu → SnackBar), kazanma ekranında ödül. 169 test geçiyor, analyze temiz
+- Zorluk eğrisi kullanıcı isteğiyle aynı kaldı ("sonra bakarım"); ölçüm: 16+ bölümlerde
+  ort. 6-7 verili hücre. Öneri: asgari verili 12/10/9/8, satır analizi 61'den, en fazla %40
 - Kullanıcının Windows kaydı test için 25. bölümde, `tutorialDone=false`
-  (yedek: aynı klasörde `shared_preferences.json.bak`)
 
 ## Sıradaki adım
-1. Kullanıcı Windows/telefonda dener → commit, `v1.3.0` etiketi, push
-2. Kullanıcı terminalinde `flutter build apk --release` → `dist/CelestialGrid-1.3.0.apk`
-3. Rekorlar 1.3.0 öncesi çözülen bölümlerde yok ("rekoru yok" yazar) — bilinçli
+1. Kullanıcı 1.4.0'ı dener → commit, `v1.4.0` etiketi, push, APK
+2. C2: tozla kozmetik mağazası (renk temaları, sembol setleri) — planı anlat, onay al
+3. C3: gerçek para + reklam (Play Billing, AdMob; Play Console/AdMob hesabı, gizlilik
+   politikası ve veri güvenliği formu güncellenir)
 
 ## Sonra
 - C (en son, netleşecek): oyun parası; geri al bölüm başına 5-10 ücretsiz sonra az ücret,

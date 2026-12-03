@@ -141,7 +141,9 @@ void main() {
     expect(container.read(gameControllerProvider)!.board[a], CellSymbol.star);
   });
 
-  testWidgets('"Hatasız" is only active with a wrong cell', (tester) async {
+  testWidgets('"Hatasız" does not give away whether the board is correct', (
+    tester,
+  ) async {
     final container = await pumpApp(tester);
     await tester.tap(find.byKey(const ValueKey('play-button')));
     await tester.pumpAndSettle();
@@ -155,19 +157,29 @@ void main() {
             )
             .onTap !=
         null;
-    expect(enabled(), isFalse);
+    expect(enabled(), isFalse, reason: 'nothing to take back yet');
 
     final solution = container.read(gameControllerProvider)!.generated.solution;
     final controller = container.read(gameControllerProvider.notifier);
-    // Right click puts a moon first; one more gives a star. Pick the wrong one.
-    controller.tapCell(a, reverse: true);
-    if (solution[a] == CellSymbol.moon) controller.tapCell(a, reverse: true);
+    // Right click puts a moon first; one more gives a star.
+    void place(CellSymbol s) {
+      controller.tapCell(a, reverse: true);
+      if (s == CellSymbol.star) controller.tapCell(a, reverse: true);
+    }
+
+    // A correct move enables the button just like a wrong one would.
+    place(solution[a]);
     await tester.pump();
     expect(enabled(), isTrue);
 
+    // Pressing it with a correct board costs dust and says so.
     await tester.tap(find.byKey(const ValueKey('rewind-button')));
     await tester.pump();
-    expect(container.read(gameControllerProvider)!.board[a], CellSymbol.empty);
-    expect(enabled(), isFalse);
+    expect(find.text('Hata yok, tahtan doğru gidiyor.'), findsOneWidget);
+    expect(container.read(gameControllerProvider)!.board[a], solution[a]);
+    expect(
+      tester.widget<Text>(find.byKey(const ValueKey('dust-amount'))).data,
+      '45',
+    );
   });
 }
