@@ -10,6 +10,7 @@ import 'strings.dart';
 import 'theme/app_colors.dart';
 import 'theme/app_theme.dart';
 import 'theme/cosmetic_themes.dart';
+import 'widgets/ad_offers.dart';
 import 'widgets/dust_counter.dart';
 import 'widgets/glass.dart';
 import 'widgets/symbol_view.dart';
@@ -98,7 +99,7 @@ class _ShopScreenState extends ConsumerState<ShopScreen> {
         playSfx(ref, Sfx.win);
         _say(Strings.bought);
       case PurchaseResult.notEnoughDust:
-        _say(Strings.notEnoughDust);
+        sayNotEnoughDust(context, ref);
       case PurchaseResult.alreadyOwned || PurchaseResult.unknownItem:
         break;
     }

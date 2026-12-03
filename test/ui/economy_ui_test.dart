@@ -1,4 +1,6 @@
+import 'package:binario/ads/ad_service.dart';
 import 'package:binario/core/model.dart';
+import 'package:binario/game/ads.dart';
 import 'package:binario/game/game_controller.dart';
 import 'package:binario/game/wallet.dart';
 import 'package:binario/storage/game_storage.dart';
@@ -12,18 +14,30 @@ import '../helpers.dart';
 void main() {
   final a = CellPosition(0, 0), b = CellPosition(0, 1);
 
-  Future<ProviderContainer> pumpGame(WidgetTester tester) async {
+  Future<ProviderContainer> pumpGame(
+    WidgetTester tester, {
+    AdService ads = const NoAdService(),
+    int level = 1,
+    Wallet wallet = Wallet.initial,
+    AdState adState = const AdState(),
+  }) async {
     tester.view.physicalSize = const Size(400, 900);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     final container = ProviderContainer(
       overrides: [
         storageProvider.overrideWithValue(
-          MemoryStorage(settings: const AppSettings(tutorialDone: true)),
+          MemoryStorage(
+            settings: const AppSettings(tutorialDone: true),
+            progress: Progress(currentLevel: level),
+            wallet: wallet,
+            ads: adState,
+          ),
         ),
         levelGeneratorProvider.overrideWithValue(
           (_) => testLevel(empty: {a, b}),
         ),
+        adServiceProvider.overrideWithValue(ads),
       ],
     );
     addTearDown(container.dispose);
@@ -36,6 +50,20 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('play-button')));
     await tester.pumpAndSettle();
     return container;
+  }
+
+  Future<void> solve(WidgetTester tester, ProviderContainer container) async {
+    final controller = container.read(gameControllerProvider.notifier);
+    for (final p in [a, b]) {
+      while (container.read(gameControllerProvider)!.board[p] !=
+          testSolution[p]) {
+        controller.tapCell(p);
+      }
+    }
+    await tester.pump();
+    for (var i = 0; i < 5; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
   }
 
   testWidgets('the buttons show the free hints and undos left', (tester) async {
@@ -51,28 +79,102 @@ void main() {
     expect(find.text('9 ÜCRETSİZ'), findsOneWidget);
   });
 
-  testWidgets('the win screen offers 2x dust for an ad, which does nothing '
-      'yet', (tester) async {
+  testWidgets('without ads (Windows) there is no ad button', (tester) async {
     final container = await pumpGame(tester);
-    final controller = container.read(gameControllerProvider.notifier);
-    for (final p in [a, b]) {
-      while (container.read(gameControllerProvider)!.board[p] !=
-          testSolution[p]) {
-        controller.tapCell(p);
-      }
-    }
-    await tester.pump();
-    for (var i = 0; i < 5; i++) {
-      await tester.pump(const Duration(milliseconds: 100));
-    }
-    final dust = container.read(walletProvider).dust;
+    await solve(tester, container);
     expect(find.byKey(const ValueKey('next-level')), findsOneWidget);
-    expect(find.byKey(const ValueKey('win-menu')), findsOneWidget);
+    expect(find.byKey(const ValueKey('watch-ad')), findsNothing);
+  });
+
+  testWidgets('a watched ad doubles the win\'s dust, once', (tester) async {
+    final ads = FakeAdService();
+    final container = await pumpGame(tester, ads: ads);
+    await solve(tester, container);
+    final game = container.read(gameControllerProvider)!;
+    final earned = game.reward.dust;
+    final dust = container.read(walletProvider).dust;
 
     await tester.ensureVisible(find.byKey(const ValueKey('watch-ad')));
     await tester.tap(find.byKey(const ValueKey('watch-ad')));
     await tester.pump();
-    expect(find.text('Reklamlar yakında geliyor.'), findsOneWidget);
+    expect(ads.rewardedShown, 1);
+    expect(container.read(walletProvider).dust, dust + earned);
+    expect(container.read(gameControllerProvider)!.reward.dust, earned * 2);
+    expect(find.byKey(const ValueKey('watch-ad')), findsNothing);
+  });
+
+  testWidgets('an ad closed early gives nothing', (tester) async {
+    final ads = FakeAdService(rewardEarned: false);
+    final container = await pumpGame(tester, ads: ads);
+    await solve(tester, container);
+    final dust = container.read(walletProvider).dust;
+    await tester.ensureVisible(find.byKey(const ValueKey('watch-ad')));
+    await tester.tap(find.byKey(const ValueKey('watch-ad')));
+    await tester.pump();
     expect(container.read(walletProvider).dust, dust);
+    expect(
+      find.text('Şu an reklam yüklenemedi. Biraz sonra tekrar dene.'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('a full-screen ad comes every third solve after level 10, '
+      'when leaving the win screen', (tester) async {
+    final ads = FakeAdService();
+    final container = await pumpGame(
+      tester,
+      ads: ads,
+      level: 12,
+      adState: const AdState(solvesSinceInterstitial: 2),
+    );
+    await solve(tester, container);
+    expect(ads.interstitialsShown, 0, reason: 'never during a level');
+    await tester.ensureVisible(find.byKey(const ValueKey('win-menu')));
+    await tester.tap(find.byKey(const ValueKey('win-menu')));
+    await tester.pumpAndSettle();
+    expect(ads.interstitialsShown, 1);
+    expect(container.read(adsProvider).solvesSinceInterstitial, 0);
+  });
+
+  testWidgets('no full-screen ad in the first ten levels', (tester) async {
+    final ads = FakeAdService();
+    final container = await pumpGame(
+      tester,
+      ads: ads,
+      level: 5,
+      adState: const AdState(solvesSinceInterstitial: 5),
+    );
+    await solve(tester, container);
+    await tester.ensureVisible(find.byKey(const ValueKey('win-menu')));
+    await tester.tap(find.byKey(const ValueKey('win-menu')));
+    await tester.pumpAndSettle();
+    expect(ads.interstitialsShown, 0);
+  });
+
+  testWidgets('short of dust, an ad can be watched for 10 dust', (
+    tester,
+  ) async {
+    final ads = FakeAdService();
+    final container = await pumpGame(
+      tester,
+      ads: ads,
+      wallet: const Wallet(dust: 0),
+    );
+    final controller = container.read(gameControllerProvider.notifier);
+    controller.showHint(); // the free one
+    controller.dismissHint();
+    await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('hint-button')));
+    await tester.pump();
+    expect(find.byKey(const ValueKey('dust-ad')), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 500)); // slide in
+    await tester.tap(find.byKey(const ValueKey('dust-ad')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(container.read(walletProvider).dust, AdRules.dustAdReward);
+    expect(
+      container.read(adsProvider.notifier).dustAdsLeft(DateTime.now()),
+      AdRules.dustAdsPerDay - 1,
+    );
   });
 }

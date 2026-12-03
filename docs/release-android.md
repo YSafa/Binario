@@ -50,12 +50,22 @@ Play bir URL ister. En kolayı: GitHub reposunda Pages'i aç
 
 1. Geliştirici hesabı aç (tek seferlik ücret) ve uygulamayı oluştur:
    ad "Celestial Grid", varsayılan dil Türkçe, Oyun, Ücretsiz.
-2. Uygulama içeriği: gizlilik politikası URL'si, reklam yok, içerik
-   derecelendirme anketi, hedef kitle, veri güvenliği formu ("veri
-   toplanmıyor").
-3. Mağaza girişi: `store/listing-tr.md` metinleri, ikon, öne çıkan görsel,
+2. Uygulama içeriği: gizlilik politikası URL'si, **"Reklam içeriyor: Evet"**,
+   içerik derecelendirme anketi, hedef kitle (13+ önerilir; 13 altı seçilirse
+   Aileler politikası ve ek reklam ayarları gerekir), veri güvenliği formu:
+   AdMob nedeniyle "Cihaz veya diğer kimlikler" (reklam kimliği), "Yaklaşık
+   konum" ve "Uygulama etkileşimleri" toplanır, üçüncü tarafla (Google)
+   paylaşılır, amaç "Reklam veya pazarlama"; veriler aktarımda şifrelenir.
+3. AdMob: hesap aç, uygulamayı ekle (Play'deki uygulamaya bağla), iki reklam
+   birimi oluştur: "Ödüllü" ve "Geçiş". Uygulama kimliğini
+   `android/app/src/main/AndroidManifest.xml`'e, birim kimliklerini
+   `lib/ads/admob_service.dart` (`AdIds`) içine yaz (şu an Google'ın test
+   kimlikleri var). AdMob → Gizlilik ve mesajlaşma: AEA/BK için GDPR izin
+   mesajını oluştur ve yayınla (oyundaki izin penceresi bunu gösterir).
+   Gerçek kimliklerle kendi reklamına tıklama; denerken test cihazı ekle.
+4. Mağaza girişi: `store/listing-tr.md` metinleri, ikon, öne çıkan görsel,
    ekran görüntüleri.
-4. Test → Dahili test (veya Kapalı test): yeni sürüm oluştur, `.aab` dosyasını
+5. Test → Dahili test (veya Kapalı test): yeni sürüm oluştur, `.aab` dosyasını
    yükle, test kullanıcılarını ekle, yayınla.
 
 Not: Yeni kişisel hesaplarda üretime çıkmadan önce bir süre kapalı test

@@ -8,12 +8,15 @@ import '../game/economy.dart';
 import '../game/game_controller.dart';
 import '../game/game_state.dart';
 import '../game/hints.dart';
+import '../ads/ad_service.dart';
+import '../game/ads.dart';
 import '../game/wallet.dart';
 import 'loading_screen.dart';
 import 'sound.dart';
 import 'strings.dart';
 import 'theme/app_colors.dart';
 import 'theme/app_theme.dart';
+import 'widgets/ad_offers.dart';
 import 'widgets/board_view.dart';
 import 'widgets/dust_counter.dart';
 import 'widgets/glass.dart';
@@ -115,6 +118,45 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     });
   }
 
+  /// Leaves the win screen with [go] (next level or menu), first showing a
+  /// full-screen ad when one is due (see [AdsController.interstitialDue]).
+  Future<void> _leaveWin(GameState game, VoidCallback go) async {
+    playSfx(ref, Sfx.click);
+    final ads = ref.read(adServiceProvider);
+    final counter = ref.read(adsProvider.notifier);
+    if (ads.available &&
+        counter.interstitialDue(
+          game.level,
+          watchedRewarded: game.rewardDoubled,
+        )) {
+      await ads.showInterstitial();
+      counter.interstitialShown();
+      if (!mounted) return;
+    }
+    go();
+  }
+
+  bool _watchingAd = false;
+
+  /// Shows a rewarded ad and doubles the win's dust when it was watched.
+  Future<void> _watchAdToDouble() async {
+    if (_watchingAd) return;
+    playSfx(ref, Sfx.click);
+    setState(() => _watchingAd = true);
+    final earned = await ref.read(adServiceProvider).showRewarded();
+    if (!mounted) return;
+    setState(() => _watchingAd = false);
+    if (!earned) {
+      showGameSnackBar(context, Strings.adUnavailable);
+      return;
+    }
+    final extra = ref.read(gameControllerProvider.notifier).doubleReward();
+    if (extra > 0) {
+      playSfx(ref, Sfx.win);
+      showGameSnackBar(context, Strings.rewardDoubled(extra));
+    }
+  }
+
   void _backToMenu() {
     ref.read(gameControllerProvider.notifier).pause();
     Navigator.of(context).popUntil((route) => route.isFirst);
@@ -138,24 +180,19 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     final wallet = ref.watch(walletProvider);
 
     /// Shows a short message at the bottom of the screen.
-    void say(String message) {
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(
-          SnackBar(
-            content: Text(message),
-            duration: const Duration(seconds: 2),
-            behavior: SnackBarBehavior.floating,
-          ),
-        );
-    }
+    void say(String message) => showGameSnackBar(context, message);
 
     /// Runs a paid action and tells the player when it did not do anything
     /// useful (too little dust, or "Hatasız" found no mistake).
     void paid(PaidResult Function() action) {
       playSfx(ref, Sfx.click);
-      final message = switch (action()) {
-        PaidResult.notEnoughDust => Strings.notEnoughDust,
+      final result = action();
+      if (result == PaidResult.notEnoughDust) {
+        sayNotEnoughDust(context, ref);
+        return;
+      }
+      final message = switch (result) {
+        PaidResult.notEnoughDust => null,
         PaidResult.noMistakes => Strings.noMistakes,
         PaidResult.done || PaidResult.unavailable => null,
       };
@@ -213,19 +250,23 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                   const SizedBox(height: 24),
                   if (game.isWon)
                     WinActions(
-                      onNext: () =>
-                          click(
+                      onNext: () => _leaveWin(
+                        game,
                         () => openLevel(
                           Navigator.of(context),
                           game.level + 1,
                           replace: true,
                         ),
                       ),
-                      onMenu: () => click(_backToMenu),
-                      // Ads are not in the game yet (stage C3): the button
-                      // is shown but only says so.
-                      onWatchAd: game.reward.dust > 0
-                          ? () => click(() => say(Strings.adsSoon))
+                      onMenu: () => _leaveWin(game, _backToMenu),
+                      // Only where ads work, once per win, and only when
+                      // the solve earned dust.
+                      onWatchAd:
+                          ref.read(adServiceProvider).available &&
+                              game.reward.dust > 0 &&
+                              !game.rewardDoubled &&
+                              !_watchingAd
+                          ? _watchAdToDouble
                           : null,
                     ),
                   if (hint != null) ...[

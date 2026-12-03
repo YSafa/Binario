@@ -1,3 +1,4 @@
+import 'package:binario/ads/ad_service.dart';
 import 'package:binario/core/difficulty.dart';
 import 'package:binario/core/generator.dart';
 import 'package:binario/core/logic_solver.dart';
@@ -34,4 +35,35 @@ GeneratedPuzzle testLevel({
     solution: testSolution,
     difficulty: DifficultyScore.fromSolve(solve(puzzle)),
   );
+}
+
+/// An [AdService] for widget tests: "shows" ads at once and records them.
+class FakeAdService implements AdService {
+  FakeAdService({this.rewardEarned = true});
+
+  /// What [showRewarded] answers.
+  bool rewardEarned;
+  int rewardedShown = 0;
+  int interstitialsShown = 0;
+
+  @override
+  bool get available => true;
+
+  @override
+  Future<void> init() async {}
+
+  @override
+  Future<bool> showRewarded() async {
+    rewardedShown++;
+    return rewardEarned;
+  }
+
+  @override
+  Future<void> showInterstitial() async => interstitialsShown++;
+
+  @override
+  bool get privacyOptionsRequired => false;
+
+  @override
+  Future<void> showPrivacyOptions() async {}
 }

@@ -208,7 +208,13 @@ abstract final class Strings {
       themeNames[id] ?? shapeNames[id] ?? colorNames[id] ?? id;
 
   static const watchAdDouble = '2x yıldız tozu · Reklam izle';
-  static const adsSoon = 'Reklamlar yakında geliyor.';
+  static String dustAdOffer(int dust) => 'Reklam izle +$dust';
+  static String dustEarned(int dust) => '+$dust yıldız tozu kazandın.';
+  static String rewardDoubled(int dust) =>
+      'Ödül ikiye katlandı: +$dust yıldız tozu.';
+  static const adUnavailable =
+      'Şu an reklam yüklenemedi. Biraz sonra tekrar dene.';
+  static const privacyOptions = 'Gizlilik seçenekleri';
   static const notEnoughDust = 'Yeterli yıldız tozun yok. Bölüm çözerek '
       'kazanabilirsin.';
   static const noMistakes = 'Hata yok, tahtan doğru gidiyor.';

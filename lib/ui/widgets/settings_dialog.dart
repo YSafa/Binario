@@ -3,6 +3,7 @@ import 'dart:ui' show ImageFilter;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../ads/ad_service.dart';
 import '../../game/cosmetics.dart';
 import '../../game/settings.dart';
 import '../../version.dart';
@@ -179,6 +180,18 @@ class _SettingsDialog extends ConsumerWidget {
                       label: Text(
                         Strings.upper(Strings.backToMenu),
                         style: AppTheme.label(size: 12, color: c.rose),
+                      ),
+                    ),
+                  ],
+                  if (ref.read(adServiceProvider).privacyOptionsRequired) ...[
+                    const SizedBox(height: 8),
+                    TextButton(
+                      key: const ValueKey('privacy-options'),
+                      onPressed: () =>
+                          ref.read(adServiceProvider).showPrivacyOptions(),
+                      child: Text(
+                        Strings.privacyOptions,
+                        style: AppTheme.text(size: 13, color: c.textMuted),
                       ),
                     ),
                   ],

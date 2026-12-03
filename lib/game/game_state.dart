@@ -21,6 +21,7 @@ class GameState {
     this.moves = 0,
     this.undosUsed = 0,
     this.reward = Reward.none,
+    this.rewardDoubled = false,
     this.lastMove,
     this.newMoveRecord = false,
     this.newTimeRecord = false,
@@ -59,6 +60,10 @@ class GameState {
   /// What the winning move earned (dust and tokens); empty for replays and
   /// before the win.
   final Reward reward;
+
+  /// Whether the player watched an ad on the win screen to double the
+  /// dust of [reward] (which then already holds the doubled amount).
+  final bool rewardDoubled;
 
   /// The cell the latest tap changed, so a further tap on it continues the
   /// same move. Not saved, and cleared by any other change.
@@ -120,6 +125,7 @@ class GameState {
     int? moves,
     int? undosUsed,
     Reward? reward,
+    bool? rewardDoubled,
     CellPosition? lastMove,
     bool? newMoveRecord,
     bool? newTimeRecord,
@@ -136,6 +142,7 @@ class GameState {
     moves: moves ?? this.moves,
     undosUsed: undosUsed ?? this.undosUsed,
     reward: reward ?? this.reward,
+    rewardDoubled: rewardDoubled ?? this.rewardDoubled,
     lastMove: lastMove,
     newMoveRecord: newMoveRecord ?? this.newMoveRecord,
     newTimeRecord: newTimeRecord ?? this.newTimeRecord,

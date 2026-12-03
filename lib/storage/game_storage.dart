@@ -250,6 +250,46 @@ class Cosmetics {
   );
 }
 
+/// Bookkeeping of the ads (see `game/ads.dart`): solves since the last
+/// full-screen ad, and how many "watch an ad for dust" rewards were taken
+/// on which day.
+class AdState {
+  const AdState({
+    this.solvesSinceInterstitial = 0,
+    this.dustAdsDay = 0,
+    this.dustAdsToday = 0,
+  });
+
+  final int solvesSinceInterstitial;
+
+  /// The day [dustAdsToday] counts, as `yyyymmdd` (0 = never).
+  final int dustAdsDay;
+  final int dustAdsToday;
+
+  AdState copyWith({
+    int? solvesSinceInterstitial,
+    int? dustAdsDay,
+    int? dustAdsToday,
+  }) => AdState(
+    solvesSinceInterstitial:
+        solvesSinceInterstitial ?? this.solvesSinceInterstitial,
+    dustAdsDay: dustAdsDay ?? this.dustAdsDay,
+    dustAdsToday: dustAdsToday ?? this.dustAdsToday,
+  );
+
+  Map<String, Object?> toJson() => {
+    'solvesSinceInterstitial': solvesSinceInterstitial,
+    'dustAdsDay': dustAdsDay,
+    'dustAdsToday': dustAdsToday,
+  };
+
+  factory AdState.fromJson(Map<String, Object?> json) => AdState(
+    solvesSinceInterstitial: json['solvesSinceInterstitial'] as int? ?? 0,
+    dustAdsDay: json['dustAdsDay'] as int? ?? 0,
+    dustAdsToday: json['dustAdsToday'] as int? ?? 0,
+  );
+}
+
 /// Player preferences.
 class AppSettings {
   const AppSettings({
@@ -369,6 +409,10 @@ abstract interface class GameStorage {
   /// Bought shop items and the ones in use.
   Cosmetics loadCosmetics();
   Future<void> saveCosmetics(Cosmetics cosmetics);
+
+  /// Ad bookkeeping.
+  AdState loadAds();
+  Future<void> saveAds(AdState ads);
 }
 
 /// The storage used by the app. Defaults to an in-memory store; `main`
@@ -385,6 +429,7 @@ class MemoryStorage implements GameStorage {
     Map<int, LevelRecord> levelRecords = const {},
     Wallet wallet = Wallet.initial,
     Cosmetics cosmetics = const Cosmetics(),
+    AdState ads = const AdState(),
   })
     // ignore: prefer_initializing_formals
     : _progress = progress,
@@ -397,7 +442,9 @@ class MemoryStorage implements GameStorage {
        // ignore: prefer_initializing_formals
        _wallet = wallet,
        // ignore: prefer_initializing_formals
-       _cosmetics = cosmetics;
+       _cosmetics = cosmetics,
+       // ignore: prefer_initializing_formals
+       _ads = ads;
 
   Progress _progress;
   SavedGame? _game;
@@ -405,6 +452,13 @@ class MemoryStorage implements GameStorage {
   Map<int, LevelRecord> _levelRecords;
   Wallet _wallet;
   Cosmetics _cosmetics;
+  AdState _ads;
+
+  @override
+  AdState loadAds() => _ads;
+
+  @override
+  Future<void> saveAds(AdState ads) async => _ads = ads;
 
   @override
   Cosmetics loadCosmetics() => _cosmetics;
@@ -458,6 +512,7 @@ class SharedPreferencesStorage implements GameStorage {
   static const _levelRecordsKey = 'levelRecords.v1';
   static const _walletKey = 'wallet.v1';
   static const _cosmeticsKey = 'cosmetics.v1';
+  static const _adsKey = 'ads.v1';
 
   final SharedPreferencesWithCache _prefs;
 
@@ -473,6 +528,7 @@ class SharedPreferencesStorage implements GameStorage {
               _levelRecordsKey,
               _walletKey,
               _cosmeticsKey,
+              _adsKey,
             },
           ),
         ),
@@ -514,6 +570,14 @@ class SharedPreferencesStorage implements GameStorage {
   @override
   Future<void> saveWallet(Wallet wallet) =>
       _prefs.setString(_walletKey, jsonEncode(wallet.toJson()));
+
+  @override
+  AdState loadAds() =>
+      _decode(_prefs.getString(_adsKey), AdState.fromJson) ?? const AdState();
+
+  @override
+  Future<void> saveAds(AdState ads) =>
+      _prefs.setString(_adsKey, jsonEncode(ads.toJson()));
 
   @override
   Cosmetics loadCosmetics() =>

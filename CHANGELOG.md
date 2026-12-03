@@ -6,6 +6,28 @@ Player-facing changes of Celestial Grid, newest first. Versions follow
 `+` in `pubspec.yaml` goes up by one for every APK/AAB that leaves the
 computer. Work that is not in a shared build yet goes under *Unreleased*.
 
+## 1.7.0 — 2026-12-03
+
+### Added
+- Ads (Android, Google AdMob test ads for now), kept calm:
+  - "2x yıldız tozu · Reklam izle" on the win screen now works: watching
+    the ad to the end doubles the dust of that solve.
+  - Short of dust, the message offers "Reklam izle +10" (5 times a day).
+  - A full-screen ad every third solved level from level 11 on, only when
+    leaving the win screen, never during a level and not right after a
+    chosen ad.
+  - Google's consent form for players in the EEA / UK, and "Gizlilik
+    seçenekleri" in the settings to change the choice.
+  - Windows has no ads and shows no ad buttons.
+
+### Changed
+- Levels are about 10 % easier: more given symbols (at least 11 on levels
+  11-15, 9 up to level 50, 8 after), whole-line analysis only from level
+  51 and at most in half of the normal levels, and challenges pick the
+  hardest of three puzzles instead of four. All levels from 11 on change;
+  an unfinished one starts over.
+- Privacy policy and store text describe the ads.
+
 ## 1.6.0 — 2026-12-03
 
 ### Added

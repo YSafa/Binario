@@ -50,8 +50,8 @@ void main() {
     }
   });
 
-  test('no whole-line analysis before level 41 except in challenges', () {
-    for (var n = 11; n <= 40; n++) {
+  test('no whole-line analysis before level 51 except in challenges', () {
+    for (var n = 11; n <= 50; n++) {
       final g = generateLevel(n);
       expect(solve(g.puzzle).isSolved, isTrue, reason: 'level $n');
       if (isChallengeLevel(n)) {
@@ -61,16 +61,22 @@ void main() {
         expect(g.difficulty.hardest!.index,
             lessThanOrEqualTo(Technique.lineFull.index),
             reason: 'level $n');
+        expect(g.puzzle.givens.length, greaterThanOrEqualTo(n <= 15 ? 11 : 9),
+            reason: 'level $n keeps a fuller board');
       }
     }
   });
 
-  test('the line analysis chance grows slowly from level 41', () {
-    expect(lineAnalysisChance(40), 0);
-    expect(lineAnalysisChance(41), 10);
-    expect(lineAnalysisChance(61), 20);
-    expect(lineAnalysisChance(161), 70);
-    expect(lineAnalysisChance(500), 70);
+  test('the line analysis chance grows slowly from level 51', () {
+    expect(lineAnalysisChance(50), 0);
+    expect(lineAnalysisChance(51), 10);
+    expect(lineAnalysisChance(71), 20);
+    expect(lineAnalysisChance(131), 50);
+    expect(lineAnalysisChance(500), 50);
+    for (var n = 51; n <= 70; n++) {
+      if (isChallengeLevel(n)) continue;
+      expect(generateLevel(n).puzzle.givens.length, greaterThanOrEqualTo(8));
+    }
   });
 
   test('normal levels need line analysis more often later on', () {

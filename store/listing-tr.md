@@ -23,7 +23,8 @@ Neden Celestial Grid?
 • Artan zorluk ve "Zor bölüm!" meydan okumaları.
 • Canlı kural kontrolü, geri al, baştan başla, süre, hamle ve istatistikler.
 • Karanlık ve açık tema, ses efektleri.
-• Reklamsız, hesapsız, internetsiz. Verilerin yalnızca cihazında kalır.
+• Hesapsız; oyun verilerin yalnızca cihazında kalır. Reklamlar sakin: bölüm
+  sırasında asla çıkmaz, ödüllü reklamlar isteğe bağlıdır.
 
 **Kategori:** Oyunlar › Bulmaca
 **İçerik derecelendirmesi:** Herkes (şiddet, kullanıcı etkileşimi, veri paylaşımı yok)

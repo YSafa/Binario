@@ -60,9 +60,16 @@ bulmaca oyunu. Eski Java sürümü (referans): https://github.com/YSafa/Java-Bin
   Renkler ayrı eşya (`color.<hex>`), yıldıza VEYA aya takılır, ikisi aynı renk olamaz
   (`colorTakenByOther`); varsayılan sarı/mor. Şekil adları Türkçe (`Strings.shapeNames`, id İngilizce).
   Envanter ana menüde ayrı (`ShopScreen(inventory: true)`). Metinler hep "yıldız/ay" der
+- Reklamlar (C3a): kurallar `game/ads.dart` (`AdRules`: ilk 10 bölüm reklamsız, 3 çözümde bir
+  geçiş reklamı sadece kazanma ekranından çıkarken, toz reklamı +10 günde 5), kayıt `ads.v1`.
+  Gösterim `ads/ad_service.dart` arayüzü: Android `AdMobService` (UMP izin formu), Windows/test
+  `NoAdService`, testte `FakeAdService` (`test/helpers.dart`). Şu an Google TEST kimlikleri
+  (`AdIds` + manifest); yayından önce gerçekleri yazılacak
 - Bölüm açılışı: `openLevel` → `LoadingScreen` (üretim `Isolate.run`, en az 400 ms); geçiş sadece fade
-- Zorluk eğrisi (`core/levels.dart`): 1-10 çok verili hücre + işaretler korunur, satır analizi 41'den
-  sonra (%10→%70), meydan okuma 25/35/45 sonra 100'e kadar 5'te, 200'e kadar 4'te, sonra 3'te bir
+- Zorluk eğrisi (`core/levels.dart`, ölçüm `dart run tool/measure_curve.dart`): 1-10 çok verili +
+  işaretler korunur, asgari verili 11 (11-15) / 9 (16-50) / 8 (51+), satır analizi 51'den sonra
+  (%10→%50), meydan okuma 3 adaydan en zoru; 25/35/45 sonra 100'e kadar 5'te, 200'e kadar 4'te,
+  sonra 3'te bir. Oyun "chill" kalmalı
 - Hamle: aynı hücreye ardışık dokunuşlar tek hamle; geri al hamleyi azaltır; baştan → 0
 - Hata gösterimi 1 sn gecikmeli (`GameScreen._shownErrors`); öğretici `tutorialDone` bitene kadar oyundan önce
 - Ekran görüntüleri: `flutter test tool/screenshots_test.dart` → `docs/screenshots/` (README + mağaza)

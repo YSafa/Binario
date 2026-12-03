@@ -6,6 +6,7 @@ import '../core/generator.dart';
 import '../core/levels.dart';
 import '../core/model.dart';
 import '../storage/game_storage.dart';
+import 'ads.dart';
 import 'game_state.dart';
 import 'economy.dart';
 import 'hints.dart';
@@ -293,8 +294,30 @@ class GameController extends Notifier<GameState?> {
             hints: next.hintsUsed,
             moves: next.moves,
           );
+      ref.read(adsProvider.notifier).recordSolve();
     }
     _set(next);
+  }
+
+  /// Doubles the dust the win of the current level earned, after the player
+  /// watched a rewarded ad on the win screen. Works once per win; returns
+  /// the extra dust (0 when there was nothing to double).
+  int doubleReward() {
+    final game = state;
+    if (game == null || !game.isWon || game.rewardDoubled) return 0;
+    final extra = game.reward.dust;
+    if (extra == 0) return 0;
+    ref.read(walletProvider.notifier).add(Reward(dust: extra));
+    state = game.copyWith(
+      reward: Reward(
+        dust: extra * 2,
+        hintTokens: game.reward.hintTokens,
+        undoTokens: game.reward.undoTokens,
+      ),
+      rewardDoubled: true,
+      lastMove: game.lastMove,
+    );
+    return extra;
   }
 
   /// Publishes [game] and saves it (or clears the save once it is won).

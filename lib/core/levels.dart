@@ -46,23 +46,23 @@ bool isChallengeLevel(int number) {
 }
 
 /// Chance (percent) that a normal level may need full line analysis: none
-/// up to level 40, then 10 % at level 41 rising half a point per level to
-/// 70 %, so the game stays relaxed for a long time.
+/// up to level 50, then 10 % at level 51 rising half a point per level to
+/// 50 %, so the game stays relaxed for a long time.
 int lineAnalysisChance(int number) =>
-    number <= 40 ? 0 : (10 + (number - 41) ~/ 2).clamp(10, 70);
+    number <= 50 ? 0 : (10 + (number - 51) ~/ 2).clamp(10, 50);
 
 /// Describes level [number] (1-based) along the difficulty curve:
 ///
 /// * levels 1-3: about half the board is given, pairs and sandwiches only;
 /// * levels 4-6: also `=` / `×` marks (all marks are kept as extra help);
 /// * levels 7-10: also "line already has three"; still many givens;
-/// * levels 11-15: at least nine givens, to ease the step after level 10;
-/// * levels 11-40: never whole-line analysis;
-/// * levels 41+: whole-line analysis allowed with a slowly growing chance
-///   (see [lineAnalysisChance]);
+/// * levels 11-15: at least 11 givens, to ease the step after level 10;
+/// * levels 16-50: at least 9 givens, never whole-line analysis;
+/// * levels 51+: at least 8 givens; whole-line analysis allowed with a
+///   slowly growing chance (see [lineAnalysisChance]);
 /// * challenge levels (see [isChallengeLevel]): whole-line analysis is
-///   required, more marks are placed and the hardest of four candidates is
-///   chosen.
+///   required, more marks are placed and the hardest of three candidates
+///   is chosen.
 LevelInfo levelInfo(int number) {
   if (number < 1) throw RangeError.value(number, 'number', 'must be >= 1');
   final seed = SeededRandom.deriveSeed(levelBaseSeed, number);
@@ -73,7 +73,7 @@ LevelInfo levelInfo(int number) {
       minTechnique: Technique.lineAnalysis,
       maxTechnique: Technique.lineAnalysis,
       constraintCount: 10,
-      candidates: 4,
+      candidates: 3,
     );
   } else if (number <= 3) {
     config = const GeneratorConfig(
@@ -99,19 +99,21 @@ LevelInfo levelInfo(int number) {
   } else if (number <= 15) {
     config = const GeneratorConfig(
       maxTechnique: Technique.lineFull,
+      minGivens: 11,
+    );
+  } else if (number <= 50) {
+    config = const GeneratorConfig(
+      maxTechnique: Technique.lineFull,
       minGivens: 9,
     );
-  } else if (number <= 40) {
-    config = const GeneratorConfig(maxTechnique: Technique.lineFull);
   } else {
     // A separate, reproducible draw decides whether this level may use the
     // hardest technique.
-    final draw = SeededRandom(
-      SeededRandom.deriveSeed(seed, 0xC0FFEE),
-    ).nextInt(100);
+    final draw = SeededRandom(SeededRandom.deriveSeed(seed, 0xC0FFEE))
+        .nextInt(100);
     config = draw < lineAnalysisChance(number)
-        ? const GeneratorConfig()
-        : const GeneratorConfig(maxTechnique: Technique.lineFull);
+        ? const GeneratorConfig(minGivens: 8)
+        : const GeneratorConfig(maxTechnique: Technique.lineFull, minGivens: 8);
   }
   return LevelInfo(
     number: number,
