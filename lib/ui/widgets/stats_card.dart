@@ -55,7 +55,14 @@ class StatsGrid extends StatelessWidget {
     final rows = [
       (Icons.flag_outlined, Strings.statLevel, '${p.currentLevel}', c.amber),
       (Icons.check_circle_outline, Strings.statSolved, '${p.solvedCount}', c.cyan),
-      (Icons.bolt, Strings.statBest, time(p.bestTime), c.purple),
+      (
+        Icons.bolt,
+        Strings.statBest,
+        p.bestTime == null
+            ? '-'
+            : Strings.withLevel(time(p.bestTime), p.bestTimeLevel),
+        c.purple,
+      ),
       (Icons.timer_outlined, Strings.statAverage, time(p.averageTime), c.cyan),
       (Icons.hourglass_bottom, Strings.statTotal, time(p.totalTime), c.textMuted),
       (Icons.auto_awesome, Strings.statNoHints, '${p.solvedWithoutHints}', c.emerald),
@@ -65,7 +72,7 @@ class StatsGrid extends StatelessWidget {
         Strings.statFewestMoves,
         p.fewestMoves == null
             ? '-'
-            : Strings.fewestMovesValue(p.fewestMoves!, p.fewestMovesLevel),
+            : Strings.withLevel('${p.fewestMoves}', p.fewestMovesLevel),
         c.purple,
       ),
       (

@@ -55,8 +55,10 @@ abstract final class Strings {
   static const statHintsUsed = 'Kullanılan ipucu';
   static const statFewestMoves = 'En az hamle';
   static const statAverageMoves = 'Ortalama hamle';
-  static String fewestMovesValue(int moves, int? level) =>
-      level == null ? '$moves' : '$moves (B$level)';
+
+  /// A record value with the level it was set in: `01:48 (B12)`.
+  static String withLevel(String value, int? level) =>
+      level == null ? value : '$value (B$level)';
   static const newRecord = 'Yeni rekor!';
   static const record = 'Rekor';
   static const statsEmpty =

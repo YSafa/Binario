@@ -59,6 +59,7 @@ void main() {
       expect(p.currentLevel, 3);
       expect(p.solvedCount, 2);
       expect(p.bestTime, const Duration(seconds: 30));
+      expect(p.bestTimeLevel, 2);
       expect(p.totalTime, const Duration(seconds: 80));
       expect(p.hintsUsed, 2);
       expect(p.solvedWithoutHints, 1);

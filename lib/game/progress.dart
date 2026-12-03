@@ -26,6 +26,7 @@ class ProgressController extends Notifier<Progress> {
       solvedCount: p.solvedCount + 1,
       totalTime: p.totalTime + time,
       bestTime: best == null || time < best ? time : best,
+      bestTimeLevel: best == null || time < best ? level : p.bestTimeLevel,
       hintsUsed: p.hintsUsed + hints,
       solvedWithoutHints: p.solvedWithoutHints + (hints == 0 ? 1 : 0),
       fewestMoves: record ? moves : p.fewestMoves,

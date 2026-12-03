@@ -10,6 +10,7 @@ class Progress {
     this.solvedCount = 0,
     this.totalTime = Duration.zero,
     this.bestTime,
+    this.bestTimeLevel,
     this.hintsUsed = 0,
     this.solvedWithoutHints = 0,
     this.fewestMoves,
@@ -29,6 +30,10 @@ class Progress {
 
   /// Fastest solve, or `null` before the first one.
   final Duration? bestTime;
+
+  /// The level of the [bestTime] record (unknown for records made before
+  /// it was tracked).
+  final int? bestTimeLevel;
 
   /// Hints requested across all solved levels.
   final int hintsUsed;
@@ -61,6 +66,7 @@ class Progress {
     'solvedCount': solvedCount,
     'totalSeconds': totalTime.inSeconds,
     'bestSeconds': bestTime?.inSeconds,
+    'bestTimeLevel': bestTimeLevel,
     'hintsUsed': hintsUsed,
     'solvedWithoutHints': solvedWithoutHints,
     'fewestMoves': fewestMoves,
@@ -76,6 +82,7 @@ class Progress {
       solvedCount: json['solvedCount'] as int? ?? 0,
       totalTime: Duration(seconds: json['totalSeconds'] as int? ?? 0),
       bestTime: best == null ? null : Duration(seconds: best),
+      bestTimeLevel: json['bestTimeLevel'] as int?,
       hintsUsed: json['hintsUsed'] as int? ?? 0,
       solvedWithoutHints: json['solvedWithoutHints'] as int? ?? 0,
       fewestMoves: json['fewestMoves'] as int?,
