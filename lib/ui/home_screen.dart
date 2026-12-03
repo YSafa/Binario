@@ -7,6 +7,7 @@ import '../game/settings.dart';
 import 'app.dart';
 import 'game_screen.dart';
 import 'levels_screen.dart';
+import 'shop_screen.dart';
 import 'sound.dart';
 import 'strings.dart';
 import 'theme/app_colors.dart';
@@ -133,6 +134,24 @@ class HomeScreen extends ConsumerWidget {
                               ),
                               label: Text(
                                 Strings.levels,
+                                style: AppTheme.text(
+                                  size: 14,
+                                  color: c.textMuted,
+                                ),
+                              ),
+                            ),
+                            TextButton.icon(
+                              key: const ValueKey('shop-button'),
+                              onPressed: () => Navigator.of(
+                                context,
+                              ).push(fadeRoute<void>(const ShopScreen())),
+                              icon: Icon(
+                                Icons.storefront_outlined,
+                                size: 18,
+                                color: c.textMuted,
+                              ),
+                              label: Text(
+                                Strings.shop,
                                 style: AppTheme.text(
                                   size: 14,
                                   color: c.textMuted,

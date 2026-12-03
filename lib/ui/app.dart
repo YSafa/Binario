@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../game/cosmetics.dart';
 import '../game/settings.dart';
 import 'home_screen.dart';
 import 'strings.dart';
@@ -15,10 +16,16 @@ class BinarioApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final dark = ref.watch(settingsProvider.select((s) => s.darkMode));
+    final cosmetics = ref.watch(cosmeticsProvider);
     return MaterialApp(
       title: Strings.appTitle,
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.build(dark: dark),
+      theme: AppTheme.build(
+        dark: dark,
+        colorTheme: equippedItem(cosmetics, CosmeticKind.theme).id,
+        starStyle: equippedItem(cosmetics, CosmeticKind.star).id,
+        moonStyle: equippedItem(cosmetics, CosmeticKind.moon).id,
+      ),
       builder: (context, child) =>
           CelestialBackground(child: child ?? const SizedBox()),
       home: const HomeScreen(),

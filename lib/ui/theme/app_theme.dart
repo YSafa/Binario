@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'app_colors.dart';
+import '../widgets/symbol_view.dart';
+import 'cosmetic_themes.dart';
 
 /// Builds the app's [ThemeData] and text styles from the Figma design.
 abstract final class AppTheme {
@@ -10,8 +11,15 @@ abstract final class AppTheme {
   /// Monospaced font for times and counters.
   static const mono = 'SpaceMono';
 
-  static ThemeData build({required bool dark}) {
-    final colors = dark ? AppColors.dark : AppColors.light;
+  /// [colorTheme], [starStyle] and [moonStyle] are the shop items in use
+  /// (ids from `game/cosmetics.dart`); the defaults give the design look.
+  static ThemeData build({
+    required bool dark,
+    String colorTheme = 'night',
+    String starStyle = 'star.classic',
+    String moonStyle = 'moon.classic',
+  }) {
+    final colors = themedColors(colorTheme, dark: dark);
     final scheme = ColorScheme.fromSeed(
       seedColor: const Color(0xFF0891B2),
       brightness: dark ? Brightness.dark : Brightness.light,
@@ -19,7 +27,10 @@ abstract final class AppTheme {
     final base = ThemeData(colorScheme: scheme, fontFamily: outfit);
     return base.copyWith(
       scaffoldBackgroundColor: Colors.transparent,
-      extensions: [colors],
+      extensions: [
+        colors,
+        SymbolStyles(star: starStyle, moon: moonStyle),
+      ],
       textTheme: base.textTheme.apply(
         fontFamily: outfit,
         bodyColor: colors.text,

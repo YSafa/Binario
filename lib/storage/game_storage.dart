@@ -188,6 +188,47 @@ class Wallet {
   );
 }
 
+/// The player's shop inventory: bought item ids and the item in use of
+/// each kind (`null` = the free default). Ids are defined in
+/// `game/cosmetics.dart`.
+class Cosmetics {
+  const Cosmetics({this.owned = const {}, this.theme, this.star, this.moon});
+
+  final Set<String> owned;
+  final String? theme;
+  final String? star;
+  final String? moon;
+
+  Cosmetics copyWith({
+    Set<String>? owned,
+    String? theme,
+    String? star,
+    String? moon,
+  }) => Cosmetics(
+    owned: owned ?? this.owned,
+    theme: theme ?? this.theme,
+    star: star ?? this.star,
+    moon: moon ?? this.moon,
+  );
+
+  Map<String, Object?> toJson() => {
+    'owned': owned.toList()..sort(),
+    'theme': theme,
+    'star': star,
+    'moon': moon,
+  };
+
+  factory Cosmetics.fromJson(Map<String, Object?> json) => Cosmetics(
+    owned: {
+      for (final id in json['owned'] as List<Object?>? ?? const [])
+        if (id is String) id,
+    },
+    theme: json['theme'] as String?,
+    star: json['star'] as String?,
+    moon: json['moon'] as String?,
+  );
+}
+
 /// Player preferences.
 class AppSettings {
   const AppSettings({
@@ -303,6 +344,10 @@ abstract interface class GameStorage {
   /// The currency and tokens; [Wallet.initial] before anything was saved.
   Wallet loadWallet();
   Future<void> saveWallet(Wallet wallet);
+
+  /// Bought shop items and the ones in use.
+  Cosmetics loadCosmetics();
+  Future<void> saveCosmetics(Cosmetics cosmetics);
 }
 
 /// The storage used by the app. Defaults to an in-memory store; `main`
@@ -318,6 +363,7 @@ class MemoryStorage implements GameStorage {
     AppSettings settings = const AppSettings(),
     Map<int, LevelRecord> levelRecords = const {},
     Wallet wallet = Wallet.initial,
+    Cosmetics cosmetics = const Cosmetics(),
   })
     // ignore: prefer_initializing_formals
     : _progress = progress,
@@ -328,13 +374,23 @@ class MemoryStorage implements GameStorage {
        // ignore: prefer_initializing_formals
        _levelRecords = levelRecords,
        // ignore: prefer_initializing_formals
-       _wallet = wallet;
+       _wallet = wallet,
+       // ignore: prefer_initializing_formals
+       _cosmetics = cosmetics;
 
   Progress _progress;
   SavedGame? _game;
   AppSettings _settings;
   Map<int, LevelRecord> _levelRecords;
   Wallet _wallet;
+  Cosmetics _cosmetics;
+
+  @override
+  Cosmetics loadCosmetics() => _cosmetics;
+
+  @override
+  Future<void> saveCosmetics(Cosmetics cosmetics) async =>
+      _cosmetics = cosmetics;
 
   @override
   Wallet loadWallet() => _wallet;
@@ -380,6 +436,7 @@ class SharedPreferencesStorage implements GameStorage {
   static const _settingsKey = 'settings.v1';
   static const _levelRecordsKey = 'levelRecords.v1';
   static const _walletKey = 'wallet.v1';
+  static const _cosmeticsKey = 'cosmetics.v1';
 
   final SharedPreferencesWithCache _prefs;
 
@@ -394,6 +451,7 @@ class SharedPreferencesStorage implements GameStorage {
               _settingsKey,
               _levelRecordsKey,
               _walletKey,
+              _cosmeticsKey,
             },
           ),
         ),
@@ -435,6 +493,15 @@ class SharedPreferencesStorage implements GameStorage {
   @override
   Future<void> saveWallet(Wallet wallet) =>
       _prefs.setString(_walletKey, jsonEncode(wallet.toJson()));
+
+  @override
+  Cosmetics loadCosmetics() =>
+      _decode(_prefs.getString(_cosmeticsKey), Cosmetics.fromJson) ??
+      const Cosmetics();
+
+  @override
+  Future<void> saveCosmetics(Cosmetics cosmetics) =>
+      _prefs.setString(_cosmeticsKey, jsonEncode(cosmetics.toJson()));
 
   @override
   Map<int, LevelRecord> loadLevelRecords() =>

@@ -3,6 +3,7 @@ import 'dart:ui' show ImageFilter;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../game/cosmetics.dart';
 import '../../game/settings.dart';
 import '../../version.dart';
 import '../sound.dart';
@@ -55,6 +56,7 @@ class _SettingsDialog extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final c = context.colors;
     final settings = ref.watch(settingsProvider);
+    final cosmetics = ref.watch(cosmeticsProvider);
     final controller = ref.read(settingsProvider.notifier);
     final dark = settings.darkMode;
     return Center(
@@ -179,6 +181,23 @@ class _SettingsDialog extends ConsumerWidget {
                     ),
                   ],
                   const SizedBox(height: 16),
+                  Text(
+                    Strings.appearance(
+                      Strings.cosmeticName(
+                        equippedItem(cosmetics, CosmeticKind.theme).id,
+                      ),
+                      Strings.cosmeticName(
+                        equippedItem(cosmetics, CosmeticKind.star).id,
+                      ),
+                      Strings.cosmeticName(
+                        equippedItem(cosmetics, CosmeticKind.moon).id,
+                      ),
+                    ),
+                    key: const ValueKey('appearance'),
+                    textAlign: TextAlign.center,
+                    style: AppTheme.text(size: 12, color: c.textMuted),
+                  ),
+                  const SizedBox(height: 6),
                   Text(
                     Strings.versionLabel(appVersion),
                     key: const ValueKey('app-version'),

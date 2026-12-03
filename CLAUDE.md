@@ -54,6 +54,9 @@ bulmaca oyunu. Eski Java sürümü (referans): https://github.com/YSafa/Java-Bin
   Çözülmüş bölüm = `< currentLevel`. "Hatasız": geçmişte tüm dolu hücreleri doğru son tahtaya döner
 - Ekonomi (C1): tüm sayılar `game/economy.dart`; cüzdan `wallet.v1` (başlangıç 50 toz). Ödül sadece
   ilk çözümde. "Hatasız" geri alınacak hamle varken hep aktif ve hep ücretli (doğruluğu bedava ele vermesin)
+- Mağaza (C2): katalog `game/cosmetics.dart` (id'ler kalıcı, değiştirme), envanter `cosmetics.v1`.
+  Tema renkleri `ui/theme/cosmetic_themes.dart`, sembol stilleri `SymbolStyles` ThemeExtension'ı
+  (`symbol_view.dart`). Yıldız ve ay ayrı eşya; metinler hep "yıldız/ay" der
 - Zorluk eğrisi (`core/levels.dart`): 1-10 çok verili hücre + işaretler korunur, satır analizi 41'den
   sonra (%10→%70), meydan okuma 25/35/45 sonra 100'e kadar 5'te, 200'e kadar 4'te, sonra 3'te bir
 - Hamle: aynı hücreye ardışık dokunuşlar tek hamle; geri al hamleyi azaltır; baştan → 0

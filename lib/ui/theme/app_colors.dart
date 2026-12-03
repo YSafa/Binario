@@ -207,6 +207,61 @@ class AppColors extends ThemeExtension<AppColors> {
     overlay: Color(0x99030408),
   );
 
+  /// A copy with a shop colour theme applied: background, title and
+  /// symbol colours (and the hint glows derived from them). Everything else
+  /// keeps the light / dark design colours.
+  AppColors withPalette({
+    required List<Color> backgroundGradient,
+    required List<Color> blobs,
+    required List<Color> titleGradient,
+    required Color star,
+    required Color moon,
+    required Color hintFill,
+    required Color hintRing,
+    required Color reasonRing,
+  }) => AppColors(
+    backgroundGradient: backgroundGradient,
+    blobs: blobs,
+    text: text,
+    textStrong: textStrong,
+    textMuted: textMuted,
+    titleGradient: titleGradient,
+    subtitle: subtitle,
+    glassFill: glassFill,
+    glassBorder: glassBorder,
+    glassShadow: glassShadow,
+    boardFill: boardFill,
+    boardBorder: boardBorder,
+    boardShadows: boardShadows,
+    gridLine: gridLine,
+    lockedCell: lockedCell,
+    filledCellShade: filledCellShade,
+    star: star,
+    moon: moon,
+    errorFill: errorFill,
+    errorRing: errorRing,
+    hintFill: hintFill,
+    hintRing: hintRing,
+    reasonRing: reasonRing,
+    markFill: markFill,
+    markBorder: markBorder,
+    markText: markText,
+    markOkFill: markOkFill,
+    markOkBorder: markOkBorder,
+    markOkText: markOkText,
+    markBadFill: markBadFill,
+    markBadBorder: markBadBorder,
+    markBadText: markBadText,
+    cyan: cyan,
+    purple: purple,
+    amber: amber,
+    emerald: emerald,
+    rose: rose,
+    cyanBorder: cyanBorder,
+    roseBorder: roseBorder,
+    overlay: overlay,
+  );
+
   @override
   AppColors copyWith() => this;
 

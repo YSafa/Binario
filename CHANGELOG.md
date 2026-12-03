@@ -8,6 +8,22 @@ computer. Work that is not in a shared build yet goes under *Unreleased*.
 
 ## Unreleased
 
+## 1.5.0 — 2026-12-03
+
+### Added
+- Shop ("Mağaza") on the main menu, paid with star dust:
+  - Colour themes (100): Gün batımı, Okyanus, Orman, Lavanta. A theme
+    changes the background, the title and the star / moon colours, in both
+    dark and light mode. Gece is the free default.
+  - Star styles (150): Parıltı (four points), Kristal, Neon.
+  - Moon styles (150): İnce hilal, Dolunay, Neon.
+  Stars and moons are separate items, so any star can be played with any
+  moon.
+- Tapping an item previews it on a small board before buying; a bought item
+  is put in use at once.
+- Inventory tab: switch between owned items with one tap. The settings
+  window shows the theme and styles in use.
+
 ## 1.4.0 — 2026-12-03
 
 ### Added

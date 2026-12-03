@@ -55,6 +55,38 @@ abstract final class Strings {
   static const dust = 'Yıldız tozu';
   static const token = 'Hak';
   static const free = 'Ücretsiz';
+
+  static const shop = 'Mağaza';
+  static const shopThemes = 'Temalar';
+  static const shopStars = 'Yıldızlar';
+  static const shopMoons = 'Aylar';
+  static const inventory = 'Envanter';
+  static const inUse = 'Kullanılıyor';
+  static const owned = 'Sahipsin';
+  static const use = 'Kullan';
+  static String buyFor(int price) => 'Satın al · $price yıldız tozu';
+  static const bought = 'Satın alındı ve kullanılıyor.';
+  static String appearance(String theme, String star, String moon) =>
+      'Görünüm: $theme · $star · $moon';
+
+  /// Shop item names by id (see `game/cosmetics.dart`).
+  static const cosmeticNames = {
+    'night': 'Gece',
+    'sunset': 'Gün batımı',
+    'ocean': 'Okyanus',
+    'forest': 'Orman',
+    'lavender': 'Lavanta',
+    'star.classic': 'Klasik yıldız',
+    'star.sparkle': 'Parıltı',
+    'star.crystal': 'Kristal',
+    'star.neon': 'Neon yıldız',
+    'moon.classic': 'Klasik ay',
+    'moon.thin': 'İnce hilal',
+    'moon.full': 'Dolunay',
+    'moon.neon': 'Neon ay',
+  };
+
+  static String cosmeticName(String id) => cosmeticNames[id] ?? id;
   static const watchAdDouble = '2x yıldız tozu · Reklam izle';
   static const adsSoon = 'Reklamlar yakında geliyor.';
   static const notEnoughDust = 'Yeterli yıldız tozun yok. Bölüm çözerek '
