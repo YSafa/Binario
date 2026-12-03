@@ -8,6 +8,27 @@ computer. Work that is not in a shared build yet goes under *Unreleased*.
 
 ## Unreleased
 
+## 1.2.0 — 2026-12-03
+
+### Added
+- Interactive tutorial for new players: five short lessons, skippable, and
+  reopenable from "Nasıl oynanır?".
+- The statistics show the level of the best time, e.g. `01:48 (B12)`.
+
+### Changed
+- A calmer difficulty curve: levels 1-10 start with many symbols already
+  placed (and keep their `=` / `×` marks), levels 11-15 stay fuller too, and
+  whole-line analysis only appears from level 41, slowly becoming more
+  common (10 % → 70 %).
+- "Hard levels" are now **challenges** ("Meydan okuma ✦"): levels 25, 35,
+  45, then every 5th level up to 100, every 4th up to 200 and every 3rd
+  after. All levels change with this version; an unfinished level starts
+  over.
+
+### Fixed
+- The play button and the time / moves pills no longer overflow on very
+  narrow phones.
+
 ## 1.1.0 — 2026-12-02
 
 ### Added

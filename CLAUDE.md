@@ -6,12 +6,12 @@ tahminsiz mantıkla çözülebilen ve adım adım açıklamalı ipucu veren mobi
 bulmaca oyunu. Eski Java sürümü (referans): https://github.com/YSafa/Java-Binario-clone
 
 ## İlk sürüm kapsamı
-- Var: sonsuz bölüm (bölüm no → seed, deterministik), artan zorluk + "Zor bölüm!" uyarısı,
+- Var: sonsuz bölüm (bölüm no → seed, deterministik), sakin artan zorluk + "Meydan okuma" bölümleri,
   açıklamalı ipucu (önce hatayı gösterir), canlı kural ihlali, geri al, süre, kazanma ekranı,
   yerel kayıt (bölüm, yarım oyun, istatistik, ayarlar), Figma görünümü (koyu/açık tema),
-  hamle sayacı, baştan başla, sağ tık ters döngü, ses efektleri
-- Yok (bilerek): zorluk seçimi, hesap/sunucu, liderlik tablosu, reklam/satın alma,
-  farklı tahta boyutları, günlük bulmaca
+  hamle sayacı, baştan başla, sağ tık ters döngü, ses efektleri, öğretici, meydan okuma bölümleri
+- Yok (bilerek): zorluk seçimi, hesap/sunucu, liderlik tablosu, farklı tahta boyutları,
+  günlük bulmaca. Para kazanma (reklam + oyun parası satışı) C aşamasında planlanıyor
 
 ## Teknoloji
 - Flutter 3.50 / Dart 3.14 (SDK: `C:\src\flutter`), hedef: Android + Windows

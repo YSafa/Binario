@@ -22,8 +22,10 @@ level is generated so that pure logic solves it, and the hint button explains
 ## Features
 
 - **Endless levels** — level *N* is always the same puzzle (seeded
-  generation), with a difficulty curve and a "hard level" every fifth level
-  from level 10.
+  generation), with a gentle difficulty curve and challenge levels that
+  become more frequent the further you get.
+- **Interactive tutorial** — five short lessons on a real board before the
+  first level.
 - **No guessing** — the generator only accepts puzzles its human-style
   solver can finish without trial and error.
 - **Explained hints** — mistakes first (a broken rule, then a wrong cell),
