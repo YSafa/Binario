@@ -45,6 +45,37 @@ abstract final class Strings {
   static const backToMenu = 'Ana menüye dön';
   static String versionLabel(String v) => '$appTitle · Sürüm $v';
 
+  static const tutorial = 'Öğretici';
+  static const openTutorial = 'Öğreticiyi aç';
+  static const skip = 'Atla';
+  static const start = 'Başla';
+  static const tutorialWrong = 'Henüz değil, bir kez daha dokun.';
+  static const tutorialWell = 'Harika!';
+
+  static String tutorialProgress(int step, int total) => '$step / $total';
+
+  static const tutorialTitles = {
+    'tap': 'Dokun ve yerleştir',
+    'pair': 'Yan yana en fazla iki',
+    'lineFull': 'Yarısı yıldız, yarısı ay',
+    'constraint': '= ve × işaretleri',
+    'finish': 'Hazırsın!',
+  };
+
+  static const tutorialBodies = {
+    'tap': 'Bir hücreye her dokunduğunda boş → yıldız → ay sırasıyla '
+        'değişir. Parlayan hücreye bir yıldız koy.',
+    'pair': 'Bir satırda ya da sütunda üç aynı sembol yan yana gelemez. '
+        'İşaretli iki ayın yanındaki hücreye ne gelmeli?',
+    'lineFull': 'Her satırda ve sütunda 3 yıldız ve 3 ay bulunur. Bu satırda '
+        'zaten 3 ay var; son hücre ne olmalı?',
+    'constraint': '= ile bağlı hücreler aynı, × ile bağlı hücreler farklı '
+        'olur. Komşu hücre ay ve aralarında = var.',
+    'finish': 'Takılırsan İpucu sana bir sonraki adımı ve nedenini gösterir; '
+        'yanlış yaparsan Geri al ile dönebilirsin. Her bulmaca tahmin '
+        'yapmadan, sadece mantıkla çözülür. Keyifli oyunlar!',
+  };
+
   static const statsTitle = 'İstatistikler';
   static const statSolved = 'Çözülen';
   static const statBest = 'En iyi süre';

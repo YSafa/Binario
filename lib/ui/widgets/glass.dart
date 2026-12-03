@@ -164,20 +164,24 @@ class StatPill extends StatelessWidget {
     return GlassCard(
       radius: 999,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(
-            Strings.upper(label),
-            style: AppTheme.label(size: 11, color: colors.textMuted),
-          ),
-          const SizedBox(width: 10),
-          DefaultTextStyle(
-            style: AppTheme.monoText(size: 14, color: valueColor),
-            child: value,
-          ),
-        ],
+      // Scales down rather than overflowing on very narrow phones.
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              Strings.upper(label),
+              style: AppTheme.label(size: 11, color: colors.textMuted),
+            ),
+            const SizedBox(width: 10),
+            DefaultTextStyle(
+              style: AppTheme.monoText(size: 14, color: valueColor),
+              child: value,
+            ),
+          ],
+        ),
       ),
     );
   }

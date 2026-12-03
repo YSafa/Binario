@@ -21,6 +21,11 @@ class SettingsController extends Notifier<AppSettings> {
   void setSfxVolume(int volume) =>
       _save(state.copyWith(sfxVolume: volume.clamp(0, 100)));
 
+  /// Remembers that the tutorial was finished or skipped.
+  void markTutorialDone() {
+    if (!state.tutorialDone) _save(state.copyWith(tutorialDone: true));
+  }
+
   void _save(AppSettings settings) {
     state = settings;
     ref.read(storageProvider).saveSettings(settings);

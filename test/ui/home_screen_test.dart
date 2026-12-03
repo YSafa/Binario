@@ -1,5 +1,6 @@
 import 'package:binario/core/model.dart';
 import 'package:binario/game/game_controller.dart';
+import 'package:binario/storage/game_storage.dart';
 import 'package:binario/ui/app.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -11,6 +12,9 @@ void main() {
   Future<ProviderContainer> pumpApp(WidgetTester tester) async {
     final container = ProviderContainer(
       overrides: [
+        storageProvider.overrideWithValue(
+          MemoryStorage(settings: const AppSettings(tutorialDone: true)),
+        ),
         levelGeneratorProvider.overrideWithValue(
           (_) => testLevel(empty: {CellPosition(0, 0), CellPosition(0, 1)}),
         ),

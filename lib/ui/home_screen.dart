@@ -3,12 +3,14 @@ import 'package:material_ui/material_ui.dart';
 
 import '../game/game_controller.dart';
 import '../game/progress.dart';
+import '../game/settings.dart';
 import 'app.dart';
 import 'game_screen.dart';
 import 'sound.dart';
 import 'strings.dart';
 import 'theme/app_colors.dart';
 import 'theme/app_theme.dart';
+import 'tutorial_screen.dart';
 import 'widgets/glass.dart';
 import 'widgets/settings_dialog.dart';
 import 'widgets/stats_card.dart';
@@ -30,12 +32,33 @@ class HomeScreen extends ConsumerWidget {
     void open() {
       playSfx(ref, Sfx.click);
       final controller = ref.read(gameControllerProvider.notifier);
+      final navigator = Navigator.of(context);
       if (unfinished) {
         controller.resume();
-      } else {
-        controller.startLevel(level);
+        navigator.push(fadeRoute<void>(const GameScreen()));
+        return;
       }
-      Navigator.of(context).push(fadeRoute<void>(const GameScreen()));
+      // A brand-new player sees the tutorial first, then plays level 1.
+      final newPlayer =
+          !ref.read(settingsProvider).tutorialDone &&
+          progress.solvedCount == 0;
+      if (newPlayer) {
+        navigator.push(
+          fadeRoute<void>(
+            TutorialScreen(
+              onDone: () {
+                controller.startLevel(level);
+                navigator.pushReplacement(
+                  fadeRoute<void>(const GameScreen()),
+                );
+              },
+            ),
+          ),
+        );
+        return;
+      }
+      controller.startLevel(level);
+      navigator.push(fadeRoute<void>(const GameScreen()));
     }
 
     return Scaffold(
@@ -181,13 +204,20 @@ class _PlayButtonState extends State<_PlayButton> {
                 ],
               ),
               const SizedBox(width: 14),
-              Text(
-                Strings.upper(widget.label),
-                style: AppTheme.text(
-                  size: 14,
-                  weight: 500,
-                  spacing: 0.2,
-                  color: c.textStrong,
+              // Shrinks instead of overflowing for long labels on narrow
+              // phones ("DEVAM ET · BÖLÜM 128").
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    Strings.upper(widget.label),
+                    style: AppTheme.text(
+                      size: 14,
+                      weight: 500,
+                      spacing: 0.2,
+                      color: c.textStrong,
+                    ),
+                  ),
                 ),
               ),
             ],
@@ -264,6 +294,18 @@ Future<void> showRulesDialog(BuildContext context) => showDialog<void>(
         ),
       ),
       actions: [
+        TextButton(
+          key: const ValueKey('open-tutorial'),
+          onPressed: () {
+            final navigator = Navigator.of(context);
+            navigator.pop();
+            navigator.push(fadeRoute<void>(const TutorialScreen()));
+          },
+          child: Text(
+            Strings.openTutorial,
+            style: AppTheme.text(color: c.textMuted),
+          ),
+        ),
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
           child: Text(Strings.ok, style: AppTheme.text(color: c.cyan)),

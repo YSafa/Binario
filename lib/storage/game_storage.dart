@@ -95,7 +95,11 @@ class Progress {
 
 /// Player preferences.
 class AppSettings {
-  const AppSettings({this.darkMode = true, this.sfxVolume = 55});
+  const AppSettings({
+    this.darkMode = true,
+    this.sfxVolume = 55,
+    this.tutorialDone = false,
+  });
 
   /// Dark theme (the design's default) or light theme.
   final bool darkMode;
@@ -103,19 +107,26 @@ class AppSettings {
   /// Sound effect volume, 0-100.
   final int sfxVolume;
 
-  AppSettings copyWith({bool? darkMode, int? sfxVolume}) => AppSettings(
-    darkMode: darkMode ?? this.darkMode,
-    sfxVolume: sfxVolume ?? this.sfxVolume,
-  );
+  /// Whether the player finished or skipped the tutorial.
+  final bool tutorialDone;
+
+  AppSettings copyWith({bool? darkMode, int? sfxVolume, bool? tutorialDone}) =>
+      AppSettings(
+        darkMode: darkMode ?? this.darkMode,
+        sfxVolume: sfxVolume ?? this.sfxVolume,
+        tutorialDone: tutorialDone ?? this.tutorialDone,
+      );
 
   Map<String, Object?> toJson() => {
     'darkMode': darkMode,
     'sfxVolume': sfxVolume,
+    'tutorialDone': tutorialDone,
   };
 
   factory AppSettings.fromJson(Map<String, Object?> json) => AppSettings(
     darkMode: json['darkMode'] as bool? ?? true,
     sfxVolume: (json['sfxVolume'] as int? ?? 55).clamp(0, 100),
+    tutorialDone: json['tutorialDone'] as bool? ?? false,
   );
 }
 

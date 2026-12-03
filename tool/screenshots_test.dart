@@ -129,6 +129,30 @@ void main() {
     ]);
   });
 
+  testWidgets('tutorial', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2340);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    final key = GlobalKey();
+    final container = ProviderContainer();
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: RepaintBoundary(key: key, child: const BinarioApp()),
+      ),
+    );
+    await tester.tap(find.byKey(const ValueKey('play-button')));
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    // Finish the first lesson so the pair lesson is on screen.
+    await tester.tap(find.byKey(ValueKey(CellPosition(3, 0))));
+    await tester.pump(const Duration(seconds: 1));
+    await _shot(tester, key, 'tutorial_dark');
+    await tester.pumpWidget(const SizedBox());
+    container.dispose();
+  });
+
   testWidgets('dark theme', (tester) => _capture(tester, dark: true));
   testWidgets('light theme', (tester) => _capture(tester, dark: false));
 }
