@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -10,6 +9,7 @@ import '../game/game_controller.dart';
 import '../game/game_state.dart';
 import '../game/hints.dart';
 import '../game/wallet.dart';
+import 'loading_screen.dart';
 import 'sound.dart';
 import 'strings.dart';
 import 'theme/app_colors.dart';
@@ -19,13 +19,12 @@ import 'widgets/dust_counter.dart';
 import 'widgets/glass.dart';
 import 'widgets/hint_panel.dart';
 import 'widgets/settings_dialog.dart';
-import 'widgets/symbol_view.dart';
 import 'widgets/timer_text.dart';
 import 'widgets/win_panel.dart';
 
 /// The screen where a level is played, laid out like the design: title and
-/// settings, time / moves / level pills, the board, mouse help (desktop),
-/// hint panel and the hint / undo / restart buttons.
+/// settings, time / moves / level pills, the board, hint panel and the
+/// hint / undo / "Hatasız" / restart buttons.
 ///
 /// Expects a level to be started in [gameControllerProvider]. Pauses the
 /// clock when the app goes to the background or the player leaves.
@@ -130,14 +129,6 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     }
     final controller = ref.read(gameControllerProvider.notifier);
     final hint = game.hint;
-    // Mouse help only makes sense with a mouse: desktop platforms, and only
-    // when the window is wider than a phone screen.
-    final desktop = switch (defaultTargetPlatform) {
-      TargetPlatform.windows ||
-      TargetPlatform.macOS ||
-      TargetPlatform.linux => MediaQuery.sizeOf(context).width >= 600,
-      _ => false,
-    };
 
     void click(VoidCallback action) {
       playSfx(ref, Sfx.click);
@@ -223,7 +214,13 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                   if (game.isWon)
                     WinActions(
                       onNext: () =>
-                          click(() => controller.startLevel(game.level + 1)),
+                          click(
+                        () => openLevel(
+                          Navigator.of(context),
+                          game.level + 1,
+                          replace: true,
+                        ),
+                      ),
                       onMenu: () => click(_backToMenu),
                       // Ads are not in the game yet (stage C3): the button
                       // is shown but only says so.
@@ -242,10 +239,6 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                       },
                       onClose: () => click(controller.dismissHint),
                     ),
-                    const SizedBox(height: 16),
-                  ],
-                  if (desktop && !game.isWon) ...[
-                    const _MouseHelp(),
                     const SizedBox(height: 16),
                   ],
                   if (!game.isWon) ...[
@@ -417,77 +410,6 @@ class _StatusBar extends ConsumerWidget {
             value: Text('${game.moves}', key: const ValueKey('moves')),
           ),
         ),
-      ],
-    );
-  }
-}
-
-/// Left / right click legend, shown on desktop only.
-class _MouseHelp extends StatelessWidget {
-  const _MouseHelp();
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.colors;
-    Widget sym(CellSymbol s) =>
-        SizedBox.square(dimension: 18, child: SymbolView(s, scale: 0.8));
-    Widget arrow() => Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 3),
-      child: Text('→', style: AppTheme.text(size: 12, color: c.textMuted)),
-    );
-    Widget empty() => Container(
-      width: 10,
-      height: 10,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(3),
-        border: Border.all(color: c.textMuted, width: 1.5),
-      ),
-    );
-    Widget card(String label, Color iconColor, bool flip, List<Widget> seq) =>
-        Expanded(
-          child: GlassCard(
-            padding: const EdgeInsets.all(12),
-            child: Row(
-              children: [
-                Transform.flip(
-                  flipX: flip,
-                  child: Icon(Icons.mouse_outlined, color: iconColor, size: 20),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        Strings.upper(label),
-                        style: AppTheme.label(size: 9, color: c.textMuted),
-                      ),
-                      const SizedBox(height: 4),
-                      Row(children: seq),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-    return Row(
-      children: [
-        card(Strings.leftClick, c.cyan, false, [
-          sym(CellSymbol.star),
-          arrow(),
-          sym(CellSymbol.moon),
-          arrow(),
-          empty(),
-        ]),
-        const SizedBox(width: 12),
-        card(Strings.rightClick, c.purple, true, [
-          sym(CellSymbol.moon),
-          arrow(),
-          sym(CellSymbol.star),
-          arrow(),
-          empty(),
-        ]),
       ],
     );
   }

@@ -60,33 +60,153 @@ abstract final class Strings {
   static const shopThemes = 'Temalar';
   static const shopStars = 'Yıldızlar';
   static const shopMoons = 'Aylar';
+  static const shopColors = 'Renkler';
+  static const colorFor = 'Renk:';
+  static const forStars = 'Yıldızlar';
+  static const forMoons = 'Aylar';
+  static const usedOnStars = 'Yıldızlarda';
+  static const usedOnMoons = 'Aylarda';
+  static String usedOn(String where) => '$where kullanılıyor';
+  static String colorTaken({required bool onMoons}) =>
+      'Bu renk ${onMoons ? 'aylarda' : 'yıldızlarda'} kullanılıyor. Yıldızlar ve '
+      'aylar aynı renkte olamaz.';
   static const inventory = 'Envanter';
   static const inUse = 'Kullanılıyor';
   static const owned = 'Sahipsin';
   static const use = 'Kullan';
   static String buyFor(int price) => 'Satın al · $price yıldız tozu';
   static const bought = 'Satın alındı ve kullanılıyor.';
-  static String appearance(String theme, String star, String moon) =>
-      'Görünüm: $theme · $star · $moon';
+  static String appearance(
+    String theme,
+    String star,
+    String starColor,
+    String moon,
+    String moonColor,
+  ) => 'Görünüm: $theme · $star ($starColor) · $moon ($moonColor)';
 
-  /// Shop item names by id (see `game/cosmetics.dart`).
-  static const cosmeticNames = {
+  /// Background theme names by id (see `game/cosmetics.dart`).
+  static const themeNames = {
     'night': 'Gece',
     'sunset': 'Gün batımı',
     'ocean': 'Okyanus',
     'forest': 'Orman',
     'lavender': 'Lavanta',
-    'star.classic': 'Klasik yıldız',
-    'star.sparkle': 'Parıltı',
-    'star.crystal': 'Kristal',
-    'star.neon': 'Neon yıldız',
-    'moon.classic': 'Klasik ay',
-    'moon.thin': 'İnce hilal',
-    'moon.full': 'Dolunay',
-    'moon.neon': 'Neon ay',
   };
 
-  static String cosmeticName(String id) => cosmeticNames[id] ?? id;
+  /// Star and moon shape names by id (shapes from the Figma design, whose
+  /// English names became the ids).
+  static const shapeNames = {
+    'star.solar': 'Güneş',
+    'star.nova': 'Işıltı',
+    'star.polar': 'Kutup',
+    'star.vega': 'Çoban',
+    'star.halo': 'Hale',
+    'star.aurora': 'Tan',
+    'star.comet': 'Kuyruklu',
+    'star.zenith': 'Doruk',
+    'star.ember': 'Kor',
+    'star.astra': 'Gökçe',
+    'star.lyra': 'Lir',
+    'star.sirius': 'Akyıldız',
+    'star.dawn': 'Şafak',
+    'star.pulse': 'Nabız',
+    'star.prism': 'Prizma',
+    'star.cosmos': 'Evren',
+    'star.flare': 'Alev',
+    'star.arctic': 'Ayaz',
+    'star.lotus': 'Nilüfer',
+    'star.ion': 'İyon',
+    'star.crown': 'Taç',
+    'star.echo': 'Yankı',
+    'star.orbit': 'Yörünge',
+    'star.radiant': 'Parıltı',
+    'star.solstice': 'Gündönümü',
+    'star.mirage': 'Serap',
+    'star.nebula': 'Bulutsu',
+    'star.photon': 'Foton',
+    'star.celeste': 'Gök',
+    'star.equinox': 'Ekinoks',
+    'star.lumen': 'Işık',
+    'star.quasar': 'Kuasar',
+    'moon.luna': 'Hilal',
+    'moon.dusk': 'Alacakaranlık',
+    'moon.eclipse': 'Tutulma',
+    'moon.tide': 'Gelgit',
+    'moon.selene': 'Dolunay',
+    'moon.noctis': 'Karanlık',
+    'moon.crescent': 'Krater',
+    'moon.velvet': 'Kadife',
+    'moon.indigo': 'Gece mavisi',
+    'moon.twilight': 'Akşam',
+    'moon.dream': 'Düş',
+    'moon.misty': 'Sisli',
+    'moon.opal': 'Opal',
+    'moon.bluehour': 'Mavi saat',
+    'moon.iris': 'Süsen',
+    'moon.astral': 'Yıldızlı',
+    'moon.rosemoon': 'Gülay',
+    'moon.coral': 'Mercan',
+    'moon.blush': 'Kızıl',
+    'moon.amethyst': 'Mor taş',
+    'moon.lavender': 'Ebru',
+    'moon.marine': 'Derya',
+    'moon.lagoon': 'Koy',
+    'moon.mint': 'Ferah',
+    'moon.jade': 'Yeşim',
+    'moon.pearl': 'İnci',
+    'moon.frost': 'Kırağı',
+    'moon.silver': 'Gümüş',
+    'moon.cloud': 'Pamuk',
+    'moon.moonstone': 'Aytaşı',
+    'moon.horizon': 'Ufuk',
+    'moon.aether': 'Esir',
+  };
+
+  /// Symbol colour names by id.
+  static const colorNames = {
+    'color.f2c94c': 'Altın',
+    'color.b692f6': 'Mor',
+    'color.fde047': 'Limon',
+    'color.fbbf24': 'Ayçiçeği',
+    'color.f59e0b': 'Kehribar',
+    'color.d97706': 'Bal',
+    'color.fdba74': 'Şeftali',
+    'color.fb923c': 'Mandalina',
+    'color.f97316': 'Turuncu',
+    'color.ff8a5b': 'Somon',
+    'color.fb7185': 'Gül',
+    'color.fda4af': 'Pudra',
+    'color.f472b6': 'Pembe',
+    'color.f0abfc': 'Orkide',
+    'color.e879f9': 'Fuşya',
+    'color.d8b4fe': 'Leylak',
+    'color.c084fc': 'Ametist',
+    'color.a78bfa': 'Menekşe',
+    'color.8b5cf6': 'Üzüm',
+    'color.a5b4fc': 'Bulut',
+    'color.818cf8': 'Çivit',
+    'color.7c83fd': 'İris',
+    'color.6366f1': 'İndigo',
+    'color.93c5fd': 'Buz mavisi',
+    'color.60a5fa': 'Gök mavisi',
+    'color.38bdf8': 'Deniz',
+    'color.0ea5e9': 'Safir',
+    'color.67e8f9': 'Akuamarin',
+    'color.22d3ee': 'Turkuaz',
+    'color.5eead4': 'Su yeşili',
+    'color.2dd4bf': 'Lagün',
+    'color.14b8a6': 'Deniz yeşili',
+    'color.6ee7b7': 'Nane',
+    'color.86efac': 'Filiz',
+    'color.a3e635': 'Misket',
+    'color.bef264': 'Fıstık',
+    'color.d9f99d': 'Çay yeşili',
+  };
+
+  /// The name of a shop item.
+  static String cosmeticName(String id) =>
+      themeNames[id] ?? shapeNames[id] ?? colorNames[id] ?? id;
+
   static const watchAdDouble = '2x yıldız tozu · Reklam izle';
   static const adsSoon = 'Reklamlar yakında geliyor.';
   static const notEnoughDust = 'Yeterli yıldız tozun yok. Bölüm çözerek '
@@ -97,8 +217,6 @@ abstract final class Strings {
   static String rewardTokens(int hints, int undos) =>
       '+$hints ipucu hakkı, +$undos geri al hakkı';
 
-  static const leftClick = 'Sol tık';
-  static const rightClick = 'Sağ tık';
 
   static const settings = 'Ayarlar';
   static const sfxVolume = 'Efekt sesi';
@@ -159,7 +277,7 @@ abstract final class Strings {
 
   static const rules = [
     'Her hücreye bir yıldız ya da ay koy. Dokundukça boş → yıldız → ay → boş '
-        'olarak değişir (bilgisayarda sağ tık ters yönde döner).',
+        'olarak değişir.',
     'Bir satırda veya sütunda yan yana en fazla iki aynı sembol olabilir.',
     'Her satır ve sütunda 3 yıldız ve 3 ay bulunur.',
     '= ile bağlı hücreler aynı, × ile bağlı hücreler farklı olmalı.',

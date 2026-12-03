@@ -76,7 +76,13 @@ void main() {
       200,
     );
     await tester.tap(find.byKey(const ValueKey('next-level')));
+    // The loading screen comes first, then the new level.
     await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.byKey(const ValueKey('loading-screen')), findsOneWidget);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.byKey(const ValueKey('loading-screen')), findsNothing);
     expect(tester.widget<Text>(find.byKey(const ValueKey('level'))).data, '2');
     expect(find.byKey(const ValueKey('win-panel')), findsNothing);
   });

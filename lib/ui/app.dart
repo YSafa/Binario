@@ -22,9 +22,11 @@ class BinarioApp extends ConsumerWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.build(
         dark: dark,
-        colorTheme: equippedItem(cosmetics, CosmeticKind.theme).id,
-        starStyle: equippedItem(cosmetics, CosmeticKind.star).id,
-        moonStyle: equippedItem(cosmetics, CosmeticKind.moon).id,
+        colorTheme: equippedItem(cosmetics, CosmeticSlot.theme).id,
+        starShape: equippedItem(cosmetics, CosmeticSlot.star).index,
+        moonShape: equippedItem(cosmetics, CosmeticSlot.moon).index,
+        starColor: equippedItem(cosmetics, CosmeticSlot.starColor).id,
+        moonColor: equippedItem(cosmetics, CosmeticSlot.moonColor).id,
       ),
       builder: (context, child) =>
           CelestialBackground(child: child ?? const SizedBox()),
@@ -33,7 +35,9 @@ class BinarioApp extends ConsumerWidget {
   }
 }
 
-/// Page transition of the design: a short fade with a slight zoom.
+/// Page transition: a short fade. (The design also zoomed slightly, but a
+/// changing scale makes the board's glowing symbols be redrawn every
+/// frame, which stuttered on phones.)
 Route<T> fadeRoute<T>(Widget page) => PageRouteBuilder<T>(
   transitionDuration: const Duration(milliseconds: 450),
   reverseTransitionDuration: const Duration(milliseconds: 300),
@@ -43,12 +47,6 @@ Route<T> fadeRoute<T>(Widget page) => PageRouteBuilder<T>(
       parent: animation,
       curve: Curves.easeOutCubic,
     );
-    return FadeTransition(
-      opacity: curved,
-      child: ScaleTransition(
-        scale: Tween(begin: 0.98, end: 1.0).animate(curved),
-        child: child,
-      ),
-    );
+    return FadeTransition(opacity: curved, child: child);
   },
 );

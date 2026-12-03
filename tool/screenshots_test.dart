@@ -5,6 +5,7 @@
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:binario/core/levels.dart';
 import 'package:binario/core/model.dart';
 import 'package:binario/game/game_controller.dart';
 import 'package:binario/storage/game_storage.dart';
@@ -52,6 +53,9 @@ Future<void> _capture(WidgetTester tester, {required bool dark}) async {
   var now = DateTime(2026, 1, 1, 12);
   final container = ProviderContainer(
     overrides: [
+      // Generate in the test zone: a background isolate does not finish
+      // under the test's fake clock.
+      levelGeneratorProvider.overrideWithValue((n) => generateLevel(n)),
       clockProvider.overrideWithValue(() => now),
       storageProvider.overrideWithValue(
         MemoryStorage(
@@ -83,6 +87,7 @@ Future<void> _capture(WidgetTester tester, {required bool dark}) async {
   await _shot(tester, key, 'home_$theme');
 
   await tester.tap(find.byKey(const ValueKey('play-button')));
+  await tester.pump(const Duration(seconds: 1));
   await tester.pump(const Duration(seconds: 1));
   final controller = container.read(gameControllerProvider.notifier);
   final level = container.read(gameControllerProvider)!;

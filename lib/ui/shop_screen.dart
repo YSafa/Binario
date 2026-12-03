@@ -14,17 +14,31 @@ import 'widgets/dust_counter.dart';
 import 'widgets/glass.dart';
 import 'widgets/symbol_view.dart';
 
-/// The shop's tabs: one per item kind, plus the inventory of owned items.
-enum _Tab { themes, stars, moons, inventory }
+/// The tabs of the shop and the inventory, one per item kind.
+enum _Tab {
+  themes(CosmeticKind.theme, Strings.shopThemes),
+  stars(CosmeticKind.star, Strings.shopStars),
+  moons(CosmeticKind.moon, Strings.shopMoons),
+  colors(CosmeticKind.color, Strings.shopColors);
 
-/// The cosmetics shop: colour themes, star styles and moon styles bought
-/// with star dust, and an inventory to switch between owned ones.
+  const _Tab(this.kind, this.label);
+
+  final CosmeticKind kind;
+  final String label;
+}
+
+/// The cosmetics shop, or with [inventory] the player's inventory.
 ///
-/// Tapping an item previews it on the small board at the top (combined with
-/// the items in use); the button at the bottom buys it, or puts an owned
-/// item in use.
+/// The shop sells background themes, 32 star shapes, 32 moon shapes and
+/// symbol colours for star dust: tapping an item previews it on the small
+/// board at the top (combined with the items in use), and the button at the
+/// bottom buys it or puts it in use. The inventory lists only owned items
+/// and puts a tapped one in use at once. In both, the colours tab has a
+/// switch for whether a colour goes on the stars or on the moons.
 class ShopScreen extends ConsumerStatefulWidget {
-  const ShopScreen({super.key});
+  const ShopScreen({super.key, this.inventory = false});
+
+  final bool inventory;
 
   @override
   ConsumerState<ShopScreen> createState() => _ShopScreenState();
@@ -36,12 +50,25 @@ class _ShopScreenState extends ConsumerState<ShopScreen> {
   /// The item being previewed, or `null` to show the items in use.
   CosmeticItem? _selected;
 
+  /// Where a colour goes: the stars or the moons.
+  CosmeticSlot _colorSlot = CosmeticSlot.starColor;
+
+  /// The slot [item] goes into.
+  CosmeticSlot _slotOf(CosmeticItem item) => item.kind == CosmeticKind.color
+      ? _colorSlot
+      : CosmeticSlot.values.firstWhere((s) => s.kind == item.kind);
+
   void _openTab(_Tab tab) {
     playSfx(ref, Sfx.click);
     setState(() {
       _tab = tab;
       _selected = null;
     });
+  }
+
+  void _chooseColorSlot(CosmeticSlot slot) {
+    playSfx(ref, Sfx.click);
+    setState(() => _colorSlot = slot);
   }
 
   void _select(CosmeticItem item) {
@@ -63,7 +90,9 @@ class _ShopScreenState extends ConsumerState<ShopScreen> {
 
   void _buy(CosmeticItem item) {
     playSfx(ref, Sfx.click);
-    final result = ref.read(cosmeticsProvider.notifier).buy(item.id);
+    final result = ref
+        .read(cosmeticsProvider.notifier)
+        .buy(item.id, slot: _slotOf(item));
     switch (result) {
       case PurchaseResult.bought:
         playSfx(ref, Sfx.win);
@@ -75,9 +104,23 @@ class _ShopScreenState extends ConsumerState<ShopScreen> {
     }
   }
 
+  /// Where colour [item] is already worn by the other symbol ("Aylarda" /
+  /// "Yıldızlarda"), or `null` when it is free for the chosen symbol.
+  String? _takenLabel(Cosmetics cosmetics, CosmeticItem item) {
+    if (!colorTakenByOther(cosmetics, item, _slotOf(item))) return null;
+    return _colorSlot == CosmeticSlot.starColor
+        ? Strings.usedOnMoons
+        : Strings.usedOnStars;
+  }
+
   void _use(CosmeticItem item) {
     playSfx(ref, Sfx.click);
-    ref.read(cosmeticsProvider.notifier).equip(item.id);
+    final cosmetics = ref.read(cosmeticsProvider);
+    if (colorTakenByOther(cosmetics, item, _slotOf(item))) {
+      _say(Strings.colorTaken(onMoons: _colorSlot == CosmeticSlot.starColor));
+      return;
+    }
+    ref.read(cosmeticsProvider.notifier).equip(item.id, slot: _slotOf(item));
   }
 
   @override
@@ -87,21 +130,27 @@ class _ShopScreenState extends ConsumerState<ShopScreen> {
     final wallet = ref.watch(walletProvider);
     final dark = ref.watch(settingsProvider.select((s) => s.darkMode));
     final selected = _selected;
+    final inventory = widget.inventory;
 
     // What the preview shows: the selected item over the items in use.
-    String shown(CosmeticKind kind) => selected?.kind == kind
-        ? selected!.id
-        : equippedItem(cosmetics, kind).id;
+    CosmeticItem shown(CosmeticSlot slot) =>
+        selected != null && _slotOf(selected) == slot
+        ? selected
+        : equippedItem(cosmetics, slot);
+    final look = _Look(
+      theme: shown(CosmeticSlot.theme).id,
+      star: shown(CosmeticSlot.star).index,
+      moon: shown(CosmeticSlot.moon).index,
+      starColor: shown(CosmeticSlot.starColor).id,
+      moonColor: shown(CosmeticSlot.moonColor).id,
+    );
+    final inUseLook = _Look.of(cosmetics);
 
-    final items = switch (_tab) {
-      _Tab.themes => CosmeticCatalog.ofKind(CosmeticKind.theme),
-      _Tab.stars => CosmeticCatalog.ofKind(CosmeticKind.star),
-      _Tab.moons => CosmeticCatalog.ofKind(CosmeticKind.moon),
-      _Tab.inventory => [
-        for (final i in CosmeticCatalog.items)
-          if (ownsItem(cosmetics, i)) i,
-      ],
-    };
+    final items = [
+      for (final item in CosmeticCatalog.ofKind(_tab.kind))
+        if (!inventory || ownsItem(cosmetics, item)) item,
+    ];
+    final wide = _tab != _Tab.themes;
 
     return Scaffold(
       body: SafeArea(
@@ -122,7 +171,9 @@ class _ShopScreenState extends ConsumerState<ShopScreen> {
                       ),
                       Expanded(
                         child: Text(
-                          Strings.upper(Strings.shop),
+                          Strings.upper(
+                            inventory ? Strings.inventory : Strings.shop,
+                          ),
                           textAlign: TextAlign.center,
                           style: AppTheme.text(
                             size: 18,
@@ -132,54 +183,68 @@ class _ShopScreenState extends ConsumerState<ShopScreen> {
                           ),
                         ),
                       ),
-                      const DustCounter(),
+                      if (inventory)
+                        const SizedBox(width: 48)
+                      else
+                        const DustCounter(),
                     ],
                   ),
                   const SizedBox(height: 12),
-                  _ItemTheme(
+                  _LookTheme(
                     dark: dark,
-                    theme: shown(CosmeticKind.theme),
-                    star: shown(CosmeticKind.star),
-                    moon: shown(CosmeticKind.moon),
+                    look: look,
                     child: const _PreviewBoard(),
                   ),
                   const SizedBox(height: 14),
                   _Tabs(current: _tab, onTap: _openTab),
+                  if (_tab == _Tab.colors) ...[
+                    const SizedBox(height: 10),
+                    _ColorSlotSwitch(
+                      current: _colorSlot,
+                      onChanged: _chooseColorSlot,
+                    ),
+                  ],
                   const SizedBox(height: 12),
                   Expanded(
                     child: GridView.builder(
                       key: const ValueKey('shop-grid'),
-                      gridDelegate:
-                          const SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 3,
-                            mainAxisExtent: 122,
-                            mainAxisSpacing: 10,
-                            crossAxisSpacing: 10,
-                          ),
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: wide ? 4 : 3,
+                        mainAxisExtent: wide ? 108 : 122,
+                        mainAxisSpacing: 10,
+                        crossAxisSpacing: 10,
+                      ),
                       itemCount: items.length,
                       itemBuilder: (context, index) {
                         final item = items[index];
                         return _ItemTile(
                           item: item,
                           dark: dark,
+                          look: inUseLook,
+                          colorSlot: _colorSlot,
                           owned: ownsItem(cosmetics, item),
-                          inUse: equippedItem(cosmetics, item.kind) == item,
+                          inUse: equippedItem(cosmetics, _slotOf(item)) == item,
+                          taken: _takenLabel(cosmetics, item),
                           selected: selected == item,
+                          showPrice: !inventory,
                           // The inventory switches items at once.
-                          onTap: _tab == _Tab.inventory
+                          onTap: inventory
                               ? () => _use(item)
                               : () => _select(item),
                         );
                       },
                     ),
                   ),
-                  if (selected != null && _tab != _Tab.inventory) ...[
+                  if (selected != null && !inventory) ...[
                     const SizedBox(height: 12),
                     _ActionBar(
                       item: selected,
                       owned: ownsItem(cosmetics, selected),
-                      inUse: equippedItem(cosmetics, selected.kind) == selected,
+                      inUse:
+                          equippedItem(cosmetics, _slotOf(selected)) ==
+                          selected,
                       canAfford: wallet.dust >= selected.price,
+                      taken: _takenLabel(cosmetics, selected),
                       onBuy: () => _buy(selected),
                       onUse: () => _use(selected),
                     ),
@@ -194,28 +259,69 @@ class _ShopScreenState extends ConsumerState<ShopScreen> {
   }
 }
 
-/// Applies a theme and symbol styles to [child] only (previews and tiles).
-class _ItemTheme extends StatelessWidget {
-  const _ItemTheme({
-    required this.dark,
+/// A full look: background theme, star and moon shapes and their colours.
+class _Look {
+  const _Look({
     required this.theme,
     required this.star,
     required this.moon,
+    required this.starColor,
+    required this.moonColor,
+  });
+
+  /// The look in use.
+  factory _Look.of(Cosmetics cosmetics) => _Look(
+    theme: equippedItem(cosmetics, CosmeticSlot.theme).id,
+    star: equippedItem(cosmetics, CosmeticSlot.star).index,
+    moon: equippedItem(cosmetics, CosmeticSlot.moon).index,
+    starColor: equippedItem(cosmetics, CosmeticSlot.starColor).id,
+    moonColor: equippedItem(cosmetics, CosmeticSlot.moonColor).id,
+  );
+
+  final String theme;
+  final int star;
+  final int moon;
+  final String starColor;
+  final String moonColor;
+
+  _Look copyWith({
+    String? theme,
+    int? star,
+    int? moon,
+    String? starColor,
+    String? moonColor,
+  }) => _Look(
+    theme: theme ?? this.theme,
+    star: star ?? this.star,
+    moon: moon ?? this.moon,
+    starColor: starColor ?? this.starColor,
+    moonColor: moonColor ?? this.moonColor,
+  );
+}
+
+/// Applies [look] to [child] only (previews and tiles).
+class _LookTheme extends StatelessWidget {
+  const _LookTheme({
+    required this.dark,
+    required this.look,
     required this.child,
   });
 
   final bool dark;
-  final String theme;
-  final String star;
-  final String moon;
+  final _Look look;
   final Widget child;
 
   @override
   Widget build(BuildContext context) => Theme(
     data: Theme.of(context).copyWith(
       extensions: [
-        themedColors(theme, dark: dark),
-        SymbolStyles(star: star, moon: moon),
+        themedColors(
+          look.theme,
+          dark: dark,
+          starColor: look.starColor,
+          moonColor: look.moonColor,
+        ),
+        SymbolStyles(star: look.star, moon: look.moon),
       ],
     ),
     child: child,
@@ -337,12 +443,6 @@ class _Tabs extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    const labels = {
-      _Tab.themes: Strings.shopThemes,
-      _Tab.stars: Strings.shopStars,
-      _Tab.moons: Strings.shopMoons,
-      _Tab.inventory: Strings.inventory,
-    };
     return Row(
       children: [
         for (final tab in _Tab.values) ...[
@@ -366,7 +466,7 @@ class _Tabs extends StatelessWidget {
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
                   child: Text(
-                    Strings.upper(labels[tab]!),
+                    Strings.upper(tab.label),
                     style: AppTheme.label(
                       size: 11,
                       color: tab == current ? c.cyan : c.textMuted,
@@ -382,40 +482,132 @@ class _Tabs extends StatelessWidget {
   }
 }
 
-/// One shop item: a sample of it, its name and its state (in use, owned or
-/// the price).
+/// "Renk: Yıldızlar | Aylar": whether colours go on the stars or the moons.
+class _ColorSlotSwitch extends StatelessWidget {
+  const _ColorSlotSwitch({required this.current, required this.onChanged});
+
+  final CosmeticSlot current;
+  final ValueChanged<CosmeticSlot> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    Widget option(CosmeticSlot slot, CellSymbol symbol, String label) {
+      final on = slot == current;
+      return Expanded(
+        child: InkWell(
+          key: ValueKey(
+            slot == CosmeticSlot.starColor
+                ? 'color-slot-star'
+                : 'color-slot-moon',
+          ),
+          borderRadius: BorderRadius.circular(999),
+          onTap: () => onChanged(slot),
+          child: Container(
+            padding: const EdgeInsets.symmetric(vertical: 6),
+            decoration: BoxDecoration(
+              color: on ? c.purple.withValues(alpha: 0.12) : null,
+              borderRadius: BorderRadius.circular(999),
+              border: Border.all(
+                color: on ? c.purple.withValues(alpha: 0.5) : c.glassBorder,
+              ),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                SizedBox.square(
+                  dimension: 22,
+                  child: SymbolView(symbol, scale: 0.9),
+                ),
+                const SizedBox(width: 6),
+                Flexible(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      label,
+                      style: AppTheme.text(
+                        size: 13,
+                        color: on ? c.textStrong : c.textMuted,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Row(
+      children: [
+        Text(
+          Strings.colorFor,
+          style: AppTheme.text(size: 13, color: c.textMuted),
+        ),
+        const SizedBox(width: 10),
+        option(CosmeticSlot.starColor, CellSymbol.star, Strings.forStars),
+        const SizedBox(width: 8),
+        option(CosmeticSlot.moonColor, CellSymbol.moon, Strings.forMoons),
+      ],
+    );
+  }
+}
+
+/// One item: a sample of it, its name and its state (in use, owned or the
+/// price).
 class _ItemTile extends StatelessWidget {
   const _ItemTile({
     required this.item,
     required this.dark,
+    required this.look,
+    required this.colorSlot,
     required this.owned,
     required this.inUse,
+    required this.taken,
     required this.selected,
+    required this.showPrice,
     required this.onTap,
   });
 
   final CosmeticItem item;
   final bool dark;
+
+  /// The look in use, which the sample changes only in this item's part.
+  final _Look look;
+  final CosmeticSlot colorSlot;
   final bool owned;
   final bool inUse;
   final bool selected;
+  final bool showPrice;
+
+  /// Set when the other symbol wears this colour: where.
+  final String? taken;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     final shape = BorderRadius.circular(14);
-    final Widget status;
-    if (inUse) {
+    final Widget? status;
+    final taken = this.taken;
+    if (taken != null) {
+      status = Text(
+        Strings.upper(taken),
+        style: AppTheme.label(size: 9, color: c.textMuted),
+      );
+    } else if (inUse) {
       status = Text(
         Strings.upper(Strings.inUse),
         style: AppTheme.label(size: 9, color: c.cyan),
       );
     } else if (owned) {
-      status = Text(
-        Strings.upper(Strings.owned),
-        style: AppTheme.label(size: 9, color: c.emerald),
-      );
+      status = showPrice
+          ? Text(
+              Strings.upper(Strings.owned),
+              style: AppTheme.label(size: 9, color: c.emerald),
+            )
+          : null;
     } else {
       status = Row(
         mainAxisSize: MainAxisSize.min,
@@ -444,13 +636,18 @@ class _ItemTile extends StatelessWidget {
               width: selected ? 1.5 : 1,
             ),
           ),
-          padding: const EdgeInsets.all(8),
+          padding: const EdgeInsets.all(6),
           child: Column(
             children: [
               Expanded(
-                child: _Sample(item: item, dark: dark),
+                child: _Sample(
+                  item: item,
+                  dark: dark,
+                  look: look,
+                  colorSlot: colorSlot,
+                ),
               ),
-              const SizedBox(height: 6),
+              const SizedBox(height: 4),
               FittedBox(
                 fit: BoxFit.scaleDown,
                 child: Text(
@@ -458,8 +655,8 @@ class _ItemTile extends StatelessWidget {
                   style: AppTheme.text(size: 12, color: c.text),
                 ),
               ),
-              const SizedBox(height: 3),
-              SizedBox(height: 16, child: Center(child: status)),
+              const SizedBox(height: 2),
+              SizedBox(height: 14, child: Center(child: status)),
             ],
           ),
         ),
@@ -469,60 +666,57 @@ class _ItemTile extends StatelessWidget {
 }
 
 /// What an item looks like: a theme as its background with a star and a
-/// moon, a star or moon style as that symbol alone.
+/// moon, a shape as that symbol, a colour on the symbol it is meant for.
 class _Sample extends StatelessWidget {
-  const _Sample({required this.item, required this.dark});
+  const _Sample({
+    required this.item,
+    required this.dark,
+    required this.look,
+    required this.colorSlot,
+  });
 
   final CosmeticItem item;
   final bool dark;
+  final _Look look;
+  final CosmeticSlot colorSlot;
 
   @override
   Widget build(BuildContext context) {
-    switch (item.kind) {
-      case CosmeticKind.theme:
-        return _ItemTheme(
-          dark: dark,
-          theme: item.id,
-          star: 'star.classic',
-          moon: 'moon.classic',
-          child: Builder(
-            builder: (context) => Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(10),
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: context.colors.backgroundGradient,
-                ),
-              ),
-              child: const Row(
-                children: [
-                  Expanded(child: SymbolView(CellSymbol.star, scale: 0.7)),
-                  Expanded(child: SymbolView(CellSymbol.moon, scale: 0.7)),
-                ],
+    final forStars = colorSlot == CosmeticSlot.starColor;
+    final (sampleLook, CellSymbol? symbol) = switch (item.kind) {
+      CosmeticKind.theme => (look.copyWith(theme: item.id), null),
+      CosmeticKind.star => (look.copyWith(star: item.index), CellSymbol.star),
+      CosmeticKind.moon => (look.copyWith(moon: item.index), CellSymbol.moon),
+      CosmeticKind.color =>
+        forStars
+            ? (look.copyWith(starColor: item.id), CellSymbol.star)
+            : (look.copyWith(moonColor: item.id), CellSymbol.moon),
+    };
+    return _LookTheme(
+      dark: dark,
+      look: sampleLook,
+      child: Builder(
+        builder: (context) {
+          if (symbol != null) return SymbolView(symbol, scale: 0.72);
+          return Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(10),
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: context.colors.backgroundGradient,
               ),
             ),
-          ),
-        );
-      case CosmeticKind.star:
-      case CosmeticKind.moon:
-        final styles =
-            Theme.of(context).extension<SymbolStyles>() ?? const SymbolStyles();
-        return Theme(
-          data: Theme.of(context).copyWith(
-            extensions: [
-              context.colors,
-              item.kind == CosmeticKind.star
-                  ? styles.copyWith(star: item.id)
-                  : styles.copyWith(moon: item.id),
-            ],
-          ),
-          child: SymbolView(
-            item.kind == CosmeticKind.star ? CellSymbol.star : CellSymbol.moon,
-            scale: 0.75,
-          ),
-        );
-    }
+            child: const Row(
+              children: [
+                Expanded(child: SymbolView(CellSymbol.star, scale: 0.7)),
+                Expanded(child: SymbolView(CellSymbol.moon, scale: 0.7)),
+              ],
+            ),
+          );
+        },
+      ),
+    );
   }
 }
 
@@ -534,6 +728,7 @@ class _ActionBar extends StatelessWidget {
     required this.owned,
     required this.inUse,
     required this.canAfford,
+    required this.taken,
     required this.onBuy,
     required this.onUse,
   });
@@ -542,11 +737,24 @@ class _ActionBar extends StatelessWidget {
   final bool owned;
   final bool inUse;
   final bool canAfford;
+
+  /// Set when the other symbol wears this colour (see [_ItemTile.taken]).
+  final String? taken;
   final VoidCallback onBuy;
   final VoidCallback onUse;
 
   @override
   Widget build(BuildContext context) {
+    final taken = this.taken;
+    if (owned && taken != null) {
+      return ActionButton(
+        key: const ValueKey('shop-use'),
+        icon: Icons.block_rounded,
+        label: Strings.usedOn(taken),
+        large: true,
+        onPressed: null,
+      );
+    }
     if (owned) {
       return ActionButton(
         key: const ValueKey('shop-use'),

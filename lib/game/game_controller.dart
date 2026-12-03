@@ -1,3 +1,5 @@
+import 'dart:isolate';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/generator.dart';
@@ -16,6 +18,19 @@ import 'wallet.dart';
 final levelGeneratorProvider = Provider<GeneratedPuzzle Function(int level)>(
   (ref) => generateLevel,
 );
+
+/// Builds the puzzle for a level without blocking the UI: the real
+/// generator runs on a background isolate (a level can take tens of
+/// milliseconds on a phone), a test generator runs directly.
+final levelLoaderProvider = Provider<Future<GeneratedPuzzle> Function(int)>((
+  ref,
+) {
+  final generate = ref.watch(levelGeneratorProvider);
+  if (identical(generate, generateLevel)) {
+    return (level) => Isolate.run(() => generateLevel(level));
+  }
+  return (level) async => generate(level);
+});
 
 /// The current time. A provider so tests can control the clock.
 final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
@@ -59,8 +74,10 @@ class GameController extends Notifier<GameState?> {
   DateTime _now() => ref.read(clockProvider)();
 
   /// Starts level [level] from its initial board, with the clock running.
-  void startLevel(int level) {
-    final generated = ref.read(levelGeneratorProvider)(level);
+  /// [generated] is the level's puzzle when it was already built (see
+  /// [levelLoaderProvider]); otherwise it is generated here.
+  void startLevel(int level, {GeneratedPuzzle? generated}) {
+    generated ??= ref.read(levelGeneratorProvider)(level);
     _set(
       GameState(
         level: level,

@@ -6,7 +6,32 @@ Player-facing changes of Celestial Grid, newest first. Versions follow
 `+` in `pubspec.yaml` goes up by one for every APK/AAB that leaves the
 computer. Work that is not in a shared build yet goes under *Unreleased*.
 
-## Unreleased
+## 1.6.0 — 2026-12-03
+
+### Added
+- A short loading screen (a star and a moon circling with the level number)
+  before every level, while the level is built in the background.
+- 32 star shapes and 32 moon shapes from the new design, with Turkish
+  names, 150 star dust each (Güneş and Hilal are free and in use by
+  default).
+- 37 colours for the symbols, 75 each. A bought colour can go on the stars
+  or on the moons, but never on both at once, so they stay easy to tell
+  apart; yellow stars and purple moons stay the default.
+- Inventory ("Envanter") as its own button on the main menu: switch
+  backgrounds, shapes and colours you own, with a "Renk: Yıldızlar / Aylar"
+  switch to recolour stars and moons separately.
+
+### Changed
+- Opening a level, the next level and the menu no longer stutter: levels
+  are generated off the UI thread and page changes are a plain fade.
+- Shop themes now change only the background and the title, no longer the
+  symbol colours. The shop has Temalar / Yıldızlar / Aylar / Renkler tabs.
+
+### Removed
+- The earlier star and moon styles (Parıltı, Kristal, Neon, İnce hilal,
+  Dolunay, Neon ay), replaced by the new shapes.
+- The left / right click help under the board on wide desktop windows, and
+  the right-click note in the rules. Right click still cycles backwards.
 
 ## 1.5.0 — 2026-12-03
 

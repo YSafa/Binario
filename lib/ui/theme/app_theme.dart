@@ -11,15 +11,23 @@ abstract final class AppTheme {
   /// Monospaced font for times and counters.
   static const mono = 'SpaceMono';
 
-  /// [colorTheme], [starStyle] and [moonStyle] are the shop items in use
-  /// (ids from `game/cosmetics.dart`); the defaults give the design look.
+  /// [colorTheme] (background), [starColor] and [moonColor] are shop item
+  /// ids from `game/cosmetics.dart`, [starShape] and [moonShape] the shape
+  /// numbers in use; the defaults give the design look.
   static ThemeData build({
     required bool dark,
     String colorTheme = 'night',
-    String starStyle = 'star.classic',
-    String moonStyle = 'moon.classic',
+    int starShape = 0,
+    int moonShape = 0,
+    String? starColor,
+    String? moonColor,
   }) {
-    final colors = themedColors(colorTheme, dark: dark);
+    final colors = themedColors(
+      colorTheme,
+      dark: dark,
+      starColor: starColor,
+      moonColor: moonColor,
+    );
     final scheme = ColorScheme.fromSeed(
       seedColor: const Color(0xFF0891B2),
       brightness: dark ? Brightness.dark : Brightness.light,
@@ -29,7 +37,7 @@ abstract final class AppTheme {
       scaffoldBackgroundColor: Colors.transparent,
       extensions: [
         colors,
-        SymbolStyles(star: starStyle, moon: moonStyle),
+        SymbolStyles(star: starShape, moon: moonShape),
       ],
       textTheme: base.textTheme.apply(
         fontFamily: outfit,

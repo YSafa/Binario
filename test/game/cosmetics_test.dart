@@ -24,23 +24,36 @@ void main() {
   CosmeticsController shop() => container.read(cosmeticsProvider.notifier);
   Cosmetics state() => container.read(cosmeticsProvider);
 
-  test('the catalog has a free default first for every kind', () {
-    for (final kind in CosmeticKind.values) {
-      final items = CosmeticCatalog.ofKind(kind);
-      expect(items.first.isFree, isTrue);
-      expect(items.skip(1).every((i) => !i.isFree), isTrue);
-    }
+  test('the catalog: 5 themes, 32 star and moon shapes, colours', () {
+    expect(CosmeticCatalog.ofKind(CosmeticKind.theme), hasLength(5));
+    expect(CosmeticCatalog.ofKind(CosmeticKind.star), hasLength(32));
+    expect(CosmeticCatalog.ofKind(CosmeticKind.moon), hasLength(32));
+    expect(CosmeticCatalog.ofKind(CosmeticKind.color), hasLength(37));
     final ids = CosmeticCatalog.items.map((i) => i.id).toList();
     expect(ids.toSet(), hasLength(ids.length), reason: 'ids are unique');
+    final free = [
+      for (final i in CosmeticCatalog.items)
+        if (i.isFree) i.id,
+    ];
+    expect(free, [
+      'night',
+      'star.solar',
+      'moon.luna',
+      'color.f2c94c',
+      'color.b692f6',
+    ]);
+    expect(CosmeticCatalog.byId('star.quasar')!.index, 31);
   });
 
   test('defaults are in use and owned from the start', () {
     open();
-    for (final kind in CosmeticKind.values) {
-      final item = equippedItem(state(), kind);
-      expect(item, CosmeticCatalog.defaultOf(kind));
+    for (final slot in CosmeticSlot.values) {
+      final item = equippedItem(state(), slot);
+      expect(item, CosmeticCatalog.defaultFor(slot));
       expect(ownsItem(state(), item), isTrue);
     }
+    expect(equippedItem(state(), CosmeticSlot.starColor).id, 'color.f2c94c');
+    expect(equippedItem(state(), CosmeticSlot.moonColor).id, 'color.b692f6');
   });
 
   test('buying pays dust, adds the item and puts it in use', () {
@@ -48,7 +61,7 @@ void main() {
     expect(shop().buy('ocean'), PurchaseResult.bought);
     expect(container.read(walletProvider).dust, 20);
     expect(state().owned, contains('ocean'));
-    expect(equippedItem(state(), CosmeticKind.theme).id, 'ocean');
+    expect(equippedItem(state(), CosmeticSlot.theme).id, 'ocean');
     expect(storage.loadCosmetics().theme, 'ocean');
     expect(shop().buy('ocean'), PurchaseResult.alreadyOwned);
     expect(container.read(walletProvider).dust, 20);
@@ -56,7 +69,7 @@ void main() {
 
   test('without enough dust nothing is bought', () {
     open(dust: 149);
-    expect(shop().buy('star.sparkle'), PurchaseResult.notEnoughDust);
+    expect(shop().buy('star.nova'), PurchaseResult.notEnoughDust);
     expect(state().owned, isEmpty);
     expect(container.read(walletProvider).dust, 149);
   });
@@ -64,25 +77,58 @@ void main() {
   test('star and moon styles mix freely; owned items can be switched', () {
     open();
     shop()
-      ..buy('star.sparkle')
-      ..buy('moon.thin');
-    expect(equippedItem(state(), CosmeticKind.star).id, 'star.sparkle');
-    expect(equippedItem(state(), CosmeticKind.moon).id, 'moon.thin');
+      ..buy('star.nova')
+      ..buy('moon.dusk');
+    expect(equippedItem(state(), CosmeticSlot.star).id, 'star.nova');
+    expect(equippedItem(state(), CosmeticSlot.moon).id, 'moon.dusk');
 
-    expect(shop().equip('moon.classic'), isTrue);
-    expect(equippedItem(state(), CosmeticKind.moon).id, 'moon.classic');
-    expect(equippedItem(state(), CosmeticKind.star).id, 'star.sparkle');
+    expect(shop().equip('moon.luna'), isTrue);
+    expect(equippedItem(state(), CosmeticSlot.moon).id, 'moon.luna');
+    expect(equippedItem(state(), CosmeticSlot.star).id, 'star.nova');
 
-    expect(shop().equip('moon.neon'), isFalse, reason: 'not owned');
-    expect(equippedItem(state(), CosmeticKind.moon).id, 'moon.classic');
+    expect(shop().equip('moon.aether'), isFalse, reason: 'not owned');
+    expect(equippedItem(state(), CosmeticSlot.moon).id, 'moon.luna');
+  });
+
+  test('a colour goes on the stars or the moons, never on both', () {
+    open(dust: 100);
+    expect(
+      shop().buy('color.22d3ee', slot: CosmeticSlot.moonColor),
+      PurchaseResult.bought,
+    );
+    expect(container.read(walletProvider).dust, 25);
+    expect(equippedItem(state(), CosmeticSlot.moonColor).id, 'color.22d3ee');
+    expect(equippedItem(state(), CosmeticSlot.starColor).id, 'color.f2c94c');
+
+    // The moons wear it, so the stars cannot.
+    final cyan = CosmeticCatalog.byId('color.22d3ee')!;
+    expect(colorTakenByOther(state(), cyan, CosmeticSlot.starColor), isTrue);
+    expect(shop().equip('color.22d3ee', slot: CosmeticSlot.starColor), isFalse);
+    expect(equippedItem(state(), CosmeticSlot.starColor).id, 'color.f2c94c');
+    expect(
+      shop().equip('color.f2c94c', slot: CosmeticSlot.moonColor),
+      isFalse,
+      reason: 'the default yellow is on the stars',
+    );
+
+    // Once the moons change colour, the stars may take it, for free.
+    expect(shop().equip('color.b692f6', slot: CosmeticSlot.moonColor), isTrue);
+    expect(shop().equip('color.22d3ee', slot: CosmeticSlot.starColor), isTrue);
+    expect(container.read(walletProvider).dust, 25, reason: 'no second price');
+    expect(
+      shop().equip('color.22d3ee', slot: CosmeticSlot.star),
+      isFalse,
+      reason: 'a colour is not a shape',
+    );
+    expect(storage.loadCosmetics().starColor, 'color.22d3ee');
   });
 
   test('an unknown or not owned saved item falls back to the default', () {
     open(
-      cosmetics: const Cosmetics(theme: 'galaxy', star: 'star.neon'),
+      cosmetics: const Cosmetics(theme: 'galaxy', star: 'star.sparkle'),
     );
-    expect(equippedItem(state(), CosmeticKind.theme).id, 'night');
-    expect(equippedItem(state(), CosmeticKind.star).id, 'star.classic');
+    expect(equippedItem(state(), CosmeticSlot.theme).id, 'night');
+    expect(equippedItem(state(), CosmeticSlot.star).id, 'star.solar');
   });
 
   test('the inventory is persisted', () async {
@@ -91,10 +137,10 @@ void main() {
     final prefs = await SharedPreferencesStorage.open();
     expect(prefs.loadCosmetics().owned, isEmpty);
     await prefs.saveCosmetics(
-      const Cosmetics(owned: {'forest', 'moon.full'}, theme: 'forest'),
+      const Cosmetics(owned: {'forest', 'moon.eclipse'}, theme: 'forest'),
     );
     final c = (await SharedPreferencesStorage.open()).loadCosmetics();
-    expect(c.owned, {'forest', 'moon.full'});
+    expect(c.owned, {'forest', 'moon.eclipse'});
     expect(c.theme, 'forest');
     expect(c.moon, isNull);
   });

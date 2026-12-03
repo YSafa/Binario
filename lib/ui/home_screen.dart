@@ -7,6 +7,7 @@ import '../game/settings.dart';
 import 'app.dart';
 import 'game_screen.dart';
 import 'levels_screen.dart';
+import 'loading_screen.dart';
 import 'shop_screen.dart';
 import 'sound.dart';
 import 'strings.dart';
@@ -48,18 +49,14 @@ class HomeScreen extends ConsumerWidget {
           fadeRoute<void>(
             TutorialScreen(
               onDone: () {
-                controller.startLevel(level);
-                navigator.pushReplacement(
-                  fadeRoute<void>(const GameScreen()),
-                );
+                openLevel(navigator, level, replace: true);
               },
             ),
           ),
         );
         return;
       }
-      controller.startLevel(level);
-      navigator.push(fadeRoute<void>(const GameScreen()));
+      openLevel(navigator, level);
     }
 
     return Scaffold(
@@ -152,6 +149,26 @@ class HomeScreen extends ConsumerWidget {
                               ),
                               label: Text(
                                 Strings.shop,
+                                style: AppTheme.text(
+                                  size: 14,
+                                  color: c.textMuted,
+                                ),
+                              ),
+                            ),
+                            TextButton.icon(
+                              key: const ValueKey('inventory-button'),
+                              onPressed: () => Navigator.of(context).push(
+                                fadeRoute<void>(
+                                  const ShopScreen(inventory: true),
+                                ),
+                              ),
+                              icon: Icon(
+                                Icons.checkroom_outlined,
+                                size: 18,
+                                color: c.textMuted,
+                              ),
+                              label: Text(
+                                Strings.inventory,
                                 style: AppTheme.text(
                                   size: 14,
                                   color: c.textMuted,

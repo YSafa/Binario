@@ -39,8 +39,9 @@ level is generated so that pure logic solves it, and the hint button explains
 - **Star dust** — an in-game currency earned by solving new levels; undo
   and hints have a free allowance per level, then cost dust or reward
   tokens.
-- **Shop** — colour themes and separate star / moon styles bought with
-  dust, previewed on a small board and switched in an inventory.
+- **Shop** — backgrounds, 32 star and 32 moon shapes and 37 symbol colours
+  bought with dust and previewed on a small board; an inventory switches
+  them, colouring stars and moons separately.
 - Dark and light themes, sound effects, offline local saves; the unfinished
   level is restored after a restart.
 

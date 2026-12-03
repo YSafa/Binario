@@ -7,6 +7,7 @@ import '../game/level_records.dart';
 import '../game/progress.dart';
 import 'app.dart';
 import 'game_screen.dart';
+import 'loading_screen.dart';
 import 'sound.dart';
 import 'strings.dart';
 import 'theme/app_colors.dart';
@@ -340,8 +341,7 @@ Future<void> playLevel(BuildContext context, WidgetRef ref, int level) async {
     final ok = await _confirmAbandon(context, game.level, level);
     if (!ok || !context.mounted) return;
   }
-  controller.startLevel(level);
-  navigator.push(fadeRoute<void>(const GameScreen()));
+  openLevel(navigator, level);
 }
 
 /// Asks whether to drop unfinished level [unfinished] for [next].

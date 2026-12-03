@@ -57,6 +57,8 @@ class _SettingsDialog extends ConsumerWidget {
     final c = context.colors;
     final settings = ref.watch(settingsProvider);
     final cosmetics = ref.watch(cosmeticsProvider);
+    String name(CosmeticSlot slot) =>
+        Strings.cosmeticName(equippedItem(cosmetics, slot).id);
     final controller = ref.read(settingsProvider.notifier);
     final dark = settings.darkMode;
     return Center(
@@ -183,15 +185,11 @@ class _SettingsDialog extends ConsumerWidget {
                   const SizedBox(height: 16),
                   Text(
                     Strings.appearance(
-                      Strings.cosmeticName(
-                        equippedItem(cosmetics, CosmeticKind.theme).id,
-                      ),
-                      Strings.cosmeticName(
-                        equippedItem(cosmetics, CosmeticKind.star).id,
-                      ),
-                      Strings.cosmeticName(
-                        equippedItem(cosmetics, CosmeticKind.moon).id,
-                      ),
+                      name(CosmeticSlot.theme),
+                      name(CosmeticSlot.star),
+                      name(CosmeticSlot.starColor),
+                      name(CosmeticSlot.moon),
+                      name(CosmeticSlot.moonColor),
                     ),
                     key: const ValueKey('appearance'),
                     textAlign: TextAlign.center,

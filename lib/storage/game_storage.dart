@@ -192,23 +192,40 @@ class Wallet {
 /// each kind (`null` = the free default). Ids are defined in
 /// `game/cosmetics.dart`.
 class Cosmetics {
-  const Cosmetics({this.owned = const {}, this.theme, this.star, this.moon});
+  const Cosmetics({
+    this.owned = const {},
+    this.theme,
+    this.star,
+    this.moon,
+    this.starColor,
+    this.moonColor,
+  });
 
   final Set<String> owned;
   final String? theme;
+
+  /// Star and moon shapes in use.
   final String? star;
   final String? moon;
+
+  /// Colours of the stars and the moons.
+  final String? starColor;
+  final String? moonColor;
 
   Cosmetics copyWith({
     Set<String>? owned,
     String? theme,
     String? star,
     String? moon,
+    String? starColor,
+    String? moonColor,
   }) => Cosmetics(
     owned: owned ?? this.owned,
     theme: theme ?? this.theme,
     star: star ?? this.star,
     moon: moon ?? this.moon,
+    starColor: starColor ?? this.starColor,
+    moonColor: moonColor ?? this.moonColor,
   );
 
   Map<String, Object?> toJson() => {
@@ -216,6 +233,8 @@ class Cosmetics {
     'theme': theme,
     'star': star,
     'moon': moon,
+    'starColor': starColor,
+    'moonColor': moonColor,
   };
 
   factory Cosmetics.fromJson(Map<String, Object?> json) => Cosmetics(
@@ -226,6 +245,8 @@ class Cosmetics {
     theme: json['theme'] as String?,
     star: json['star'] as String?,
     moon: json['moon'] as String?,
+    starColor: json['starColor'] as String?,
+    moonColor: json['moonColor'] as String?,
   );
 }
 
