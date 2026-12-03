@@ -65,7 +65,10 @@ bulmaca oyunu. Eski Java sürümü (referans): https://github.com/YSafa/Java-Bin
 
 ## Ortam notları
 - PowerShell'de script çalıştırma kapalı (ExecutionPolicy); .ps1 yerine komutları doğrudan çalıştır
-- Kullanıcının eski terminal sekmesinde `flutter` PATH.te yok; `& C:srclutterbinlutter.bat` kullan
+- Kullanıcının terminal sekmelerinde `flutter` PATH'te olmayabilir; `& C:\src\flutter\bin\flutter.bat` kullan
+- Windows kaydı: `%APPDATA%\com.ysafa\Celestial Grid\shared_preferences.json` (eski "Binario" klasörü kullanılmıyor)
+- Telefon: Galaxy A35 (`R6CX601589F`), adb: `%LOCALAPPDATA%\Android\Sdk\platform-tools\adb.exe`
+- Paylaşılan APK'lar `dist/` (gitignore'da); `flutter build apk --release` sonrası oraya kopyala
 - Android SDK: `%LOCALAPPDATA%\Android\Sdk`; paketler yeni CLI ile:
   `...\Sdk\cmdline-tools\latest\bin\android.exe sdk install ndk/28.2.13676358` (NDK kurulu)
 - Sandbox'ta ağ yok: SDK/paket indirme ve `flutter build` kullanıcının terminalinde
