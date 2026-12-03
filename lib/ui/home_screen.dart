@@ -38,11 +38,9 @@ class HomeScreen extends ConsumerWidget {
         navigator.push(fadeRoute<void>(const GameScreen()));
         return;
       }
-      // A brand-new player sees the tutorial first, then plays level 1.
-      final newPlayer =
-          !ref.read(settingsProvider).tutorialDone &&
-          progress.solvedCount == 0;
-      if (newPlayer) {
+      // Until the tutorial is finished or skipped once, it comes before the
+      // next level (also for players who updated mid-way).
+      if (!ref.read(settingsProvider).tutorialDone) {
         navigator.push(
           fadeRoute<void>(
             TutorialScreen(

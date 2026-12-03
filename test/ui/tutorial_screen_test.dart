@@ -111,7 +111,7 @@ void main() {
     expect(storage.loadSettings().tutorialDone, isTrue);
   });
 
-  testWidgets('players who already solved levels go straight to the game', (
+  testWidgets('players further along also see it once, then their level', (
     tester,
   ) async {
     final container = await pumpApp(
@@ -120,8 +120,17 @@ void main() {
     );
     await tester.tap(find.byKey(const ValueKey('play-button')));
     await settle(tester);
-    expect(find.text('1 / 5'), findsNothing);
+    expect(find.text('1 / 5'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('tutorial-skip')));
+    await settle(tester);
     expect(container.read(gameControllerProvider)!.level, 3);
+
+    // Back on the menu, the next play goes straight to the level.
+    await tester.tap(find.byKey(const ValueKey('game-back')));
+    await settle(tester);
+    await tester.tap(find.byKey(const ValueKey('play-button')));
+    await settle(tester);
+    expect(find.text('1 / 5'), findsNothing);
   });
 
   testWidgets('the rules window can open the tutorial again', (tester) async {

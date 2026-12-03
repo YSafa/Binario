@@ -8,6 +8,10 @@ computer. Work that is not in a shared build yet goes under *Unreleased*.
 
 ## Unreleased
 
+### Changed
+- The tutorial now comes once before the next level for every player who
+  has not finished or skipped it, not only for brand-new players.
+
 ## 1.2.0 — 2026-12-03
 
 ### Added

@@ -55,7 +55,7 @@ Future<void> _capture(WidgetTester tester, {required bool dark}) async {
       clockProvider.overrideWithValue(() => now),
       storageProvider.overrideWithValue(
         MemoryStorage(
-          settings: AppSettings(darkMode: dark),
+          settings: AppSettings(darkMode: dark, tutorialDone: true),
           progress: const Progress(
             currentLevel: 14,
             solvedCount: 13,
