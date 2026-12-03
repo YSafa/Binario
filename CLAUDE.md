@@ -65,6 +65,10 @@ bulmaca oyunu. Eski Java sürümü (referans): https://github.com/YSafa/Java-Bin
   Gösterim `ads/ad_service.dart` arayüzü: Android `AdMobService` (UMP izin formu), Windows/test
   `NoAdService`, testte `FakeAdService` (`test/helpers.dart`). Şu an Google TEST kimlikleri
   (`AdIds` + manifest); yayından önce gerçekleri yazılacak
+- Performans: sonsuz animasyon yok (kısa efekt olur; `test/ui/performance_test.dart` ekranların
+  durulduğunu kontrol eder). Semboller parıltısıyla birlikte resim olarak önbellekte
+  (`_SymbolPainter._cache`), her hücre ayrı `RepaintBoundary`. Küçük ekran testi:
+  `test/ui/small_screen_test.dart` (320x568, 360x640, yazı x1.3)
 - Bölüm açılışı: `openLevel` → `LoadingScreen` (üretim `Isolate.run`, en az 400 ms); geçiş sadece fade
 - Zorluk eğrisi (`core/levels.dart`, ölçüm `dart run tool/measure_curve.dart`): 1-10 çok verili +
   işaretler korunur, asgari verili 11 (11-15) / 9 (16-50) / 8 (51+), satır analizi 51'den sonra

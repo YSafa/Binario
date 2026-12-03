@@ -47,10 +47,17 @@ class _WinPanelState extends State<WinPanel> with TickerProviderStateMixin {
     duration: const Duration(milliseconds: 600),
   )..forward();
 
+  // One calm turn on entrance, then still: an endless spin would keep the
+  // blurred panel and the board redrawing every frame.
   late final AnimationController _spin = AnimationController(
     vsync: this,
-    duration: const Duration(seconds: 20),
-  )..repeat();
+    duration: const Duration(milliseconds: 1600),
+  )..forward();
+
+  late final Animation<double> _turn = CurvedAnimation(
+    parent: _spin,
+    curve: Curves.easeOutCubic,
+  );
 
   @override
   void dispose() {
@@ -117,7 +124,7 @@ class _WinPanelState extends State<WinPanel> with TickerProviderStateMixin {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   RotationTransition(
-                    turns: _spin,
+                    turns: _turn,
                     child: const SizedBox.square(
                       dimension: 56,
                       child: SymbolView(CellSymbol.star, scale: 0.85),

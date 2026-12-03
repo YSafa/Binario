@@ -6,6 +6,17 @@ Player-facing changes of Celestial Grid, newest first. Versions follow
 `+` in `pubspec.yaml` goes up by one for every APK/AAB that leaves the
 computer. Work that is not in a shared build yet goes under *Unreleased*.
 
+## 1.7.1 — 2026-12-04
+
+### Fixed
+- Smoother play on weak phones: the win screen's star turns once instead
+  of spinning forever, and the hint and broken-mark pulses stop after a few
+  beats, so the screen no longer redraws 60 times a second while you
+  think. Stars and moons are drawn once and reused as images, and each
+  cell redraws on its own.
+- The level title in the game header shrinks on very narrow phones instead
+  of overflowing.
+
 ## 1.7.0 — 2026-12-03
 
 ### Added

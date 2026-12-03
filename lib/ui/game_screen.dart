@@ -392,20 +392,24 @@ class _Header extends StatelessWidget {
           icon: Icon(Icons.chevron_left, color: c.textMuted),
         ),
         Expanded(
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                Strings.upper(Strings.levelLabel),
-                style: AppTheme.label(size: 13, color: c.textMuted),
-              ),
-              const SizedBox(width: 10),
-              Text(
-                '$level',
-                key: const ValueKey('level'),
-                style: AppTheme.monoText(size: 20, color: c.amber),
-              ),
-            ],
+          // Shrinks on very narrow phones instead of overflowing.
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  Strings.upper(Strings.levelLabel),
+                  style: AppTheme.label(size: 13, color: c.textMuted),
+                ),
+                const SizedBox(width: 10),
+                Text(
+                  '$level',
+                  key: const ValueKey('level'),
+                  style: AppTheme.monoText(size: 20, color: c.amber),
+                ),
+              ],
+            ),
           ),
         ),
         const DustCounter(),

@@ -100,21 +100,25 @@ class BoardView extends StatelessWidget {
                   top: pos.row * cell,
                   width: cell,
                   height: cell,
-                  child: _CellView(
-                    key: ValueKey(pos),
-                    position: pos,
-                    symbol: board[pos],
-                    locked: puzzle.isLocked(pos),
-                    error: errorCells.contains(pos),
-                    hint: hintTarget == pos
-                        ? (hintTargetIsMistake ? _Hint.mistake : _Hint.target)
-                        : hintReasons.contains(pos)
-                        ? _Hint.reason
-                        : _Hint.none,
-                    onTap: onCellTap == null ? null : () => onCellTap!(pos),
-                    onSecondaryTap: onCellSecondaryTap == null
-                        ? null
-                        : () => onCellSecondaryTap!(pos),
+                  // Each cell on its own layer: a tap animates one cell
+                  // without repainting the other 35.
+                  child: RepaintBoundary(
+                    child: _CellView(
+                      key: ValueKey(pos),
+                      position: pos,
+                      symbol: board[pos],
+                      locked: puzzle.isLocked(pos),
+                      error: errorCells.contains(pos),
+                      hint: hintTarget == pos
+                          ? (hintTargetIsMistake ? _Hint.mistake : _Hint.target)
+                          : hintReasons.contains(pos)
+                          ? _Hint.reason
+                          : _Hint.none,
+                      onTap: onCellTap == null ? null : () => onCellTap!(pos),
+                      onSecondaryTap: onCellSecondaryTap == null
+                          ? null
+                          : () => onCellSecondaryTap!(pos),
+                    ),
                   ),
                 ),
               for (final mark in puzzle.constraints) _badge(mark, cell),
@@ -153,11 +157,13 @@ class BoardView extends StatelessWidget {
       width: size,
       height: size,
       child: IgnorePointer(
-        child: _MarkBadge(
-          key: ValueKey('mark-${mark.first}-${mark.second}'),
-          same: mark.type == ConstraintType.same,
-          state: state,
-          size: size,
+        child: RepaintBoundary(
+          child: _MarkBadge(
+            key: ValueKey('mark-${mark.first}-${mark.second}'),
+            same: mark.type == ConstraintType.same,
+            state: state,
+            size: size,
+          ),
         ),
       ),
     );
@@ -294,6 +300,9 @@ class _MarkBadgeState extends State<_MarkBadge>
     duration: const Duration(milliseconds: 1500),
   );
 
+  /// Whether the mark already pulsed since it last became broken.
+  bool _pulsed = false;
+
   @override
   void initState() {
     super.initState();
@@ -308,8 +317,16 @@ class _MarkBadgeState extends State<_MarkBadge>
 
   void _sync() {
     if (widget.state == _BadgeState.broken) {
-      if (!_pulse.isAnimating) _pulse.repeat();
+      // A few pulses draw the eye; an endless one would keep the whole
+      // board redrawing.
+      if (!_pulsed) {
+        _pulsed = true;
+        _pulse.repeat(count: 4).whenComplete(() {
+          if (mounted) _pulse.value = 0;
+        });
+      }
     } else {
+      _pulsed = false;
       _pulse
         ..stop()
         ..value = 0;
@@ -419,7 +436,8 @@ class _ShakeState extends State<_Shake> with SingleTickerProviderStateMixin {
   );
 }
 
-/// Gently pulses its child's opacity (the hinted cell).
+/// Gently pulses its child's opacity (the hinted cell) a few times, then
+/// rests fully visible.
 class _Pulse extends StatefulWidget {
   const _Pulse({required this.child});
 
@@ -433,7 +451,11 @@ class _PulseState extends State<_Pulse> with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1100),
-  )..repeat(reverse: true);
+  )..repeat(reverse: true, count: 6).whenComplete(_rest);
+
+  void _rest() {
+    if (mounted) _c.value = 0;
+  }
 
   @override
   void dispose() {
