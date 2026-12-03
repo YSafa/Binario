@@ -13,12 +13,17 @@ void main() {
     expect(levelInfo(57).seed, levelInfo(57).seed);
   });
 
-  test('hard levels are 10, 15, 20, ...', () {
-    final hard = [
-      for (var n = 1; n <= 30; n++)
-        if (levelInfo(n).isHard) n,
+  test('challenge levels: 25, 35, 45, then every 5th, 4th, 3rd', () {
+    List<int> challenges(int from, int to) => [
+      for (var n = from; n <= to; n++)
+        if (isChallengeLevel(n)) n,
     ];
-    expect(hard, [10, 15, 20, 25, 30]);
+    expect(challenges(1, 24), isEmpty);
+    expect(challenges(1, 70), [25, 35, 45, 50, 55, 60, 65, 70]);
+    expect(challenges(96, 112), [100, 104, 108, 112]);
+    expect(challenges(196, 209), [196, 200, 203, 206, 209]);
+    expect(levelInfo(25).isChallenge, isTrue);
+    expect(levelInfo(26).isChallenge, isFalse);
   });
 
   test('the same level number always gives the same puzzle', () {
@@ -28,37 +33,51 @@ void main() {
     expect(a.puzzle.constraints, b.puzzle.constraints);
   });
 
-  test('difficulty follows the curve', () {
-    for (var n = 1; n <= 40; n++) {
-      final level = levelInfo(n);
+  test('the first levels are gentle: many givens, easy techniques', () {
+    for (var n = 1; n <= 10; n++) {
       final g = generateLevel(n);
-      final hardest = g.difficulty.hardest!;
+      final (minGivens, maxTechnique) = switch (n) {
+        <= 3 => (18, Technique.sandwich),
+        <= 6 => (15, Technique.constraint),
+        _ => (12, Technique.lineFull),
+      };
       expect(solve(g.puzzle).isSolved, isTrue, reason: 'level $n');
-      if (level.isHard) {
-        expect(hardest, Technique.lineAnalysis, reason: 'level $n');
-      } else if (n <= 5) {
-        expect(hardest.index, lessThanOrEqualTo(Technique.constraint.index),
+      expect(g.puzzle.givens.length, greaterThanOrEqualTo(minGivens),
+          reason: 'level $n');
+      expect(g.difficulty.hardest!.index,
+          lessThanOrEqualTo(maxTechnique.index),
+          reason: 'level $n');
+    }
+  });
+
+  test('no whole-line analysis before level 41 except in challenges', () {
+    for (var n = 11; n <= 40; n++) {
+      final g = generateLevel(n);
+      expect(solve(g.puzzle).isSolved, isTrue, reason: 'level $n');
+      if (isChallengeLevel(n)) {
+        expect(g.difficulty.hardest, Technique.lineAnalysis,
             reason: 'level $n');
-      } else if (n <= 20) {
-        expect(hardest.index, lessThanOrEqualTo(Technique.lineFull.index),
+      } else {
+        expect(g.difficulty.hardest!.index,
+            lessThanOrEqualTo(Technique.lineFull.index),
             reason: 'level $n');
       }
     }
   });
 
-  test('the line analysis chance grows from 15 % to 85 %', () {
-    expect(lineAnalysisChance(20), 0);
-    expect(lineAnalysisChance(21), 15);
-    expect(lineAnalysisChance(51), 45);
-    expect(lineAnalysisChance(91), 85);
-    expect(lineAnalysisChance(500), 85);
+  test('the line analysis chance grows slowly from level 41', () {
+    expect(lineAnalysisChance(40), 0);
+    expect(lineAnalysisChance(41), 10);
+    expect(lineAnalysisChance(61), 20);
+    expect(lineAnalysisChance(161), 70);
+    expect(lineAnalysisChance(500), 70);
   });
 
   test('normal levels need line analysis more often later on', () {
     double share(int from, int to) {
       var normal = 0, analysis = 0;
       for (var n = from; n <= to; n++) {
-        if (levelInfo(n).isHard) continue;
+        if (isChallengeLevel(n)) continue;
         normal++;
         if (generateLevel(n).difficulty.hardest == Technique.lineAnalysis) {
           analysis++;
@@ -67,14 +86,14 @@ void main() {
       return analysis / normal;
     }
 
-    expect(share(21, 60), lessThan(share(121, 160)));
+    expect(share(41, 80), lessThan(share(161, 200)));
   });
 
-  test('hard levels score higher than the normal levels around them', () {
+  test('challenge levels score higher than the normal levels around them', () {
     var hard = 0, hardCount = 0, normal = 0, normalCount = 0;
-    for (var n = 21; n <= 80; n++) {
+    for (var n = 41; n <= 100; n++) {
       final score = generateLevel(n).difficulty.score;
-      if (levelInfo(n).isHard) {
+      if (isChallengeLevel(n)) {
         hard += score;
         hardCount++;
       } else {

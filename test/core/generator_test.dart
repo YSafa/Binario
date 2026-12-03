@@ -91,6 +91,20 @@ void main() {
       }
     });
 
+    test('minGivens and pruneConstraints: false keep a fuller board', () {
+      const gentle = GeneratorConfig(
+        minGivens: 16,
+        constraintCount: 5,
+        pruneConstraints: false,
+      );
+      for (var seed = 0; seed < 10; seed++) {
+        final g = generatePuzzle(seed, gentle);
+        expect(g.puzzle.givens.length, greaterThanOrEqualTo(16));
+        expect(g.puzzle.constraints, hasLength(5));
+        expect(solve(g.puzzle).board, g.solution);
+      }
+    });
+
     test('rejects a config whose max is easier than its min', () {
       expect(
         () => generatePuzzle(

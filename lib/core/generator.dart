@@ -21,6 +21,8 @@ class GeneratorConfig {
     this.constraintCount = 6,
     this.maxAttempts = 20,
     this.candidates = 1,
+    this.minGivens = 0,
+    this.pruneConstraints = true,
   });
 
   /// Board edge length.
@@ -43,6 +45,14 @@ class GeneratorConfig {
   /// the one with the highest difficulty score. 1 returns the first one;
   /// larger values make harder puzzles (used for hard levels).
   final int candidates;
+
+  /// Stop removing given cells once this many are left, so early levels
+  /// start with a fuller, gentler board. 0 removes as many as possible.
+  final int minGivens;
+
+  /// Remove `=` / `×` marks the solver does not need. Early levels keep
+  /// them all, as extra help.
+  final bool pruneConstraints;
 }
 
 /// A generated level: the puzzle, its unique solution and its difficulty.
@@ -131,13 +141,16 @@ GeneratedPuzzle _generateOnce(
   }
 
   for (final pos in random.shuffle(solution.positions.toList())) {
+    if (givens.length <= config.minGivens) break;
     final symbol = givens.remove(pos)!;
     if (!acceptable(Puzzle(
         size: size, givens: givens, constraints: constraints))) {
       givens[pos] = symbol;
     }
   }
-  for (final mark in random.shuffle(List.of(constraints))) {
+  for (final mark in config.pruneConstraints
+      ? random.shuffle(List.of(constraints))
+      : const <Constraint>[]) {
     final index = constraints.indexOf(mark);
     constraints.removeAt(index);
     if (!acceptable(Puzzle(

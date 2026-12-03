@@ -45,7 +45,7 @@ class GameController extends Notifier<GameState?> {
     _set(
       GameState(
         level: level,
-        isHard: levelInfo(level).isHard,
+        isChallenge: levelInfo(level).isChallenge,
         generated: generated,
         board: generated.puzzle.initialBoard(),
         runningSince: _now(),
@@ -229,7 +229,7 @@ class GameController extends Notifier<GameState?> {
 
       final game = GameState(
         level: saved.level,
-        isHard: levelInfo(saved.level).isHard,
+        isChallenge: levelInfo(saved.level).isChallenge,
         generated: generated,
         board: parse(saved.board),
         history: [for (final b in saved.history) parse(b)],

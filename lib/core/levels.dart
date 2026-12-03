@@ -1,5 +1,5 @@
 /// The endless level sequence: level number -> seed, generator settings and
-/// whether the level is a "hard level".
+/// whether the level is a "challenge" level.
 ///
 /// Everything here is deterministic, so level N is the same puzzle on every
 /// device and after every app update (as long as core logic is unchanged).
@@ -14,19 +14,13 @@ import 'seeded_random.dart';
 /// Fixed base seed of the level sequence. Changing it changes every level.
 const int levelBaseSeed = 0x42494E41; // "BINA"
 
-/// From this level on, every [hardLevelInterval]-th level is a hard level.
-const int firstHardLevel = 10;
-
-/// Hard levels repeat every this many levels.
-const int hardLevelInterval = 5;
-
 /// Everything needed to build one level.
 class LevelInfo {
   const LevelInfo({
     required this.number,
     required this.seed,
     required this.config,
-    required this.isHard,
+    required this.isChallenge,
   });
 
   /// 1-based level number.
@@ -37,39 +31,77 @@ class LevelInfo {
 
   final GeneratorConfig config;
 
-  /// Whether the UI should warn the player ("Hard level!").
-  final bool isHard;
+  /// Whether this is a challenge level (harder; marked in the UI).
+  final bool isChallenge;
 }
 
-/// Chance (percent) that a normal level from 21 on may need full line
-/// analysis: 15 % at level 21, one point more per level, capped at 85 %.
+/// Whether level [number] is a challenge level: 25, 35, 45, then every 5th
+/// level up to 100 (50, 55, ...), every 4th up to 200 and every 3rd after.
+bool isChallengeLevel(int number) {
+  if (number < 25) return false;
+  if (number < 50) return number == 25 || number == 35 || number == 45;
+  if (number <= 100) return number % 5 == 0;
+  if (number <= 200) return (number - 100) % 4 == 0;
+  return (number - 200) % 3 == 0;
+}
+
+/// Chance (percent) that a normal level may need full line analysis: none
+/// up to level 40, then 10 % at level 41 rising half a point per level to
+/// 70 %, so the game stays relaxed for a long time.
 int lineAnalysisChance(int number) =>
-    number <= 20 ? 0 : (15 + (number - 21)).clamp(15, 85);
+    number <= 40 ? 0 : (10 + (number - 41) ~/ 2).clamp(10, 70);
 
 /// Describes level [number] (1-based) along the difficulty curve:
 ///
-/// * levels 1-5: only pair, sandwich and mark deductions;
-/// * levels 6-20: also "line already has three" deductions;
-/// * levels 21+: full line analysis is allowed with a chance that grows
-///   from 15 % to 85 % (see [lineAnalysisChance]), so difficulty keeps
-///   rising instead of jumping at level 21;
-/// * hard levels (10, 15, 20, ...): line analysis is always required, more
-///   marks are placed, and the hardest of several candidates is chosen.
+/// * levels 1-3: about half the board is given, pairs and sandwiches only;
+/// * levels 4-6: also `=` / `×` marks (all marks are kept as extra help);
+/// * levels 7-10: also "line already has three"; still many givens;
+/// * levels 11-15: at least nine givens, to ease the step after level 10;
+/// * levels 11-40: never whole-line analysis;
+/// * levels 41+: whole-line analysis allowed with a slowly growing chance
+///   (see [lineAnalysisChance]);
+/// * challenge levels (see [isChallengeLevel]): whole-line analysis is
+///   required, more marks are placed and the hardest of four candidates is
+///   chosen.
 LevelInfo levelInfo(int number) {
   if (number < 1) throw RangeError.value(number, 'number', 'must be >= 1');
   final seed = SeededRandom.deriveSeed(levelBaseSeed, number);
-  final isHard = number >= firstHardLevel && number % hardLevelInterval == 0;
+  final isChallenge = isChallengeLevel(number);
   final GeneratorConfig config;
-  if (isHard) {
+  if (isChallenge) {
     config = const GeneratorConfig(
       minTechnique: Technique.lineAnalysis,
       maxTechnique: Technique.lineAnalysis,
       constraintCount: 10,
       candidates: 4,
     );
-  } else if (number <= 5) {
-    config = const GeneratorConfig(maxTechnique: Technique.constraint);
-  } else if (number <= 20) {
+  } else if (number <= 3) {
+    config = const GeneratorConfig(
+      maxTechnique: Technique.sandwich,
+      minGivens: 18,
+      constraintCount: 2,
+      pruneConstraints: false,
+    );
+  } else if (number <= 6) {
+    config = const GeneratorConfig(
+      maxTechnique: Technique.constraint,
+      minGivens: 15,
+      constraintCount: 4,
+      pruneConstraints: false,
+    );
+  } else if (number <= 10) {
+    config = const GeneratorConfig(
+      maxTechnique: Technique.lineFull,
+      minGivens: 12,
+      constraintCount: 4,
+      pruneConstraints: false,
+    );
+  } else if (number <= 15) {
+    config = const GeneratorConfig(
+      maxTechnique: Technique.lineFull,
+      minGivens: 9,
+    );
+  } else if (number <= 40) {
     config = const GeneratorConfig(maxTechnique: Technique.lineFull);
   } else {
     // A separate, reproducible draw decides whether this level may use the
@@ -81,7 +113,12 @@ LevelInfo levelInfo(int number) {
         ? const GeneratorConfig()
         : const GeneratorConfig(maxTechnique: Technique.lineFull);
   }
-  return LevelInfo(number: number, seed: seed, config: config, isHard: isHard);
+  return LevelInfo(
+    number: number,
+    seed: seed,
+    config: config,
+    isChallenge: isChallenge,
+  );
 }
 
 /// Generates the puzzle of level [number].

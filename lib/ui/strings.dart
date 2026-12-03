@@ -13,9 +13,10 @@ abstract final class Strings {
   static String playLevel(int n) => 'Oyna · Bölüm $n';
   static String continueLevel(int n) => 'Devam et · Bölüm $n';
 
-  static const hardLevel = 'Zor bölüm!';
-  static const hardLevelBody =
-      'Bu bölümde bir satırı veya sütunu bütün olarak düşünmen gerekecek.';
+  static const challenge = 'Meydan okuma ✦';
+  static const challengeBody =
+      'Bu bölüm biraz daha düşündürecek: bir satırı ya da sütunu bütün '
+      'olarak düşünmen gerekebilir.';
 
   static const time = 'Süre';
   static const moves = 'Hamle';

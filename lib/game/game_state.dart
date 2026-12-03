@@ -11,7 +11,7 @@ const Object _keep = Object();
 class GameState {
   GameState({
     required this.level,
-    required this.isHard,
+    required this.isChallenge,
     required this.generated,
     required this.board,
     this.history = const [],
@@ -28,8 +28,8 @@ class GameState {
   /// 1-based level number.
   final int level;
 
-  /// Whether this level is flagged as a hard level.
-  final bool isHard;
+  /// Whether this is a challenge level ("Meydan okuma").
+  final bool isChallenge;
 
   /// The generated level: puzzle, solution and difficulty.
   final GeneratedPuzzle generated;
@@ -105,7 +105,7 @@ class GameState {
     Object? runningSince = _keep,
   }) => GameState(
     level: level,
-    isHard: isHard,
+    isChallenge: isChallenge,
     generated: generated,
     board: board ?? this.board,
     history: history ?? this.history,

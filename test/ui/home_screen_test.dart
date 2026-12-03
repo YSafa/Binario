@@ -33,7 +33,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('play-button')));
     await tester.pumpAndSettle();
     expect(tester.widget<Text>(find.byKey(const ValueKey('level'))).data, '1');
-    expect(find.byKey(const ValueKey('hard-banner')), findsNothing);
+    expect(find.byKey(const ValueKey('challenge-banner')), findsNothing);
 
     await tester.tap(find.byKey(ValueKey(CellPosition(0, 0))));
     await tester.pump();
@@ -57,13 +57,13 @@ void main() {
     expect(find.text('OYNA · BÖLÜM 2'), findsOneWidget);
   });
 
-  testWidgets('hard levels show a warning', (tester) async {
+  testWidgets('challenge levels show a banner', (tester) async {
     final container = await pumpApp(tester);
-    container.read(gameControllerProvider.notifier).startLevel(10);
+    container.read(gameControllerProvider.notifier).startLevel(25);
     await tester.pump();
     await tester.tap(find.byKey(const ValueKey('play-button')));
     await tester.pumpAndSettle();
-    expect(find.text('Zor bölüm!'), findsOneWidget);
+    expect(find.text('Meydan okuma ✦'), findsOneWidget);
   });
 
   testWidgets('rules dialog opens', (tester) async {

@@ -162,9 +162,9 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                   ),
                   const SizedBox(height: 20),
                   _StatusBar(game: game),
-                  if (game.isHard) ...[
+                  if (game.isChallenge) ...[
                     const SizedBox(height: 12),
-                    const _HardLevelBanner(),
+                    const _ChallengeBanner(),
                   ],
                   const SizedBox(height: 24),
                   BoardView(
@@ -420,35 +420,35 @@ class _MouseHelp extends StatelessWidget {
   }
 }
 
-class _HardLevelBanner extends StatelessWidget {
-  const _HardLevelBanner();
+class _ChallengeBanner extends StatelessWidget {
+  const _ChallengeBanner();
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     return GlassCard(
-      key: const ValueKey('hard-banner'),
+      key: const ValueKey('challenge-banner'),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       child: Row(
         children: [
-          Icon(Icons.local_fire_department, color: c.rose),
+          Icon(Icons.auto_awesome, color: c.purple),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  Strings.hardLevel,
+                  Strings.challenge,
                   style: AppTheme.text(
                     size: 14,
                     weight: 500,
                     spacing: 0.05,
-                    color: c.rose,
+                    color: c.purple,
                   ),
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  Strings.hardLevelBody,
+                  Strings.challengeBody,
                   style: AppTheme.text(
                     size: 12,
                     weight: 300,
