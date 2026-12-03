@@ -2,7 +2,7 @@
 _Son güncelleme: 2026-12-02_
 
 ## Şu anki hedef
-Sürüm 1.1.0 (kazanma ekranı, süre rekoru, yeni zorluk eğrisi). Sırada: arkadaş geri bildirimi, ilerletme fikirleri.
+Sürüm 1.2.0 (öğretici, sakin eğri, meydan okuma bölümleri). Sırada: B aşaması.
 
 ## Son oturumda yapılanlar
 - Adım 2-12 (core, oyun, UI, kayıt, ikon, Android yayın hazırlığı) bitti ve push'landı
@@ -18,8 +18,13 @@ Sürüm 1.1.0 (kazanma ekranı, süre rekoru, yeni zorluk eğrisi). Sırada: ark
 - 122 test geçiyor; Windows ve Galaxy A35 (release) üzerinde çalıştı
 
 ## Sıradaki adım
-- Uygulamayı ilerletme fikirlerini kullanıcıyla konuş
-- Arkadaş testi: 1.0.0 telefonda Download/; 1.1.0 hazır: `dist/CelestialGrid-1.1.0.apk` (telefona koyulmadı)
+- B: bölüm listesi + bölüm başına rekorlar (tekrar oynama), "hatasız son ana dön" (geri al)
+- C (en son, konuşulup netleşecek): oyun parası; geri al bölüm başına 5-10 ücretsiz sonra
+  az ücret, ipucu 1 ücretsiz sonra ücretli, "hatasız son an" ücretli; parayla kozmetik
+  (renk temaları, sembol setleri); gerçek parayla oyun parası satışı + 3 oyunda 1 reklam
+  (Play Billing, AdMob, gizlilik politikası ve veri güvenliği formu değişir)
+- Checkpoint fikri atlandı (yerine "hatasız son ana dön")
+- APK: `dist/CelestialGrid-1.2.0.apk` (telefona koyulmadı; arkadaşlarda 1.0.0 var)
 - Yayın: `docs/release-android.md`; öne çıkan görsel + ekran görüntüleri eksik
 
 ## Denenen ve işe yaramayanlar
