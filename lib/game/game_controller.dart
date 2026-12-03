@@ -6,6 +6,7 @@ import '../core/model.dart';
 import '../storage/game_storage.dart';
 import 'game_state.dart';
 import 'hints.dart';
+import 'level_records.dart';
 import 'progress.dart';
 
 /// Builds the puzzle for a level number. A provider so tests can swap in
@@ -97,6 +98,27 @@ class GameController extends Notifier<GameState?> {
     );
   }
 
+  /// Goes back to the most recent board in the undo history whose filled
+  /// cells are all correct ("Hatasız"), as if undo were pressed that many
+  /// times: the later boards are dropped and the move counter goes down by
+  /// the same number of steps. Does nothing while the board has no wrong
+  /// cell.
+  void rewindToLastCorrect() {
+    final game = state;
+    if (game == null || !game.hasWrongCells) return;
+    final index = game.history.lastIndexWhere(game.isCorrectSoFar);
+    if (index < 0) return;
+    final steps = game.history.length - index;
+    _set(
+      game.copyWith(
+        board: game.history[index],
+        history: game.history.sublist(0, index),
+        moves: game.moves > steps ? game.moves - steps : 0,
+        clearHint: true,
+      ),
+    );
+  }
+
   /// Puts the level back to its initial board and the move counter to zero.
   /// The board can still be brought back with undo; the clock keeps running.
   void restart() {
@@ -171,23 +193,34 @@ class GameController extends Notifier<GameState?> {
       clearHint: true,
     );
     if (next.isWon) {
-      final progress = ref.read(progressProvider.notifier);
-      final before = ref.read(progressProvider);
+      // Records are per level: only beating an earlier solve of this same
+      // level counts (a first solve has nothing to beat).
+      final before = ref.read(levelRecordsProvider)[game.level];
       final time = next.elapsedAt(_now());
       next = next.copyWith(
         elapsedBefore: time,
         runningSince: null,
         lastMove: tappedCell,
-        newMoveRecord:
-            before.fewestMoves == null || next.moves < before.fewestMoves!,
-        newTimeRecord: before.bestTime == null || time < before.bestTime!,
+        newMoveRecord: before != null && next.moves < before.fewestMoves,
+        newTimeRecord:
+            before != null && time.inSeconds < before.bestTime.inSeconds,
       );
-      progress.levelCompleted(
-        game.level,
-        time: next.elapsedBefore,
-        hints: next.hintsUsed,
-        moves: next.moves,
-      );
+      ref
+          .read(levelRecordsProvider.notifier)
+          .recordSolve(
+            game.level,
+            time: time,
+            moves: next.moves,
+            hints: next.hintsUsed,
+          );
+      ref
+          .read(progressProvider.notifier)
+          .levelCompleted(
+            game.level,
+            time: time,
+            hints: next.hintsUsed,
+            moves: next.moves,
+          );
     }
     _set(next);
   }

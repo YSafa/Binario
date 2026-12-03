@@ -8,6 +8,21 @@ computer. Work that is not in a shared build yet goes under *Unreleased*.
 
 ## Unreleased
 
+## 1.3.0 — 2026-12-03
+
+### Added
+- Level list ("Bölümler") on the main menu: every unlocked level as a tile
+  (solved ✓, challenges ✦, the current one outlined, the next few faded),
+  opened at the current level. Tapping a level shows its records and lets
+  you play it again; replaying never moves your progress back. If another
+  level is unfinished, the game asks before dropping it.
+- Records per level: best time, fewest moves and whether it was solved
+  without hints. The win screen's "REKOR" tag now means you beat your
+  earlier solve of the same level.
+- "Hatasız" button: goes back to the last board whose symbols are all
+  correct, undoing the moves since then. Only active while there is a
+  wrong symbol on the board.
+
 ### Changed
 - The tutorial now comes once before the next level for every player who
   has not finished or skipped it, not only for brand-new players.

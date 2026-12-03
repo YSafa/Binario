@@ -48,7 +48,10 @@ bulmaca oyunu. Eski Java sürümü (referans): https://github.com/YSafa/Java-Bin
 - Kendi PRNG'miz (`core/seeded_random.dart`, mulberry32): `dart:math` Random sürümler arası
   sabit değil. Solver/generator/levels değişirse bölümler değişir → yarım kayıtlar atılır.
 - Core metin üretmez; oyuncu metinleri Türkçe, hepsi `ui/strings.dart` + `ui/hint_text.dart`
-- Kayıt: `GameStorage` arayüzü (testte `MemoryStorage`), anahtarlar `progress.v1`, `savedGame.v1`, `settings.v1`
+- Kayıt: `GameStorage` arayüzü (testte `MemoryStorage`), anahtarlar `progress.v1`, `savedGame.v1`,
+  `settings.v1`, `levelRecords.v1` (bölüm → en iyi süre/en az hamle/ipucusuz)
+- REKOR etiketi bölüm rekoruna göre: sadece aynı bölümün önceki çözümünü geçince (ilk çözüm rekor değil).
+  Çözülmüş bölüm = `< currentLevel`. "Hatasız": geçmişte tüm dolu hücreleri doğru son tahtaya döner
 - Zorluk eğrisi (`core/levels.dart`): 1-10 çok verili hücre + işaretler korunur, satır analizi 41'den
   sonra (%10→%70), meydan okuma 25/35/45 sonra 100'e kadar 5'te, 200'e kadar 4'te, sonra 3'te bir
 - Hamle: aynı hücreye ardışık dokunuşlar tek hamle; geri al hamleyi azaltır; baştan → 0

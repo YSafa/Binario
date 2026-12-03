@@ -93,6 +93,70 @@ class Progress {
   }
 }
 
+/// The player's best results in one level.
+///
+/// Only levels solved since per-level records exist have one, so a solved
+/// level may have no record.
+class LevelRecord {
+  const LevelRecord({
+    required this.bestTime,
+    required this.fewestMoves,
+    this.solvedWithoutHints = false,
+  });
+
+  /// Fastest solve of the level (whole seconds).
+  final Duration bestTime;
+
+  /// Fewest moves the level was solved in.
+  final int fewestMoves;
+
+  /// Whether the level was ever solved without asking for a hint.
+  final bool solvedWithoutHints;
+
+  /// This record merged with a new solve: each part keeps the better value.
+  LevelRecord improvedBy({
+    required Duration time,
+    required int moves,
+    required int hints,
+  }) => LevelRecord(
+    bestTime: time.inSeconds < bestTime.inSeconds ? time : bestTime,
+    fewestMoves: moves < fewestMoves ? moves : fewestMoves,
+    solvedWithoutHints: solvedWithoutHints || hints == 0,
+  );
+
+  Map<String, Object?> toJson() => {
+    'bestSeconds': bestTime.inSeconds,
+    'fewestMoves': fewestMoves,
+    'noHints': solvedWithoutHints,
+  };
+
+  factory LevelRecord.fromJson(Map<String, Object?> json) => LevelRecord(
+    bestTime: Duration(seconds: json['bestSeconds']! as int),
+    fewestMoves: json['fewestMoves']! as int,
+    solvedWithoutHints: json['noHints'] as bool? ?? false,
+  );
+
+  /// Encodes a level -> record map (JSON object keys must be strings).
+  static Map<String, Object?> mapToJson(Map<int, LevelRecord> records) => {
+    for (final e in records.entries) '${e.key}': e.value.toJson(),
+  };
+
+  /// Decodes [mapToJson]'s output, skipping entries that do not parse.
+  static Map<int, LevelRecord> mapFromJson(Map<String, Object?> json) {
+    final records = <int, LevelRecord>{};
+    for (final e in json.entries) {
+      final level = int.tryParse(e.key);
+      if (level == null) continue;
+      try {
+        records[level] = LevelRecord.fromJson(e.value! as Map<String, Object?>);
+      } on Object {
+        // A single damaged entry should not lose the others.
+      }
+    }
+    return records;
+  }
+}
+
 /// Player preferences.
 class AppSettings {
   const AppSettings({
@@ -194,6 +258,10 @@ abstract interface class GameStorage {
   SavedGame? loadGame();
   Future<void> saveGame(SavedGame game);
   Future<void> clearGame();
+
+  /// Best results per level number.
+  Map<int, LevelRecord> loadLevelRecords();
+  Future<void> saveLevelRecords(Map<int, LevelRecord> records);
 }
 
 /// The storage used by the app. Defaults to an in-memory store; `main`
@@ -207,17 +275,21 @@ class MemoryStorage implements GameStorage {
     Progress progress = const Progress(),
     SavedGame? game,
     AppSettings settings = const AppSettings(),
+    Map<int, LevelRecord> levelRecords = const {},
   })
     // ignore: prefer_initializing_formals
     : _progress = progress,
        // ignore: prefer_initializing_formals
        _game = game,
        // ignore: prefer_initializing_formals
-       _settings = settings;
+       _settings = settings,
+       // ignore: prefer_initializing_formals
+       _levelRecords = levelRecords;
 
   Progress _progress;
   SavedGame? _game;
   AppSettings _settings;
+  Map<int, LevelRecord> _levelRecords;
 
   @override
   Progress loadProgress() => _progress;
@@ -239,6 +311,13 @@ class MemoryStorage implements GameStorage {
 
   @override
   Future<void> clearGame() async => _game = null;
+
+  @override
+  Map<int, LevelRecord> loadLevelRecords() => _levelRecords;
+
+  @override
+  Future<void> saveLevelRecords(Map<int, LevelRecord> records) async =>
+      _levelRecords = Map.unmodifiable(records);
 }
 
 /// Persists data as JSON strings in shared_preferences.
@@ -248,6 +327,7 @@ class SharedPreferencesStorage implements GameStorage {
   static const _progressKey = 'progress.v1';
   static const _gameKey = 'savedGame.v1';
   static const _settingsKey = 'settings.v1';
+  static const _levelRecordsKey = 'levelRecords.v1';
 
   final SharedPreferencesWithCache _prefs;
 
@@ -256,7 +336,7 @@ class SharedPreferencesStorage implements GameStorage {
       SharedPreferencesStorage(
         await SharedPreferencesWithCache.create(
           cacheOptions: const SharedPreferencesWithCacheOptions(
-            allowList: {_progressKey, _gameKey, _settingsKey},
+            allowList: {_progressKey, _gameKey, _settingsKey, _levelRecordsKey},
           ),
         ),
       );
@@ -289,6 +369,15 @@ class SharedPreferencesStorage implements GameStorage {
 
   @override
   Future<void> clearGame() => _prefs.remove(_gameKey);
+
+  @override
+  Map<int, LevelRecord> loadLevelRecords() =>
+      _decode(_prefs.getString(_levelRecordsKey), LevelRecord.mapFromJson) ??
+      const {};
+
+  @override
+  Future<void> saveLevelRecords(Map<int, LevelRecord> records) => _prefs
+      .setString(_levelRecordsKey, jsonEncode(LevelRecord.mapToJson(records)));
 
   /// Decodes [raw], returning `null` for missing or corrupt data.
   static T? _decode<T>(String? raw, T Function(Map<String, Object?>) fromJson) {

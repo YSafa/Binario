@@ -13,6 +13,21 @@ abstract final class Strings {
   static String playLevel(int n) => 'Oyna · Bölüm $n';
   static String continueLevel(int n) => 'Devam et · Bölüm $n';
 
+  static const levels = 'Bölümler';
+  static const levelNotSolved = 'Henüz çözülmedi';
+  static const levelNoRecord =
+      'Bu bölümün rekoru yok. Bir daha çözünce burada görünecek.';
+  static const recordTime = 'En iyi süre';
+  static const recordMoves = 'En az hamle';
+  static const recordNoHints = 'İpucusuz';
+  static const yes = 'Evet';
+  static const no = 'Hayır';
+  static const cancel = 'Vazgeç';
+  static const abandonTitle = 'Yarım bölüm';
+  static String abandonBody(int unfinished, int next) =>
+      'Bölüm $unfinished yarım kaldı. Onu bırakıp Bölüm $next açılsın mı? '
+      'Yarım bölümdeki ilerleme silinir.';
+
   static const challenge = 'Meydan okuma ✦';
   static const challengeBody =
       'Bu bölüm biraz daha düşündürecek: bir satırı ya da sütunu bütün '
@@ -35,6 +50,7 @@ abstract final class Strings {
   static const close = 'Kapat';
   static const undo = 'Geri al';
   static const restart = 'Baştan';
+  static const rewind = 'Hatasız';
 
   static const leftClick = 'Sol tık';
   static const rightClick = 'Sağ tık';

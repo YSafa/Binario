@@ -129,6 +129,58 @@ void main() {
       await reopened.clearGame();
       expect(reopened.loadGame(), isNull);
     });
+
+    test('persists level records', () async {
+      SharedPreferencesAsyncPlatform.instance =
+          InMemorySharedPreferencesAsync.empty();
+      final storage = await SharedPreferencesStorage.open();
+      expect(storage.loadLevelRecords(), isEmpty);
+
+      await storage.saveLevelRecords({
+        3: const LevelRecord(
+          bestTime: Duration(seconds: 75),
+          fewestMoves: 21,
+          solvedWithoutHints: true,
+        ),
+      });
+      final reopened = await SharedPreferencesStorage.open();
+      final record = reopened.loadLevelRecords()[3]!;
+      expect(record.bestTime, const Duration(seconds: 75));
+      expect(record.fewestMoves, 21);
+      expect(record.solvedWithoutHints, isTrue);
+    });
+  });
+
+  group('LevelRecord', () {
+    test('keeps the better value of each part', () {
+      const r = LevelRecord(bestTime: Duration(seconds: 60), fewestMoves: 20);
+      final s = r.improvedBy(
+        time: const Duration(seconds: 90),
+        moves: 15,
+        hints: 0,
+      );
+      expect(s.bestTime, const Duration(seconds: 60));
+      expect(s.fewestMoves, 15);
+      expect(s.solvedWithoutHints, isTrue);
+      final t = s.improvedBy(
+        time: const Duration(seconds: 40),
+        moves: 30,
+        hints: 2,
+      );
+      expect(t.bestTime, const Duration(seconds: 40));
+      expect(t.fewestMoves, 15);
+      expect(t.solvedWithoutHints, isTrue, reason: 'stays once earned');
+    });
+
+    test('a damaged entry does not lose the others', () {
+      final records = LevelRecord.mapFromJson({
+        '1': {'bestSeconds': 10, 'fewestMoves': 5},
+        '2': {'bestSeconds': 'x'},
+        'abc': {'bestSeconds': 1, 'fewestMoves': 1},
+      });
+      expect(records.keys, [1]);
+      expect(records[1]!.solvedWithoutHints, isFalse);
+    });
   });
 }
 

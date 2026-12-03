@@ -240,6 +240,18 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                         const SizedBox(width: 10),
                         Expanded(
                           child: ActionButton(
+                            key: const ValueKey('rewind-button'),
+                            icon: Icons.verified_outlined,
+                            label: Strings.rewind,
+                            variant: ActionVariant.success,
+                            onPressed: game.hasWrongCells
+                                ? () => click(controller.rewindToLastCorrect)
+                                : null,
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: ActionButton(
                             key: const ValueKey('restart-button'),
                             icon: Icons.restart_alt,
                             label: Strings.restart,

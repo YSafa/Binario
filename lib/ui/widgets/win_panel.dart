@@ -25,10 +25,10 @@ class WinPanel extends StatefulWidget {
   final int moves;
   final int hints;
 
-  /// The time is the fastest solve so far.
+  /// The time beats an earlier solve of this level.
   final bool newTimeRecord;
 
-  /// The moves are the fewest so far.
+  /// The moves beat an earlier solve of this level.
   final bool newMoveRecord;
 
   @override

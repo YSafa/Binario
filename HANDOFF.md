@@ -2,29 +2,21 @@
 _Son güncelleme: 2026-12-03_
 
 ## Şu anki hedef
-B aşaması: bölüm listesi + bölüm başına rekorlar, "hatasız son ana dön". Plan anlatıldı,
-kullanıcı onayı bekleniyor (yeni oturumda planı kısaca hatırlat, onay al, sonra kodla).
+B aşaması (1.3.0) kodlandı; kullanıcı deneyip onaylayınca commit + etiket + APK.
 
 ## Son oturumda yapılanlar
-- Sürüm 1.2.0 yayınlandı (etiket v1.2.0, APK `dist/CelestialGrid-1.2.0.apk`):
-  öğretici (5 adım), sakin zorluk eğrisi, "Meydan okuma ✦", en iyi sürenin bölümü,
-  dar ekran taşma düzeltmeleri. 1.1.0: kazanma ekranı büyüdü, butonlar altta, süre rekoru.
-- Sürüm sistemi: CHANGELOG.md + `lib/version.dart` + ayarlarda sürüm görünür
-- `--phone` Windows penceresi (393x852); README ekran görüntüleriyle yeniden yazıldı
-- Unreleased: öğretici bitmediyse herkese bir kez gösterilir (commit cba2a6d, push'landı)
-- Kullanıcının Windows kaydı test için 25. bölüme ayarlandı, `tutorialDone=false`
+- B planı kodlandı (commit'lenmedi): `ui/levels_screen.dart` (Bölümler ızgarası, bölüm
+  rekor penceresi, yarım bölümü bırakma onayı), `game/level_records.dart` + `LevelRecord`
+  (`levelRecords.v1`), "Hatasız" butonu (`rewindToLastCorrect`), REKOR artık bölüm bazlı
+- Sürüm 1.3.0+4'e çıkarıldı, CHANGELOG yazıldı; 155 test geçiyor, analyze temiz
+- Önceki: 1.2.0 yayınlandı (etiket v1.2.0, `dist/CelestialGrid-1.2.0.apk`)
+- Kullanıcının Windows kaydı test için 25. bölümde, `tutorialDone=false`
   (yedek: aynı klasörde `shared_preferences.json.bak`)
-- 145 test geçiyor, analyze temiz
 
-## Sıradaki adım (B planı — onay bekliyor)
-1. Bölüm listesi: ana menüde "Bölümler" → ızgara (açık/çözülmüş ✓/meydan okuma ✦,
-   sıradaki birkaç kilitli soluk), mevcut bölüme kaydır; dokununca o bölümün rekorları +
-   "Oyna". Bölüm başına rekor (süre, hamle, ipucusuz) yeni kayıt anahtarıyla; kazanma
-   ekranındaki REKOR etiketi bölüm rekoruna göre. Yarım bölüm varken başka bölüm açılırsa
-   onay sor. Eski bölümü oynamak ilerlemeyi geri almaz (zaten öyle).
-2. "Hatasız" butonu (alt satırda 4. buton): tüm dolu hücreleri doğru olan en son tahtaya
-   dön; sadece yanlış hücre varken aktif; hamle geri alınan adım kadar düşer.
-3. Testler, sonra sürüm 1.3.0 (CHANGELOG, etiket, APK).
+## Sıradaki adım
+1. Kullanıcı Windows/telefonda dener → commit, `v1.3.0` etiketi, push
+2. Kullanıcı terminalinde `flutter build apk --release` → `dist/CelestialGrid-1.3.0.apk`
+3. Rekorlar 1.3.0 öncesi çözülen bölümlerde yok ("rekoru yok" yazar) — bilinçli
 
 ## Sonra
 - C (en son, netleşecek): oyun parası; geri al bölüm başına 5-10 ücretsiz sonra az ücret,

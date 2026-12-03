@@ -2,4 +2,4 @@
 ///
 /// Must match `version:` in pubspec.yaml (without the `+build` part); a test
 /// checks this. See CHANGELOG.md for what changed in each version.
-const appVersion = '1.2.0';
+const appVersion = '1.3.0';

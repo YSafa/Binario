@@ -32,8 +32,10 @@ level is generated so that pure logic solves it, and the hint button explains
   otherwise the easiest logical step with the cells it relies on highlighted.
 - **Live rule checking** — broken rules appear a moment after a move, and
   `=` / `×` badges turn green when satisfied.
-- Undo, restart, timer, move counter (taps on one cell count as one move),
-  time and move records, statistics.
+- **Level list** — every unlocked level in a grid with its own records
+  (best time, fewest moves, solved without hints); any level can be replayed.
+- Undo, "back to the last correct board", restart, timer, move counter (taps
+  on one cell count as one move), statistics.
 - Dark and light themes, sound effects, offline local saves; the unfinished
   level is restored after a restart.
 
@@ -53,7 +55,7 @@ fully unit-tested:
 | `seeded_random.dart` | mulberry32 PRNG, so levels stay identical across platforms and SDK versions |
 
 On top of it, [`lib/game/`](lib/game) holds the Riverpod game state (moves,
-undo, hints, clock, progress, settings), [`lib/storage/`](lib/storage) the
+undo, hints, clock, progress, level records, settings), [`lib/storage/`](lib/storage) the
 `shared_preferences` persistence, and [`lib/ui/`](lib/ui) the screens and
 widgets. A level is generated in about 8 ms.
 

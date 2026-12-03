@@ -54,12 +54,12 @@ class GameState {
   /// same move. Not saved, and cleared by any other change.
   final CellPosition? lastMove;
 
-  /// Set on the winning state when [moves] beats the player's fewest-moves
-  /// record.
+  /// Set on the winning state when [moves] beats the fewest moves of an
+  /// earlier solve of this level.
   final bool newMoveRecord;
 
-  /// Set on the winning state when the solve time beats the player's fastest
-  /// solve.
+  /// Set on the winning state when the solve time beats an earlier solve of
+  /// this level.
   final bool newTimeRecord;
 
   /// Play time accumulated before the clock was last started.
@@ -76,6 +76,16 @@ class GameState {
       : elapsedBefore + now.difference(runningSince!);
 
   bool get canUndo => history.isNotEmpty && !isWon;
+
+  /// Whether every filled cell of [b] matches the solution (empty cells are
+  /// fine). The initial board always is.
+  bool isCorrectSoFar(Board b) => b.positions.every(
+    (p) => b[p] == CellSymbol.empty || b[p] == generated.solution[p],
+  );
+
+  /// Whether the current board has a filled cell that differs from the
+  /// solution, so going back to the last correct board makes sense.
+  late final bool hasWrongCells = !isWon && !isCorrectSoFar(board);
 
   /// Every rule the current board breaks (shown live on the board).
   late final List<Violation> violations = findViolations(puzzle, board);
