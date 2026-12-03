@@ -1,41 +1,51 @@
 # HANDOFF
-_Son güncelleme: 2026-12-02_
+_Son güncelleme: 2026-12-03_
 
 ## Şu anki hedef
-Sürüm 1.2.0 (öğretici, sakin eğri, meydan okuma bölümleri). Sırada: B aşaması.
+B aşaması: bölüm listesi + bölüm başına rekorlar, "hatasız son ana dön". Plan anlatıldı,
+kullanıcı onayı bekleniyor (yeni oturumda planı kısaca hatırlat, onay al, sonra kodla).
 
 ## Son oturumda yapılanlar
-- Adım 2-12 (core, oyun, UI, kayıt, ikon, Android yayın hazırlığı) bitti ve push'landı
-- Figma Make tasarımı (`design/figma-make/`) uyarlandı:
-  - güneş → yıldız (kayıt kodu `S` aynı), oyun adı Celestial Grid, yeni ikon
-  - koyu/açık tema (ayarlardan, kaydediliyor), Outfit + Space Mono fontları
-  - cam kartlar, gradyan başlık, rozetler yeşil/kırmızı nabız, hata sallanması,
-    bulanık kazanma katmanı, durum hapları, masaüstünde fare yardımı
-  - hamle sayacı, baştan başla (geri alınabilir), sağ tık ters döngü
-  - ses efektleri (audioplayers, WAV'lar tool/make_sounds.dart ile üretildi)
-- Telefon geri bildirimi: hata 1 sn gecikmeli, kayma düzeltildi, istatistik penceresi,
-  oyunda başlık yok, hamle = hücre başına 1, en az hamle rekoru
-- 122 test geçiyor; Windows ve Galaxy A35 (release) üzerinde çalıştı
+- Sürüm 1.2.0 yayınlandı (etiket v1.2.0, APK `dist/CelestialGrid-1.2.0.apk`):
+  öğretici (5 adım), sakin zorluk eğrisi, "Meydan okuma ✦", en iyi sürenin bölümü,
+  dar ekran taşma düzeltmeleri. 1.1.0: kazanma ekranı büyüdü, butonlar altta, süre rekoru.
+- Sürüm sistemi: CHANGELOG.md + `lib/version.dart` + ayarlarda sürüm görünür
+- `--phone` Windows penceresi (393x852); README ekran görüntüleriyle yeniden yazıldı
+- Unreleased: öğretici bitmediyse herkese bir kez gösterilir (commit cba2a6d, push'landı)
+- Kullanıcının Windows kaydı test için 25. bölüme ayarlandı, `tutorialDone=false`
+  (yedek: aynı klasörde `shared_preferences.json.bak`)
+- 145 test geçiyor, analyze temiz
 
-## Sıradaki adım
-- B: bölüm listesi + bölüm başına rekorlar (tekrar oynama), "hatasız son ana dön" (geri al)
-- C (en son, konuşulup netleşecek): oyun parası; geri al bölüm başına 5-10 ücretsiz sonra
-  az ücret, ipucu 1 ücretsiz sonra ücretli, "hatasız son an" ücretli; parayla kozmetik
-  (renk temaları, sembol setleri); gerçek parayla oyun parası satışı + 3 oyunda 1 reklam
-  (Play Billing, AdMob, gizlilik politikası ve veri güvenliği formu değişir)
-- Checkpoint fikri atlandı (yerine "hatasız son ana dön")
-- APK: `dist/CelestialGrid-1.2.0.apk` (telefona koyulmadı; arkadaşlarda 1.0.0 var)
-- Yayın: `docs/release-android.md`; öne çıkan görsel + ekran görüntüleri eksik
+## Sıradaki adım (B planı — onay bekliyor)
+1. Bölüm listesi: ana menüde "Bölümler" → ızgara (açık/çözülmüş ✓/meydan okuma ✦,
+   sıradaki birkaç kilitli soluk), mevcut bölüme kaydır; dokununca o bölümün rekorları +
+   "Oyna". Bölüm başına rekor (süre, hamle, ipucusuz) yeni kayıt anahtarıyla; kazanma
+   ekranındaki REKOR etiketi bölüm rekoruna göre. Yarım bölüm varken başka bölüm açılırsa
+   onay sor. Eski bölümü oynamak ilerlemeyi geri almaz (zaten öyle).
+2. "Hatasız" butonu (alt satırda 4. buton): tüm dolu hücreleri doğru olan en son tahtaya
+   dön; sadece yanlış hücre varken aktif; hamle geri alınan adım kadar düşer.
+3. Testler, sonra sürüm 1.3.0 (CHANGELOG, etiket, APK).
+
+## Sonra
+- C (en son, netleşecek): oyun parası; geri al bölüm başına 5-10 ücretsiz sonra az ücret,
+  ipucu 1 ücretsiz sonra ücretli, "hatasız" ücretli; parayla kozmetik (renk temaları,
+  sembol setleri); gerçek parayla oyun parası + 3 oyunda 1 reklam (Play Billing, AdMob;
+  gizlilik politikası, veri güvenliği formu değişir). App Store da istenirse iOS hedefi gerekir.
+- Arkadaşlarda 1.0.0 var; yeni APK'yı paylaşması önerildi
+- Yayın: `docs/release-android.md`; öne çıkan görsel (1024x500) eksik
+- Fikir listesi: titreşim, müzik, İngilizce
 
 ## Denenen ve işe yaramayanlar
 - `.ps1` script çalıştırma — ExecutionPolicy kapalı
 - Sandbox'ta `flutter pub add/get` — kullanıcı terminalinde çalıştır, sonra sandbox'ta `pub get`
 - `android sdk list ndk` kalıbı eşleşmiyor; `sdk list --all` içinde paket adı `ndk/<sürüm>`
 - shared_preferences async testte `setMockInitialValues` çalışmaz → InMemorySharedPreferencesAsync
-- `dart format lib test` tüm dosyaları biçimlendiriyor → ilgisiz diff; sadece değişen dosyalara uygula
-- Widget testinde ekran görüntüsü: tek `pump(800ms)` animasyonları başlatmaz, birkaç kare pump et
-- Açık temada büyük/negatif spread'li BoxShadow keskin gri blok gibi görünüyordu → tek yumuşak gölge
+- `dart format lib test` tüm dosyaları biçimlendirir → sadece değişen dosyalara uygula
+- Widget testlerinde `pumpAndSettle`: sürekli animasyon (ipucu nabzı, kazanma yıldızı) varsa
+  zaman aşımı → birkaç `pump(100ms)`; test ekranı 800x600 → telefon boyutu ver
+- sed `a\` ile çok satır eklemek satırları birleştiriyor → Edit aracı kullan
+- Test fontu (Ahem) gerçekten geniş; taşma uyarıları bazen sadece testte — yine de FittedBox ekle
+- Büyük/negatif spread'li BoxShadow açık temada keskin blok gibi görünüyordu → tek yumuşak gölge
 
 ## Açık sorular
-- Zorluk seçimi ve "Solve" butonu Figma'da var ama kapsam dışı bırakıldı; istenir mi?
-- Müzik (Figma'da ambient drone) eklenmedi; istenir mi?
+- Müzik eklensin mi? İngilizce dil desteği ne zaman?

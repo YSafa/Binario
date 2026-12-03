@@ -9,7 +9,7 @@ bulmaca oyunu. Eski Java sürümü (referans): https://github.com/YSafa/Java-Bin
 - Var: sonsuz bölüm (bölüm no → seed, deterministik), sakin artan zorluk + "Meydan okuma" bölümleri,
   açıklamalı ipucu (önce hatayı gösterir), canlı kural ihlali, geri al, süre, kazanma ekranı,
   yerel kayıt (bölüm, yarım oyun, istatistik, ayarlar), Figma görünümü (koyu/açık tema),
-  hamle sayacı, baştan başla, sağ tık ters döngü, ses efektleri, öğretici, meydan okuma bölümleri
+  hamle sayacı, baştan başla, sağ tık ters döngü, ses efektleri, öğretici
 - Yok (bilerek): zorluk seçimi, hesap/sunucu, liderlik tablosu, farklı tahta boyutları,
   günlük bulmaca. Para kazanma (reklam + oyun parası satışı) C aşamasında planlanıyor
 
@@ -49,6 +49,11 @@ bulmaca oyunu. Eski Java sürümü (referans): https://github.com/YSafa/Java-Bin
   sabit değil. Solver/generator/levels değişirse bölümler değişir → yarım kayıtlar atılır.
 - Core metin üretmez; oyuncu metinleri Türkçe, hepsi `ui/strings.dart` + `ui/hint_text.dart`
 - Kayıt: `GameStorage` arayüzü (testte `MemoryStorage`), anahtarlar `progress.v1`, `savedGame.v1`, `settings.v1`
+- Zorluk eğrisi (`core/levels.dart`): 1-10 çok verili hücre + işaretler korunur, satır analizi 41'den
+  sonra (%10→%70), meydan okuma 25/35/45 sonra 100'e kadar 5'te, 200'e kadar 4'te, sonra 3'te bir
+- Hamle: aynı hücreye ardışık dokunuşlar tek hamle; geri al hamleyi azaltır; baştan → 0
+- Hata gösterimi 1 sn gecikmeli (`GameScreen._shownErrors`); öğretici `tutorialDone` bitene kadar oyundan önce
+- Ekran görüntüleri: `flutter test tool/screenshots_test.dart` → `docs/screenshots/` (README + mağaza)
 - Süre: controller'da Timer yok; `elapsedBefore` + `runningSince`, sayaç widget'ta
 - Görünüm: Figma renkleri `ui/theme/app_colors.dart` (ThemeExtension, `context.colors`);
   fontlar Outfit (variable, `AppTheme.text` ile wght) + Space Mono, `assets/fonts`
