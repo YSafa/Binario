@@ -83,7 +83,8 @@ bulmaca oyunu. Eski Java sürümü (referans): https://github.com/YSafa/Java-Bin
 - Süre: controller'da Timer yok; `elapsedBefore` + `runningSince`, sayaç widget'ta
 - Görünüm: Figma renkleri `ui/theme/app_colors.dart` (ThemeExtension, `context.colors`);
   fontlar Outfit (variable, `AppTheme.text` ile wght) + Space Mono, `assets/fonts`
-- Ses: `audioplayers`, WAV dosyaları `tool/make_sounds.dart` ile üretilir; testte `SilentSound`
+- Ses: `audioplayers`, WAV dosyaları `tool/make_sounds.dart` ile üretilir; testte `SilentSound`.
+  Efektler ses odağı almaz (`mixWithOthers`), başka uygulamanın müziğini durdurmaz
 - Büyük harf: Türkçe etiketlerde `Strings.upper` (i→İ), İngilizce başlıkta normal
 - Sürüm: paylaşılan her APK/AAB öncesi artır (düzeltme → patch, özellik → minor, `+build` her
   derlemede +1); `pubspec.yaml` + `lib/version.dart` + `CHANGELOG.md` birlikte (test kontrol eder).

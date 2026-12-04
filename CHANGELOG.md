@@ -6,6 +6,12 @@ Player-facing changes of Celestial Grid, newest first. Versions follow
 `+` in `pubspec.yaml` goes up by one for every APK/AAB that leaves the
 computer. Work that is not in a shared build yet goes under *Unreleased*.
 
+## 1.7.3 — 2026-12-04
+
+### Fixed
+- Sound effects no longer stop music from another app (Spotify, YouTube…):
+  they now mix with it instead of taking the audio focus.
+
 ## 1.7.2 — 2026-12-04
 
 ### Fixed

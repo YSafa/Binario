@@ -22,8 +22,32 @@ class SilentSound implements SoundPlayer {
 }
 
 /// Plays effects with `audioplayers`, one reusable player per effect.
+///
+/// Effects play alongside whatever else is playing: the default audio
+/// context asks Android for audio focus, which stops the player's own
+/// music app as soon as the first tap sounds.
 class AudioPlayersSound implements SoundPlayer {
   final Map<Sfx, AudioPlayer> _players = {};
+
+  /// Players whose audio context is already set.
+  final Set<Sfx> _mixing = {};
+
+  /// Mix with other audio and never take the audio focus.
+  static final _context = AudioContextConfig(
+    focus: AudioContextConfigFocus.mixWithOthers,
+  ).build();
+
+  /// Sets [_context] on [player] once (a player keeps the context it was
+  /// created with, so the global default alone is not enough).
+  Future<void> _mix(Sfx sfx, AudioPlayer player) async {
+    if (_mixing.contains(sfx)) return;
+    try {
+      await player.setAudioContext(_context);
+    } on Object {
+      // Not supported here (e.g. Windows): effects simply play.
+    }
+    _mixing.add(sfx);
+  }
 
   @override
   void play(Sfx sfx, double volume) {
@@ -36,6 +60,7 @@ class AudioPlayersSound implements SoundPlayer {
     // Fire and forget: a failed sound must never break the game.
     () async {
       try {
+        await _mix(sfx, player);
         await player.stop();
         await player.setVolume(volume);
         await player.play(AssetSource('sounds/${sfx.name}.wav'));
