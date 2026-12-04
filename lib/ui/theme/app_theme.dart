@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../widgets/symbol_view.dart';
+import '../transitions.dart';
 import 'cosmetic_themes.dart';
 
 /// Builds the app's [ThemeData] and text styles from the Figma design.
@@ -35,6 +36,12 @@ abstract final class AppTheme {
     final base = ThemeData(colorScheme: scheme, fontFamily: outfit);
     return base.copyWith(
       scaffoldBackgroundColor: Colors.transparent,
+      pageTransitionsTheme: PageTransitionsTheme(
+        builders: {
+          for (final platform in TargetPlatform.values)
+            platform: const CalmPageTransitionsBuilder(),
+        },
+      ),
       extensions: [
         colors,
         SymbolStyles(star: starShape, moon: moonShape),

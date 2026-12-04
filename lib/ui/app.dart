@@ -35,18 +35,6 @@ class BinarioApp extends ConsumerWidget {
   }
 }
 
-/// Page transition: a short fade. (The design also zoomed slightly, but a
-/// changing scale makes the board's glowing symbols be redrawn every
-/// frame, which stuttered on phones.)
-Route<T> fadeRoute<T>(Widget page) => PageRouteBuilder<T>(
-  transitionDuration: const Duration(milliseconds: 450),
-  reverseTransitionDuration: const Duration(milliseconds: 300),
-  pageBuilder: (_, _, _) => page,
-  transitionsBuilder: (_, animation, _, child) {
-    final curved = CurvedAnimation(
-      parent: animation,
-      curve: Curves.easeOutCubic,
-    );
-    return FadeTransition(opacity: curved, child: child);
-  },
-);
+/// A page change: the theme's [CalmPageTransitionsBuilder] (the old page
+/// fades out, then the new one fades in).
+Route<T> fadeRoute<T>(Widget page) => MaterialPageRoute<T>(builder: (_) => page);

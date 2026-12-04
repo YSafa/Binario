@@ -6,6 +6,13 @@ Player-facing changes of Celestial Grid, newest first. Versions follow
 `+` in `pubspec.yaml` goes up by one for every APK/AAB that leaves the
 computer. Work that is not in a shared build yet goes under *Unreleased*.
 
+## 1.7.4 — 2026-12-04
+
+### Fixed
+- Page changes no longer show the old page's text through the new one
+  (e.g. the menu title over the shop): the old page now fades out first,
+  then the new one fades in.
+
 ## 1.7.3 — 2026-12-04
 
 ### Fixed

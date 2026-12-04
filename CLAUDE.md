@@ -64,7 +64,9 @@ bulmaca oyunu. Eski Java sürümü (referans): https://github.com/YSafa/Java-Bin
   geçiş reklamı sadece kazanma ekranından çıkarken, toz reklamı +10 günde 5), kayıt `ads.v1`.
   Gösterim `ads/ad_service.dart` arayüzü: Android `AdMobService` (UMP izin formu), Windows/test
   `NoAdService`, testte `FakeAdService` (`test/helpers.dart`). Şu an Google TEST kimlikleri
-  (`AdIds` + manifest); yayından önce gerçekleri yazılacak
+  (`AdIds` + manifest); gerçek kimlikler ancak oyun mağazaya çıktıktan sonra yazılır. Önce
+  geliştirici ve test eden telefonlar AdMob'a test cihazı olarak eklenir (kendi reklamına
+  bakmak/tıklamak hesabı kapattırır)
   Release derlemesi R8 ile küçültülür: reflection ile açılan sınıflar `android/app/proguard-rules.pro`'da
   korunur (WorkManager'ın WorkDatabase_Impl'ı silinince 1.7.0-1.7.1 açılmadan kapanıyordu).
   Android'e dokunan her değişiklikten sonra release APK telefonda açılarak denenir
@@ -72,7 +74,9 @@ bulmaca oyunu. Eski Java sürümü (referans): https://github.com/YSafa/Java-Bin
   durulduğunu kontrol eder). Semboller parıltısıyla birlikte resim olarak önbellekte
   (`_SymbolPainter._cache`), her hücre ayrı `RepaintBoundary`. Küçük ekran testi:
   `test/ui/small_screen_test.dart` (320x568, 360x640, yazı x1.3)
-- Bölüm açılışı: `openLevel` → `LoadingScreen` (üretim `Isolate.run`, en az 400 ms); geçiş sadece fade
+- Bölüm açılışı: `openLevel` → `LoadingScreen` (üretim `Isolate.run`, en az 400 ms). Sayfa geçişi
+  `ui/transitions.dart`: sayfaların arka planı yok, önce eski sayfa söner sonra yeni belirir; bütün
+  sayfalar `MaterialPageRoute` (`fadeRoute`) olmalı, yoksa alttaki sayfa sönmez
 - Zorluk eğrisi (`core/levels.dart`, ölçüm `dart run tool/measure_curve.dart`): 1-10 çok verili +
   işaretler korunur, asgari verili 11 (11-15) / 9 (16-50) / 8 (51+), satır analizi 51'den sonra
   (%10→%50), meydan okuma 3 adaydan en zoru; 25/35/45 sonra 100'e kadar 5'te, 200'e kadar 4'te,
