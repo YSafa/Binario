@@ -52,7 +52,7 @@ bulmaca oyunu. Eski Java sürümü (referans): https://github.com/YSafa/Java-Bin
   `settings.v1`, `levelRecords.v1` (bölüm → en iyi süre/en az hamle/ipucusuz)
 - REKOR etiketi bölüm rekoruna göre: sadece aynı bölümün önceki çözümünü geçince (ilk çözüm rekor değil).
   Çözülmüş bölüm = `< currentLevel`. "Hatasız": geçmişte tüm dolu hücreleri doğru son tahtaya döner
-- Ekonomi (C1): tüm sayılar `game/economy.dart`; cüzdan `wallet.v1` (başlangıç 50 toz). Ödül sadece
+- Ekonomi (C1): tüm sayılar `game/economy.dart`; cüzdan `wallet.v1` (başlangıç TEST için 5000 toz, yayından önce 50'ye dönecek). Ödül sadece
   ilk çözümde. "Hatasız" geri alınacak hamle varken hep aktif ve hep ücretli (doğruluğu bedava ele vermesin)
 - Mağaza (C2): katalog `game/cosmetics.dart` (id'ler kalıcı, değiştirme), envanter `cosmetics.v1`.
   Tema sadece arka plan (`ui/theme/cosmetic_themes.dart`). 32 yıldız + 32 ay şekli Figma
@@ -65,6 +65,9 @@ bulmaca oyunu. Eski Java sürümü (referans): https://github.com/YSafa/Java-Bin
   Gösterim `ads/ad_service.dart` arayüzü: Android `AdMobService` (UMP izin formu), Windows/test
   `NoAdService`, testte `FakeAdService` (`test/helpers.dart`). Şu an Google TEST kimlikleri
   (`AdIds` + manifest); yayından önce gerçekleri yazılacak
+  Release derlemesi R8 ile küçültülür: reflection ile açılan sınıflar `android/app/proguard-rules.pro`'da
+  korunur (WorkManager'ın WorkDatabase_Impl'ı silinince 1.7.0-1.7.1 açılmadan kapanıyordu).
+  Android'e dokunan her değişiklikten sonra release APK telefonda açılarak denenir
 - Performans: sonsuz animasyon yok (kısa efekt olur; `test/ui/performance_test.dart` ekranların
   durulduğunu kontrol eder). Semboller parıltısıyla birlikte resim olarak önbellekte
   (`_SymbolPainter._cache`), her hücre ayrı `RepaintBoundary`. Küçük ekran testi:

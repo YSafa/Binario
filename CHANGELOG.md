@@ -6,6 +6,17 @@ Player-facing changes of Celestial Grid, newest first. Versions follow
 `+` in `pubspec.yaml` goes up by one for every APK/AAB that leaves the
 computer. Work that is not in a shared build yet goes under *Unreleased*.
 
+## 1.7.2 — 2026-12-04
+
+### Fixed
+- The Android app closed at once on start since 1.7.0: the release build's
+  shrinker removed a class the ads SDK creates when the app starts
+  (WorkManager's database). It is now kept (`android/app/proguard-rules.pro`).
+
+### Changed
+- While testing, new players start with 5000 star dust instead of 50 (to be
+  set back before the store release). Existing saves keep their balance.
+
 ## 1.7.1 — 2026-12-04
 
 ### Fixed

@@ -163,7 +163,9 @@ class Wallet {
   const Wallet({this.dust = 0, this.hintTokens = 0, this.undoTokens = 0});
 
   /// What a player starts with (also given once to players who updated).
-  static const initial = Wallet(dust: 50);
+  /// 5000 while the game is being tested, so the shop and paid actions are
+  /// easy to try; set back to 50 before the store release.
+  static const initial = Wallet(dust: 5000);
 
   final int dust;
   final int hintTokens;

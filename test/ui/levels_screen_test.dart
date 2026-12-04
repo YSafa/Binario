@@ -179,7 +179,7 @@ void main() {
     expect(container.read(gameControllerProvider)!.board[a], solution[a]);
     expect(
       tester.widget<Text>(find.byKey(const ValueKey('dust-amount'))).data,
-      '45',
+      '${Wallet.initial.dust - 5}',
     );
   });
 }

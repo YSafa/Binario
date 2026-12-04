@@ -37,6 +37,7 @@ void main() {
   GameController controller() =>
       container.read(gameControllerProvider.notifier);
   Wallet wallet() => container.read(walletProvider);
+  final start = Wallet.initial.dust;
   CellSymbol at(CellPosition p) =>
       container.read(gameControllerProvider)!.board[p];
   CellSymbol solution(CellPosition p) => testSolution[p];
@@ -76,21 +77,21 @@ void main() {
       expect(r(level: 21).hintTokens, 0);
     });
 
-    test('a new player starts with 50 dust', () {
-      expect(wallet().dust, 50);
+    test('a new player starts with the starting dust', () {
+      expect(wallet().dust, Wallet.initial.dust);
     });
 
     test('solving a new level adds dust; replaying it does not', () {
       controller().startLevel(1);
       solve();
       expect(container.read(gameControllerProvider)!.reward.dust, 15);
-      expect(wallet().dust, 65);
-      expect(storage.loadWallet().dust, 65);
+      expect(wallet().dust, start + 15);
+      expect(storage.loadWallet().dust, start + 15);
 
       controller().startLevel(1); // a replay now
       solve();
       expect(container.read(gameControllerProvider)!.reward.isEmpty, isTrue);
-      expect(wallet().dust, 65);
+      expect(wallet().dust, start + 15);
     });
 
     test('every tenth level also gives tokens', () {
@@ -109,10 +110,10 @@ void main() {
         controller().tapCell(a);
         expect(controller().undo(), PaidResult.done);
       }
-      expect(wallet().dust, 50);
+      expect(wallet().dust, start);
       controller().tapCell(a);
       expect(controller().undo(), PaidResult.done);
-      expect(wallet().dust, 49);
+      expect(wallet().dust, start - 1);
     });
 
     test('an undo token is used before dust', () {
@@ -145,10 +146,10 @@ void main() {
     test('the first hint is free, the next costs five', () {
       controller().startLevel(1);
       expect(controller().showHint(), PaidResult.done);
-      expect(wallet().dust, 50);
+      expect(wallet().dust, start);
       controller().dismissHint();
       expect(controller().showHint(), PaidResult.done);
-      expect(wallet().dust, 45);
+      expect(wallet().dust, start - 5);
     });
 
     test('without dust no hint is shown', () {
@@ -169,7 +170,7 @@ void main() {
       setCell(a, solution(a));
       final board = container.read(gameControllerProvider)!.board;
       expect(controller().rewindToLastCorrect(), PaidResult.noMistakes);
-      expect(wallet().dust, 45);
+      expect(wallet().dust, start - 5);
       expect(container.read(gameControllerProvider)!.board, board);
     });
 
@@ -178,7 +179,7 @@ void main() {
       setCell(a, wrong(a));
       expect(controller().rewindToLastCorrect(), PaidResult.done);
       expect(at(a), CellSymbol.empty);
-      expect(wallet().dust, 45);
+      expect(wallet().dust, start - 5);
     });
 
     test('needs five dust', () {
@@ -193,7 +194,7 @@ void main() {
     test('nothing to undo: nothing is paid', () {
       controller().startLevel(1);
       expect(controller().rewindToLastCorrect(), PaidResult.unavailable);
-      expect(wallet().dust, 50);
+      expect(wallet().dust, start);
     });
   });
 
@@ -201,7 +202,7 @@ void main() {
     SharedPreferencesAsyncPlatform.instance =
         InMemorySharedPreferencesAsync.empty();
     final prefs = await SharedPreferencesStorage.open();
-    expect(prefs.loadWallet().dust, 50);
+    expect(prefs.loadWallet().dust, Wallet.initial.dust);
     await prefs.saveWallet(
       const Wallet(dust: 12, hintTokens: 2, undoTokens: 3),
     );
