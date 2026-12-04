@@ -27,23 +27,47 @@ class WalletController extends Notifier<Wallet> {
     );
   }
 
-  /// Pays [cost], using a hint token when [hint] is true and an undo token
-  /// otherwise. Returns `false` (and changes nothing) when the player
-  /// cannot afford it.
-  bool pay(Cost cost, {required bool hint}) {
+  /// Pays [cost]; a token cost uses one token of [helper]. Returns `false`
+  /// (and changes nothing) when the player cannot afford it.
+  bool pay(Cost cost, {Helper? helper}) {
     if (!cost.affordableWith(state)) return false;
     switch (cost.kind) {
       case CostKind.free:
         return true;
       case CostKind.token:
-        _save(
-          hint
-              ? state.copyWith(hintTokens: state.hintTokens - 1)
-              : state.copyWith(undoTokens: state.undoTokens - 1),
-        );
+        _save(switch (helper) {
+          Helper.hint => state.copyWith(hintTokens: state.hintTokens - 1),
+          Helper.undo => state.copyWith(undoTokens: state.undoTokens - 1),
+          Helper.rewind => state.copyWith(
+            rewindTokens: state.rewindTokens - 1,
+          ),
+          null => throw ArgumentError('a token cost needs a helper'),
+        });
       case CostKind.dust:
         _save(state.copyWith(dust: state.dust - cost.amount));
     }
+    return true;
+  }
+
+  /// Buys [count] tokens of [helper] for dust (shop). Returns `false` and
+  /// changes nothing when [count] is below 1 or the dust is not enough.
+  bool buy(Helper helper, int count) {
+    final price = helper.price * count;
+    if (count < 1 || state.dust < price) return false;
+    _save(switch (helper) {
+      Helper.hint => state.copyWith(
+        dust: state.dust - price,
+        hintTokens: state.hintTokens + count,
+      ),
+      Helper.undo => state.copyWith(
+        dust: state.dust - price,
+        undoTokens: state.undoTokens + count,
+      ),
+      Helper.rewind => state.copyWith(
+        dust: state.dust - price,
+        rewindTokens: state.rewindTokens + count,
+      ),
+    });
     return true;
   }
 

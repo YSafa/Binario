@@ -16,6 +16,7 @@ import 'theme/app_theme.dart';
 import 'tutorial_screen.dart';
 import 'widgets/dust_counter.dart';
 import 'widgets/glass.dart';
+import 'widgets/rule_list.dart';
 import 'widgets/settings_dialog.dart';
 import 'widgets/stats_card.dart';
 
@@ -139,9 +140,8 @@ class HomeScreen extends ConsumerWidget {
                             ),
                             TextButton.icon(
                               key: const ValueKey('shop-button'),
-                              onPressed: () => Navigator.of(
-                                context,
-                              ).push(fadeRoute<void>(const ShopScreen())),
+                              onPressed: () => Navigator.of(context)
+                                  .push(fadeRoute<void>(const ShopScreen())),
                               icon: Icon(
                                 Icons.storefront_outlined,
                                 size: 18,
@@ -321,29 +321,9 @@ Future<void> showRulesDialog(BuildContext context) => showDialog<void>(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            for (final rule in Strings.rules)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(top: 6, right: 10),
-                      child: Icon(Icons.circle, size: 6, color: c.cyan),
-                    ),
-                    Expanded(
-                      child: Text(
-                        rule,
-                        style: AppTheme.text(
-                          size: 14,
-                          weight: 300,
-                          color: c.text,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+            const RuleList(Strings.rules),
+            const RuleHeading(Strings.helpersAndRewards),
+            RuleList(Strings.helperRules, key: const ValueKey('rules-helpers')),
           ],
         ),
       ),

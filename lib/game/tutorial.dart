@@ -1,4 +1,5 @@
 import '../core/model.dart';
+import 'economy.dart';
 
 /// What a tutorial step teaches. The UI turns each kind into text.
 enum TutorialStepKind {
@@ -14,18 +15,24 @@ enum TutorialStepKind {
   /// `=` and `×` marks.
   constraint,
 
-  /// Hint and undo; the end of the tutorial.
+  /// What the helpers give each level; the end of the tutorial.
   finish,
 }
 
 /// One step: the player must put [symbol] into [target]; [highlight] marks
 /// the cells the explanation points at.
+///
+/// A step can also teach a [helper]: it must be pressed before the target
+/// can be filled. [wrong] symbols are put on the board when the step
+/// starts, as mistakes for undo or "Hatasız" to take back.
 class TutorialStep {
   const TutorialStep({
     required this.kind,
     this.target,
     this.symbol,
     this.highlight = const {},
+    this.helper,
+    this.wrong = const {},
   });
 
   final TutorialStepKind kind;
@@ -34,6 +41,12 @@ class TutorialStep {
   final CellPosition? target;
   final CellSymbol? symbol;
   final Set<CellPosition> highlight;
+
+  /// The helper this step teaches, if any.
+  final Helper? helper;
+
+  /// Mistakes placed when the step starts.
+  final Map<CellPosition, CellSymbol> wrong;
 }
 
 /// The hand-made tutorial level: a complete solution with one empty cell
@@ -63,18 +76,23 @@ class Tutorial {
         target: p(4, 3),
         symbol: CellSymbol.star,
         highlight: {p(4, 1), p(4, 2)},
+        helper: Helper.hint,
       ),
       TutorialStep(
         kind: TutorialStepKind.lineFull,
         target: p(1, 5),
         symbol: CellSymbol.star,
         highlight: {p(1, 0), p(1, 1), p(1, 3)},
+        helper: Helper.undo,
+        wrong: {p(1, 5): CellSymbol.moon},
       ),
       TutorialStep(
         kind: TutorialStepKind.constraint,
         target: p(5, 4),
         symbol: CellSymbol.moon,
         highlight: {p(5, 3)},
+        helper: Helper.rewind,
+        wrong: {p(5, 4): CellSymbol.star, p(5, 5): CellSymbol.moon},
       ),
       const TutorialStep(kind: TutorialStepKind.finish),
     ];
@@ -95,12 +113,12 @@ class Tutorial {
   final List<TutorialStep> steps;
 
   /// The board shown at the start: the solution with every lesson's target
-  /// cell emptied.
+  /// cell, and every cell a lesson puts a mistake on, emptied.
   Board startBoard() {
     var board = solution;
     for (final step in steps) {
-      if (step.target != null) {
-        board = board.withSymbol(step.target!, CellSymbol.empty);
+      for (final p in [?step.target, ...step.wrong.keys]) {
+        board = board.withSymbol(p, CellSymbol.empty);
       }
     }
     return board;

@@ -21,6 +21,9 @@ class SettingsController extends Notifier<AppSettings> {
   void setSfxVolume(int volume) =>
       _save(state.copyWith(sfxVolume: volume.clamp(0, 100)));
 
+  /// Turns vibration on or off.
+  void setVibration(bool on) => _save(state.copyWith(vibration: on));
+
   /// Remembers that the tutorial was finished or skipped.
   void markTutorialDone() {
     if (!state.tutorialDone) _save(state.copyWith(tutorialDone: true));

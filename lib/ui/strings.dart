@@ -1,3 +1,5 @@
+import '../game/economy.dart';
+
 /// All player-facing text, kept in one place (Turkish, except the game's
 /// name) so it can be translated later without hunting through widgets.
 abstract final class Strings {
@@ -61,6 +63,33 @@ abstract final class Strings {
   static const shopStars = 'Yıldızlar';
   static const shopMoons = 'Aylar';
   static const shopColors = 'Renkler';
+  static const helpers = 'Yardımcılar';
+
+  /// Helper names, as on the game screen's buttons.
+  static const helperNames = {
+    Helper.hint: 'İpucu',
+    Helper.undo: 'Geri al',
+    Helper.rewind: 'Hatasız',
+  };
+
+  /// What each helper does.
+  static const helperDescriptions = {
+    Helper.hint:
+        'Sıradaki adımı ve nedenini gösterir; tahtada hata varsa önce onu.',
+    Helper.undo: 'Son hamleni geri alır.',
+    Helper.rewind:
+        'Tahtayı son tamamen doğru haline döndürür, sonraki hamleleri geri '
+        'alır.',
+  };
+  static String ownedCount(int n) => 'Sende: $n';
+  static const all = 'Tümü';
+  static const confirmPurchase = 'Satın alma';
+  static String buyHelpers(int count, String name, int price) =>
+      'Satın al · $count $name · $price toz';
+  static String confirmHelpers(int count, String name, int price) =>
+      '$count $name hakkı için $price yıldız tozu ödenecek. Onaylıyor musun?';
+  static String helpersBought(int count, String name) =>
+      '$count $name hakkı eklendi.';
   static const colorFor = 'Renk:';
   static const forStars = 'Yıldızlar';
   static const forMoons = 'Aylar';
@@ -91,6 +120,12 @@ abstract final class Strings {
     'ocean': 'Okyanus',
     'forest': 'Orman',
     'lavender': 'Lavanta',
+    'aurora': 'Kuzey ışıkları',
+    'desert': 'Çöl',
+    'glacier': 'Buzul',
+    'nebula': 'Galaksi',
+    'coral': 'Resif',
+    'midnight': 'Gece yarısı',
   };
 
   /// Star and moon shape names by id (shapes from the Figma design, whose
@@ -218,6 +253,8 @@ abstract final class Strings {
   static const notEnoughDust = 'Yeterli yıldız tozun yok. Bölüm çözerek '
       'kazanabilirsin.';
   static const noMistakes = 'Hata yok, tahtan doğru gidiyor.';
+  static const alreadyChecked =
+      'Bu tahtayı zaten kontrol ettin. Önce yeni bir hamle yap.';
   static String dustBalance(int dust, int hintTokens, int undoTokens) =>
       '$dust yıldız tozu · $hintTokens ipucu hakkı · $undoTokens geri al hakkı';
   static String rewardTokens(int hints, int undos) =>
@@ -227,6 +264,7 @@ abstract final class Strings {
   static const settings = 'Ayarlar';
   static const sfxVolume = 'Efekt sesi';
   static const darkTheme = 'Karanlık tema';
+  static const vibration = 'Titreşim';
   static const backToMenu = 'Ana menüye dön';
   static String versionLabel(String v) => '$appTitle · Sürüm $v';
 
@@ -251,15 +289,46 @@ abstract final class Strings {
     'tap': 'Bir hücreye her dokunduğunda boş → yıldız → ay sırasıyla '
         'değişir. Parlayan hücreye bir yıldız koy.',
     'pair': 'Bir satırda ya da sütunda üç aynı sembol yan yana gelemez. '
-        'İşaretli iki ayın yanındaki hücreye ne gelmeli?',
-    'lineFull': 'Her satırda ve sütunda 3 yıldız ve 3 ay bulunur. Bu satırda '
-        'zaten 3 ay var; son hücre ne olmalı?',
+        'Takıldığında İpucu yardım eder: aşağıdaki İpucu düğmesine bas.',
+    'lineFull': 'Her satırda ve sütunda 3 yıldız ve 3 ay bulunur. Bu satıra '
+        'yanlışlıkla dördüncü bir ay konmuş. Geri al son hamleni geri alır: '
+        'Geri al düğmesine bas.',
     'constraint': '= ile bağlı hücreler aynı, × ile bağlı hücreler farklı '
-        'olur. Komşu hücre ay ve aralarında = var.',
-    'finish': 'Takılırsan İpucu sana bir sonraki adımı ve nedenini gösterir; '
-        'yanlış yaparsan Geri al ile dönebilirsin. Her bulmaca tahmin '
-        'yapmadan, sadece mantıkla çözülür. Keyifli oyunlar!',
+        'olur. Son iki hamlende hata var. Hatasız, tahtayı son tamamen doğru '
+        'haline döndürür: Hatasız düğmesine bas.',
+    'finish': 'Her bulmaca tahmin yapmadan, sadece mantıkla çözülür. '
+        'İpucu, Geri al ve Hatasız her bölümde yanında. Keyifli oyunlar!',
   };
+
+  /// A lesson's text once its helper was pressed.
+  static const tutorialAfterHelper = {
+    'pair': 'İpucu sıradaki adımı ve nedenini gösterir: işaretli iki ayın '
+        'yanına üçüncü bir ay gelemez. Parlayan hücreye yıldız koy.',
+    'lineFull': 'Ay geri alındı. Satırda zaten 3 ay var; son hücreye ne '
+        'gelmeli?',
+    'constraint': 'Hatalı hamleler geri alındı. Komşu hücre ay ve aralarında '
+        '= var; parlayan hücreye ne gelmeli?',
+  };
+
+  static const helpersAndRewards = 'Yardımcılar ve ödüller';
+
+  /// The helper and reward rules, from the numbers in `game/economy.dart`.
+  static List<String> get helperRules => [
+    'Her bölümde ${Economy.freeHintsPerLevel} ücretsiz ipucu ve '
+        '${Economy.freeUndosPerLevel} ücretsiz geri al hakkın var.',
+    'Her ${Economy.milestoneEvery}. bölümü ilk kez çözünce '
+        '+${Economy.milestoneHintTokens} ipucu ve '
+        '+${Economy.milestoneUndoTokens} geri al hakkı kazanırsın.',
+    'Ücretsiz hakların ve kazandığın haklar bitince yardımcılar yıldız '
+        'tozuyla ödenir: ipucu ${Economy.hintPrice}, geri al '
+        '${Economy.undoPrice}, Hatasız ${Economy.rewindPrice} toz. Mağazadaki '
+        'Yardımcılar sekmesinden önceden de alabilirsin.',
+    'Hatasız aynı tahtayı iki kez kontrol etmez; tekrar kullanmak için önce '
+        'yeni bir hamle yap.',
+    'Yeni bir bölümü ilk kez çözünce ${Economy.solveReward} yıldız tozu, '
+        'ipucusuz çözersen +${Economy.noHintBonus} daha kazanırsın. Meydan '
+        'okuma bölümlerinde ödül ${Economy.challengeMultiplier} katıdır.',
+  ];
 
   static const statsTitle = 'İstatistikler';
   static const statSolved = 'Çözülen';

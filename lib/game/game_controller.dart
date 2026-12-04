@@ -42,6 +42,9 @@ enum PaidResult {
   /// Done (and paid, if it was not free).
   done,
 
+  /// "Hatasız" was pressed again without a new move; nothing was paid.
+  alreadyChecked,
+
   /// Not done: the player has too little dust.
   notEnoughDust,
 
@@ -126,7 +129,7 @@ class GameController extends Notifier<GameState?> {
     final game = state;
     if (game == null || !game.canUndo) return PaidResult.unavailable;
     final cost = Economy.undoCost(game.undosUsed, ref.read(walletProvider));
-    if (!ref.read(walletProvider.notifier).pay(cost, hint: false)) {
+    if (!ref.read(walletProvider.notifier).pay(cost, helper: Helper.undo)) {
       return PaidResult.notEnoughDust;
     }
     _set(
@@ -146,27 +149,39 @@ class GameController extends Notifier<GameState?> {
   /// (the later boards are dropped and the move counter goes down by the
   /// same number of steps).
   ///
-  /// Available whenever there is something to undo and always paid, also
-  /// when the board has no mistake (then it stays as it is and
-  /// [PaidResult.noMistakes] is returned). Otherwise the button itself would
-  /// tell for free whether the board is still correct.
+  /// Available whenever there is something to undo and always paid (a
+  /// Hatasız token, else dust), also when the board has no mistake (then it
+  /// stays as it is and [PaidResult.noMistakes] is returned). Otherwise the
+  /// button itself would tell for free whether the board is still correct.
+  ///
+  /// Pressing it again before any new move returns
+  /// [PaidResult.alreadyChecked] and costs nothing: that board was already
+  /// checked.
   PaidResult rewindToLastCorrect() {
     final game = state;
     if (game == null || !game.canUndo) return PaidResult.unavailable;
+    if (game.checkedBoard == game.board) return PaidResult.alreadyChecked;
     final wallet = ref.read(walletProvider.notifier);
-    if (!wallet.pay(Economy.rewindCost, hint: false)) {
+    final cost = Economy.rewindCost(ref.read(walletProvider));
+    if (!wallet.pay(cost, helper: Helper.rewind)) {
       return PaidResult.notEnoughDust;
     }
-    if (!game.hasWrongCells) return PaidResult.noMistakes;
+    if (!game.hasWrongCells) {
+      _set(game.copyWith(checkedBoard: game.board));
+      return PaidResult.noMistakes;
+    }
     final index = game.history.lastIndexWhere(game.isCorrectSoFar);
     if (index < 0) {
       // Cannot happen (the first board is always correct); refund anyway.
-      wallet.add(const Reward(dust: Economy.rewindPrice));
+      if (cost.kind == CostKind.dust) {
+        wallet.add(const Reward(dust: Economy.rewindPrice));
+      }
       return PaidResult.unavailable;
     }
     final steps = game.history.length - index;
     _set(
       game.copyWith(
+        checkedBoard: game.history[index],
         board: game.history[index],
         history: game.history.sublist(0, index),
         moves: game.moves > steps ? game.moves - steps : 0,
@@ -202,7 +217,7 @@ class GameController extends Notifier<GameState?> {
     final hint = findHint(game.generated, game.board);
     if (hint == null) return PaidResult.unavailable;
     final cost = Economy.hintCost(game.hintsUsed, ref.read(walletProvider));
-    if (!ref.read(walletProvider.notifier).pay(cost, hint: true)) {
+    if (!ref.read(walletProvider.notifier).pay(cost, helper: Helper.hint)) {
       return PaidResult.notEnoughDust;
     }
     _set(game.copyWith(hint: hint, hintsUsed: game.hintsUsed + 1));

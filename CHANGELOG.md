@@ -6,6 +6,31 @@ Player-facing changes of Celestial Grid, newest first. Versions follow
 `+` in `pubspec.yaml` goes up by one for every APK/AAB that leaves the
 computer. Work that is not in a shared build yet goes under *Unreleased*.
 
+## 1.8.0 — 2026-12-05
+
+### Changed
+- New players start with 150 star dust (5000 while testing, 50 before).
+- "Hatasız" cannot check the same board twice: pressed again before a new
+  move it says so and costs nothing.
+
+### Added
+- Helpers ("Yardımcılar"): hint, undo and "Hatasız" tokens can be bought
+  in a new shop tab at the price of one use (5 / 1 / 5 dust), with a
+  `[ − ] [ 1 ] [ + ] [ Tümü ]` amount picker and a confirmation. Hatasız
+  tokens are new; a token is used before dust.
+- The inventory shows the helper tokens owned.
+- Six new background themes: Kuzey ışıkları, Çöl, Buzul, Galaksi, Resif,
+  Gece yarısı.
+- The tutorial teaches one helper per lesson (İpucu, Geri al, Hatasız, each
+  pressed by the player), and ends with a window explaining the free
+  helpers per level, the rewards every tenth level and the prices. The
+  rules window ("Nasıl oynanır?") has the same section.
+- Vibration when a mistake is shown and when a level is solved (never on
+  ordinary taps), with a "Titreşim" switch in the settings.
+- Store assets: a 1024 x 500 feature graphic (`store/feature-graphic.png`,
+  drawn by `tool/feature_graphic_test.dart`), and the screenshots are now
+  1080 x 2160, which Play accepts (at most 2:1).
+
 ## 1.7.4 — 2026-12-04
 
 ### Fixed

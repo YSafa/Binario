@@ -1,5 +1,6 @@
 import 'package:binario/core/model.dart';
 import 'package:binario/core/rules.dart';
+import 'package:binario/game/economy.dart';
 import 'package:binario/game/tutorial.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -18,14 +19,40 @@ void main() {
     }
   });
 
-  test('doing all lessons in order solves the board', () {
+  test('doing all lessons in order leaves only lesson mistakes empty', () {
     var board = tutorial.startBoard();
     for (final step in steps) {
+      // The lesson's mistakes appear, its helper takes them back.
+      step.wrong.forEach((p, s) => board = board.withSymbol(p, s));
+      if (step.helper != Helper.hint) {
+        for (final p in step.wrong.keys) {
+          board = board.withSymbol(p, CellSymbol.empty);
+        }
+      }
       expect(board[step.target!], CellSymbol.empty);
       board = board.withSymbol(step.target!, step.symbol!);
     }
-    expect(board, tutorial.solution);
+    final empty = {
+      for (final p in board.positions)
+        if (board[p] == CellSymbol.empty) p,
+    };
+    final mistakesOnly = {
+      for (final s in steps) ...s.wrong.keys,
+    }.difference({for (final s in steps) s.target!});
+    expect(empty, mistakesOnly, reason: 'the end fills these');
     expect(tutorial.steps.last.kind, TutorialStepKind.finish);
+  });
+
+  test('each helper is taught once, with real mistakes to take back', () {
+    expect(
+      [for (final s in steps) ?s.helper],
+      [Helper.hint, Helper.undo, Helper.rewind],
+    );
+    for (final step in steps) {
+      step.wrong.forEach((p, s) {
+        expect(s, isNot(tutorial.solution[p]), reason: '$p is a mistake');
+      });
+    }
   });
 
   TutorialStep stepOf(TutorialStepKind kind) =>

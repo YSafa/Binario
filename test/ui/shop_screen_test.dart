@@ -187,4 +187,56 @@ void main() {
     );
     expect(find.textContaining('aynı renkte olamaz'), findsOneWidget);
   });
+
+  testWidgets('helpers: pick an amount, confirm, buy', (tester) async {
+    final container = await openShop(tester, dust: 32);
+    await tester.tap(find.byKey(const ValueKey('shop-tab-helpers')));
+    await tester.pump();
+    String amount(String helper) => tester
+        .widget<Text>(find.byKey(ValueKey('helper-$helper-amount')))
+        .data!;
+
+    expect(amount('hint'), '1');
+    await tester.tap(find.byKey(const ValueKey('helper-hint-plus')));
+    await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('helper-hint-plus')));
+    await tester.pump();
+    expect(amount('hint'), '3');
+    await tester.tap(find.byKey(const ValueKey('helper-hint-all')));
+    await tester.pump();
+    expect(amount('hint'), '6', reason: '32 dust buy six hints at 5');
+    await tester.tap(find.byKey(const ValueKey('helper-hint-plus')));
+    await tester.pump();
+    expect(amount('hint'), '6', reason: 'never more than the dust pays');
+    await tester.tap(find.byKey(const ValueKey('helper-hint-minus')));
+    await tester.pump();
+    expect(amount('hint'), '5');
+
+    // The button shows the total; buying asks first.
+    expect(find.textContaining('25 TOZ'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('helper-buy')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('helper-confirm')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('helper-confirm-no')));
+    await tester.pumpAndSettle();
+    expect(container.read(walletProvider).dust, 32, reason: 'cancelled');
+
+    await tester.tap(find.byKey(const ValueKey('helper-buy')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('helper-confirm-yes')));
+    await tester.pumpAndSettle();
+    expect(container.read(walletProvider).hintTokens, 5);
+    expect(container.read(walletProvider).dust, 7);
+    expect(amount('hint'), '1');
+  });
+
+  testWidgets('the inventory shows the helper tokens owned', (tester) async {
+    await openShop(tester, button: 'inventory-button');
+    expect(find.byKey(const ValueKey('inventory-helpers')), findsOneWidget);
+    expect(find.byKey(const ValueKey('shop-tab-helpers')), findsNothing);
+    expect(
+      tester.widget<Text>(find.byKey(const ValueKey('inventory-hint'))).data,
+      '0',
+    );
+  });
 }

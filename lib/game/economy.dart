@@ -66,8 +66,29 @@ abstract final class Economy {
     return const Cost.dust(hintPrice);
   }
 
-  /// "Hatasız" always costs dust.
-  static const rewindCost = Cost.dust(rewindPrice);
+  /// How the next "Hatasız" is paid: a Hatasız token, else dust (never
+  /// free, so it does not tell for free whether the board is right).
+  static Cost rewindCost(Wallet wallet) =>
+      wallet.rewindTokens > 0 ? Cost.token : const Cost.dust(rewindPrice);
+
+  /// How many of [helper] the shop sells for [dust].
+  static int affordable(Helper helper, int dust) => dust ~/ helper.price;
+}
+
+/// The helpers ("Yardımcılar"): hint, undo and "Hatasız". The player gets
+/// some free each level, wins tokens every tenth level, and can buy tokens
+/// in the shop at the same price as paying for one use.
+enum Helper {
+  hint,
+  undo,
+  rewind;
+
+  /// Dust for one use, and for one token in the shop.
+  int get price => switch (this) {
+    hint => Economy.hintPrice,
+    undo => Economy.undoPrice,
+    rewind => Economy.rewindPrice,
+  };
 }
 
 /// What a solve earned: dust and tokens.

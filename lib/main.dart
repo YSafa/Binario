@@ -7,6 +7,7 @@ import 'ads/ad_service.dart';
 import 'ads/admob_service.dart';
 import 'storage/game_storage.dart';
 import 'ui/app.dart';
+import 'ui/haptics.dart';
 import 'ui/sound.dart';
 
 /// Entry point of Celestial Grid.
@@ -28,6 +29,7 @@ Future<void> main() async {
         storageProvider.overrideWithValue(storage),
         soundPlayerProvider.overrideWithValue(AudioPlayersSound()),
         adServiceProvider.overrideWithValue(ads),
+        hapticsProvider.overrideWithValue(const SystemHaptics()),
       ],
       child: const BinarioApp(),
     ),

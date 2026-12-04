@@ -24,8 +24,8 @@ void main() {
   CosmeticsController shop() => container.read(cosmeticsProvider.notifier);
   Cosmetics state() => container.read(cosmeticsProvider);
 
-  test('the catalog: 5 themes, 32 star and moon shapes, colours', () {
-    expect(CosmeticCatalog.ofKind(CosmeticKind.theme), hasLength(5));
+  test('the catalog: 11 themes, 32 star and moon shapes, colours', () {
+    expect(CosmeticCatalog.ofKind(CosmeticKind.theme), hasLength(11));
     expect(CosmeticCatalog.ofKind(CosmeticKind.star), hasLength(32));
     expect(CosmeticCatalog.ofKind(CosmeticKind.moon), hasLength(32));
     expect(CosmeticCatalog.ofKind(CosmeticKind.color), hasLength(37));

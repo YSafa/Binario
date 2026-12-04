@@ -89,7 +89,10 @@ abstract final class CosmeticCatalog {
 
   static final List<CosmeticItem> items = [
     const CosmeticItem('night', CosmeticKind.theme, 0),
-    for (final id in ['sunset', 'ocean', 'forest', 'lavender'])
+    for (final id in [
+      'sunset', 'ocean', 'forest', 'lavender', //
+      'aurora', 'desert', 'glacier', 'nebula', 'coral', 'midnight',
+    ])
       CosmeticItem(id, CosmeticKind.theme, themePrice),
     for (final (i, id) in starIds.indexed)
       CosmeticItem('star.$id', CosmeticKind.star, i == 0 ? 0 : shapePrice),
@@ -193,7 +196,7 @@ class CosmeticsController extends Notifier<Cosmetics> {
     if (owns(item)) return PurchaseResult.alreadyOwned;
     final paid = ref
         .read(walletProvider.notifier)
-        .pay(Cost.dust(item.price), hint: false);
+        .pay(Cost.dust(item.price));
     if (!paid) return PurchaseResult.notEnoughDust;
     _save(state.copyWith(owned: {...state.owned, item.id}));
     equip(item.id, slot: slot);

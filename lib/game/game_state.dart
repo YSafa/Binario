@@ -22,6 +22,7 @@ class GameState {
     this.undosUsed = 0,
     this.reward = Reward.none,
     this.rewardDoubled = false,
+    this.checkedBoard,
     this.lastMove,
     this.newMoveRecord = false,
     this.newTimeRecord = false,
@@ -64,6 +65,10 @@ class GameState {
   /// Whether the player watched an ad on the win screen to double the
   /// dust of [reward] (which then already holds the doubled amount).
   final bool rewardDoubled;
+
+  /// The board "Hatasız" last checked (or rewound to). Pressing it again
+  /// on the same board is refused for free: nothing new to check.
+  final Board? checkedBoard;
 
   /// The cell the latest tap changed, so a further tap on it continues the
   /// same move. Not saved, and cleared by any other change.
@@ -126,6 +131,7 @@ class GameState {
     int? undosUsed,
     Reward? reward,
     bool? rewardDoubled,
+    Board? checkedBoard,
     CellPosition? lastMove,
     bool? newMoveRecord,
     bool? newTimeRecord,
@@ -143,6 +149,7 @@ class GameState {
     undosUsed: undosUsed ?? this.undosUsed,
     reward: reward ?? this.reward,
     rewardDoubled: rewardDoubled ?? this.rewardDoubled,
+    checkedBoard: checkedBoard ?? this.checkedBoard,
     lastMove: lastMove,
     newMoveRecord: newMoveRecord ?? this.newMoveRecord,
     newTimeRecord: newTimeRecord ?? this.newTimeRecord,

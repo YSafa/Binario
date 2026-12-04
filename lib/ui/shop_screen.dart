@@ -13,18 +13,22 @@ import 'theme/cosmetic_themes.dart';
 import 'widgets/ad_offers.dart';
 import 'widgets/dust_counter.dart';
 import 'widgets/glass.dart';
+import 'widgets/helper_shop.dart';
 import 'widgets/symbol_view.dart';
 
-/// The tabs of the shop and the inventory, one per item kind.
+/// The tabs of the shop and the inventory: one per item kind, plus the
+/// helper tokens (shop only).
 enum _Tab {
   themes(CosmeticKind.theme, Strings.shopThemes),
   stars(CosmeticKind.star, Strings.shopStars),
   moons(CosmeticKind.moon, Strings.shopMoons),
-  colors(CosmeticKind.color, Strings.shopColors);
+  colors(CosmeticKind.color, Strings.shopColors),
+  helpers(null, Strings.helpers);
 
   const _Tab(this.kind, this.label);
 
-  final CosmeticKind kind;
+  /// The cosmetic kind listed, or `null` for the helpers tab.
+  final CosmeticKind? kind;
   final String label;
 }
 
@@ -147,10 +151,13 @@ class _ShopScreenState extends ConsumerState<ShopScreen> {
     );
     final inUseLook = _Look.of(cosmetics);
 
+    final kind = _tab.kind;
     final items = [
-      for (final item in CosmeticCatalog.ofKind(_tab.kind))
-        if (!inventory || ownsItem(cosmetics, item)) item,
+      if (kind != null)
+        for (final item in CosmeticCatalog.ofKind(kind))
+          if (!inventory || ownsItem(cosmetics, item)) item,
     ];
+    final helpers = _tab == _Tab.helpers;
     final wide = _tab != _Tab.themes;
 
     return Scaffold(
@@ -191,13 +198,26 @@ class _ShopScreenState extends ConsumerState<ShopScreen> {
                     ],
                   ),
                   const SizedBox(height: 12),
-                  _LookTheme(
-                    dark: dark,
-                    look: look,
-                    child: const _PreviewBoard(),
+                  if (inventory) ...[
+                    const HelperCounts(),
+                    const SizedBox(height: 12),
+                  ],
+                  if (!helpers) ...[
+                    _LookTheme(
+                      dark: dark,
+                      look: look,
+                      child: const _PreviewBoard(),
+                    ),
+                    const SizedBox(height: 14),
+                  ],
+                  _Tabs(
+                    tabs: [
+                      for (final tab in _Tab.values)
+                        if (!inventory || tab != _Tab.helpers) tab,
+                    ],
+                    current: _tab,
+                    onTap: _openTab,
                   ),
-                  const SizedBox(height: 14),
-                  _Tabs(current: _tab, onTap: _openTab),
                   if (_tab == _Tab.colors) ...[
                     const SizedBox(height: 10),
                     _ColorSlotSwitch(
@@ -206,36 +226,40 @@ class _ShopScreenState extends ConsumerState<ShopScreen> {
                     ),
                   ],
                   const SizedBox(height: 12),
-                  Expanded(
-                    child: GridView.builder(
-                      key: const ValueKey('shop-grid'),
-                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: wide ? 4 : 3,
-                        mainAxisExtent: wide ? 108 : 122,
-                        mainAxisSpacing: 10,
-                        crossAxisSpacing: 10,
+                  if (helpers)
+                    const Expanded(child: HelperShop())
+                  else
+                    Expanded(
+                      child: GridView.builder(
+                        key: const ValueKey('shop-grid'),
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: wide ? 4 : 3,
+                          mainAxisExtent: wide ? 108 : 122,
+                          mainAxisSpacing: 10,
+                          crossAxisSpacing: 10,
+                        ),
+                        itemCount: items.length,
+                        itemBuilder: (context, index) {
+                          final item = items[index];
+                          return _ItemTile(
+                            item: item,
+                            dark: dark,
+                            look: inUseLook,
+                            colorSlot: _colorSlot,
+                            owned: ownsItem(cosmetics, item),
+                            inUse:
+                                equippedItem(cosmetics, _slotOf(item)) == item,
+                            taken: _takenLabel(cosmetics, item),
+                            selected: selected == item,
+                            showPrice: !inventory,
+                            // The inventory switches items at once.
+                            onTap: inventory
+                                ? () => _use(item)
+                                : () => _select(item),
+                          );
+                        },
                       ),
-                      itemCount: items.length,
-                      itemBuilder: (context, index) {
-                        final item = items[index];
-                        return _ItemTile(
-                          item: item,
-                          dark: dark,
-                          look: inUseLook,
-                          colorSlot: _colorSlot,
-                          owned: ownsItem(cosmetics, item),
-                          inUse: equippedItem(cosmetics, _slotOf(item)) == item,
-                          taken: _takenLabel(cosmetics, item),
-                          selected: selected == item,
-                          showPrice: !inventory,
-                          // The inventory switches items at once.
-                          onTap: inventory
-                              ? () => _use(item)
-                              : () => _select(item),
-                        );
-                      },
                     ),
-                  ),
                   if (selected != null && !inventory) ...[
                     const SizedBox(height: 12),
                     _ActionBar(
@@ -436,8 +460,9 @@ class _PreviewBoard extends StatelessWidget {
 
 /// The row of tab chips.
 class _Tabs extends StatelessWidget {
-  const _Tabs({required this.current, required this.onTap});
+  const _Tabs({required this.tabs, required this.current, required this.onTap});
 
+  final List<_Tab> tabs;
   final _Tab current;
   final ValueChanged<_Tab> onTap;
 
@@ -446,7 +471,7 @@ class _Tabs extends StatelessWidget {
     final c = context.colors;
     return Row(
       children: [
-        for (final tab in _Tab.values) ...[
+        for (final tab in tabs) ...[
           if (tab != _Tab.themes) const SizedBox(width: 6),
           Expanded(
             child: InkWell(

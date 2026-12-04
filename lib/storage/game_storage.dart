@@ -160,33 +160,48 @@ class LevelRecord {
 /// The player's in-game currency ("yıldız tozu", star dust) and the free
 /// hint / undo tokens won every tenth level.
 class Wallet {
-  const Wallet({this.dust = 0, this.hintTokens = 0, this.undoTokens = 0});
+  const Wallet({
+    this.dust = 0,
+    this.hintTokens = 0,
+    this.undoTokens = 0,
+    this.rewindTokens = 0,
+  });
 
-  /// What a player starts with (also given once to players who updated).
-  /// 5000 while the game is being tested, so the shop and paid actions are
-  /// easy to try; set back to 50 before the store release.
-  static const initial = Wallet(dust: 5000);
+  /// What a player starts with (also given once to players who updated):
+  /// enough for a theme, or a few hints, right away.
+  static const initial = Wallet(dust: 150);
 
   final int dust;
   final int hintTokens;
   final int undoTokens;
 
-  Wallet copyWith({int? dust, int? hintTokens, int? undoTokens}) => Wallet(
+  /// "Hatasız" tokens (bought in the shop).
+  final int rewindTokens;
+
+  Wallet copyWith({
+    int? dust,
+    int? hintTokens,
+    int? undoTokens,
+    int? rewindTokens,
+  }) => Wallet(
     dust: dust ?? this.dust,
     hintTokens: hintTokens ?? this.hintTokens,
     undoTokens: undoTokens ?? this.undoTokens,
+    rewindTokens: rewindTokens ?? this.rewindTokens,
   );
 
   Map<String, Object?> toJson() => {
     'dust': dust,
     'hintTokens': hintTokens,
     'undoTokens': undoTokens,
+    'rewindTokens': rewindTokens,
   };
 
   factory Wallet.fromJson(Map<String, Object?> json) => Wallet(
     dust: json['dust'] as int? ?? 0,
     hintTokens: json['hintTokens'] as int? ?? 0,
     undoTokens: json['undoTokens'] as int? ?? 0,
+    rewindTokens: json['rewindTokens'] as int? ?? 0,
   );
 }
 
@@ -298,6 +313,7 @@ class AppSettings {
     this.darkMode = true,
     this.sfxVolume = 55,
     this.tutorialDone = false,
+    this.vibration = true,
   });
 
   /// Dark theme (the design's default) or light theme.
@@ -309,23 +325,33 @@ class AppSettings {
   /// Whether the player finished or skipped the tutorial.
   final bool tutorialDone;
 
-  AppSettings copyWith({bool? darkMode, int? sfxVolume, bool? tutorialDone}) =>
-      AppSettings(
-        darkMode: darkMode ?? this.darkMode,
-        sfxVolume: sfxVolume ?? this.sfxVolume,
-        tutorialDone: tutorialDone ?? this.tutorialDone,
-      );
+  /// Vibrate on a shown mistake and on a win.
+  final bool vibration;
+
+  AppSettings copyWith({
+    bool? darkMode,
+    int? sfxVolume,
+    bool? tutorialDone,
+    bool? vibration,
+  }) => AppSettings(
+    darkMode: darkMode ?? this.darkMode,
+    sfxVolume: sfxVolume ?? this.sfxVolume,
+    tutorialDone: tutorialDone ?? this.tutorialDone,
+    vibration: vibration ?? this.vibration,
+  );
 
   Map<String, Object?> toJson() => {
     'darkMode': darkMode,
     'sfxVolume': sfxVolume,
     'tutorialDone': tutorialDone,
+    'vibration': vibration,
   };
 
   factory AppSettings.fromJson(Map<String, Object?> json) => AppSettings(
     darkMode: json['darkMode'] as bool? ?? true,
     sfxVolume: (json['sfxVolume'] as int? ?? 55).clamp(0, 100),
     tutorialDone: json['tutorialDone'] as bool? ?? false,
+    vibration: json['vibration'] as bool? ?? true,
   );
 }
 

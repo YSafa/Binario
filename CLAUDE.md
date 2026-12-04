@@ -52,8 +52,15 @@ bulmaca oyunu. Eski Java sürümü (referans): https://github.com/YSafa/Java-Bin
   `settings.v1`, `levelRecords.v1` (bölüm → en iyi süre/en az hamle/ipucusuz)
 - REKOR etiketi bölüm rekoruna göre: sadece aynı bölümün önceki çözümünü geçince (ilk çözüm rekor değil).
   Çözülmüş bölüm = `< currentLevel`. "Hatasız": geçmişte tüm dolu hücreleri doğru son tahtaya döner
-- Ekonomi (C1): tüm sayılar `game/economy.dart`; cüzdan `wallet.v1` (başlangıç TEST için 5000 toz, yayından önce 50'ye dönecek). Ödül sadece
-  ilk çözümde. "Hatasız" geri alınacak hamle varken hep aktif ve hep ücretli (doğruluğu bedava ele vermesin)
+- Ekonomi (C1): tüm sayılar `game/economy.dart`; cüzdan `wallet.v1` (başlangıç 150 toz). Ödül sadece
+  ilk çözümde. "Hatasız" geri alınacak hamle varken hep aktif ve hep ücretli (doğruluğu bedava ele vermesin).
+  Aynı tahtada ikinci kez basılırsa ücretsiz reddedilir (`GameState.checkedBoard`, `PaidResult.alreadyChecked`)
+- Yardımcılar (İpucu, Geri al, Hatasız; `Helper` enum, `game/economy.dart`): oyunda adı "Yardımcılar"
+  ("güçlendirme" değil). Hak cüzdanda (`hintTokens`/`undoTokens`/`rewindTokens`), önce hak sonra toz.
+  Mağazada tek kullanım fiyatına satılır, `[−][X][+][Tümü]` + alttaki butonla onaylı satın alma
+  (`ui/widgets/helper_shop.dart`). Kurallar metni koddaki sayılardan (`Strings.helperRules`)
+- Öğretici: her derste bir yardımcı (2 İpucu, 3 Geri al, 4 Hatasız; `TutorialStep.helper/wrong`),
+  bitince veya atlanınca yardımcı kuralları penceresi
 - Mağaza (C2): katalog `game/cosmetics.dart` (id'ler kalıcı, değiştirme), envanter `cosmetics.v1`.
   Tema sadece arka plan (`ui/theme/cosmetic_themes.dart`). 32 yıldız + 32 ay şekli Figma
   `design/figma-make/appearance.tsx`'ten `ui/widgets/glyphs.dart`'a çevrildi (sıra = şekil no).
@@ -83,10 +90,14 @@ bulmaca oyunu. Eski Java sürümü (referans): https://github.com/YSafa/Java-Bin
   sonra 3'te bir. Oyun "chill" kalmalı
 - Hamle: aynı hücreye ardışık dokunuşlar tek hamle; geri al hamleyi azaltır; baştan → 0
 - Hata gösterimi 1 sn gecikmeli (`GameScreen._shownErrors`); öğretici `tutorialDone` bitene kadar oyundan önce
-- Ekran görüntüleri: `flutter test tool/screenshots_test.dart` → `docs/screenshots/` (README + mağaza)
+- Ekran görüntüleri: `flutter test tool/screenshots_test.dart` → `docs/screenshots/` (README + mağaza,
+  1080x2160: Play en fazla 2:1 kabul eder). Öne çıkan görsel: `flutter test tool/feature_graphic_test.dart`
+  → `store/feature-graphic.png`
 - Süre: controller'da Timer yok; `elapsedBefore` + `runningSince`, sayaç widget'ta
 - Görünüm: Figma renkleri `ui/theme/app_colors.dart` (ThemeExtension, `context.colors`);
   fontlar Outfit (variable, `AppTheme.text` ile wght) + Space Mono, `assets/fonts`
+- Titreşim: sadece gösterilen hata ve kazanmada (`ui/haptics.dart`, `Buzz`), ayarlarda kapatılır
+  (`settings.vibration`); testte `NoHaptics`
 - Ses: `audioplayers`, WAV dosyaları `tool/make_sounds.dart` ile üretilir; testte `SilentSound`.
   Efektler ses odağı almaz (`mixWithOthers`), başka uygulamanın müziğini durdurmaz
 - Büyük harf: Türkçe etiketlerde `Strings.upper` (i→İ), İngilizce başlıkta normal

@@ -210,4 +210,45 @@ void main() {
     final w = reopened.loadWallet();
     expect([w.dust, w.hintTokens, w.undoTokens], [12, 2, 3]);
   });
+
+  group('helper tokens', () {
+    test('Hatasız cannot check the same board twice, for free', () {
+      controller().startLevel(1);
+      setCell(a, solution(a));
+      expect(controller().rewindToLastCorrect(), PaidResult.noMistakes);
+      expect(controller().rewindToLastCorrect(), PaidResult.alreadyChecked);
+      expect(wallet().dust, start - 5, reason: 'the repeat is free');
+
+      // After a new move it can be used again. (Filling b correctly would
+      // win the level, so a turns wrong instead.)
+      setCell(a, wrong(a));
+      expect(controller().rewindToLastCorrect(), PaidResult.done);
+      expect(at(a), solution(a));
+      expect(wallet().dust, start - 10);
+    });
+
+    test('a Hatasız token is used before dust', () {
+      storage = MemoryStorage(wallet: const Wallet(dust: 0, rewindTokens: 1));
+      container = containerWith(storage);
+      controller().startLevel(1);
+      setCell(a, wrong(a));
+      expect(controller().rewindToLastCorrect(), PaidResult.done);
+      expect(wallet().rewindTokens, 0);
+      setCell(a, wrong(a));
+      expect(controller().rewindToLastCorrect(), PaidResult.notEnoughDust);
+    });
+
+    test('the shop sells tokens at the price of one use', () {
+      final shop = container.read(walletProvider.notifier);
+      expect(shop.buy(Helper.hint, 3), isTrue);
+      expect(wallet().hintTokens, 3);
+      expect(wallet().dust, start - 15);
+      expect(shop.buy(Helper.rewind, 2), isTrue);
+      expect(wallet().rewindTokens, 2);
+      expect(shop.buy(Helper.undo, 0), isFalse);
+      expect(shop.buy(Helper.undo, wallet().dust + 1), isFalse);
+      expect(storage.loadWallet().rewindTokens, 2);
+      expect(Economy.affordable(Helper.hint, 24), 4);
+    });
+  });
 }

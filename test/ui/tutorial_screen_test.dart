@@ -1,4 +1,5 @@
 import 'package:binario/core/model.dart';
+import 'package:binario/game/economy.dart';
 import 'package:binario/game/game_controller.dart';
 import 'package:binario/game/tutorial.dart';
 import 'package:binario/storage/game_storage.dart';
@@ -38,8 +39,8 @@ void main() {
     return container;
   }
 
-  /// Lets transitions finish; the hinted cell pulses forever, so
-  /// pumpAndSettle would never return.
+  /// Lets transitions finish; the hinted cell pulses for a while, so
+  /// pumpAndSettle is avoided.
   Future<void> settle(WidgetTester tester) async {
     for (var i = 0; i < 10; i++) {
       await tester.pump(const Duration(milliseconds: 100));
@@ -59,6 +60,32 @@ void main() {
     }
   }
 
+  /// Presses the lesson's helper, if it teaches one.
+  Future<void> pressHelper(WidgetTester tester, TutorialStep step) async {
+    final helper = step.helper;
+    if (helper == null) return;
+    await tester.tap(find.byKey(ValueKey('tutorial-${helper.name}')));
+    await tester.pump();
+  }
+
+  /// Does one lesson: its helper first, then the target.
+  Future<void> doLesson(WidgetTester tester, TutorialStep step) async {
+    await pressHelper(tester, step);
+    await fill(tester, step.target!, step.symbol!);
+    await tester.pump(const Duration(milliseconds: 800));
+    await settle(tester);
+  }
+
+  /// Closes the helper rules window shown when the tutorial ends.
+  Future<void> closeRules(WidgetTester tester) async {
+    expect(find.byKey(const ValueKey('helper-rules')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('helper-rules-ok')));
+    await settle(tester);
+  }
+
+  List<TutorialStep> lessons() =>
+      Tutorial().steps.where((s) => s.target != null).toList();
+
   testWidgets('a new player goes through the tutorial into level 1', (
     tester,
   ) async {
@@ -67,17 +94,42 @@ void main() {
     await settle(tester);
     expect(find.text('1 / 5'), findsOneWidget);
 
-    for (final step in Tutorial().steps.where((s) => s.target != null)) {
-      await fill(tester, step.target!, step.symbol!);
-      await tester.pump(const Duration(milliseconds: 800));
-      await settle(tester);
+    for (final step in lessons()) {
+      await doLesson(tester, step);
     }
     expect(find.text('5 / 5'), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('tutorial-start')));
     await settle(tester);
+    await closeRules(tester);
     expect(container.read(gameControllerProvider)!.level, 1);
     expect(storage.loadSettings().tutorialDone, isTrue);
+  });
+
+  testWidgets('a helper lesson waits for its helper; other helpers are off', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    await tester.tap(find.byKey(const ValueKey('play-button')));
+    await settle(tester);
+    final all = lessons();
+    await doLesson(tester, all[0]);
+
+    // The hint lesson: the target ignores taps until İpucu is pressed.
+    final hintLesson = all[1];
+    expect(hintLesson.helper, Helper.hint);
+    await tester.tap(find.byKey(ValueKey(hintLesson.target!)));
+    await tester.pump();
+    expect(find.text('2 / 5'), findsOneWidget);
+    final undo = tester.widget<GestureDetector>(
+      find.descendant(
+        of: find.byKey(const ValueKey('tutorial-undo')),
+        matching: find.byType(GestureDetector),
+      ),
+    );
+    expect(undo.onTap, isNull, reason: 'not this lesson');
+    await doLesson(tester, hintLesson);
+    expect(find.text('3 / 5'), findsOneWidget);
   });
 
   testWidgets('a wrong symbol is pointed out and the step waits', (
@@ -86,27 +138,29 @@ void main() {
     await pumpApp(tester);
     await tester.tap(find.byKey(const ValueKey('play-button')));
     await settle(tester);
-    final lessons = Tutorial().steps.where((s) => s.target != null).toList();
-    // Do the first three lessons; the fourth wants a moon.
-    for (final step in lessons.take(3)) {
-      await fill(tester, step.target!, step.symbol!);
-      await tester.pump(const Duration(milliseconds: 800));
-      await settle(tester);
+    final all = lessons();
+    for (final step in all.take(3)) {
+      await doLesson(tester, step);
     }
-    final markLesson = lessons[3];
+    // The mark lesson: Hatasız first, then it wants a moon.
+    final markLesson = all[3];
     expect(markLesson.symbol, CellSymbol.moon);
+    await pressHelper(tester, markLesson);
     await fill(tester, markLesson.target!, CellSymbol.star); // one tap: wrong
     expect(find.text('Henüz değil, bir kez daha dokun.'), findsOneWidget);
     await tester.pump(const Duration(seconds: 1));
     expect(find.text('4 / 5'), findsOneWidget);
   });
 
-  testWidgets('skipping the tutorial starts level 1', (tester) async {
+  testWidgets('skipping the tutorial shows the helper rules, then level 1', (
+    tester,
+  ) async {
     final container = await pumpApp(tester);
     await tester.tap(find.byKey(const ValueKey('play-button')));
     await settle(tester);
     await tester.tap(find.byKey(const ValueKey('tutorial-skip')));
     await settle(tester);
+    await closeRules(tester);
     expect(container.read(gameControllerProvider)!.level, 1);
     expect(storage.loadSettings().tutorialDone, isTrue);
   });
@@ -123,6 +177,7 @@ void main() {
     expect(find.text('1 / 5'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('tutorial-skip')));
     await settle(tester);
+    await closeRules(tester);
     expect(container.read(gameControllerProvider)!.level, 3);
 
     // Back on the menu, the next play goes straight to the level.
@@ -133,15 +188,20 @@ void main() {
     expect(find.text('1 / 5'), findsNothing);
   });
 
-  testWidgets('the rules window can open the tutorial again', (tester) async {
+  testWidgets('the rules window explains the helpers and opens the tutorial', (
+    tester,
+  ) async {
     await pumpApp(tester);
     await tester.tap(find.text('Nasıl oynanır?'));
     await settle(tester);
+    expect(find.byKey(const ValueKey('rules-helpers')), findsOneWidget);
+    expect(find.textContaining('1 ücretsiz ipucu ve 10'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('open-tutorial')));
     await settle(tester);
     expect(find.text('1 / 5'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('tutorial-skip')));
     await settle(tester);
+    await closeRules(tester);
     expect(find.byKey(const ValueKey('play-button')), findsOneWidget);
   });
 }

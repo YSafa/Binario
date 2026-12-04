@@ -158,6 +158,26 @@ class _SettingsDialog extends ConsumerWidget {
                       ),
                     ],
                   ),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          Strings.upper(Strings.vibration),
+                          style: AppTheme.label(color: c.textMuted),
+                        ),
+                      ),
+                      Switch(
+                        key: const ValueKey('vibration-switch'),
+                        value: settings.vibration,
+                        activeThumbColor: const Color(0xFFCFFAFE),
+                        activeTrackColor: const Color(0x6606B6D4),
+                        onChanged: (v) {
+                          playSfx(ref, Sfx.click);
+                          controller.setVibration(v);
+                        },
+                      ),
+                    ],
+                  ),
                   if (onBackToMenu != null) ...[
                     const SizedBox(height: 24),
                     OutlinedButton.icon(

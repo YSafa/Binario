@@ -1,5 +1,6 @@
-// Renders phone-sized screenshots (1080x2340) of the real app with the real
-// fonts into docs/screenshots/, for the README and the store listing.
+// Renders phone-sized screenshots (1080x2160: Play accepts at most 2:1) of
+// the real app with the real fonts into docs/screenshots/, for the README
+// and the store listing.
 // Run with: flutter test tool/screenshots_test.dart
 // ignore_for_file: avoid_print
 import 'dart:io';
@@ -46,7 +47,7 @@ Future<void> _shot(WidgetTester tester, GlobalKey key, String name) async {
 }
 
 Future<void> _capture(WidgetTester tester, {required bool dark}) async {
-  tester.view.physicalSize = const Size(1080, 2340);
+  tester.view.physicalSize = const Size(1080, 2160);
   tester.view.devicePixelRatio = 3;
   addTearDown(tester.view.reset);
 
@@ -60,6 +61,8 @@ Future<void> _capture(WidgetTester tester, {required bool dark}) async {
       storageProvider.overrideWithValue(
         MemoryStorage(
           settings: AppSettings(darkMode: dark, tutorialDone: true),
+          // A realistic balance (new players start with a test amount).
+          wallet: const Wallet(dust: 135),
           progress: const Progress(
             currentLevel: 14,
             solvedCount: 13,
@@ -135,7 +138,7 @@ void main() {
   });
 
   testWidgets('tutorial', (tester) async {
-    tester.view.physicalSize = const Size(1080, 2340);
+    tester.view.physicalSize = const Size(1080, 2160);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
     final key = GlobalKey();

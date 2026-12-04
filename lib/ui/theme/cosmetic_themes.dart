@@ -67,6 +67,78 @@ const _themes = <String, (_Palette, _Palette)>{
       title: [Color(0xFF9333EA), Color(0xFF1E293B), Color(0xFFC026D3)],
     ),
   ),
+  'aurora': (
+    _Palette(
+      background: [Color(0xFF0B2E2E), Color(0xFF071A1C), Color(0xFF020708)],
+      blobs: [Color(0x1A10B981), Color(0x1A8B5CF6), Color(0x0A22D3EE)],
+      title: [Color(0xFFA7F3D0), Color(0xFFFFFFFF), Color(0xFFDDD6FE)],
+    ),
+    _Palette(
+      background: [Color(0xFFEDF8F5), Color(0xFFE3F3EF), Color(0xFFD8ECE8)],
+      blobs: [Color(0x66A7F3D0), Color(0x66DDD6FE), Color(0x66A5F3FC)],
+      title: [Color(0xFF059669), Color(0xFF1E293B), Color(0xFF7C3AED)],
+    ),
+  ),
+  'desert': (
+    _Palette(
+      background: [Color(0xFF3A2414), Color(0xFF1C120A), Color(0xFF080503)],
+      blobs: [Color(0x1AB45309), Color(0x1AEAB308), Color(0x00000000)],
+      title: [Color(0xFFFDE68A), Color(0xFFFFFFFF), Color(0xFFFED7AA)],
+    ),
+    _Palette(
+      background: [Color(0xFFF8F1E6), Color(0xFFF3E8D8), Color(0xFFEDDDC7)],
+      blobs: [Color(0x66FDE68A), Color(0x66FED7AA), Color(0x66FEF3C7)],
+      title: [Color(0xFFB45309), Color(0xFF1E293B), Color(0xFFA16207)],
+    ),
+  ),
+  'glacier': (
+    _Palette(
+      background: [Color(0xFF1B2E44), Color(0xFF0D1826), Color(0xFF04080D)],
+      blobs: [Color(0x1A93C5FD), Color(0x1AE0F2FE), Color(0x0A67E8F9)],
+      title: [Color(0xFFE0F2FE), Color(0xFFFFFFFF), Color(0xFFBFDBFE)],
+    ),
+    _Palette(
+      background: [Color(0xFFF1F7FC), Color(0xFFE7F1F9), Color(0xFFDCEAF5)],
+      blobs: [Color(0x66E0F2FE), Color(0x66BFDBFE), Color(0x66F0F9FF)],
+      title: [Color(0xFF0369A1), Color(0xFF1E293B), Color(0xFF1D4ED8)],
+    ),
+  ),
+  'nebula': (
+    _Palette(
+      background: [Color(0xFF341340), Color(0xFF170A26), Color(0xFF07030D)],
+      blobs: [Color(0x1ADB2777), Color(0x1A4F46E5), Color(0x0AF0ABFC)],
+      title: [Color(0xFFFBCFE8), Color(0xFFFFFFFF), Color(0xFFC7D2FE)],
+    ),
+    _Palette(
+      background: [Color(0xFFF9F0F7), Color(0xFFF2E6F2), Color(0xFFE9DCEC)],
+      blobs: [Color(0x66FBCFE8), Color(0x66C7D2FE), Color(0x66F5D0FE)],
+      title: [Color(0xFFDB2777), Color(0xFF1E293B), Color(0xFF4F46E5)],
+    ),
+  ),
+  'coral': (
+    _Palette(
+      background: [Color(0xFF3B1A22), Color(0xFF1C0D12), Color(0xFF080406)],
+      blobs: [Color(0x1AFB7185), Color(0x1A14B8A6), Color(0x0AFDA4AF)],
+      title: [Color(0xFFFECDD3), Color(0xFFFFFFFF), Color(0xFF99F6E4)],
+    ),
+    _Palette(
+      background: [Color(0xFFFBF0EF), Color(0xFFF6E5E4), Color(0xFFEFDAD9)],
+      blobs: [Color(0x66FECDD3), Color(0x6699F6E4), Color(0x66FFE4E6)],
+      title: [Color(0xFFE11D48), Color(0xFF1E293B), Color(0xFF0D9488)],
+    ),
+  ),
+  'midnight': (
+    _Palette(
+      background: [Color(0xFF0F1424), Color(0xFF070A12), Color(0xFF000000)],
+      blobs: [Color(0x0F6366F1), Color(0x0F0EA5E9), Color(0x00000000)],
+      title: [Color(0xFFE2E8F0), Color(0xFFFFFFFF), Color(0xFFCBD5E1)],
+    ),
+    _Palette(
+      background: [Color(0xFFEEF0F5), Color(0xFFE4E7EF), Color(0xFFD9DDE8)],
+      blobs: [Color(0x66CBD5E1), Color(0x66C7D2FE), Color(0x66E2E8F0)],
+      title: [Color(0xFF334155), Color(0xFF0F172A), Color(0xFF475569)],
+    ),
+  ),
 };
 
 /// The design colours for [dark] / light with the shop background

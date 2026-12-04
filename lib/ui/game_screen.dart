@@ -12,6 +12,7 @@ import '../ads/ad_service.dart';
 import '../game/ads.dart';
 import '../game/wallet.dart';
 import 'loading_screen.dart';
+import 'haptics.dart';
 import 'sound.dart';
 import 'strings.dart';
 import 'theme/app_colors.dart';
@@ -85,6 +86,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
         !before.isWon &&
         after.isWon) {
       playSfx(ref, Sfx.win);
+      buzz(ref, Buzz.win);
     }
   }
 
@@ -114,6 +116,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
       final now = ref.read(gameControllerProvider)?.errorCells ?? const {};
       if (now.difference(_shownErrors).isEmpty) return;
       playSfx(ref, Sfx.error);
+      buzz(ref, Buzz.mistake);
       setState(() => _shownErrors = {...now});
     });
   }
@@ -194,6 +197,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
       final message = switch (result) {
         PaidResult.notEnoughDust => null,
         PaidResult.noMistakes => Strings.noMistakes,
+        PaidResult.alreadyChecked => Strings.alreadyChecked,
         PaidResult.done || PaidResult.unavailable => null,
       };
       if (message != null) say(message);
@@ -336,7 +340,10 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                             icon: Icons.verified_outlined,
                             label: Strings.rewind,
                             variant: ActionVariant.success,
-                            badge: const CostBadge(Economy.rewindCost),
+                            badge: CostBadge(
+                              Economy.rewindCost(wallet),
+                              tokens: wallet.rewindTokens,
+                            ),
                             onPressed: game.canUndo
                                 ? () => paid(controller.rewindToLastCorrect)
                                 : null,
