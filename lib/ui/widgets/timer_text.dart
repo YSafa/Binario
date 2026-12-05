@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
-import '../strings.dart';
+import '../l10n.dart';
 
 /// Shows a running clock. Re-reads [elapsed] once per second while
 /// [running]; the timer belongs to the widget, so it stops with it.
@@ -42,7 +42,9 @@ class _TimerTextState extends State<TimerText> {
   void _sync() {
     if (widget.running && _timer == null) {
       _timer = Timer.periodic(
-          const Duration(seconds: 1), (_) => setState(() {}));
+        const Duration(seconds: 1),
+        (_) => setState(() {}),
+      );
     } else if (!widget.running) {
       _timer?.cancel();
       _timer = null;
@@ -57,8 +59,8 @@ class _TimerTextState extends State<TimerText> {
 
   @override
   Widget build(BuildContext context) => Text(
-        Strings.duration(widget.elapsed()),
-        key: const ValueKey('timer'),
-        style: widget.style,
-      );
+    formatDuration(widget.elapsed()),
+    key: const ValueKey('timer'),
+    style: widget.style,
+  );
 }

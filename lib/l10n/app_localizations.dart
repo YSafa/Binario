@@ -1,0 +1,974 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_en.dart';
+import 'app_localizations_tr.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('tr'),
+  ];
+
+  /// No description provided for @subtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yıldızlar ve aylarla bir mantık bulmacası'**
+  String get subtitle;
+
+  /// No description provided for @play.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oyna'**
+  String get play;
+
+  /// No description provided for @continueGame.
+  ///
+  /// In tr, this message translates to:
+  /// **'Devam et'**
+  String get continueGame;
+
+  /// No description provided for @howToPlay.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nasıl oynanır?'**
+  String get howToPlay;
+
+  /// No description provided for @ok.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tamam'**
+  String get ok;
+
+  /// No description provided for @back.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geri'**
+  String get back;
+
+  /// No description provided for @level.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bölüm {n}'**
+  String level(int n);
+
+  /// No description provided for @playLevel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oyna · Bölüm {n}'**
+  String playLevel(int n);
+
+  /// No description provided for @continueLevel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Devam et · Bölüm {n}'**
+  String continueLevel(int n);
+
+  /// No description provided for @levels.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bölümler'**
+  String get levels;
+
+  /// No description provided for @levelNotSolved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz çözülmedi'**
+  String get levelNotSolved;
+
+  /// No description provided for @levelNoRecord.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu bölümün rekoru yok. Bir daha çözünce burada görünecek.'**
+  String get levelNoRecord;
+
+  /// No description provided for @recordTime.
+  ///
+  /// In tr, this message translates to:
+  /// **'En iyi süre'**
+  String get recordTime;
+
+  /// No description provided for @recordMoves.
+  ///
+  /// In tr, this message translates to:
+  /// **'En az hamle'**
+  String get recordMoves;
+
+  /// No description provided for @recordNoHints.
+  ///
+  /// In tr, this message translates to:
+  /// **'İpucusuz'**
+  String get recordNoHints;
+
+  /// No description provided for @yes.
+  ///
+  /// In tr, this message translates to:
+  /// **'Evet'**
+  String get yes;
+
+  /// No description provided for @no.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hayır'**
+  String get no;
+
+  /// No description provided for @cancel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vazgeç'**
+  String get cancel;
+
+  /// No description provided for @abandonTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yarım bölüm'**
+  String get abandonTitle;
+
+  /// No description provided for @abandonBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bölüm {unfinished} yarım kaldı. Onu bırakıp Bölüm {next} açılsın mı? Yarım bölümdeki ilerleme silinir.'**
+  String abandonBody(int unfinished, int next);
+
+  /// No description provided for @challenge.
+  ///
+  /// In tr, this message translates to:
+  /// **'Meydan okuma ✦'**
+  String get challenge;
+
+  /// No description provided for @challengeBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu bölüm biraz daha düşündürecek: bir satırı ya da sütunu bütün olarak düşünmen gerekebilir.'**
+  String get challengeBody;
+
+  /// No description provided for @time.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre'**
+  String get time;
+
+  /// No description provided for @moves.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hamle'**
+  String get moves;
+
+  /// No description provided for @levelLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bölüm'**
+  String get levelLabel;
+
+  /// No description provided for @hints.
+  ///
+  /// In tr, this message translates to:
+  /// **'İpucu'**
+  String get hints;
+
+  /// No description provided for @winTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bulmaca çözüldü'**
+  String get winTitle;
+
+  /// No description provided for @nextLevel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonraki bölüm'**
+  String get nextLevel;
+
+  /// No description provided for @mainMenu.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ana menü'**
+  String get mainMenu;
+
+  /// No description provided for @hint.
+  ///
+  /// In tr, this message translates to:
+  /// **'İpucu'**
+  String get hint;
+
+  /// No description provided for @hintTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'İpucu'**
+  String get hintTitle;
+
+  /// No description provided for @hintMistakeTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir hata var'**
+  String get hintMistakeTitle;
+
+  /// No description provided for @applyHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yerleştir'**
+  String get applyHint;
+
+  /// No description provided for @clearCell.
+  ///
+  /// In tr, this message translates to:
+  /// **'Temizle'**
+  String get clearCell;
+
+  /// No description provided for @close.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapat'**
+  String get close;
+
+  /// No description provided for @undo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geri al'**
+  String get undo;
+
+  /// No description provided for @restart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Baştan'**
+  String get restart;
+
+  /// No description provided for @rewind.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hatasız'**
+  String get rewind;
+
+  /// No description provided for @dust.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yıldız tozu'**
+  String get dust;
+
+  /// No description provided for @token.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hak'**
+  String get token;
+
+  /// No description provided for @free.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ücretsiz'**
+  String get free;
+
+  /// No description provided for @shop.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mağaza'**
+  String get shop;
+
+  /// No description provided for @shopThemes.
+  ///
+  /// In tr, this message translates to:
+  /// **'Temalar'**
+  String get shopThemes;
+
+  /// No description provided for @shopStars.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yıldızlar'**
+  String get shopStars;
+
+  /// No description provided for @shopMoons.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aylar'**
+  String get shopMoons;
+
+  /// No description provided for @shopColors.
+  ///
+  /// In tr, this message translates to:
+  /// **'Renkler'**
+  String get shopColors;
+
+  /// No description provided for @helpers.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yardımcılar'**
+  String get helpers;
+
+  /// A helper's name, as on the game screen's buttons.
+  ///
+  /// In tr, this message translates to:
+  /// **'{helper, select, hint{İpucu} undo{Geri al} other{Hatasız}}'**
+  String helperName(String helper);
+
+  /// No description provided for @helperDescription.
+  ///
+  /// In tr, this message translates to:
+  /// **'{helper, select, hint{Sıradaki adımı ve nedenini gösterir; tahtada hata varsa önce onu.} undo{Son hamleni geri alır.} other{Tahtayı son tamamen doğru haline döndürür, sonraki hamleleri geri alır.}}'**
+  String helperDescription(String helper);
+
+  /// No description provided for @ownedCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sende: {n}'**
+  String ownedCount(int n);
+
+  /// No description provided for @all.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tümü'**
+  String get all;
+
+  /// No description provided for @confirmPurchase.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satın alma'**
+  String get confirmPurchase;
+
+  /// No description provided for @buyHelpers.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satın al · {count} {name} · {price} toz'**
+  String buyHelpers(int count, String name, int price);
+
+  /// No description provided for @confirmHelpers.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} {name} hakkı için {price} yıldız tozu ödenecek. Onaylıyor musun?'**
+  String confirmHelpers(int count, String name, int price);
+
+  /// No description provided for @helpersBought.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} {name} hakkı eklendi.'**
+  String helpersBought(int count, String name);
+
+  /// No description provided for @colorFor.
+  ///
+  /// In tr, this message translates to:
+  /// **'Renk:'**
+  String get colorFor;
+
+  /// No description provided for @forStars.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yıldızlar'**
+  String get forStars;
+
+  /// No description provided for @forMoons.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aylar'**
+  String get forMoons;
+
+  /// No description provided for @usedOnStars.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yıldızlarda'**
+  String get usedOnStars;
+
+  /// No description provided for @usedOnMoons.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aylarda'**
+  String get usedOnMoons;
+
+  /// where: usedOnStars or usedOnMoons.
+  ///
+  /// In tr, this message translates to:
+  /// **'{where} kullanılıyor'**
+  String usedOn(String where);
+
+  /// No description provided for @colorTaken.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu renk {where, select, moons{aylarda} other{yıldızlarda}} kullanılıyor. Yıldızlar ve aylar aynı renkte olamaz.'**
+  String colorTaken(String where);
+
+  /// No description provided for @inventory.
+  ///
+  /// In tr, this message translates to:
+  /// **'Envanter'**
+  String get inventory;
+
+  /// No description provided for @inUse.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kullanılıyor'**
+  String get inUse;
+
+  /// No description provided for @owned.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sahipsin'**
+  String get owned;
+
+  /// No description provided for @use.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kullan'**
+  String get use;
+
+  /// No description provided for @buyFor.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satın al · {price} yıldız tozu'**
+  String buyFor(int price);
+
+  /// No description provided for @bought.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satın alındı ve kullanılıyor.'**
+  String get bought;
+
+  /// No description provided for @appearance.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görünüm: {theme} · {star} ({starColor}) · {moon} ({moonColor})'**
+  String appearance(
+    String theme,
+    String star,
+    String starColor,
+    String moon,
+    String moonColor,
+  );
+
+  /// Background theme names; the select keys are the ids in game/cosmetics.dart.
+  ///
+  /// In tr, this message translates to:
+  /// **'{id, select, night{Gece} sunset{Gün batımı} ocean{Okyanus} forest{Orman} lavender{Lavanta} aurora{Kuzey ışıkları} desert{Çöl} glacier{Buzul} nebula{Galaksi} coral{Resif} midnight{Gece yarısı} other{?}}'**
+  String themeName(String id);
+
+  /// Star shape names; keys are the ids after 'star.'.
+  ///
+  /// In tr, this message translates to:
+  /// **'{id, select, solar{Güneş} nova{Işıltı} polar{Kutup} vega{Çoban} halo{Hale} aurora{Tan} comet{Kuyruklu} zenith{Doruk} ember{Kor} astra{Gökçe} lyra{Lir} sirius{Akyıldız} dawn{Şafak} pulse{Nabız} prism{Prizma} cosmos{Evren} flare{Alev} arctic{Ayaz} lotus{Nilüfer} ion{İyon} crown{Taç} echo{Yankı} orbit{Yörünge} radiant{Parıltı} solstice{Gündönümü} mirage{Serap} nebula{Bulutsu} photon{Foton} celeste{Gök} equinox{Ekinoks} lumen{Işık} quasar{Kuasar} other{?}}'**
+  String starName(String id);
+
+  /// Moon shape names; keys are the ids after 'moon.'.
+  ///
+  /// In tr, this message translates to:
+  /// **'{id, select, luna{Hilal} dusk{Alacakaranlık} eclipse{Tutulma} tide{Gelgit} selene{Dolunay} noctis{Karanlık} crescent{Krater} velvet{Kadife} indigo{Gece mavisi} twilight{Akşam} dream{Düş} misty{Sisli} opal{Opal} bluehour{Mavi saat} iris{Süsen} astral{Yıldızlı} rosemoon{Gülay} coral{Mercan} blush{Kızıl} amethyst{Mor taş} lavender{Ebru} marine{Derya} lagoon{Koy} mint{Ferah} jade{Yeşim} pearl{İnci} frost{Kırağı} silver{Gümüş} cloud{Pamuk} moonstone{Aytaşı} horizon{Ufuk} aether{Esir} other{?}}'**
+  String moonName(String id);
+
+  /// Symbol colour names; keys are 'c' + the hex after 'color.'.
+  ///
+  /// In tr, this message translates to:
+  /// **'{id, select, cf2c94c{Altın} cb692f6{Mor} cfde047{Limon} cfbbf24{Ayçiçeği} cf59e0b{Kehribar} cd97706{Bal} cfdba74{Şeftali} cfb923c{Mandalina} cf97316{Turuncu} cff8a5b{Somon} cfb7185{Gül} cfda4af{Pudra} cf472b6{Pembe} cf0abfc{Orkide} ce879f9{Fuşya} cd8b4fe{Leylak} cc084fc{Ametist} ca78bfa{Menekşe} c8b5cf6{Üzüm} ca5b4fc{Bulut} c818cf8{Çivit} c7c83fd{İris} c6366f1{İndigo} c93c5fd{Buz mavisi} c60a5fa{Gök mavisi} c38bdf8{Deniz} c0ea5e9{Safir} c67e8f9{Akuamarin} c22d3ee{Turkuaz} c5eead4{Su yeşili} c2dd4bf{Lagün} c14b8a6{Deniz yeşili} c6ee7b7{Nane} c86efac{Filiz} ca3e635{Misket} cbef264{Fıstık} cd9f99d{Çay yeşili} other{?}}'**
+  String colorName(String id);
+
+  /// No description provided for @watchAdDouble.
+  ///
+  /// In tr, this message translates to:
+  /// **'2x yıldız tozu · Reklam izle'**
+  String get watchAdDouble;
+
+  /// No description provided for @dustAdOffer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Reklam izle +{dust}'**
+  String dustAdOffer(int dust);
+
+  /// No description provided for @dustEarned.
+  ///
+  /// In tr, this message translates to:
+  /// **'+{dust} yıldız tozu kazandın.'**
+  String dustEarned(int dust);
+
+  /// No description provided for @rewardDoubled.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödül ikiye katlandı: +{dust} yıldız tozu.'**
+  String rewardDoubled(int dust);
+
+  /// No description provided for @adUnavailable.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şu an reklam yüklenemedi. Biraz sonra tekrar dene.'**
+  String get adUnavailable;
+
+  /// No description provided for @privacyOptions.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gizlilik seçenekleri'**
+  String get privacyOptions;
+
+  /// No description provided for @notEnoughDust.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeterli yıldız tozun yok. Bölüm çözerek kazanabilirsin.'**
+  String get notEnoughDust;
+
+  /// No description provided for @noMistakes.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hata yok, tahtan doğru gidiyor.'**
+  String get noMistakes;
+
+  /// No description provided for @alreadyChecked.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu tahtayı zaten kontrol ettin. Önce yeni bir hamle yap.'**
+  String get alreadyChecked;
+
+  /// No description provided for @dustBalance.
+  ///
+  /// In tr, this message translates to:
+  /// **'{dust} yıldız tozu · {hintTokens} ipucu hakkı · {undoTokens} geri al hakkı'**
+  String dustBalance(int dust, int hintTokens, int undoTokens);
+
+  /// No description provided for @rewardTokens.
+  ///
+  /// In tr, this message translates to:
+  /// **'+{hints} ipucu hakkı, +{undos} geri al hakkı'**
+  String rewardTokens(int hints, int undos);
+
+  /// No description provided for @settings.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayarlar'**
+  String get settings;
+
+  /// No description provided for @sfxVolume.
+  ///
+  /// In tr, this message translates to:
+  /// **'Efekt sesi'**
+  String get sfxVolume;
+
+  /// No description provided for @darkTheme.
+  ///
+  /// In tr, this message translates to:
+  /// **'Karanlık tema'**
+  String get darkTheme;
+
+  /// No description provided for @vibration.
+  ///
+  /// In tr, this message translates to:
+  /// **'Titreşim'**
+  String get vibration;
+
+  /// No description provided for @language.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dil'**
+  String get language;
+
+  /// No description provided for @languageSoon.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yakında'**
+  String get languageSoon;
+
+  /// No description provided for @backToMenu.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ana menüye dön'**
+  String get backToMenu;
+
+  /// No description provided for @versionLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Celestial Grid · Sürüm {version}'**
+  String versionLabel(String version);
+
+  /// No description provided for @tutorial.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğretici'**
+  String get tutorial;
+
+  /// No description provided for @openTutorial.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğreticiyi aç'**
+  String get openTutorial;
+
+  /// No description provided for @skip.
+  ///
+  /// In tr, this message translates to:
+  /// **'Atla'**
+  String get skip;
+
+  /// No description provided for @start.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başla'**
+  String get start;
+
+  /// No description provided for @tutorialWrong.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz değil, bir kez daha dokun.'**
+  String get tutorialWrong;
+
+  /// No description provided for @tutorialWell.
+  ///
+  /// In tr, this message translates to:
+  /// **'Harika!'**
+  String get tutorialWell;
+
+  /// No description provided for @tutorialProgress.
+  ///
+  /// In tr, this message translates to:
+  /// **'{step} / {total}'**
+  String tutorialProgress(int step, int total);
+
+  /// Tutorial lesson titles; keys are the lesson ids in game/tutorial.dart.
+  ///
+  /// In tr, this message translates to:
+  /// **'{lesson, select, tap{Dokun ve yerleştir} pair{Yan yana en fazla iki} lineFull{Yarısı yıldız, yarısı ay} constraint{= ve × işaretleri} other{Hazırsın!}}'**
+  String tutorialTitle(String lesson);
+
+  /// No description provided for @tutorialBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'{lesson, select, tap{Bir hücreye her dokunduğunda boş → yıldız → ay sırasıyla değişir. Parlayan hücreye bir yıldız koy.} pair{Bir satırda ya da sütunda üç aynı sembol yan yana gelemez. Takıldığında İpucu yardım eder: aşağıdaki İpucu düğmesine bas.} lineFull{Her satırda ve sütunda 3 yıldız ve 3 ay bulunur. Bu satıra yanlışlıkla dördüncü bir ay konmuş. Geri al son hamleni geri alır: Geri al düğmesine bas.} constraint{= ile bağlı hücreler aynı, × ile bağlı hücreler farklı olur. Son iki hamlende hata var. Hatasız, tahtayı son tamamen doğru haline döndürür: Hatasız düğmesine bas.} other{Her bulmaca tahmin yapmadan, sadece mantıkla çözülür. İpucu, Geri al ve Hatasız her bölümde yanında. Keyifli oyunlar!}}'**
+  String tutorialBody(String lesson);
+
+  /// A lesson's text once its helper was pressed (only pair, lineFull and constraint have one).
+  ///
+  /// In tr, this message translates to:
+  /// **'{lesson, select, pair{İpucu sıradaki adımı ve nedenini gösterir: işaretli iki ayın yanına üçüncü bir ay gelemez. Parlayan hücreye yıldız koy.} lineFull{Ay geri alındı. Satırda zaten 3 ay var; son hücreye ne gelmeli?} constraint{Hatalı hamleler geri alındı. Komşu hücre ay ve aralarında = var; parlayan hücreye ne gelmeli?} other{}}'**
+  String tutorialAfterHelper(String lesson);
+
+  /// No description provided for @helpersAndRewards.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yardımcılar ve ödüller'**
+  String get helpersAndRewards;
+
+  /// No description provided for @helperRuleFree.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her bölümde {hints} ücretsiz ipucu ve {undos} ücretsiz geri al hakkın var.'**
+  String helperRuleFree(int hints, int undos);
+
+  /// No description provided for @helperRuleMilestone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her {every}. bölümü ilk kez çözünce +{hints} ipucu ve +{undos} geri al hakkı kazanırsın.'**
+  String helperRuleMilestone(int every, int hints, int undos);
+
+  /// No description provided for @helperRulePrices.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ücretsiz hakların ve kazandığın haklar bitince yardımcılar yıldız tozuyla ödenir: ipucu {hint}, geri al {undo}, Hatasız {rewind} toz. Mağazadaki Yardımcılar sekmesinden önceden de alabilirsin.'**
+  String helperRulePrices(int hint, int undo, int rewind);
+
+  /// No description provided for @helperRuleCheck.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hatasız aynı tahtayı iki kez kontrol etmez; tekrar kullanmak için önce yeni bir hamle yap.'**
+  String get helperRuleCheck;
+
+  /// No description provided for @helperRuleRewards.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni bir bölümü ilk kez çözünce {reward} yıldız tozu, ipucusuz çözersen +{bonus} daha kazanırsın. Meydan okuma bölümlerinde ödül {multiplier} katıdır.'**
+  String helperRuleRewards(int reward, int bonus, int multiplier);
+
+  /// No description provided for @statsTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'İstatistikler'**
+  String get statsTitle;
+
+  /// No description provided for @statSolved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çözülen'**
+  String get statSolved;
+
+  /// No description provided for @statBest.
+  ///
+  /// In tr, this message translates to:
+  /// **'En iyi süre'**
+  String get statBest;
+
+  /// No description provided for @statAverage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ortalama'**
+  String get statAverage;
+
+  /// No description provided for @statNoHints.
+  ///
+  /// In tr, this message translates to:
+  /// **'İpucusuz çözülen'**
+  String get statNoHints;
+
+  /// No description provided for @statLevel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şu anki bölüm'**
+  String get statLevel;
+
+  /// No description provided for @statTotal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Toplam süre'**
+  String get statTotal;
+
+  /// No description provided for @statHintsUsed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kullanılan ipucu'**
+  String get statHintsUsed;
+
+  /// No description provided for @statFewestMoves.
+  ///
+  /// In tr, this message translates to:
+  /// **'En az hamle'**
+  String get statFewestMoves;
+
+  /// No description provided for @statAverageMoves.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ortalama hamle'**
+  String get statAverageMoves;
+
+  /// A record value with the level it was set in: 01:48 (B12). B is short for level.
+  ///
+  /// In tr, this message translates to:
+  /// **'{value} (B{level})'**
+  String valueWithLevel(String value, int level);
+
+  /// No description provided for @newRecord.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni rekor!'**
+  String get newRecord;
+
+  /// No description provided for @record.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rekor'**
+  String get record;
+
+  /// No description provided for @statsEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz çözülmüş bölüm yok. İlk bölümü bitirince istatistiklerin burada görünecek.'**
+  String get statsEmpty;
+
+  /// No description provided for @rule1.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her hücreye bir yıldız ya da ay koy. Dokundukça boş → yıldız → ay → boş olarak değişir.'**
+  String get rule1;
+
+  /// No description provided for @rule2.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir satırda veya sütunda yan yana en fazla iki aynı sembol olabilir.'**
+  String get rule2;
+
+  /// No description provided for @rule3.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her satır ve sütunda 3 yıldız ve 3 ay bulunur.'**
+  String get rule3;
+
+  /// No description provided for @rule4.
+  ///
+  /// In tr, this message translates to:
+  /// **'= ile bağlı hücreler aynı, × ile bağlı hücreler farklı olmalı.'**
+  String get rule4;
+
+  /// No description provided for @rule5.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her bulmaca tahmin yapmadan, sadece mantıkla çözülebilir. Takılırsan İpucu sana bir sonraki adımı ve nedenini gösterir.'**
+  String get rule5;
+
+  /// No description provided for @hintThreeInARow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yan yana üç aynı sembol olamaz. İşaretli hücrelerden birini değiştir.'**
+  String get hintThreeInARow;
+
+  /// No description provided for @hintTooManyInLine.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her satır ve sütunda 3 yıldız ve 3 ay olmalı. İşaretli {line, select, row{satırda} other{sütunda}} bu sembolden fazla var.'**
+  String hintTooManyInLine(String line);
+
+  /// No description provided for @hintSameBroken.
+  ///
+  /// In tr, this message translates to:
+  /// **'= ile bağlı hücreler aynı sembolü taşımalı.'**
+  String get hintSameBroken;
+
+  /// No description provided for @hintDifferentBroken.
+  ///
+  /// In tr, this message translates to:
+  /// **'× ile bağlı hücreler farklı sembol taşımalı.'**
+  String get hintDifferentBroken;
+
+  /// No description provided for @hintWrongCell.
+  ///
+  /// In tr, this message translates to:
+  /// **'İşaretli hücre yanlış. Şu an bir kural bozulmuyor ama bu sembolle bulmaca çözülemez. Hücreyi temizle.'**
+  String get hintWrongCell;
+
+  /// No description provided for @hintReveal.
+  ///
+  /// In tr, this message translates to:
+  /// **'İşaretli hücre {symbol, select, star{yıldız} other{ay}} olmalı.'**
+  String hintReveal(String symbol);
+
+  /// symbol: what the marked cell must be; other: the opposite symbol.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yan yana iki {other, select, star{yıldız} other{ay}} var. Üç {other, select, star{yıldız} other{ay}} yan yana gelemeyeceği için işaretli hücre {symbol, select, star{yıldız} other{ay}} olmalı.'**
+  String hintPair(String symbol, String other);
+
+  /// No description provided for @hintSandwich.
+  ///
+  /// In tr, this message translates to:
+  /// **'İki {other, select, star{yıldız} other{ay}} arasında tek bir boşluk var. Oraya {other, select, star{yıldız} other{ay}} gelirse üç {other, select, star{yıldız} other{ay}} yan yana olur, bu yüzden işaretli hücre {symbol, select, star{yıldız} other{ay}} olmalı.'**
+  String hintSandwich(String symbol, String other);
+
+  /// No description provided for @hintConstraintSame.
+  ///
+  /// In tr, this message translates to:
+  /// **'= işareti iki hücrenin aynı olmasını ister. Komşusu {symbol, select, star{yıldız} other{ay}} olduğu için işaretli hücre de {symbol, select, star{yıldız} other{ay}} olmalı.'**
+  String hintConstraintSame(String symbol);
+
+  /// No description provided for @hintConstraintDifferent.
+  ///
+  /// In tr, this message translates to:
+  /// **'× işareti iki hücrenin farklı olmasını ister. Komşusu {other, select, star{yıldız} other{ay}} olduğu için işaretli hücre {symbol, select, star{yıldız} other{ay}} olmalı.'**
+  String hintConstraintDifferent(String symbol, String other);
+
+  /// No description provided for @hintLineFull.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu {line, select, row{satırda} other{sütunda}} zaten 3 {other, select, star{yıldız} other{ay}} var. Kalan hücreler {symbol, select, star{yıldız} other{ay}} olmalı.'**
+  String hintLineFull(String line, String symbol, String other);
+
+  /// No description provided for @hintLineAnalysis.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu {line, select, row{satırı} other{sütunu}} kurallara uygun doldurmanın her yolunda işaretli hücre {symbol, select, star{yıldız} other{ay}} çıkıyor. {line, select, row{Satırdaki} other{Sütundaki}} boşlukları ve işaretleri birlikte düşün.'**
+  String hintLineAnalysis(String line, String symbol);
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['en', 'tr'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return AppLocalizationsEn();
+    case 'tr':
+      return AppLocalizationsTr();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

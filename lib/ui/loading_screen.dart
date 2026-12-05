@@ -7,7 +7,7 @@ import '../core/model.dart';
 import '../game/game_controller.dart';
 import 'app.dart';
 import 'game_screen.dart';
-import 'strings.dart';
+import 'l10n.dart';
 import 'theme/app_colors.dart';
 import 'theme/app_theme.dart';
 import 'widgets/symbol_view.dart';
@@ -106,7 +106,7 @@ class _LoadingScreenState extends ConsumerState<LoadingScreen>
             ),
             const SizedBox(height: 20),
             Text(
-              Strings.upper(Strings.level(widget.level)),
+              context.s.upper(context.s.level(widget.level)),
               style: AppTheme.text(
                 size: 18,
                 weight: 300,

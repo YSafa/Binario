@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/model.dart';
 import '../../game/hints.dart';
 import '../hint_text.dart';
-import '../strings.dart';
+import '../l10n.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'glass.dart';
@@ -45,8 +45,8 @@ class HintPanel extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               Text(
-                Strings.upper(
-                  mistake ? Strings.hintMistakeTitle : Strings.hintTitle,
+                context.s.upper(
+                  mistake ? context.s.hintMistakeTitle : context.s.hintTitle,
                 ),
                 style: AppTheme.label(size: 12, color: accent),
               ),
@@ -54,7 +54,7 @@ class HintPanel extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           Text(
-            hintText(hint, puzzle),
+            hintText(context.s, hint, puzzle),
             style: AppTheme.text(
               size: 14,
               weight: 300,
@@ -69,7 +69,7 @@ class HintPanel extends StatelessWidget {
               TextButton(
                 onPressed: onClose,
                 child: Text(
-                  Strings.upper(Strings.close),
+                  context.s.upper(context.s.close),
                   style: AppTheme.label(color: c.textMuted),
                 ),
               ),
@@ -78,10 +78,10 @@ class HintPanel extends StatelessWidget {
                   key: const ValueKey('apply-hint'),
                   onPressed: onApply,
                   child: Text(
-                    Strings.upper(
+                    context.s.upper(
                       hint.kind == HintKind.wrongCell
-                          ? Strings.clearCell
-                          : Strings.applyHint,
+                          ? context.s.clearCell
+                          : context.s.applyHint,
                     ),
                     style: AppTheme.label(color: c.cyan),
                   ),

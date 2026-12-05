@@ -9,7 +9,7 @@ import 'app.dart';
 import 'game_screen.dart';
 import 'loading_screen.dart';
 import 'sound.dart';
-import 'strings.dart';
+import 'l10n.dart';
 import 'theme/app_colors.dart';
 import 'theme/app_theme.dart';
 
@@ -75,13 +75,13 @@ class _LevelsScreenState extends ConsumerState<LevelsScreen> {
                     children: [
                       IconButton(
                         key: const ValueKey('levels-back'),
-                        tooltip: Strings.back,
+                        tooltip: context.s.back,
                         onPressed: () => Navigator.of(context).maybePop(),
                         icon: Icon(Icons.chevron_left, color: c.textMuted),
                       ),
                       Expanded(
                         child: Text(
-                          Strings.upper(Strings.levels),
+                          context.s.upper(context.s.levels),
                           textAlign: TextAlign.center,
                           style: AppTheme.text(
                             size: 18,
@@ -228,15 +228,20 @@ Future<void> showLevelDialog(
         : [
             (
               Icons.timer_outlined,
-              Strings.recordTime,
-              Strings.duration(record.bestTime),
+              context.s.recordTime,
+              formatDuration(record.bestTime),
               c.cyan,
             ),
-            (Icons.tag, Strings.recordMoves, '${record.fewestMoves}', c.purple),
+            (
+              Icons.tag,
+              context.s.recordMoves,
+              '${record.fewestMoves}',
+              c.purple,
+            ),
             (
               Icons.auto_awesome,
-              Strings.recordNoHints,
-              record.solvedWithoutHints ? Strings.yes : Strings.no,
+              context.s.recordNoHints,
+              record.solvedWithoutHints ? context.s.yes : context.s.no,
               c.emerald,
             ),
           ];
@@ -246,7 +251,7 @@ Future<void> showLevelDialog(
         children: [
           Expanded(
             child: Text(
-              Strings.upper(Strings.level(level)),
+              context.s.upper(context.s.level(level)),
               style: AppTheme.text(
                 size: 18,
                 weight: 300,
@@ -263,7 +268,7 @@ Future<void> showLevelDialog(
         width: 320,
         child: rows == null
             ? Text(
-                solved ? Strings.levelNoRecord : Strings.levelNotSolved,
+                solved ? context.s.levelNoRecord : context.s.levelNotSolved,
                 style: AppTheme.text(weight: 300, color: c.textMuted),
               )
             : Column(
@@ -304,7 +309,10 @@ Future<void> showLevelDialog(
       actions: [
         TextButton(
           onPressed: () => Navigator.of(dialogContext).pop(),
-          child: Text(Strings.cancel, style: AppTheme.text(color: c.textMuted)),
+          child: Text(
+            context.s.cancel,
+            style: AppTheme.text(color: c.textMuted),
+          ),
         ),
         TextButton(
           key: const ValueKey('level-play'),
@@ -313,7 +321,7 @@ Future<void> showLevelDialog(
             playLevel(context, ref, level);
           },
           child: Text(
-            unfinishedHere ? Strings.continueGame : Strings.play,
+            unfinishedHere ? context.s.continueGame : context.s.play,
             style: AppTheme.text(weight: 500, color: c.cyan),
           ),
         ),
@@ -357,7 +365,7 @@ Future<bool> _confirmAbandon(
       return AlertDialog(
         key: const ValueKey('abandon-dialog'),
         title: Text(
-          Strings.upper(Strings.abandonTitle),
+          context.s.upper(context.s.abandonTitle),
           style: AppTheme.text(
             size: 18,
             weight: 300,
@@ -366,19 +374,19 @@ Future<bool> _confirmAbandon(
           ),
         ),
         content: Text(
-          Strings.abandonBody(unfinished, next),
+          context.s.abandonBody(unfinished, next),
           style: AppTheme.text(weight: 300, color: c.text),
         ),
         actions: [
           TextButton(
             key: const ValueKey('abandon-no'),
             onPressed: () => Navigator.of(context).pop(false),
-            child: Text(Strings.no, style: AppTheme.text(color: c.textMuted)),
+            child: Text(context.s.no, style: AppTheme.text(color: c.textMuted)),
           ),
           TextButton(
             key: const ValueKey('abandon-yes'),
             onPressed: () => Navigator.of(context).pop(true),
-            child: Text(Strings.yes, style: AppTheme.text(color: c.rose)),
+            child: Text(context.s.yes, style: AppTheme.text(color: c.rose)),
           ),
         ],
       );

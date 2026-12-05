@@ -6,7 +6,7 @@ import '../../game/ads.dart';
 import '../../game/economy.dart';
 import '../../game/game_controller.dart';
 import '../../game/wallet.dart';
-import '../strings.dart';
+import '../l10n.dart';
 
 /// Shows a short message at the bottom of the screen, with an optional
 /// button.
@@ -37,11 +37,11 @@ void sayNotEnoughDust(BuildContext context, WidgetRef ref) {
       ads.available && ref.read(adsProvider.notifier).dustAdsLeft(now) > 0;
   showGameSnackBar(
     context,
-    Strings.notEnoughDust,
+    context.s.notEnoughDust,
     action: canOffer
         ? SnackBarAction(
             key: const ValueKey('dust-ad'),
-            label: Strings.dustAdOffer(AdRules.dustAdReward),
+            label: context.s.dustAdOffer(AdRules.dustAdReward),
             onPressed: () => watchAdForDust(context, ref),
           )
         : null,
@@ -54,12 +54,12 @@ Future<void> watchAdForDust(BuildContext context, WidgetRef ref) async {
   final earned = await ref.read(adServiceProvider).showRewarded();
   if (!context.mounted) return;
   if (!earned) {
-    showGameSnackBar(context, Strings.adUnavailable);
+    showGameSnackBar(context, context.s.adUnavailable);
     return;
   }
   ref
       .read(walletProvider.notifier)
       .add(const Reward(dust: AdRules.dustAdReward));
   ref.read(adsProvider.notifier).dustAdWatched(ref.read(clockProvider)());
-  showGameSnackBar(context, Strings.dustEarned(AdRules.dustAdReward));
+  showGameSnackBar(context, context.s.dustEarned(AdRules.dustAdReward));
 }

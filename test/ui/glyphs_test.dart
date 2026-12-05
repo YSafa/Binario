@@ -1,7 +1,7 @@
 import 'package:binario/core/levels.dart';
 import 'package:binario/game/cosmetics.dart';
 import 'package:binario/game/game_controller.dart';
-import 'package:binario/ui/strings.dart';
+import 'package:binario/ui/l10n.dart';
 import 'package:binario/ui/theme/app_colors.dart';
 import 'package:binario/ui/theme/cosmetic_themes.dart';
 import 'package:binario/ui/widgets/glyphs.dart';
@@ -45,17 +45,27 @@ void main() {
     expect(symbolColor('night', dark: true), isNull);
   });
 
-  test('every shop item has its own Turkish name', () {
-    for (final kind in CosmeticKind.values) {
-      final names = [
-        for (final item in CosmeticCatalog.ofKind(kind))
-          Strings.cosmeticName(item.id),
-      ];
-      expect(names.where((n) => n.contains('.')), isEmpty);
-      expect(names.toSet(), hasLength(names.length), reason: '$kind');
+  test('every shop item has its own name in every language', () {
+    for (final code in languageNames.keys) {
+      final s = lookupAppLocalizations(Locale(code));
+      for (final kind in CosmeticKind.values) {
+        final names = [
+          for (final item in CosmeticCatalog.ofKind(kind))
+            s.cosmeticName(item.id),
+        ];
+        expect(
+          names.where((n) => n.contains('.') || n == '?'),
+          isEmpty,
+          reason: '$code $kind',
+        );
+        expect(names.toSet(), hasLength(names.length), reason: '$code $kind');
+      }
     }
-    expect(Strings.cosmeticName('star.solar'), 'Güneş');
-    expect(Strings.cosmeticName('moon.luna'), 'Hilal');
+    final tr = lookupAppLocalizations(const Locale('tr'));
+    expect(tr.cosmeticName('star.solar'), 'Güneş');
+    expect(tr.cosmeticName('moon.luna'), 'Hilal');
+    expect(tr.cosmeticName('color.0ea5e9'), 'Safir');
+    expect(tr.cosmeticName('night'), 'Gece');
   });
 
   test('a theme changes only the background, not the symbols', () {

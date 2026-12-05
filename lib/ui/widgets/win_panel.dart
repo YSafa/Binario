@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/model.dart';
 import '../../game/economy.dart';
-import '../strings.dart';
+import '../l10n.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'dust_counter.dart';
@@ -72,15 +72,15 @@ class _WinPanelState extends State<WinPanel> with TickerProviderStateMixin {
     final rows = [
       (
         Icons.timer_outlined,
-        Strings.time,
-        Strings.duration(widget.time),
+        context.s.time,
+        formatDuration(widget.time),
         c.cyan,
         widget.newTimeRecord,
         'time-record',
       ),
       (
         Icons.tag,
-        Strings.moves,
+        context.s.moves,
         '${widget.moves}',
         c.purple,
         widget.newMoveRecord,
@@ -88,7 +88,7 @@ class _WinPanelState extends State<WinPanel> with TickerProviderStateMixin {
       ),
       (
         Icons.lightbulb_outline,
-        Strings.hints,
+        context.s.hints,
         '${widget.hints}',
         c.amber,
         false,
@@ -132,7 +132,7 @@ class _WinPanelState extends State<WinPanel> with TickerProviderStateMixin {
                   ),
                   const SizedBox(height: 14),
                   Text(
-                    Strings.upper(Strings.winTitle),
+                    context.s.upper(context.s.winTitle),
                     textAlign: TextAlign.center,
                     style: AppTheme.text(
                       size: 28,
@@ -164,7 +164,7 @@ class _WinPanelState extends State<WinPanel> with TickerProviderStateMixin {
                           const SizedBox(width: 10),
                           Expanded(
                             child: Text(
-                              Strings.upper(label),
+                              context.s.upper(label),
                               style: AppTheme.label(
                                 size: 13,
                                 color: c.textMuted,
@@ -196,7 +196,7 @@ class _WinPanelState extends State<WinPanel> with TickerProviderStateMixin {
                         const DustIcon(size: 18),
                         const SizedBox(width: 8),
                         Text(
-                          Strings.dust,
+                          context.s.dust,
                           style: AppTheme.text(weight: 300, color: c.text),
                         ),
                       ],
@@ -206,7 +206,7 @@ class _WinPanelState extends State<WinPanel> with TickerProviderStateMixin {
                       widget.reward.undoTokens > 0) ...[
                     const SizedBox(height: 6),
                     Text(
-                      Strings.rewardTokens(
+                      context.s.rewardTokens(
                         widget.reward.hintTokens,
                         widget.reward.undoTokens,
                       ),
@@ -243,7 +243,7 @@ class _RecordChip extends StatelessWidget {
       border: Border.all(color: color.withValues(alpha: 0.45)),
     ),
     child: Text(
-      Strings.upper(Strings.record),
+      context.s.upper(context.s.record),
       style: AppTheme.label(size: 9, color: color),
     ),
   );
@@ -288,7 +288,7 @@ class WinActions extends StatelessWidget {
           iconAlignment: IconAlignment.end,
           icon: Icon(Icons.arrow_forward, size: 20, color: c.cyan),
           label: Text(
-            Strings.upper(Strings.nextLevel),
+            context.s.upper(context.s.nextLevel),
             style: AppTheme.text(
               size: 15,
               weight: 500,
@@ -312,7 +312,7 @@ class WinActions extends StatelessWidget {
             label: FittedBox(
               fit: BoxFit.scaleDown,
               child: Text(
-                Strings.watchAdDouble,
+                context.s.watchAdDouble,
                 style: AppTheme.text(size: 14, weight: 500, color: c.amber),
               ),
             ),
@@ -329,7 +329,7 @@ class WinActions extends StatelessWidget {
           ),
           onPressed: onMenu,
           child: Text(
-            Strings.upper(Strings.mainMenu),
+            context.s.upper(context.s.mainMenu),
             style: AppTheme.text(
               size: 14,
               weight: 500,

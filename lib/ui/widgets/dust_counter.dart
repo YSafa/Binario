@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../game/economy.dart';
 import '../../game/wallet.dart';
-import '../strings.dart';
+import '../l10n.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 
@@ -28,7 +28,7 @@ class DustCounter extends ConsumerWidget {
     final c = context.colors;
     final wallet = ref.watch(walletProvider);
     return Tooltip(
-      message: Strings.dustBalance(
+      message: context.s.dustBalance(
         wallet.dust,
         wallet.hintTokens,
         wallet.undoTokens,
@@ -76,8 +76,11 @@ class CostBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final (color, text) = switch (cost.kind) {
-      CostKind.free => (c.cyan, '$freeLeft ${Strings.upper(Strings.free)}'),
-      CostKind.token => (c.emerald, '$tokens ${Strings.upper(Strings.token)}'),
+      CostKind.free => (c.cyan, '$freeLeft ${context.s.upper(context.s.free)}'),
+      CostKind.token => (
+        c.emerald,
+        '$tokens ${context.s.upper(context.s.token)}',
+      ),
       CostKind.dust => (c.amber, '${cost.amount}'),
     };
     return Container(

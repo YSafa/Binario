@@ -2,7 +2,7 @@ import 'dart:ui' show ImageFilter;
 
 import 'package:material_ui/material_ui.dart';
 
-import '../strings.dart';
+import '../l10n.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 
@@ -140,9 +140,12 @@ class _ActionButtonState extends State<ActionButton> {
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
                     child: Text(
-                      Strings.upper(widget.label),
+                      context.s.upper(widget.label),
                       softWrap: false,
-                      style: AppTheme.label(size: widget.large ? 15 : 11, color: fg),
+                      style: AppTheme.label(
+                        size: widget.large ? 15 : 11,
+                        color: fg,
+                      ),
                     ),
                   ),
                 ),
@@ -194,7 +197,7 @@ class StatPill extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
-              Strings.upper(label),
+              context.s.upper(label),
               style: AppTheme.label(size: 11, color: colors.textMuted),
             ),
             const SizedBox(width: 10),

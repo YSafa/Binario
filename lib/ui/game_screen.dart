@@ -14,7 +14,7 @@ import '../game/wallet.dart';
 import 'loading_screen.dart';
 import 'haptics.dart';
 import 'sound.dart';
-import 'strings.dart';
+import 'l10n.dart';
 import 'theme/app_colors.dart';
 import 'theme/app_theme.dart';
 import 'widgets/ad_offers.dart';
@@ -150,13 +150,13 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     if (!mounted) return;
     setState(() => _watchingAd = false);
     if (!earned) {
-      showGameSnackBar(context, Strings.adUnavailable);
+      showGameSnackBar(context, context.s.adUnavailable);
       return;
     }
     final extra = ref.read(gameControllerProvider.notifier).doubleReward();
     if (extra > 0) {
       playSfx(ref, Sfx.win);
-      showGameSnackBar(context, Strings.rewardDoubled(extra));
+      showGameSnackBar(context, context.s.rewardDoubled(extra));
     }
   }
 
@@ -196,8 +196,8 @@ class _GameScreenState extends ConsumerState<GameScreen> {
       }
       final message = switch (result) {
         PaidResult.notEnoughDust => null,
-        PaidResult.noMistakes => Strings.noMistakes,
-        PaidResult.alreadyChecked => Strings.alreadyChecked,
+        PaidResult.noMistakes => context.s.noMistakes,
+        PaidResult.alreadyChecked => context.s.alreadyChecked,
         PaidResult.done || PaidResult.unavailable => null,
       };
       if (message != null) say(message);
@@ -294,7 +294,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                           child: ActionButton(
                             key: const ValueKey('hint-button'),
                             icon: Icons.lightbulb_outline,
-                            label: Strings.hint,
+                            label: context.s.hint,
                             variant: ActionVariant.primary,
                             large: true,
                             badge: CostBadge(
@@ -313,7 +313,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                           child: ActionButton(
                             key: const ValueKey('undo-button'),
                             icon: Icons.undo,
-                            label: Strings.undo,
+                            label: context.s.undo,
                             large: true,
                             badge: CostBadge(
                               Economy.undoCost(game.undosUsed, wallet),
@@ -338,7 +338,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                           child: ActionButton(
                             key: const ValueKey('rewind-button'),
                             icon: Icons.verified_outlined,
-                            label: Strings.rewind,
+                            label: context.s.rewind,
                             variant: ActionVariant.success,
                             badge: CostBadge(
                               Economy.rewindCost(wallet),
@@ -354,7 +354,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                           child: ActionButton(
                             key: const ValueKey('restart-button'),
                             icon: Icons.restart_alt,
-                            label: Strings.restart,
+                            label: context.s.restart,
                             variant: ActionVariant.danger,
                             onPressed: game.board == game.puzzle.initialBoard()
                                 ? null
@@ -394,7 +394,7 @@ class _Header extends StatelessWidget {
       children: [
         IconButton(
           key: const ValueKey('game-back'),
-          tooltip: Strings.back,
+          tooltip: context.s.back,
           onPressed: onBack,
           icon: Icon(Icons.chevron_left, color: c.textMuted),
         ),
@@ -406,7 +406,7 @@ class _Header extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  Strings.upper(Strings.levelLabel),
+                  context.s.upper(context.s.levelLabel),
                   style: AppTheme.label(size: 13, color: c.textMuted),
                 ),
                 const SizedBox(width: 10),
@@ -422,7 +422,7 @@ class _Header extends StatelessWidget {
         const DustCounter(),
         IconButton(
           key: const ValueKey('game-settings'),
-          tooltip: Strings.settings,
+          tooltip: context.s.settings,
           onPressed: onSettings,
           icon: Icon(Icons.settings_outlined, color: c.textMuted),
         ),
@@ -446,7 +446,7 @@ class _StatusBar extends ConsumerWidget {
       children: [
         Expanded(
           child: StatPill(
-            label: Strings.time,
+            label: context.s.time,
             valueColor: c.cyan,
             value: TimerText(
               elapsed: () => game.elapsedAt(clock()),
@@ -457,7 +457,7 @@ class _StatusBar extends ConsumerWidget {
         const SizedBox(width: 10),
         Expanded(
           child: StatPill(
-            label: Strings.moves,
+            label: context.s.moves,
             valueColor: c.purple,
             value: Text('${game.moves}', key: const ValueKey('moves')),
           ),
@@ -485,7 +485,7 @@ class _ChallengeBanner extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  Strings.challenge,
+                  context.s.challenge,
                   style: AppTheme.text(
                     size: 14,
                     weight: 500,
@@ -495,7 +495,7 @@ class _ChallengeBanner extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  Strings.challengeBody,
+                  context.s.challengeBody,
                   style: AppTheme.text(
                     size: 12,
                     weight: 300,

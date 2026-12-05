@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../storage/game_storage.dart';
-import '../strings.dart';
+import '../l10n.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 
@@ -14,7 +14,7 @@ Future<void> showStatsDialog(BuildContext context, Progress progress) =>
         return AlertDialog(
           key: const ValueKey('stats-dialog'),
           title: Text(
-            Strings.upper(Strings.statsTitle),
+            context.s.upper(context.s.statsTitle),
             style: AppTheme.text(
               size: 18,
               weight: 300,
@@ -26,7 +26,7 @@ Future<void> showStatsDialog(BuildContext context, Progress progress) =>
             width: 340,
             child: progress.solvedCount == 0
                 ? Text(
-                    Strings.statsEmpty,
+                    context.s.statsEmpty,
                     style: AppTheme.text(weight: 300, color: c.textMuted),
                   )
                 : SingleChildScrollView(child: StatsGrid(progress: progress)),
@@ -34,7 +34,7 @@ Future<void> showStatsDialog(BuildContext context, Progress progress) =>
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(),
-              child: Text(Strings.ok, style: AppTheme.text(color: c.cyan)),
+              child: Text(context.s.ok, style: AppTheme.text(color: c.cyan)),
             ),
           ],
         );
@@ -51,33 +51,58 @@ class StatsGrid extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final p = progress;
-    String time(Duration? d) => d == null ? '-' : Strings.duration(d);
+    String time(Duration? d) => d == null ? '-' : formatDuration(d);
     final rows = [
-      (Icons.flag_outlined, Strings.statLevel, '${p.currentLevel}', c.amber),
-      (Icons.check_circle_outline, Strings.statSolved, '${p.solvedCount}', c.cyan),
+      (Icons.flag_outlined, context.s.statLevel, '${p.currentLevel}', c.amber),
+      (
+        Icons.check_circle_outline,
+        context.s.statSolved,
+        '${p.solvedCount}',
+        c.cyan,
+      ),
       (
         Icons.bolt,
-        Strings.statBest,
+        context.s.statBest,
         p.bestTime == null
             ? '-'
-            : Strings.withLevel(time(p.bestTime), p.bestTimeLevel),
+            : context.s.withLevel(time(p.bestTime), p.bestTimeLevel),
         c.purple,
       ),
-      (Icons.timer_outlined, Strings.statAverage, time(p.averageTime), c.cyan),
-      (Icons.hourglass_bottom, Strings.statTotal, time(p.totalTime), c.textMuted),
-      (Icons.auto_awesome, Strings.statNoHints, '${p.solvedWithoutHints}', c.emerald),
-      (Icons.lightbulb_outline, Strings.statHintsUsed, '${p.hintsUsed}', c.amber),
+      (
+        Icons.timer_outlined,
+        context.s.statAverage,
+        time(p.averageTime),
+        c.cyan,
+      ),
+      (
+        Icons.hourglass_bottom,
+        context.s.statTotal,
+        time(p.totalTime),
+        c.textMuted,
+      ),
+      (
+        Icons.auto_awesome,
+        context.s.statNoHints,
+        '${p.solvedWithoutHints}',
+        c.emerald,
+      ),
+      (
+        Icons.lightbulb_outline,
+        context.s.statHintsUsed,
+        '${p.hintsUsed}',
+        c.amber,
+      ),
       (
         Icons.emoji_events_outlined,
-        Strings.statFewestMoves,
+        context.s.statFewestMoves,
         p.fewestMoves == null
             ? '-'
-            : Strings.withLevel('${p.fewestMoves}', p.fewestMovesLevel),
+            : context.s.withLevel('${p.fewestMoves}', p.fewestMovesLevel),
         c.purple,
       ),
       (
         Icons.tag,
-        Strings.statAverageMoves,
+        context.s.statAverageMoves,
         p.averageMoves == null ? '-' : p.averageMoves!.toStringAsFixed(1),
         c.purple,
       ),

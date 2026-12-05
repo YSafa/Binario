@@ -6,6 +6,17 @@ Player-facing changes of Celestial Grid, newest first. Versions follow
 `+` in `pubspec.yaml` goes up by one for every APK/AAB that leaves the
 computer. Work that is not in a shared build yet goes under *Unreleased*.
 
+## Unreleased
+
+### Added
+- The game speaks English too: every screen, hint, tutorial lesson and shop
+  item name. It starts in the phone's language (English when the phone's
+  language has no translation yet), and Settings → "Dil / Language" picks a
+  language by hand.
+
+### Fixed
+- A row-analysis hint about a column no longer says "satırdaki" (row).
+
 ## 1.8.0 — 2026-12-05
 
 ### Changed

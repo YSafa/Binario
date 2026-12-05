@@ -27,7 +27,10 @@ seçimi, hesap/sunucu, liderlik tablosu, farklı tahta boyutları, günlük bulm
   Solver/generator/levels değişirse bölümler değişir, yarım kayıt atılır. Paket `com.ysafa.binario`
 - Zorluk (`core/levels.dart`, ölçüm `dart run tool/measure_curve.dart`): asgari verili 11/9/8, satır analizi
   51'den (%10→%50), meydan okuma 3 adaydan en zoru (25/35/45, sonra 5→4→3'te bir). Oyun "chill" kalmalı
-- Metinler Türkçe, hepsi `ui/strings.dart` + `ui/hint_text.dart`; core metin üretmez. Büyük harf `Strings.upper`
+- Metinler `lib/l10n/app_<dil>.arb` (kaynak `app_tr.arb`, `flutter gen-l10n` üretir, üretilenler commit'lenir);
+  ekranda `context.s.x`, birleşik metinler `ui/l10n.dart` (`AppStrings`), ipucu `ui/hint_text.dart`; core metin
+  üretmez. Büyük harf `s.upper`. Yeni dil: arb dosyası + `languageNames` (adı kendi dilinde, alfabetik).
+  Telefon dili desteklenmiyorsa İngilizce; ayarda `language` (null = telefon dili)
 - Kayıt `GameStorage` (testte `MemoryStorage`): `progress.v1`, `savedGame.v1`, `settings.v1`, `levelRecords.v1`,
   `wallet.v1`, `cosmetics.v1`, `ads.v1`. Yeni anahtar SharedPreferences `allowList`'e de eklenmeli
 - REKOR: aynı bölümün önceki çözümünü geçince. Çözülmüş bölüm = `< currentLevel`. Hamle: aynı hücreye ardışık
@@ -36,7 +39,7 @@ seçimi, hesap/sunucu, liderlik tablosu, farklı tahta boyutları, günlük bulm
 - Yardımcılar (adı "Yardımcılar", güçlendirme değil; `Helper`): İpucu, Geri al, Hatasız. Bölüm başı ücretsiz
   haklar, cüzdanda hak (`hint/undo/rewindTokens`), önce hak sonra toz. Mağazada tek kullanım fiyatına (5/1/5)
   `[−][X][+][Tümü]` + onaylı satın alma. Hatasız hep ücretli (doğruluğu bedava ele vermesin), aynı tahtada
-  ikinci basış ücretsiz reddedilir (`checkedBoard`). Kural metni sayılardan (`Strings.helperRules`)
+  ikinci basış ücretsiz reddedilir (`checkedBoard`). Kural metni sayılardan (`s.helperRules`)
 - Öğretici: her derste bir yardımcı (2 İpucu, 3 Geri al, 4 Hatasız), sonda yardımcı kuralları penceresi
 - Mağaza: katalog `game/cosmetics.dart` (id'ler kalıcı). 11 tema (sadece arka plan), 32 yıldız + 32 ay şekli
   (`ui/widgets/glyphs.dart`, sıra = şekil no, adlar Türkçe), 37 renk (`color.<hex>`) yıldıza VEYA aya, ikisi

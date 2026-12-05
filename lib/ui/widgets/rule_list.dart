@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../strings.dart';
+import '../l10n.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 
@@ -51,13 +51,13 @@ class RuleHeading extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(top: 6, bottom: 12),
     child: Text(
-      Strings.upper(text),
+      context.s.upper(text),
       style: AppTheme.label(size: 12, color: context.colors.cyan),
     ),
   );
 }
 
-/// What the helpers give and cost ([Strings.helperRules]), shown once when
+/// What the helpers give and cost ([AppStrings.helperRules]), shown once when
 /// the tutorial ends or is skipped.
 Future<void> showHelperRulesDialog(BuildContext context) => showDialog<void>(
   context: context,
@@ -66,7 +66,7 @@ Future<void> showHelperRulesDialog(BuildContext context) => showDialog<void>(
     return AlertDialog(
       key: const ValueKey('helper-rules'),
       title: Text(
-        Strings.upper(Strings.helpersAndRewards),
+        context.s.upper(context.s.helpersAndRewards),
         style: AppTheme.text(
           size: 18,
           weight: 300,
@@ -74,12 +74,12 @@ Future<void> showHelperRulesDialog(BuildContext context) => showDialog<void>(
           color: c.textStrong,
         ),
       ),
-      content: SingleChildScrollView(child: RuleList(Strings.helperRules)),
+      content: SingleChildScrollView(child: RuleList(context.s.helperRules)),
       actions: [
         TextButton(
           key: const ValueKey('helper-rules-ok'),
           onPressed: () => Navigator.of(context).pop(),
-          child: Text(Strings.ok, style: AppTheme.text(color: c.cyan)),
+          child: Text(context.s.ok, style: AppTheme.text(color: c.cyan)),
         ),
       ],
     );

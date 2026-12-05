@@ -6,7 +6,7 @@ import '../game/cosmetics.dart';
 import '../game/settings.dart';
 import '../game/wallet.dart';
 import 'sound.dart';
-import 'strings.dart';
+import 'l10n.dart';
 import 'theme/app_colors.dart';
 import 'theme/app_theme.dart';
 import 'theme/cosmetic_themes.dart';
@@ -19,17 +19,25 @@ import 'widgets/symbol_view.dart';
 /// The tabs of the shop and the inventory: one per item kind, plus the
 /// helper tokens (shop only).
 enum _Tab {
-  themes(CosmeticKind.theme, Strings.shopThemes),
-  stars(CosmeticKind.star, Strings.shopStars),
-  moons(CosmeticKind.moon, Strings.shopMoons),
-  colors(CosmeticKind.color, Strings.shopColors),
-  helpers(null, Strings.helpers);
+  themes(CosmeticKind.theme),
+  stars(CosmeticKind.star),
+  moons(CosmeticKind.moon),
+  colors(CosmeticKind.color),
+  helpers(null);
 
-  const _Tab(this.kind, this.label);
+  const _Tab(this.kind);
 
   /// The cosmetic kind listed, or `null` for the helpers tab.
   final CosmeticKind? kind;
-  final String label;
+
+  /// The tab's title in the game's language.
+  String label(AppLocalizations s) => switch (this) {
+    themes => s.shopThemes,
+    stars => s.shopStars,
+    moons => s.shopMoons,
+    colors => s.shopColors,
+    helpers => s.helpers,
+  };
 }
 
 /// The cosmetics shop, or with [inventory] the player's inventory.
@@ -101,7 +109,7 @@ class _ShopScreenState extends ConsumerState<ShopScreen> {
     switch (result) {
       case PurchaseResult.bought:
         playSfx(ref, Sfx.win);
-        _say(Strings.bought);
+        _say(context.s.bought);
       case PurchaseResult.notEnoughDust:
         sayNotEnoughDust(context, ref);
       case PurchaseResult.alreadyOwned || PurchaseResult.unknownItem:
@@ -114,15 +122,17 @@ class _ShopScreenState extends ConsumerState<ShopScreen> {
   String? _takenLabel(Cosmetics cosmetics, CosmeticItem item) {
     if (!colorTakenByOther(cosmetics, item, _slotOf(item))) return null;
     return _colorSlot == CosmeticSlot.starColor
-        ? Strings.usedOnMoons
-        : Strings.usedOnStars;
+        ? context.s.usedOnMoons
+        : context.s.usedOnStars;
   }
 
   void _use(CosmeticItem item) {
     playSfx(ref, Sfx.click);
     final cosmetics = ref.read(cosmeticsProvider);
     if (colorTakenByOther(cosmetics, item, _slotOf(item))) {
-      _say(Strings.colorTaken(onMoons: _colorSlot == CosmeticSlot.starColor));
+      _say(
+        context.s.colorTakenOn(onMoons: _colorSlot == CosmeticSlot.starColor),
+      );
       return;
     }
     ref.read(cosmeticsProvider.notifier).equip(item.id, slot: _slotOf(item));
@@ -173,14 +183,14 @@ class _ShopScreenState extends ConsumerState<ShopScreen> {
                     children: [
                       IconButton(
                         key: const ValueKey('shop-back'),
-                        tooltip: Strings.back,
+                        tooltip: context.s.back,
                         onPressed: () => Navigator.of(context).maybePop(),
                         icon: Icon(Icons.chevron_left, color: c.textMuted),
                       ),
                       Expanded(
                         child: Text(
-                          Strings.upper(
-                            inventory ? Strings.inventory : Strings.shop,
+                          context.s.upper(
+                            inventory ? context.s.inventory : context.s.shop,
                           ),
                           textAlign: TextAlign.center,
                           style: AppTheme.text(
@@ -492,7 +502,7 @@ class _Tabs extends StatelessWidget {
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
                   child: Text(
-                    Strings.upper(tab.label),
+                    context.s.upper(tab.label(context.s)),
                     style: AppTheme.label(
                       size: 11,
                       color: tab == current ? c.cyan : c.textMuted,
@@ -568,13 +578,13 @@ class _ColorSlotSwitch extends StatelessWidget {
     return Row(
       children: [
         Text(
-          Strings.colorFor,
+          context.s.colorFor,
           style: AppTheme.text(size: 13, color: c.textMuted),
         ),
         const SizedBox(width: 10),
-        option(CosmeticSlot.starColor, CellSymbol.star, Strings.forStars),
+        option(CosmeticSlot.starColor, CellSymbol.star, context.s.forStars),
         const SizedBox(width: 8),
-        option(CosmeticSlot.moonColor, CellSymbol.moon, Strings.forMoons),
+        option(CosmeticSlot.moonColor, CellSymbol.moon, context.s.forMoons),
       ],
     );
   }
@@ -619,18 +629,18 @@ class _ItemTile extends StatelessWidget {
     final taken = this.taken;
     if (taken != null) {
       status = Text(
-        Strings.upper(taken),
+        context.s.upper(taken),
         style: AppTheme.label(size: 9, color: c.textMuted),
       );
     } else if (inUse) {
       status = Text(
-        Strings.upper(Strings.inUse),
+        context.s.upper(context.s.inUse),
         style: AppTheme.label(size: 9, color: c.cyan),
       );
     } else if (owned) {
       status = showPrice
           ? Text(
-              Strings.upper(Strings.owned),
+              context.s.upper(context.s.owned),
               style: AppTheme.label(size: 9, color: c.emerald),
             )
           : null;
@@ -677,7 +687,7 @@ class _ItemTile extends StatelessWidget {
               FittedBox(
                 fit: BoxFit.scaleDown,
                 child: Text(
-                  Strings.cosmeticName(item.id),
+                  context.s.cosmeticName(item.id),
                   style: AppTheme.text(size: 12, color: c.text),
                 ),
               ),
@@ -776,7 +786,7 @@ class _ActionBar extends StatelessWidget {
       return ActionButton(
         key: const ValueKey('shop-use'),
         icon: Icons.block_rounded,
-        label: Strings.usedOn(taken),
+        label: context.s.usedOn(taken),
         large: true,
         onPressed: null,
       );
@@ -785,7 +795,7 @@ class _ActionBar extends StatelessWidget {
       return ActionButton(
         key: const ValueKey('shop-use'),
         icon: inUse ? Icons.check_rounded : Icons.brush_outlined,
-        label: inUse ? Strings.inUse : Strings.use,
+        label: inUse ? context.s.inUse : context.s.use,
         variant: ActionVariant.primary,
         large: true,
         onPressed: inUse ? null : onUse,
@@ -794,7 +804,7 @@ class _ActionBar extends StatelessWidget {
     return ActionButton(
       key: const ValueKey('shop-buy'),
       icon: Icons.shopping_bag_outlined,
-      label: Strings.buyFor(item.price),
+      label: context.s.buyFor(item.price),
       variant: ActionVariant.success,
       large: true,
       onPressed: canAfford ? onBuy : null,

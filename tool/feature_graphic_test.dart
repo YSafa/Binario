@@ -6,7 +6,7 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:binario/core/model.dart';
-import 'package:binario/ui/strings.dart';
+import 'package:binario/ui/l10n.dart';
 import 'package:binario/ui/theme/app_colors.dart';
 import 'package:binario/ui/theme/app_theme.dart';
 import 'package:binario/ui/widgets/celestial_background.dart';
@@ -145,13 +145,13 @@ void main() {
                               const FittedBox(
                                 fit: BoxFit.scaleDown,
                                 child: GradientTitle(
-                                  Strings.appTitle,
+                                  appTitle,
                                   size: 50,
                                 ),
                               ),
                               const SizedBox(height: 16),
                               Text(
-                                Strings.subtitle,
+                                context.s.subtitle,
                                 style: AppTheme.text(
                                   size: 22,
                                   weight: 300,

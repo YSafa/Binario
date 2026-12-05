@@ -1,6 +1,7 @@
 import 'package:binario/core/model.dart';
 import 'package:binario/game/game_controller.dart';
 import 'package:binario/ui/game_screen.dart';
+import 'package:binario/ui/l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -31,7 +32,11 @@ void main() {
     await tester.pumpWidget(
       UncontrolledProviderScope(
         container: container,
-        child: const MaterialApp(home: GameScreen()),
+        child: const MaterialApp(
+          localizationsDelegates: gameLocalizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: GameScreen(),
+        ),
       ),
     );
 
@@ -62,7 +67,11 @@ void main() {
     await tester.pumpWidget(
       UncontrolledProviderScope(
         container: container,
-        child: const MaterialApp(home: GameScreen()),
+        child: const MaterialApp(
+          localizationsDelegates: gameLocalizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: GameScreen(),
+        ),
       ),
     );
     expect(find.byKey(const ValueKey('win-panel')), findsNothing);

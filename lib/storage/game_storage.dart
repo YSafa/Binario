@@ -314,6 +314,7 @@ class AppSettings {
     this.sfxVolume = 55,
     this.tutorialDone = false,
     this.vibration = true,
+    this.language,
   });
 
   /// Dark theme (the design's default) or light theme.
@@ -328,6 +329,10 @@ class AppSettings {
   /// Vibrate on a shown mistake and on a win.
   final bool vibration;
 
+  /// The language code the player picked (e.g. `en`), or `null` to follow
+  /// the phone's language.
+  final String? language;
+
   AppSettings copyWith({
     bool? darkMode,
     int? sfxVolume,
@@ -338,6 +343,16 @@ class AppSettings {
     sfxVolume: sfxVolume ?? this.sfxVolume,
     tutorialDone: tutorialDone ?? this.tutorialDone,
     vibration: vibration ?? this.vibration,
+    language: language,
+  );
+
+  /// The same settings with [language] (`null`: the phone's language).
+  AppSettings withLanguage(String? language) => AppSettings(
+    darkMode: darkMode,
+    sfxVolume: sfxVolume,
+    tutorialDone: tutorialDone,
+    vibration: vibration,
+    language: language,
   );
 
   Map<String, Object?> toJson() => {
@@ -345,6 +360,7 @@ class AppSettings {
     'sfxVolume': sfxVolume,
     'tutorialDone': tutorialDone,
     'vibration': vibration,
+    if (language != null) 'language': language,
   };
 
   factory AppSettings.fromJson(Map<String, Object?> json) => AppSettings(
@@ -352,6 +368,7 @@ class AppSettings {
     sfxVolume: (json['sfxVolume'] as int? ?? 55).clamp(0, 100),
     tutorialDone: json['tutorialDone'] as bool? ?? false,
     vibration: json['vibration'] as bool? ?? true,
+    language: json['language'] as String?,
   );
 }
 

@@ -10,7 +10,7 @@ import 'levels_screen.dart';
 import 'loading_screen.dart';
 import 'shop_screen.dart';
 import 'sound.dart';
-import 'strings.dart';
+import 'l10n.dart';
 import 'theme/app_colors.dart';
 import 'theme/app_theme.dart';
 import 'tutorial_screen.dart';
@@ -81,11 +81,11 @@ class HomeScreen extends ConsumerWidget {
                         const SizedBox(height: 16),
                         const FittedBox(
                           fit: BoxFit.scaleDown,
-                          child: GradientTitle(Strings.appTitle, size: 42),
+                          child: GradientTitle(appTitle, size: 42),
                         ),
                         const SizedBox(height: 16),
                         Text(
-                          Strings.upper(Strings.subtitle),
+                          context.s.upper(context.s.subtitle),
                           textAlign: TextAlign.center,
                           style: AppTheme.text(
                             size: 12,
@@ -97,102 +97,69 @@ class HomeScreen extends ConsumerWidget {
                         const SizedBox(height: 48),
                         _PlayButton(
                           label: unfinished
-                              ? Strings.continueLevel(level)
-                              : Strings.playLevel(level),
+                              ? context.s.continueLevel(level)
+                              : context.s.playLevel(level),
                           onPressed: open,
                         ),
                         const SizedBox(height: 16),
-                        Wrap(
-                          alignment: WrapAlignment.center,
-                          spacing: 8,
-                          children: [
-                            TextButton.icon(
-                              onPressed: () => showRulesDialog(context),
-                              icon: Icon(
-                                Icons.help_outline,
-                                size: 18,
-                                color: c.textMuted,
+                        // A fixed 2 + 2 + 1 layout, so the buttons stay in
+                        // place whatever the language's text lengths.
+                        ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 340),
+                          child: Column(
+                            children: [
+                              Row(
+                                children: [
+                                  _MenuButton(
+                                    icon: Icons.help_outline,
+                                    label: context.s.howToPlay,
+                                    onPressed: () => showRulesDialog(context),
+                                  ),
+                                  _MenuButton(
+                                    key: const ValueKey('levels-button'),
+                                    icon: Icons.grid_view_rounded,
+                                    label: context.s.levels,
+                                    onPressed: () => Navigator.of(context).push(
+                                      fadeRoute<void>(const LevelsScreen()),
+                                    ),
+                                  ),
+                                ],
                               ),
-                              label: Text(
-                                Strings.howToPlay,
-                                style: AppTheme.text(
-                                  size: 14,
-                                  color: c.textMuted,
-                                ),
+                              Row(
+                                children: [
+                                  _MenuButton(
+                                    key: const ValueKey('shop-button'),
+                                    icon: Icons.storefront_outlined,
+                                    label: context.s.shop,
+                                    onPressed: () => Navigator.of(
+                                      context,
+                                    ).push(fadeRoute<void>(const ShopScreen())),
+                                  ),
+                                  _MenuButton(
+                                    key: const ValueKey('inventory-button'),
+                                    icon: Icons.checkroom_outlined,
+                                    label: context.s.inventory,
+                                    onPressed: () => Navigator.of(context).push(
+                                      fadeRoute<void>(
+                                        const ShopScreen(inventory: true),
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
-                            ),
-                            TextButton.icon(
-                              key: const ValueKey('levels-button'),
-                              onPressed: () => Navigator.of(context)
-                                  .push(fadeRoute<void>(const LevelsScreen())),
-                              icon: Icon(
-                                Icons.grid_view_rounded,
-                                size: 18,
-                                color: c.textMuted,
+                              Row(
+                                children: [
+                                  _MenuButton(
+                                    key: const ValueKey('stats-button'),
+                                    icon: Icons.bar_chart_rounded,
+                                    label: context.s.statsTitle,
+                                    onPressed: () =>
+                                        showStatsDialog(context, progress),
+                                  ),
+                                ],
                               ),
-                              label: Text(
-                                Strings.levels,
-                                style: AppTheme.text(
-                                  size: 14,
-                                  color: c.textMuted,
-                                ),
-                              ),
-                            ),
-                            TextButton.icon(
-                              key: const ValueKey('shop-button'),
-                              onPressed: () => Navigator.of(context)
-                                  .push(fadeRoute<void>(const ShopScreen())),
-                              icon: Icon(
-                                Icons.storefront_outlined,
-                                size: 18,
-                                color: c.textMuted,
-                              ),
-                              label: Text(
-                                Strings.shop,
-                                style: AppTheme.text(
-                                  size: 14,
-                                  color: c.textMuted,
-                                ),
-                              ),
-                            ),
-                            TextButton.icon(
-                              key: const ValueKey('inventory-button'),
-                              onPressed: () => Navigator.of(context).push(
-                                fadeRoute<void>(
-                                  const ShopScreen(inventory: true),
-                                ),
-                              ),
-                              icon: Icon(
-                                Icons.checkroom_outlined,
-                                size: 18,
-                                color: c.textMuted,
-                              ),
-                              label: Text(
-                                Strings.inventory,
-                                style: AppTheme.text(
-                                  size: 14,
-                                  color: c.textMuted,
-                                ),
-                              ),
-                            ),
-                            TextButton.icon(
-                              key: const ValueKey('stats-button'),
-                              onPressed: () =>
-                                  showStatsDialog(context, progress),
-                              icon: Icon(
-                                Icons.bar_chart_rounded,
-                                size: 18,
-                                color: c.textMuted,
-                              ),
-                              label: Text(
-                                Strings.statsTitle,
-                                style: AppTheme.text(
-                                  size: 14,
-                                  color: c.textMuted,
-                                ),
-                              ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ],
                     ),
@@ -206,7 +173,7 @@ class HomeScreen extends ConsumerWidget {
               right: 8,
               child: IconButton(
                 key: const ValueKey('home-settings'),
-                tooltip: Strings.settings,
+                tooltip: context.s.settings,
                 icon: Icon(Icons.settings_outlined, color: c.textMuted),
                 onPressed: () => showSettingsDialog(context),
               ),
@@ -264,7 +231,7 @@ class _PlayButtonState extends State<_PlayButton> {
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
                   child: Text(
-                    Strings.upper(widget.label),
+                    context.s.upper(widget.label),
                     style: AppTheme.text(
                       size: 14,
                       weight: 500,
@@ -308,7 +275,7 @@ Future<void> showRulesDialog(BuildContext context) => showDialog<void>(
     final c = context.colors;
     return AlertDialog(
       title: Text(
-        Strings.upper(Strings.howToPlay),
+        context.s.upper(context.s.howToPlay),
         style: AppTheme.text(
           size: 18,
           weight: 300,
@@ -321,9 +288,12 @@ Future<void> showRulesDialog(BuildContext context) => showDialog<void>(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const RuleList(Strings.rules),
-            const RuleHeading(Strings.helpersAndRewards),
-            RuleList(Strings.helperRules, key: const ValueKey('rules-helpers')),
+            RuleList(context.s.rules),
+            RuleHeading(context.s.helpersAndRewards),
+            RuleList(
+              context.s.helperRules,
+              key: const ValueKey('rules-helpers'),
+            ),
           ],
         ),
       ),
@@ -336,15 +306,52 @@ Future<void> showRulesDialog(BuildContext context) => showDialog<void>(
             navigator.push(fadeRoute<void>(const TutorialScreen()));
           },
           child: Text(
-            Strings.openTutorial,
+            context.s.openTutorial,
             style: AppTheme.text(color: c.textMuted),
           ),
         ),
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: Text(Strings.ok, style: AppTheme.text(color: c.cyan)),
+          child: Text(context.s.ok, style: AppTheme.text(color: c.cyan)),
         ),
       ],
     );
   },
 );
+
+/// One of the main menu's small text buttons. It takes an equal share of its
+/// row and shrinks a long label instead of wrapping, so the menu keeps the
+/// same layout in every language.
+class _MenuButton extends StatelessWidget {
+  const _MenuButton({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.onPressed,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Expanded(
+      child: TextButton(
+        onPressed: onPressed,
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: 18, color: c.textMuted),
+              const SizedBox(width: 8),
+              Text(label, style: AppTheme.text(size: 14, color: c.textMuted)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

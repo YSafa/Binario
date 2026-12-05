@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../game/economy.dart';
 import '../../game/wallet.dart';
 import '../sound.dart';
-import '../strings.dart';
+import '../l10n.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'dust_counter.dart';
@@ -58,7 +58,7 @@ class _HelperShopState extends ConsumerState<HelperShop> {
 
   Future<void> _buy(Helper helper, int count) async {
     playSfx(ref, Sfx.click);
-    final name = Strings.helperNames[helper]!;
+    final name = context.s.helper(helper);
     final price = helper.price * count;
     final ok = await showDialog<bool>(
       context: context,
@@ -67,11 +67,11 @@ class _HelperShopState extends ConsumerState<HelperShop> {
         return AlertDialog(
           key: const ValueKey('helper-confirm'),
           title: Text(
-            Strings.upper(Strings.confirmPurchase),
+            context.s.upper(context.s.confirmPurchase),
             style: AppTheme.label(size: 14, color: c.textStrong),
           ),
           content: Text(
-            Strings.confirmHelpers(count, name, price),
+            context.s.confirmHelpers(count, name, price),
             style: AppTheme.text(size: 15, color: c.text),
           ),
           actions: [
@@ -79,14 +79,14 @@ class _HelperShopState extends ConsumerState<HelperShop> {
               key: const ValueKey('helper-confirm-no'),
               onPressed: () => Navigator.of(context).pop(false),
               child: Text(
-                Strings.cancel,
+                context.s.cancel,
                 style: AppTheme.text(color: c.textMuted),
               ),
             ),
             TextButton(
               key: const ValueKey('helper-confirm-yes'),
               onPressed: () => Navigator.of(context).pop(true),
-              child: Text(Strings.yes, style: AppTheme.text(color: c.cyan)),
+              child: Text(context.s.yes, style: AppTheme.text(color: c.cyan)),
             ),
           ],
         );
@@ -100,7 +100,7 @@ class _HelperShopState extends ConsumerState<HelperShop> {
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
-          content: Text(Strings.helpersBought(count, name)),
+          content: Text(context.s.helpersBought(count, name)),
           duration: const Duration(seconds: 2),
           behavior: SnackBarBehavior.floating,
         ),
@@ -142,11 +142,7 @@ class _HelperShopState extends ConsumerState<HelperShop> {
         ActionButton(
           key: const ValueKey('helper-buy'),
           icon: Icons.shopping_bag_outlined,
-          label: Strings.buyHelpers(
-            count,
-            Strings.helperNames[selected]!,
-            price,
-          ),
+          label: context.s.buyHelpers(count, context.s.helper(selected), price),
           variant: ActionVariant.success,
           large: true,
           onPressed: wallet.dust >= price ? () => _buy(selected, count) : null,
@@ -212,7 +208,7 @@ class _HelperRow extends StatelessWidget {
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      Strings.helperNames[helper]!,
+                      context.s.helper(helper),
                       style: AppTheme.text(
                         size: 16,
                         weight: 500,
@@ -221,7 +217,7 @@ class _HelperRow extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    Strings.ownedCount(owned),
+                    context.s.ownedCount(owned),
                     key: ValueKey('helper-${helper.name}-owned'),
                     style: AppTheme.text(size: 13, color: c.emerald),
                   ),
@@ -236,7 +232,7 @@ class _HelperRow extends StatelessWidget {
               ),
               const SizedBox(height: 6),
               Text(
-                Strings.helperDescriptions[helper]!,
+                context.s.helperInfo(helper),
                 style: AppTheme.text(size: 13, weight: 300, color: c.text),
               ),
               const SizedBox(height: 4),
@@ -266,7 +262,7 @@ class _HelperRow extends StatelessWidget {
                     key: ValueKey('helper-${helper.name}-all'),
                     onPressed: onAll,
                     child: Text(
-                      Strings.upper(Strings.all),
+                      context.s.upper(context.s.all),
                       style: AppTheme.label(size: 11, color: c.cyan),
                     ),
                   ),
@@ -310,7 +306,7 @@ class HelperCounts extends ConsumerWidget {
                     Icon(helperIcon(helper), size: 16, color: c.cyan),
                     const SizedBox(width: 6),
                     Text(
-                      Strings.helperNames[helper]!,
+                      context.s.helper(helper),
                       style: AppTheme.text(size: 12, color: c.textMuted),
                     ),
                     const SizedBox(width: 6),

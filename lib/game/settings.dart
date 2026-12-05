@@ -24,6 +24,9 @@ class SettingsController extends Notifier<AppSettings> {
   /// Turns vibration on or off.
   void setVibration(bool on) => _save(state.copyWith(vibration: on));
 
+  /// Picks the game's language by code, or `null` for the phone's language.
+  void setLanguage(String? code) => _save(state.withLanguage(code));
+
   /// Remembers that the tutorial was finished or skipped.
   void markTutorialDone() {
     if (!state.tutorialDone) _save(state.copyWith(tutorialDone: true));

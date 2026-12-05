@@ -3,6 +3,7 @@ import 'package:binario/game/game_controller.dart';
 import 'package:binario/storage/game_storage.dart';
 import 'package:binario/ui/app.dart';
 import 'package:binario/ui/game_screen.dart';
+import 'package:binario/ui/l10n.dart';
 import 'package:binario/ui/widgets/board_view.dart';
 import 'package:binario/version.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -29,7 +30,11 @@ void main() {
     await tester.pumpWidget(
       UncontrolledProviderScope(
         container: container,
-        child: const MaterialApp(home: GameScreen()),
+        child: const MaterialApp(
+          localizationsDelegates: gameLocalizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: GameScreen(),
+        ),
       ),
     );
     return container;
@@ -38,9 +43,7 @@ void main() {
   Set<CellPosition> shownErrors(WidgetTester tester) =>
       tester.widget<BoardView>(find.byType(BoardView)).errorCells;
 
-  testWidgets('a rule break is shown only after a short delay', (
-    tester,
-  ) async {
+  testWidgets('a rule break is shown only after a short delay', (tester) async {
     final container = await pumpGame(tester);
     final controller = container.read(gameControllerProvider.notifier);
     controller

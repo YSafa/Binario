@@ -8,7 +8,7 @@ import '../../game/cosmetics.dart';
 import '../../game/settings.dart';
 import '../../version.dart';
 import '../sound.dart';
-import '../strings.dart';
+import '../l10n.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 
@@ -20,7 +20,7 @@ Future<void> showSettingsDialog(
 }) => showGeneralDialog<void>(
   context: context,
   barrierDismissible: true,
-  barrierLabel: Strings.close,
+  barrierLabel: context.s.close,
   barrierColor: Colors.transparent,
   transitionDuration: const Duration(milliseconds: 300),
   pageBuilder: (_, _, _) => _SettingsDialog(onBackToMenu: onBackToMenu),
@@ -59,7 +59,7 @@ class _SettingsDialog extends ConsumerWidget {
     final settings = ref.watch(settingsProvider);
     final cosmetics = ref.watch(cosmeticsProvider);
     String name(CosmeticSlot slot) =>
-        Strings.cosmeticName(equippedItem(cosmetics, slot).id);
+        context.s.cosmeticName(equippedItem(cosmetics, slot).id);
     final controller = ref.read(settingsProvider.notifier);
     final dark = settings.darkMode;
     return Center(
@@ -86,7 +86,7 @@ class _SettingsDialog extends ConsumerWidget {
                     children: [
                       Expanded(
                         child: Text(
-                          Strings.upper(Strings.settings),
+                          context.s.upper(context.s.settings),
                           style: AppTheme.text(
                             size: 18,
                             weight: 300,
@@ -98,7 +98,7 @@ class _SettingsDialog extends ConsumerWidget {
                       IconButton(
                         onPressed: () => Navigator.of(context).pop(),
                         icon: Icon(Icons.close, color: c.textMuted),
-                        tooltip: Strings.close,
+                        tooltip: context.s.close,
                       ),
                     ],
                   ),
@@ -107,7 +107,7 @@ class _SettingsDialog extends ConsumerWidget {
                     children: [
                       Expanded(
                         child: Text(
-                          Strings.upper(Strings.sfxVolume),
+                          context.s.upper(context.s.sfxVolume),
                           style: AppTheme.label(color: c.textMuted),
                         ),
                       ),
@@ -142,7 +142,7 @@ class _SettingsDialog extends ConsumerWidget {
                     children: [
                       Expanded(
                         child: Text(
-                          Strings.upper(Strings.darkTheme),
+                          context.s.upper(context.s.darkTheme),
                           style: AppTheme.label(color: c.textMuted),
                         ),
                       ),
@@ -162,7 +162,7 @@ class _SettingsDialog extends ConsumerWidget {
                     children: [
                       Expanded(
                         child: Text(
-                          Strings.upper(Strings.vibration),
+                          context.s.upper(context.s.vibration),
                           style: AppTheme.label(color: c.textMuted),
                         ),
                       ),
@@ -174,6 +174,22 @@ class _SettingsDialog extends ConsumerWidget {
                         onChanged: (v) {
                           playSfx(ref, Sfx.click);
                           controller.setVibration(v);
+                        },
+                      ),
+                    ],
+                  ),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          context.s.upper(context.s.language),
+                          style: AppTheme.label(color: c.textMuted),
+                        ),
+                      ),
+                      _LanguagePicker(
+                        onChanged: (code) {
+                          playSfx(ref, Sfx.click);
+                          controller.setLanguage(code);
                         },
                       ),
                     ],
@@ -198,7 +214,7 @@ class _SettingsDialog extends ConsumerWidget {
                       iconAlignment: IconAlignment.end,
                       icon: const Icon(Icons.arrow_forward, size: 16),
                       label: Text(
-                        Strings.upper(Strings.backToMenu),
+                        context.s.upper(context.s.backToMenu),
                         style: AppTheme.label(size: 12, color: c.rose),
                       ),
                     ),
@@ -210,14 +226,14 @@ class _SettingsDialog extends ConsumerWidget {
                       onPressed: () =>
                           ref.read(adServiceProvider).showPrivacyOptions(),
                       child: Text(
-                        Strings.privacyOptions,
+                        context.s.privacyOptions,
                         style: AppTheme.text(size: 13, color: c.textMuted),
                       ),
                     ),
                   ],
                   const SizedBox(height: 16),
                   Text(
-                    Strings.appearance(
+                    context.s.appearance(
                       name(CosmeticSlot.theme),
                       name(CosmeticSlot.star),
                       name(CosmeticSlot.starColor),
@@ -230,7 +246,7 @@ class _SettingsDialog extends ConsumerWidget {
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    Strings.versionLabel(appVersion),
+                    context.s.versionLabel(appVersion),
                     key: const ValueKey('app-version'),
                     textAlign: TextAlign.center,
                     style: AppTheme.text(
@@ -245,6 +261,151 @@ class _SettingsDialog extends ConsumerWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// The language setting's button: the current language's own name. A tap
+/// opens the list of languages.
+class _LanguagePicker extends StatelessWidget {
+  const _LanguagePicker({required this.onChanged});
+
+  /// Called with the code of a translated language the player picked.
+  final ValueChanged<String> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final current = Localizations.localeOf(context).languageCode;
+    return TextButton(
+      key: const ValueKey('language-picker'),
+      style: TextButton.styleFrom(
+        minimumSize: const Size(0, 48),
+        padding: const EdgeInsets.only(left: 12, right: 4),
+      ),
+      onPressed: () async {
+        final code = await showDialog<String>(
+          context: context,
+          builder: (_) => _LanguageList(current: current),
+        );
+        if (code != null && code != current) onChanged(code);
+      },
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            languageName(current),
+            style: AppTheme.text(size: 14, color: c.cyan),
+          ),
+          Icon(Icons.chevron_right_rounded, size: 20, color: c.cyan),
+        ],
+      ),
+    );
+  }
+}
+
+/// Every language in alphabetical order of its own name. Translated ones can
+/// be picked (the current one is ticked); the others say "coming soon".
+class _LanguageList extends StatelessWidget {
+  const _LanguageList({required this.current});
+
+  final String current;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final s = context.s;
+    return AlertDialog(
+      key: const ValueKey('language-list'),
+      title: Text(
+        s.upper(s.language),
+        style: AppTheme.text(
+          size: 18,
+          weight: 300,
+          spacing: 0.15,
+          color: c.textStrong,
+        ),
+      ),
+      contentPadding: const EdgeInsets.symmetric(vertical: 8),
+      content: SizedBox(
+        width: 320,
+        height: (MediaQuery.sizeOf(context).height * 0.55).clamp(200, 420),
+        child: Builder(
+          builder: (context) {
+            final codes = sortedLanguageCodes();
+            const rowHeight = 48.0;
+            // Opens with the current language in view.
+            final at = codes.indexOf(current);
+            return ListView.builder(
+              itemExtent: rowHeight,
+              controller: ScrollController(
+                initialScrollOffset: at < 3 ? 0 : (at - 3) * rowHeight,
+              ),
+              itemCount: codes.length,
+              itemBuilder: (_, i) => _LanguageTile(
+                code: codes[i],
+                ready: languageNames.containsKey(codes[i]),
+                selected: codes[i] == current,
+              ),
+            );
+          },
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(s.close),
+        ),
+      ],
+    );
+  }
+}
+
+/// One language in [_LanguageList].
+class _LanguageTile extends StatelessWidget {
+  const _LanguageTile({
+    required this.code,
+    required this.ready,
+    required this.selected,
+  });
+
+  final String code;
+
+  /// Translated, so it can be picked.
+  final bool ready;
+  final bool selected;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return ListTile(
+      key: ValueKey('language-$code'),
+      enabled: ready,
+      dense: true,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 24),
+      title: Text(
+        languageName(code),
+        style: AppTheme.text(
+          size: 15,
+          color: !ready
+              ? c.textMuted.withValues(alpha: 0.5)
+              : selected
+              ? c.cyan
+              : c.textStrong,
+        ),
+      ),
+      trailing: selected
+          ? Icon(Icons.check_rounded, color: c.cyan)
+          : ready
+          ? null
+          : Text(
+              context.s.languageSoon,
+              style: AppTheme.text(
+                size: 11,
+                color: c.textMuted.withValues(alpha: 0.6),
+              ),
+            ),
+      onTap: ready ? () => Navigator.of(context).pop(code) : null,
     );
   }
 }

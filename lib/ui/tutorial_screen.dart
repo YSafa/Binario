@@ -9,7 +9,7 @@ import '../game/game_state.dart';
 import '../game/settings.dart';
 import '../game/tutorial.dart';
 import 'sound.dart';
-import 'strings.dart';
+import 'l10n.dart';
 import 'theme/app_colors.dart';
 import 'theme/app_theme.dart';
 import 'widgets/board_view.dart';
@@ -141,12 +141,12 @@ class _TutorialScreenState extends ConsumerState<TutorialScreen> {
                       child: Column(
                         children: [
                           Text(
-                            Strings.upper(Strings.tutorial),
+                            context.s.upper(context.s.tutorial),
                             style: AppTheme.label(size: 13, color: c.textMuted),
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            Strings.tutorialProgress(
+                            context.s.tutorialProgress(
                               _index + 1,
                               _tutorial.steps.length,
                             ),
@@ -164,7 +164,7 @@ class _TutorialScreenState extends ConsumerState<TutorialScreen> {
                               key: const ValueKey('tutorial-skip'),
                               onPressed: _finish,
                               child: Text(
-                                Strings.skip,
+                                context.s.skip,
                                 style: AppTheme.text(color: c.textMuted),
                               ),
                             ),
@@ -181,15 +181,15 @@ class _TutorialScreenState extends ConsumerState<TutorialScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          Strings.upper(Strings.tutorialTitles[key]!),
+                          context.s.upper(context.s.tutorialTitle(key)),
                           style: AppTheme.label(size: 13, color: c.cyan),
                         ),
                         const SizedBox(height: 10),
                         Text(
                           _helperUsed
-                              ? Strings.tutorialAfterHelper[key] ??
-                                    Strings.tutorialBodies[key]!
-                              : Strings.tutorialBodies[key]!,
+                              ? context.s.tutorialAfter(key) ??
+                                    context.s.tutorialBody(key)
+                              : context.s.tutorialBody(key),
                           style: AppTheme.text(
                             size: 15,
                             weight: 300,
@@ -201,8 +201,8 @@ class _TutorialScreenState extends ConsumerState<TutorialScreen> {
                           const SizedBox(height: 10),
                           Text(
                             _solved
-                                ? Strings.tutorialWell
-                                : Strings.tutorialWrong,
+                                ? context.s.tutorialWell
+                                : context.s.tutorialWrong,
                             key: const ValueKey('tutorial-feedback'),
                             style: AppTheme.text(
                               size: 14,
@@ -242,7 +242,7 @@ class _TutorialScreenState extends ConsumerState<TutorialScreen> {
                           child: ActionButton(
                             key: ValueKey('tutorial-${helper.name}'),
                             icon: helperIcon(helper),
-                            label: Strings.helperNames[helper]!,
+                            label: context.s.helper(helper),
                             variant: step.helper == helper && !_helperUsed
                                 ? ActionVariant.primary
                                 : ActionVariant.normal,
@@ -271,7 +271,7 @@ class _TutorialScreenState extends ConsumerState<TutorialScreen> {
                     iconAlignment: IconAlignment.end,
                     icon: Icon(Icons.arrow_forward, size: 20, color: c.cyan),
                     label: Text(
-                      Strings.upper(Strings.start),
+                      context.s.upper(context.s.start),
                       style: AppTheme.text(
                         size: 15,
                         weight: 500,
