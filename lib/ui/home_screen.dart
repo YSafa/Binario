@@ -167,10 +167,14 @@ class HomeScreen extends ConsumerWidget {
                 ),
               ),
             ),
-            const Positioned(top: 16, left: 16, child: DustCounter()),
-            Positioned(
+            const PositionedDirectional(
+              top: 16,
+              start: 16,
+              child: DustCounter(),
+            ),
+            PositionedDirectional(
               top: 8,
-              right: 8,
+              end: 8,
               child: IconButton(
                 key: const ValueKey('home-settings'),
                 tooltip: context.s.settings,

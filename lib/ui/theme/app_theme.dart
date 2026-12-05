@@ -37,14 +37,17 @@ abstract final class AppTheme {
     'yo',
   };
 
-  /// Languages whose letters come from the phone's own fonts (Asian and
-  /// Indian scripts: bundling fonts for them would make the app much
+  /// Languages whose letters come from the phone's own fonts (Asian, Indian,
+  /// Arabic and Hebrew scripts: bundling fonts for them would make the app much
   /// bigger). The interface keeps [outfit] for Latin letters and digits; the
   /// engine finds the script's glyphs in the system fonts.
   static const phoneFontLanguages = {
     'am',
+    'ar',
     'bn',
+    'fa',
     'gu',
+    'he',
     'hi',
     'hy',
     'ja',
@@ -58,10 +61,12 @@ abstract final class AppTheme {
     'my',
     'ne',
     'pa',
+    'ps',
     'si',
     'ta',
     'te',
     'th',
+    'ur',
     'zh',
     'zh_Hant',
   };

@@ -185,15 +185,15 @@ class _LevelTile extends StatelessWidget {
                   ),
                 ),
                 if (challenge)
-                  Positioned(
+                  PositionedDirectional(
                     top: 4,
-                    left: 6,
+                    start: 6,
                     child: Icon(Icons.auto_awesome, size: 11, color: c.purple),
                   ),
                 if (solved)
-                  Positioned(
+                  PositionedDirectional(
                     bottom: 4,
-                    right: 5,
+                    end: 5,
                     child: Icon(
                       Icons.check_rounded,
                       size: 14,

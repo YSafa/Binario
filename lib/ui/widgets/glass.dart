@@ -163,7 +163,7 @@ class _ActionButtonState extends State<ActionButton> {
       clipBehavior: Clip.none,
       children: [
         button,
-        Positioned(top: -9, right: -4, child: badge),
+        PositionedDirectional(top: -9, end: -4, child: badge),
       ],
     );
   }

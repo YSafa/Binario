@@ -65,7 +65,15 @@ class BoardView extends StatelessWidget {
         child: Stack(
           clipBehavior: Clip.none,
           children: [
-            Positioned.fill(child: _grid(colors)),
+            // The grid stays left-to-right in Arabic or Hebrew too: its cells
+            // are placed by column, and mirroring it would change nothing in
+            // the puzzle but misalign rows built with [Row].
+            Positioned.fill(
+              child: Directionality(
+                textDirection: TextDirection.ltr,
+                child: _grid(colors),
+              ),
+            ),
             if (overlay != null)
               Positioned.fill(
                 left: -16,

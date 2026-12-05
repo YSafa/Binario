@@ -285,7 +285,7 @@ class _LanguagePicker extends StatelessWidget {
       key: const ValueKey('language-picker'),
       style: TextButton.styleFrom(
         minimumSize: const Size(0, 48),
-        padding: const EdgeInsets.only(left: 12),
+        padding: const EdgeInsetsDirectional.only(start: 12),
       ),
       onPressed: () async {
         final code = await showDialog<String>(
@@ -306,9 +306,13 @@ class _LanguagePicker extends StatelessWidget {
             ),
           ),
           // The chevron's glyph ends 7 px before its box; shifted so it
-          // lines up with the switch tracks' right edge (4 px inside the row).
+          // lines up with the switch tracks' outer edge (4 px inside the row);
+          // the icon mirrors in right-to-left languages, so does the shift.
           Transform.translate(
-            offset: const Offset(3, 0),
+            offset: Offset(
+              Directionality.of(context) == TextDirection.rtl ? -3 : 3,
+              0,
+            ),
             child: Icon(Icons.chevron_right_rounded, size: 20, color: c.cyan),
           ),
         ],

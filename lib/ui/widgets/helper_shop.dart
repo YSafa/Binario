@@ -198,7 +198,7 @@ class _HelperRow extends StatelessWidget {
               width: selected ? 1.5 : 1,
             ),
           ),
-          padding: const EdgeInsets.fromLTRB(14, 12, 10, 8),
+          padding: const EdgeInsetsDirectional.fromSTEB(14, 12, 10, 8),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

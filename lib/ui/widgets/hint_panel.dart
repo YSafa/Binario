@@ -32,7 +32,7 @@ class HintPanel extends StatelessWidget {
     final accent = mistake ? c.rose : c.amber;
     return GlassCard(
       key: const ValueKey('hint-panel'),
-      padding: const EdgeInsets.fromLTRB(18, 16, 12, 10),
+      padding: const EdgeInsetsDirectional.fromSTEB(18, 16, 12, 10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

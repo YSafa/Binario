@@ -24,7 +24,7 @@ class RuleList extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Padding(
-                  padding: const EdgeInsets.only(top: 6, right: 10),
+                  padding: const EdgeInsetsDirectional.only(top: 6, end: 10),
                   child: Icon(Icons.circle, size: 6, color: c.cyan),
                 ),
                 Expanded(

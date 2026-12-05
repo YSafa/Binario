@@ -235,7 +235,7 @@ void main() {
     testWidgets('the language button lines up with the switches', (
       tester,
     ) async {
-      for (final code in ['tr', 'en', 'id']) {
+      for (final code in ['tr', 'en', 'id', 'ar', 'he']) {
         await pumpApp(tester, language: code);
         await tester.tap(find.byKey(const ValueKey('home-settings')));
         await tester.pumpAndSettle();
@@ -245,7 +245,13 @@ void main() {
         final toggle = tester.getRect(
           find.byKey(const ValueKey('vibration-switch')),
         );
-        expect(picker.right, toggle.right, reason: code);
+        // Right-to-left languages mirror the row: both end on the left.
+        final rtl = code == 'ar' || code == 'he';
+        expect(
+          rtl ? picker.left : picker.right,
+          rtl ? toggle.left : toggle.right,
+          reason: code,
+        );
         await tester.tap(
           find
               .byTooltip(lookupAppLocalizations(localeOfCode(code)).close)

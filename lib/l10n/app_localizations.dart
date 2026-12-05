@@ -7,6 +7,7 @@ import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_af.dart';
 import 'app_localizations_am.dart';
+import 'app_localizations_ar.dart';
 import 'app_localizations_az.dart';
 import 'app_localizations_be.dart';
 import 'app_localizations_bg.dart';
@@ -22,6 +23,7 @@ import 'app_localizations_en.dart';
 import 'app_localizations_es.dart';
 import 'app_localizations_et.dart';
 import 'app_localizations_eu.dart';
+import 'app_localizations_fa.dart';
 import 'app_localizations_fi.dart';
 import 'app_localizations_fil.dart';
 import 'app_localizations_fr.dart';
@@ -29,6 +31,7 @@ import 'app_localizations_ga.dart';
 import 'app_localizations_gl.dart';
 import 'app_localizations_gu.dart';
 import 'app_localizations_ha.dart';
+import 'app_localizations_he.dart';
 import 'app_localizations_hi.dart';
 import 'app_localizations_hr.dart';
 import 'app_localizations_hu.dart';
@@ -60,6 +63,7 @@ import 'app_localizations_ne.dart';
 import 'app_localizations_nl.dart';
 import 'app_localizations_pa.dart';
 import 'app_localizations_pl.dart';
+import 'app_localizations_ps.dart';
 import 'app_localizations_pt.dart';
 import 'app_localizations_ro.dart';
 import 'app_localizations_ru.dart';
@@ -77,6 +81,7 @@ import 'app_localizations_th.dart';
 import 'app_localizations_tk.dart';
 import 'app_localizations_tr.dart';
 import 'app_localizations_uk.dart';
+import 'app_localizations_ur.dart';
 import 'app_localizations_uz.dart';
 import 'app_localizations_vi.dart';
 import 'app_localizations_xh.dart';
@@ -172,6 +177,7 @@ abstract class AppLocalizations {
   static const List<Locale> supportedLocales = <Locale>[
     Locale('af'),
     Locale('am'),
+    Locale('ar'),
     Locale('az'),
     Locale('be'),
     Locale('bg'),
@@ -187,6 +193,7 @@ abstract class AppLocalizations {
     Locale('es'),
     Locale('et'),
     Locale('eu'),
+    Locale('fa'),
     Locale('fi'),
     Locale('fil'),
     Locale('fr'),
@@ -194,6 +201,7 @@ abstract class AppLocalizations {
     Locale('gl'),
     Locale('gu'),
     Locale('ha'),
+    Locale('he'),
     Locale('hi'),
     Locale('hr'),
     Locale('hu'),
@@ -225,6 +233,7 @@ abstract class AppLocalizations {
     Locale('nl'),
     Locale('pa'),
     Locale('pl'),
+    Locale('ps'),
     Locale('pt'),
     Locale('ro'),
     Locale('ru'),
@@ -242,6 +251,7 @@ abstract class AppLocalizations {
     Locale('tk'),
     Locale('tr'),
     Locale('uk'),
+    Locale('ur'),
     Locale('uz'),
     Locale('vi'),
     Locale('xh'),
@@ -1105,6 +1115,7 @@ class _AppLocalizationsDelegate
   bool isSupported(Locale locale) => <String>[
     'af',
     'am',
+    'ar',
     'az',
     'be',
     'bg',
@@ -1120,6 +1131,7 @@ class _AppLocalizationsDelegate
     'es',
     'et',
     'eu',
+    'fa',
     'fi',
     'fil',
     'fr',
@@ -1127,6 +1139,7 @@ class _AppLocalizationsDelegate
     'gl',
     'gu',
     'ha',
+    'he',
     'hi',
     'hr',
     'hu',
@@ -1158,6 +1171,7 @@ class _AppLocalizationsDelegate
     'nl',
     'pa',
     'pl',
+    'ps',
     'pt',
     'ro',
     'ru',
@@ -1175,6 +1189,7 @@ class _AppLocalizationsDelegate
     'tk',
     'tr',
     'uk',
+    'ur',
     'uz',
     'vi',
     'xh',
@@ -1206,6 +1221,8 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
       return AppLocalizationsAf();
     case 'am':
       return AppLocalizationsAm();
+    case 'ar':
+      return AppLocalizationsAr();
     case 'az':
       return AppLocalizationsAz();
     case 'be':
@@ -1236,6 +1253,8 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
       return AppLocalizationsEt();
     case 'eu':
       return AppLocalizationsEu();
+    case 'fa':
+      return AppLocalizationsFa();
     case 'fi':
       return AppLocalizationsFi();
     case 'fil':
@@ -1250,6 +1269,8 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
       return AppLocalizationsGu();
     case 'ha':
       return AppLocalizationsHa();
+    case 'he':
+      return AppLocalizationsHe();
     case 'hi':
       return AppLocalizationsHi();
     case 'hr':
@@ -1312,6 +1333,8 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
       return AppLocalizationsPa();
     case 'pl':
       return AppLocalizationsPl();
+    case 'ps':
+      return AppLocalizationsPs();
     case 'pt':
       return AppLocalizationsPt();
     case 'ro':
@@ -1346,6 +1369,8 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
       return AppLocalizationsTr();
     case 'uk':
       return AppLocalizationsUk();
+    case 'ur':
+      return AppLocalizationsUr();
     case 'uz':
       return AppLocalizationsUz();
     case 'vi':

@@ -97,17 +97,16 @@ const languageNames = {
   'ka': 'ქართული',
   'hy': 'Հայերեն',
   'am': 'አማርኛ',
-};
-
-/// Languages listed in the settings as "coming soon": not translated yet, so
-/// they cannot be picked. Each in its own name.
-const upcomingLanguageNames = {
   'ar': 'العربية',
   'fa': 'فارسی',
   'he': 'עברית',
   'ps': 'پښتو',
   'ur': 'اردو',
 };
+
+/// Languages listed in the settings as "coming soon": not translated yet, so
+/// they cannot be picked. Each in its own name.
+const upcomingLanguageNames = <String, String>{};
 
 /// The game's texts plus the Material, Cupertino and widget texts (e.g. the
 /// back button's tooltip) in every language the game is translated into.
