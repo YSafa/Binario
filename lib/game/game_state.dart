@@ -1,3 +1,4 @@
+import '../core/daily.dart';
 import '../core/generator.dart';
 import '../core/model.dart';
 import '../core/rules.dart';
@@ -28,6 +29,7 @@ class GameState {
     this.newTimeRecord = false,
     this.elapsedBefore = Duration.zero,
     this.runningSince,
+    this.day,
   });
 
   /// 1-based level number.
@@ -87,6 +89,13 @@ class GameState {
 
   /// When the clock was last started; `null` while paused or after a win.
   final DateTime? runningSince;
+
+  /// The day of a daily puzzle; `null` for a numbered level (for a daily
+  /// [level] is 0).
+  final DailyDay? day;
+
+  /// Whether this is a daily puzzle rather than a numbered level.
+  bool get isDaily => day != null;
 
   Puzzle get puzzle => generated.puzzle;
 
@@ -157,6 +166,7 @@ class GameState {
     runningSince: identical(runningSince, _keep)
         ? this.runningSince
         : runningSince as DateTime?,
+    day: day,
   );
 }
 

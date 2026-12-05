@@ -1,0 +1,288 @@
+import '../core/daily.dart';
+import '../core/daily_puzzles.dart';
+import '../core/model.dart';
+import '../core/seeded_random.dart';
+
+/// Why a daily-puzzle request did not work.
+enum DailyProblem {
+  /// No internet connection (the daily puzzle needs one).
+  offline,
+
+  /// The day's puzzle is not released yet.
+  notReady,
+
+  /// The day is over: no new attempt and no result is accepted any more.
+  closed,
+
+  /// The server refused the result (the board is not the solution).
+  rejected,
+
+  /// The player has no profile name yet.
+  noName,
+}
+
+/// Thrown by [DailyService] calls that fail for a reason the app can tell the
+/// player about.
+class DailyException implements Exception {
+  const DailyException(this.problem);
+
+  final DailyProblem problem;
+
+  @override
+  String toString() => 'DailyException(${problem.name})';
+}
+
+/// The player's attempt at one day's puzzle, as the server sees it.
+class DailyAttempt {
+  const DailyAttempt({
+    required this.puzzle,
+    required this.startedAt,
+    this.result,
+  });
+
+  /// The puzzle, without its solution.
+  final DailyPuzzle puzzle;
+
+  /// When the server recorded the start; the daily clock runs from here.
+  final DateTime startedAt;
+
+  /// The result, if the player already solved this day (only the first
+  /// attempt counts, so the puzzle cannot be played again).
+  final DailyEntry? result;
+}
+
+/// One row of a leaderboard.
+class DailyEntry {
+  const DailyEntry({
+    required this.rank,
+    required this.name,
+    required this.result,
+    this.isMe = false,
+  });
+
+  /// 1-based place.
+  final int rank;
+
+  /// Profile name.
+  final String name;
+
+  final DailyResult result;
+
+  /// Whether this row is the player's own.
+  final bool isMe;
+}
+
+/// The top of one day's leaderboard and the player's own row.
+class DailyLeaderboard {
+  const DailyLeaderboard({
+    required this.day,
+    required this.top,
+    required this.players,
+    this.me,
+  });
+
+  final DailyDay day;
+
+  /// The best [DailyRules.leaderboardTop] results, best first.
+  final List<DailyEntry> top;
+
+  /// The player's row, or `null` if they did not solve that day.
+  final DailyEntry? me;
+
+  /// How many players solved that day.
+  final int players;
+}
+
+/// Everything the daily puzzle needs from the server. The app only talks to
+/// this interface: Firebase on Android, [FakeDailyService] on Windows and in
+/// tests. Every call may throw [DailyException].
+abstract interface class DailyService {
+  /// The puzzle of [day] without its solution (for its difficulty before
+  /// playing). [DailyProblem.notReady] before the day starts.
+  Future<DailyPuzzle> puzzle(DailyDay day);
+
+  /// Starts (or looks up) the player's only attempt at [day]: the first call
+  /// records the start time, later calls return the same attempt.
+  Future<DailyAttempt> start(DailyDay day);
+
+  /// Sends the solved [board] of [day]. The server measures the time from
+  /// the start and returns the player's row. Sending again returns the row
+  /// of the first result.
+  Future<DailyEntry> submit(
+    DailyDay day, {
+    required Board board,
+    required int moves,
+    required int helpers,
+  });
+
+  /// The leaderboard of [day].
+  Future<DailyLeaderboard> leaderboard(DailyDay day);
+
+  /// The player's profile name, or `null` before one was chosen.
+  Future<String?> profileName();
+
+  /// Sets the profile name (trimmed; see [DailyRules.isValidName]).
+  Future<void> setProfileName(String name);
+}
+
+/// A [DailyService] that runs on the phone itself, for Windows (development)
+/// and tests: puzzles come from [generateDaily] with a fixed development
+/// secret and the leaderboard has made-up players.
+class FakeDailyService implements DailyService {
+  FakeDailyService({
+    required DateTime Function() clock,
+    this.secret = 0xDE7E10,
+    this.otherPlayers = 12,
+    this.offline = false,
+    String? name,
+  }) // Private fields cannot be named parameters.
+    // ignore: prefer_initializing_formals
+    : _clock = clock,
+       // ignore: prefer_initializing_formals
+       _name = name;
+
+  final DateTime Function() _clock;
+
+  /// Seed source of the puzzles (not the real, secret one).
+  final int secret;
+
+  /// How many made-up players solve each day.
+  final int otherPlayers;
+
+  /// Set to make every call fail with [DailyProblem.offline].
+  bool offline;
+
+  String? _name;
+  final _starts = <DailyDay, DateTime>{};
+  final _results = <DailyDay, DailyResult>{};
+
+  static const _names = [
+    'Nova', 'Orion', 'Luna', 'Vega', 'Atlas', 'Lyra', 'Sirius', 'Altair', //
+    'Mira', 'Rigel', 'Cassie', 'Deneb', 'Elara', 'Pollux', 'Talia', 'Juno',
+  ];
+
+  DailyDay get _today => DailyDay.of(_clock());
+
+  void _checkOnline() {
+    if (offline) throw const DailyException(DailyProblem.offline);
+  }
+
+  DailyPuzzle _solved(DailyDay day) => generateDaily(day, secret);
+
+  @override
+  Future<DailyPuzzle> puzzle(DailyDay day) async {
+    _checkOnline();
+    if (day.compareTo(_today) > 0) {
+      throw const DailyException(DailyProblem.notReady);
+    }
+    // Drop the solution, as the real server does.
+    return DailyPuzzle.fromJson(_solved(day).toPublicJson());
+  }
+
+  @override
+  Future<DailyAttempt> start(DailyDay day) async {
+    _checkOnline();
+    if (_name == null) throw const DailyException(DailyProblem.noName);
+    final result = _results[day];
+    if (result == null && day != _today) {
+      throw DailyException(
+        day.compareTo(_today) > 0 ? DailyProblem.notReady : DailyProblem.closed,
+      );
+    }
+    final startedAt = _starts.putIfAbsent(day, _clock);
+    return DailyAttempt(
+      puzzle: await puzzle(day),
+      startedAt: startedAt,
+      result: result == null ? null : _rowOf(day, result),
+    );
+  }
+
+  @override
+  Future<DailyEntry> submit(
+    DailyDay day, {
+    required Board board,
+    required int moves,
+    required int helpers,
+  }) async {
+    _checkOnline();
+    final earlier = _results[day];
+    if (earlier != null) return _rowOf(day, earlier);
+    final startedAt = _starts[day];
+    final now = _clock();
+    if (startedAt == null || !day.acceptsResultAt(now)) {
+      throw const DailyException(DailyProblem.closed);
+    }
+    if (board != _solved(day).solution) {
+      throw const DailyException(DailyProblem.rejected);
+    }
+    final result = DailyResult(
+      seconds: now.difference(startedAt).inSeconds,
+      moves: moves,
+      helpers: helpers,
+      submittedAt: now,
+    );
+    _results[day] = result;
+    return _rowOf(day, result);
+  }
+
+  @override
+  Future<DailyLeaderboard> leaderboard(DailyDay day) async {
+    _checkOnline();
+    final rows = _ranked(day);
+    return DailyLeaderboard(
+      day: day,
+      top: rows.take(DailyRules.leaderboardTop).toList(),
+      players: rows.length,
+      me: rows.where((r) => r.isMe).firstOrNull,
+    );
+  }
+
+  @override
+  Future<String?> profileName() async {
+    _checkOnline();
+    return _name;
+  }
+
+  @override
+  Future<void> setProfileName(String name) async {
+    _checkOnline();
+    final trimmed = name.trim();
+    if (!DailyRules.isValidName(trimmed)) {
+      throw ArgumentError.value(name, 'name', 'not a valid profile name');
+    }
+    _name = trimmed;
+  }
+
+  DailyEntry _rowOf(DailyDay day, DailyResult result) =>
+      _ranked(day).firstWhere((r) => r.isMe);
+
+  /// Made-up players of [day] plus the player, ranked.
+  List<DailyEntry> _ranked(DailyDay day) {
+    final random = SeededRandom(
+      SeededRandom.deriveSeed(secret, DailyDay(2026, 1, 1).daysUntil(day)),
+    );
+    final results = <(String, DailyResult, bool)>[
+      for (var i = 0; i < otherPlayers; i++)
+        (
+          _names[i % _names.length],
+          DailyResult(
+            seconds: 70 + random.nextInt(500),
+            moves: 22 + random.nextInt(20),
+            helpers: random.nextInt(6),
+            submittedAt: day.start.add(Duration(minutes: random.nextInt(1400))),
+          ),
+          false,
+        ),
+      if (_results[day] case final mine?) (_name ?? '?', mine, true),
+    ]..sort((a, b) => a.$2.compareTo(b.$2));
+    return [
+      for (var i = 0; i < results.length; i++)
+        DailyEntry(
+          rank: i + 1,
+          name: results[i].$1,
+          result: results[i].$2,
+          isMe: results[i].$3,
+        ),
+    ];
+  }
+}

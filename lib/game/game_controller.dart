@@ -1,5 +1,6 @@
 import 'dart:isolate';
 
+import 'package:flutter/foundation.dart' show protected;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/generator.dart';
@@ -53,6 +54,9 @@ enum PaidResult {
 
   /// Nothing to do (no undo step, no hint, level won); nothing was paid.
   unavailable,
+
+  /// Not done: this game allows no more of that helper (daily puzzle).
+  limitReached,
 }
 
 /// The level currently being played, or `null` when there is none.
@@ -75,20 +79,22 @@ class GameController extends Notifier<GameState?> {
     return restored;
   }
 
-  DateTime _now() => ref.read(clockProvider)();
+  /// The current time (see [clockProvider]).
+  @protected
+  DateTime now() => ref.read(clockProvider)();
 
   /// Starts level [level] from its initial board, with the clock running.
   /// [generated] is the level's puzzle when it was already built (see
   /// [levelLoaderProvider]); otherwise it is generated here.
   void startLevel(int level, {GeneratedPuzzle? generated}) {
     generated ??= ref.read(levelGeneratorProvider)(level);
-    _set(
+    publish(
       GameState(
         level: level,
         isChallenge: levelInfo(level).isChallenge,
         generated: generated,
         board: generated.puzzle.initialBoard(),
-        runningSince: _now(),
+        runningSince: now(),
       ),
     );
   }
@@ -110,7 +116,7 @@ class GameController extends Notifier<GameState?> {
     final board = game.puzzle.place(game.board, pos, next);
     final continuing = game.lastMove == pos && game.history.isNotEmpty;
     if (continuing && board == game.history.last) {
-      _set(
+      publish(
         game.copyWith(
           board: board,
           history: game.history.sublist(0, game.history.length - 1),
@@ -128,11 +134,10 @@ class GameController extends Notifier<GameState?> {
   PaidResult undo() {
     final game = state;
     if (game == null || !game.canUndo) return PaidResult.unavailable;
-    final cost = Economy.undoCost(game.undosUsed, ref.read(walletProvider));
-    if (!ref.read(walletProvider.notifier).pay(cost, helper: Helper.undo)) {
-      return PaidResult.notEnoughDust;
-    }
-    _set(
+    final cost = helperCost(Helper.undo, game);
+    if (cost == null) return PaidResult.limitReached;
+    if (!pay(cost, Helper.undo)) return PaidResult.notEnoughDust;
+    publish(
       game.copyWith(
         board: game.history.last,
         history: game.history.sublist(0, game.history.length - 1),
@@ -161,25 +166,25 @@ class GameController extends Notifier<GameState?> {
     final game = state;
     if (game == null || !game.canUndo) return PaidResult.unavailable;
     if (game.checkedBoard == game.board) return PaidResult.alreadyChecked;
-    final wallet = ref.read(walletProvider.notifier);
-    final cost = Economy.rewindCost(ref.read(walletProvider));
-    if (!wallet.pay(cost, helper: Helper.rewind)) {
-      return PaidResult.notEnoughDust;
-    }
+    final cost = helperCost(Helper.rewind, game);
+    if (cost == null) return PaidResult.limitReached;
+    if (!pay(cost, Helper.rewind)) return PaidResult.notEnoughDust;
     if (!game.hasWrongCells) {
-      _set(game.copyWith(checkedBoard: game.board));
+      publish(game.copyWith(checkedBoard: game.board));
       return PaidResult.noMistakes;
     }
     final index = game.history.lastIndexWhere(game.isCorrectSoFar);
     if (index < 0) {
       // Cannot happen (the first board is always correct); refund anyway.
       if (cost.kind == CostKind.dust) {
-        wallet.add(const Reward(dust: Economy.rewindPrice));
+        ref
+            .read(walletProvider.notifier)
+            .add(const Reward(dust: Economy.rewindPrice));
       }
       return PaidResult.unavailable;
     }
     final steps = game.history.length - index;
-    _set(
+    publish(
       game.copyWith(
         checkedBoard: game.history[index],
         board: game.history[index],
@@ -198,12 +203,14 @@ class GameController extends Notifier<GameState?> {
     if (game == null || game.isWon) return;
     final initial = game.puzzle.initialBoard();
     if (game.board == initial) return;
-    _set(game.copyWith(
-      board: initial,
-      history: [...game.history, game.board],
-      moves: 0,
-      clearHint: true,
-    ));
+    publish(
+      game.copyWith(
+        board: initial,
+        history: [...game.history, game.board],
+        moves: restartResetsMoves ? 0 : game.moves,
+        clearHint: true,
+      ),
+    );
   }
 
   /// Looks for a hint (mistakes first, then the next logical step) and shows
@@ -216,11 +223,10 @@ class GameController extends Notifier<GameState?> {
     }
     final hint = findHint(game.generated, game.board);
     if (hint == null) return PaidResult.unavailable;
-    final cost = Economy.hintCost(game.hintsUsed, ref.read(walletProvider));
-    if (!ref.read(walletProvider.notifier).pay(cost, helper: Helper.hint)) {
-      return PaidResult.notEnoughDust;
-    }
-    _set(game.copyWith(hint: hint, hintsUsed: game.hintsUsed + 1));
+    final cost = helperCost(Helper.hint, game);
+    if (cost == null) return PaidResult.limitReached;
+    if (!pay(cost, Helper.hint)) return PaidResult.notEnoughDust;
+    publish(game.copyWith(hint: hint, hintsUsed: game.hintsUsed + 1));
     return PaidResult.done;
   }
 
@@ -237,15 +243,15 @@ class GameController extends Notifier<GameState?> {
   void dismissHint() {
     final game = state;
     if (game?.hint == null) return;
-    _set(game!.copyWith(clearHint: true));
+    publish(game!.copyWith(clearHint: true));
   }
 
   /// Stops the clock (app in background, screen left).
   void pause() {
     final game = state;
     if (game == null || game.runningSince == null) return;
-    _set(
-      game.copyWith(elapsedBefore: game.elapsedAt(_now()), runningSince: null),
+    publish(
+      game.copyWith(elapsedBefore: game.elapsedAt(now()), runningSince: null),
     );
   }
 
@@ -253,7 +259,7 @@ class GameController extends Notifier<GameState?> {
   void resume() {
     final game = state;
     if (game == null || game.isWon || game.runningSince != null) return;
-    _set(game.copyWith(runningSince: _now()));
+    publish(game.copyWith(runningSince: now()));
   }
 
   /// Applies a new board as a move: a new undoable step, or — when
@@ -272,46 +278,75 @@ class GameController extends Notifier<GameState?> {
       lastMove: tappedCell,
       clearHint: true,
     );
-    if (next.isWon) {
-      // Records are per level: only beating an earlier solve of this same
-      // level counts (a first solve has nothing to beat).
-      final before = ref.read(levelRecordsProvider)[game.level];
-      final time = next.elapsedAt(_now());
-      final reward = Economy.rewardFor(
-        level: game.level,
-        firstSolve: game.level >= ref.read(progressProvider).currentLevel,
-        challenge: game.isChallenge,
-        hintsUsed: next.hintsUsed,
-      );
-      ref.read(walletProvider.notifier).add(reward);
-      next = next.copyWith(
-        elapsedBefore: time,
-        runningSince: null,
-        lastMove: tappedCell,
-        newMoveRecord: before != null && next.moves < before.fewestMoves,
-        newTimeRecord:
-            before != null && time.inSeconds < before.bestTime.inSeconds,
-        reward: reward,
-      );
-      ref
-          .read(levelRecordsProvider.notifier)
-          .recordSolve(
-            game.level,
-            time: time,
-            moves: next.moves,
-            hints: next.hintsUsed,
-          );
-      ref
-          .read(progressProvider.notifier)
-          .levelCompleted(
-            game.level,
-            time: time,
-            hints: next.hintsUsed,
-            moves: next.moves,
-          );
-      ref.read(adsProvider.notifier).recordSolve();
-    }
-    _set(next);
+    if (next.isWon) next = onWin(next, tappedCell);
+    publish(next);
+  }
+
+  /// How the next use of [helper] in [game] is paid, or `null` when this
+  /// game allows no more of it. Levels: the free ones first, then a token,
+  /// then dust (see [Economy]).
+  @protected
+  Cost? helperCost(Helper helper, GameState game) {
+    final wallet = ref.read(walletProvider);
+    return switch (helper) {
+      Helper.undo => Economy.undoCost(game.undosUsed, wallet),
+      Helper.hint => Economy.hintCost(game.hintsUsed, wallet),
+      Helper.rewind => Economy.rewindCost(wallet),
+    };
+  }
+
+  /// Pays [cost] for [helper] from the wallet; `false` when it is too little.
+  @protected
+  bool pay(Cost cost, Helper helper) =>
+      ref.read(walletProvider.notifier).pay(cost, helper: helper);
+
+  /// Whether "restart" also sets the move counter back to zero.
+  @protected
+  bool get restartResetsMoves => true;
+
+  /// Called when a move made [won] a solved board; returns the state to
+  /// publish. Levels: stop the clock, pay the reward and record progress,
+  /// records and the solve for the ad rules.
+  @protected
+  GameState onWin(GameState won, CellPosition? tappedCell) {
+    // Records are per level: only beating an earlier solve of this same
+    // level counts (a first solve has nothing to beat).
+    final before = ref.read(levelRecordsProvider)[won.level];
+    final time = won.elapsedAt(now());
+    final reward = Economy.rewardFor(
+      level: won.level,
+      firstSolve: won.level >= ref.read(progressProvider).currentLevel,
+      challenge: won.isChallenge,
+      hintsUsed: won.hintsUsed,
+    );
+    ref.read(walletProvider.notifier).add(reward);
+    final next = won.copyWith(
+      elapsedBefore: time,
+      runningSince: null,
+      lastMove: tappedCell,
+      newMoveRecord: before != null && won.moves < before.fewestMoves,
+      newTimeRecord:
+          before != null && time.inSeconds < before.bestTime.inSeconds,
+      reward: reward,
+    );
+    ref
+        .read(levelRecordsProvider.notifier)
+        .recordSolve(
+          won.level,
+          time: time,
+          moves: next.moves,
+          hints: next.hintsUsed,
+        );
+    ref
+        .read(progressProvider.notifier)
+        .levelCompleted(
+          won.level,
+          time: time,
+          hints: next.hintsUsed,
+          moves: next.moves,
+        );
+    ref.read(adsProvider.notifier).recordSolve();
+    return next;
   }
 
   /// Doubles the dust the win of the current level earned, after the player
@@ -335,9 +370,16 @@ class GameController extends Notifier<GameState?> {
     return extra;
   }
 
-  /// Publishes [game] and saves it (or clears the save once it is won).
-  void _set(GameState game) {
+  /// Publishes [game] and saves it.
+  @protected
+  void publish(GameState game) {
     state = game;
+    save(game);
+  }
+
+  /// Saves [game]. Levels: the save is cleared once the level is won.
+  @protected
+  void save(GameState game) {
     final storage = ref.read(storageProvider);
     if (game.isWon) {
       storage.clearGame();
@@ -347,7 +389,7 @@ class GameController extends Notifier<GameState?> {
           level: game.level,
           board: game.board.toString(),
           history: [for (final b in game.history) b.toString()],
-          elapsed: game.elapsedAt(_now()),
+          elapsed: game.elapsedAt(now()),
           hintsUsed: game.hintsUsed,
           moves: game.moves,
           undosUsed: game.undosUsed,

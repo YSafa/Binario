@@ -106,6 +106,23 @@ abstract final class DailyRules {
 
   /// How many players the leaderboard lists above the player's own row.
   static const leaderboardTop = 5;
+
+  /// Shortest and longest profile name.
+  static const nameMinLength = 3;
+  static const nameMaxLength = 16;
+
+  static final _namePattern = RegExp(
+    r'^[\p{L}\p{M}\p{N}]+( [\p{L}\p{M}\p{N}]+)*$',
+    unicode: true,
+  );
+
+  /// Whether [name] can be a profile name: [nameMinLength] to
+  /// [nameMaxLength] letters (any alphabet, with their accents) or digits,
+  /// with single spaces between words. Pass the trimmed name.
+  static bool isValidName(String name) =>
+      name.runes.length >= nameMinLength &&
+      name.runes.length <= nameMaxLength &&
+      _namePattern.hasMatch(name);
 }
 
 /// How hard a daily puzzle is. Each day's difficulty is drawn at random:

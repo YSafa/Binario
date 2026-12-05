@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../core/daily.dart';
+
 /// Long-term player data: level progress and statistics.
 class Progress {
   const Progress({
@@ -428,6 +430,110 @@ class SavedGame {
   );
 }
 
+/// An unfinished daily puzzle. Unlike [SavedGame] it keeps the puzzle
+/// itself (daily puzzles come from the server) and when the server started
+/// the attempt, since the daily clock never stops.
+class SavedDaily {
+  const SavedDaily({
+    required this.puzzle,
+    required this.startedAt,
+    required this.board,
+    this.history = const [],
+    this.hintsUsed = 0,
+    this.moves = 0,
+    this.undosUsed = 0,
+  });
+
+  /// The puzzle in its public JSON form (see `DailyPuzzle.toPublicJson`).
+  final Map<String, Object?> puzzle;
+
+  /// When the server recorded the start of the attempt.
+  final DateTime startedAt;
+
+  /// The board as text rows (see `Board.toString`).
+  final String board;
+
+  /// Undo history, oldest first, in the same text format.
+  final List<String> history;
+
+  final int hintsUsed;
+  final int moves;
+  final int undosUsed;
+
+  Map<String, Object?> toJson() => {
+    'puzzle': puzzle,
+    'startedAt': startedAt.toUtc().toIso8601String(),
+    'board': board,
+    'history': history,
+    'hintsUsed': hintsUsed,
+    'moves': moves,
+    'undosUsed': undosUsed,
+  };
+
+  factory SavedDaily.fromJson(Map<String, Object?> json) => SavedDaily(
+    puzzle: (json['puzzle']! as Map).cast<String, Object?>(),
+    startedAt: DateTime.parse(json['startedAt']! as String),
+    board: json['board']! as String,
+    history: [
+      for (final b in json['history'] as List<Object?>? ?? const [])
+        b! as String,
+    ],
+    hintsUsed: json['hintsUsed'] as int? ?? 0,
+    moves: json['moves'] as int? ?? 0,
+    undosUsed: json['undosUsed'] as int? ?? 0,
+  );
+}
+
+/// Everything the daily puzzle keeps on the phone: the streak with its
+/// freezes, the unfinished (or solved but not yet sent) daily game, and the
+/// last day whose prizes were already looked up.
+class DailyData {
+  const DailyData({
+    this.streak = DailyStreak.initial,
+    this.game,
+    this.prizesCheckedDay,
+  });
+
+  final DailyStreak streak;
+
+  /// The daily in progress; stays saved after the win until the result
+  /// reached the server.
+  final SavedDaily? game;
+
+  /// The last day (`DailyDay.key`) whose leaderboard was checked for a
+  /// prize, so a prize is never given twice.
+  final String? prizesCheckedDay;
+
+  DailyData copyWith({
+    DailyStreak? streak,
+    SavedDaily? game,
+    bool clearGame = false,
+    String? prizesCheckedDay,
+  }) => DailyData(
+    streak: streak ?? this.streak,
+    game: clearGame ? null : (game ?? this.game),
+    prizesCheckedDay: prizesCheckedDay ?? this.prizesCheckedDay,
+  );
+
+  Map<String, Object?> toJson() => {
+    'streak': streak.toJson(),
+    if (game != null) 'game': game!.toJson(),
+    if (prizesCheckedDay != null) 'prizesCheckedDay': prizesCheckedDay,
+  };
+
+  factory DailyData.fromJson(Map<String, Object?> json) {
+    final streak = json['streak'] as Map?;
+    final game = json['game'] as Map?;
+    return DailyData(
+      streak: streak == null
+          ? DailyStreak.initial
+          : DailyStreak.fromJson(streak.cast<String, Object?>()),
+      game: game == null ? null : SavedDaily.fromJson(game.cast()),
+      prizesCheckedDay: json['prizesCheckedDay'] as String?,
+    );
+  }
+}
+
 /// Where progress and the unfinished game are kept.
 ///
 /// Reads are synchronous (data is loaded once at start-up); writes are
@@ -458,6 +564,10 @@ abstract interface class GameStorage {
   /// Ad bookkeeping.
   AdState loadAds();
   Future<void> saveAds(AdState ads);
+
+  /// Daily puzzle streak and unfinished daily game.
+  DailyData loadDaily();
+  Future<void> saveDaily(DailyData daily);
 }
 
 /// The storage used by the app. Defaults to an in-memory store; `main`
@@ -475,6 +585,7 @@ class MemoryStorage implements GameStorage {
     Wallet wallet = Wallet.initial,
     Cosmetics cosmetics = const Cosmetics(),
     AdState ads = const AdState(),
+    DailyData daily = const DailyData(),
   })
     // ignore: prefer_initializing_formals
     : _progress = progress,
@@ -489,7 +600,9 @@ class MemoryStorage implements GameStorage {
        // ignore: prefer_initializing_formals
        _cosmetics = cosmetics,
        // ignore: prefer_initializing_formals
-       _ads = ads;
+       _ads = ads,
+       // ignore: prefer_initializing_formals
+       _daily = daily;
 
   Progress _progress;
   SavedGame? _game;
@@ -498,6 +611,13 @@ class MemoryStorage implements GameStorage {
   Wallet _wallet;
   Cosmetics _cosmetics;
   AdState _ads;
+  DailyData _daily;
+
+  @override
+  DailyData loadDaily() => _daily;
+
+  @override
+  Future<void> saveDaily(DailyData daily) async => _daily = daily;
 
   @override
   AdState loadAds() => _ads;
@@ -558,6 +678,7 @@ class SharedPreferencesStorage implements GameStorage {
   static const _walletKey = 'wallet.v1';
   static const _cosmeticsKey = 'cosmetics.v1';
   static const _adsKey = 'ads.v1';
+  static const _dailyKey = 'daily.v1';
 
   final SharedPreferencesWithCache _prefs;
 
@@ -574,6 +695,7 @@ class SharedPreferencesStorage implements GameStorage {
               _walletKey,
               _cosmeticsKey,
               _adsKey,
+              _dailyKey,
             },
           ),
         ),
@@ -623,6 +745,15 @@ class SharedPreferencesStorage implements GameStorage {
   @override
   Future<void> saveAds(AdState ads) =>
       _prefs.setString(_adsKey, jsonEncode(ads.toJson()));
+
+  @override
+  DailyData loadDaily() =>
+      _decode(_prefs.getString(_dailyKey), DailyData.fromJson) ??
+      const DailyData();
+
+  @override
+  Future<void> saveDaily(DailyData daily) =>
+      _prefs.setString(_dailyKey, jsonEncode(daily.toJson()));
 
   @override
   Cosmetics loadCosmetics() =>

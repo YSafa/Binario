@@ -41,6 +41,37 @@ void main() {
     });
   });
 
+  group('profile names', () {
+    test('letters of any alphabet, digits and single spaces', () {
+      for (final ok in [
+        'Ada',
+        'Yıldız Avcısı 7',
+        'Ünal',
+        'Наталья',
+        'さくら星',
+        'नमस्ते',
+        '1234567890123456',
+      ]) {
+        expect(DailyRules.isValidName(ok), isTrue, reason: ok);
+      }
+    });
+
+    test('too short, too long, symbols or extra spaces are refused', () {
+      for (final bad in [
+        'Al',
+        '12345678901234567',
+        'a_b_c',
+        'hi!!',
+        ' Ada',
+        'Ada ',
+        'Ada  Lovelace',
+        'ab\ncd',
+      ]) {
+        expect(DailyRules.isValidName(bad), isFalse, reason: bad);
+      }
+    });
+  });
+
   group('DailyDifficulty', () {
     test('percents add up to 100', () {
       final total = DailyDifficulty.values.fold(0, (s, d) => s + d.percent);

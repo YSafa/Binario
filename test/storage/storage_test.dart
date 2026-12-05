@@ -1,3 +1,4 @@
+import 'package:binario/core/daily.dart';
 import 'package:binario/core/model.dart';
 import 'package:binario/game/game_controller.dart';
 import 'package:binario/game/progress.dart';
@@ -13,10 +14,12 @@ void main() {
   final level = testLevel(empty: {CellPosition(0, 0), CellPosition(0, 1)});
 
   ProviderContainer containerWith(GameStorage storage) {
-    final c = ProviderContainer(overrides: [
-      storageProvider.overrideWithValue(storage),
-      levelGeneratorProvider.overrideWithValue((_) => level),
-    ]);
+    final c = ProviderContainer(
+      overrides: [
+        storageProvider.overrideWithValue(storage),
+        levelGeneratorProvider.overrideWithValue((_) => level),
+      ],
+    );
     addTearDown(c.dispose);
     return c;
   }
@@ -67,7 +70,8 @@ void main() {
 
     test('is loaded from storage', () {
       final c = containerWith(
-          MemoryStorage(progress: const Progress(currentLevel: 12)));
+        MemoryStorage(progress: const Progress(currentLevel: 12)),
+      );
       expect(c.read(progressProvider).currentLevel, 12);
     });
   });
@@ -120,8 +124,9 @@ void main() {
       expect(storage.loadGame(), isNull);
 
       await storage.saveProgress(const Progress(currentLevel: 5));
-      await storage
-          .saveGame(const SavedGame(level: 5, board: testSolutionText));
+      await storage.saveGame(
+        const SavedGame(level: 5, board: testSolutionText),
+      );
       final reopened = await SharedPreferencesStorage.open();
       expect(reopened.loadProgress().currentLevel, 5);
       expect(reopened.loadGame()!.level, 5);
@@ -148,6 +153,50 @@ void main() {
       expect(record.bestTime, const Duration(seconds: 75));
       expect(record.fewestMoves, 21);
       expect(record.solvedWithoutHints, isTrue);
+    });
+
+    test('persists the daily data apart from the level game', () async {
+      SharedPreferencesAsyncPlatform.instance =
+          InMemorySharedPreferencesAsync.empty();
+      final storage = await SharedPreferencesStorage.open();
+      expect(storage.loadDaily().streak, DailyStreak.initial);
+      expect(storage.loadDaily().game, isNull);
+
+      final startedAt = DateTime.utc(2026, 12, 5, 9, 30);
+      await storage.saveGame(
+        const SavedGame(level: 5, board: testSolutionText),
+      );
+      await storage.saveDaily(
+        DailyData(
+          streak: DailyStreak(count: 4, lastDay: DailyDay(2026, 12, 4)),
+          prizesCheckedDay: '2026-12-04',
+          game: SavedDaily(
+            puzzle: const {'day': '2026-12-05'},
+            startedAt: startedAt,
+            board: testSolutionText,
+            history: const [testSolutionText],
+            hintsUsed: 1,
+            moves: 9,
+            undosUsed: 3,
+          ),
+        ),
+      );
+      final reopened = await SharedPreferencesStorage.open();
+      final daily = reopened.loadDaily();
+      expect(daily.streak.count, 4);
+      expect(daily.streak.lastDay, DailyDay(2026, 12, 4));
+      expect(daily.prizesCheckedDay, '2026-12-04');
+      expect(daily.game?.startedAt, startedAt);
+      expect(daily.game?.puzzle['day'], '2026-12-05');
+      expect(daily.game?.history, [testSolutionText]);
+      expect(daily.game?.moves, 9);
+      expect(daily.game?.hintsUsed, 1);
+      expect(daily.game?.undosUsed, 3);
+      expect(reopened.loadGame()?.level, 5);
+
+      await reopened.saveDaily(daily.copyWith(clearGame: true));
+      expect(reopened.loadDaily().game, isNull);
+      expect(reopened.loadDaily().streak.count, 4);
     });
   });
 

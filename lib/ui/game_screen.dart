@@ -198,7 +198,10 @@ class _GameScreenState extends ConsumerState<GameScreen> {
         PaidResult.notEnoughDust => null,
         PaidResult.noMistakes => context.s.noMistakes,
         PaidResult.alreadyChecked => context.s.alreadyChecked,
-        PaidResult.done || PaidResult.unavailable => null,
+        // Only in daily puzzles, which hide a helper once it is used up.
+        PaidResult.done ||
+        PaidResult.unavailable ||
+        PaidResult.limitReached => null,
       };
       if (message != null) say(message);
     }
