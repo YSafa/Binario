@@ -1,0 +1,126 @@
+rules_version = '2';
+
+// Security rules of the daily puzzle (Spark plan: no Cloud Functions, so
+// these rules are the server). Every document the app writes is checked
+// here; anything not allowed below is refused.
+//
+// Layout (day = "2026-12-06", uid = Firebase Auth user):
+//   dailyPuzzles/{day}                 puzzle; readable once released
+//   dailySolutions/{day}               solution; never readable by the app
+//   dailyAttempts/{day}/players/{uid}  start of the only attempt
+//   dailyBoards/{day}/players/{uid}    the solved board (private)
+//   dailyResults/{day}/entries/{uid}   leaderboard row (public)
+//   profiles/{uid}                     profile name and streak (private)
+//
+// Puzzles and solutions are uploaded with server/upload_daily.mjs.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isMe(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function puzzle(day) {
+      return get(/databases/$(database)/documents/dailyPuzzles/$(day)).data;
+    }
+
+    // Whether the day's results are still accepted (until closesAt, one hour
+    // after the day ends) and it has started.
+    function dayOpen(day) {
+      let p = puzzle(day);
+      return request.time >= p.releaseAt && request.time < p.closesAt;
+    }
+
+    // 3-16 letters (any alphabet, with accents) or digits, single spaces
+    // between words. Mirrors DailyRules.isValidName in lib/core/daily.dart.
+    function validName(name) {
+      return name is string
+        && name.size() >= 3 && name.size() <= 16
+        && name.matches('^[\\p{L}\\p{M}\\p{N}]+( [\\p{L}\\p{M}\\p{N}]+)*$');
+    }
+
+    match /dailyPuzzles/{day} {
+      allow get: if signedIn() && request.time >= resource.data.releaseAt;
+      allow list, write: if false;
+    }
+
+    match /dailySolutions/{day} {
+      allow read, write: if false;
+    }
+
+    match /profiles/{uid} {
+      allow read: if isMe(uid);
+      allow create, update: if isMe(uid)
+        && request.resource.data.keys().hasOnly(['name', 'streak'])
+        && validName(request.resource.data.name)
+        && (!('streak' in request.resource.data)
+            || request.resource.data.streak is map);
+      allow delete: if isMe(uid);
+    }
+
+    // The only attempt of a day: created once with the server's time, never
+    // changed. Deleting it (account deletion) only after the day closed, so
+    // it cannot be used to play the day again.
+    match /dailyAttempts/{day}/players/{uid} {
+      allow read: if isMe(uid);
+      allow create: if isMe(uid)
+        && dayOpen(day)
+        && request.resource.data.keys().hasOnly(['startedAt'])
+        && request.resource.data.startedAt == request.time;
+      allow update: if false;
+      allow delete: if isMe(uid) && request.time >= puzzle(day).closesAt;
+    }
+
+    // The solved board, written in the same batch as the result. Kept
+    // private so nobody can read the solution off another player.
+    match /dailyBoards/{day}/players/{uid} {
+      allow read: if isMe(uid);
+      allow create: if isMe(uid)
+        && request.resource.data.keys().hasOnly(['board'])
+        && request.resource.data.board
+           == get(/databases/$(database)/documents/dailySolutions/$(day))
+              .data.solution;
+      allow update: if false;
+      allow delete: if isMe(uid) && request.time >= puzzle(day).closesAt;
+    }
+
+    // A leaderboard row. Ranked by seconds, then moves, then helpers, then
+    // submittedAt (see DailyResult in lib/core/daily.dart).
+    match /dailyResults/{day}/entries/{uid} {
+      allow read: if signedIn();
+      allow create: if isMe(uid) && validResult(day, uid);
+      allow update: if false;
+      allow delete: if isMe(uid) && request.time >= puzzle(day).closesAt;
+
+      function validResult(day, uid) {
+        let r = request.resource.data;
+        let attemptPath = /databases/$(database)/documents/dailyAttempts/$(day)/players/$(uid);
+        let profile = get(/databases/$(database)/documents/profiles/$(uid));
+        return r.keys().hasOnly(['name', 'seconds', 'moves', 'helpers', 'submittedAt'])
+          && r.keys().hasAll(['name', 'seconds', 'moves', 'helpers', 'submittedAt'])
+          && dayOpen(day)
+          && exists(attemptPath)
+          && validTime(r, get(attemptPath).data.startedAt)
+          // The solved board is written in the same batch and matches.
+          && existsAfter(/databases/$(database)/documents/dailyBoards/$(day)/players/$(uid))
+          && r.name == profile.data.name
+          && r.submittedAt == request.time
+          && r.moves is int && r.moves >= puzzle(day).empty
+          // At most the day's free helpers: 1 hint + 10 undos.
+          && r.helpers is int && r.helpers >= 0 && r.helpers <= 11;
+      }
+
+      // The clock stops while the player is away, so the time can be shorter
+      // than the time since the start, never longer (5 s slack for clock
+      // differences: DailyRules.clockSlack).
+      function validTime(r, startedAt) {
+        return r.seconds is int && r.seconds >= 0
+          && r.seconds <= (request.time - startedAt).seconds() + 5;
+      }
+    }
+  }
+}

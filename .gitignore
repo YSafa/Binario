@@ -64,3 +64,10 @@ design/figma-make/*.zip
 # Service account keys (full database access): never in the repo.
 *firebase-admin*.json
 *-firebase-adminsdk-*.json
+
+# server/ (Firestore rules and upload script)
+node_modules/
+.firebaserc
+firebase-debug.log
+firestore-debug.log
+ui-debug.log

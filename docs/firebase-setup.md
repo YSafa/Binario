@@ -63,15 +63,15 @@ Gizli anahtarı sohbete yazma; sadece Firebase konsoluna gir.
    (Firebase projesi).
 3. "Zorunlu kıl" (Enforce) düğmesine **henüz basma**; uygulama hazır olunca birlikte açacağız.
 
-## 7. Bilgisayar araçları (Adım 6'da)
-Node LTS kur: https://nodejs.org (kurulumdan sonra terminali yeniden aç). Sonra:
+## 7. Bilgisayar araçları
+Node LTS kur: https://nodejs.org (kurulumdan sonra terminali yeniden aç). PowerShell .ps1 çalıştırmadığı için komutlar `npm.cmd` / `firebase.cmd` diye yazılır:
 
 ```powershell
-npm install -g firebase-tools
+npm.cmd install -g firebase-tools
 ```
 
 ```powershell
-firebase login
+firebase.cmd login
 ```
 
 ```powershell
@@ -81,13 +81,50 @@ firebase login
 `flutterfire configure` komutunu Claude söyleyince proje klasöründe çalıştıracaksın.
 
 **Bulmaca yükleme anahtarı:** Firebase → Settings → Proje ayarları → **Hizmet hesapları** →
-**Yeni özel anahtar oluştur**. İnen JSON dosyasını `%USERPROFILE%inario-firebase-admin.json`
+**Yeni özel anahtar oluştur**. İnen JSON dosyasını `%USERPROFILE%\binario-firebase-admin.json`
 olarak kaydet (proje klasörüne koyma). Bu dosya veritabanına tam yetki verir: kimseyle paylaşma,
 sohbete yapıştırma. Claude sadece yolunu kullanır.
 
+## 8. Kurallar ve günlük bulmacalar (`server/` klasörü)
+Komutlar `server/` klasöründe çalışır. İlk sefer:
+
+```powershell
+cd C:\Projects\Binario\server
+```
+
+```powershell
+npm.cmd install
+```
+
+```powershell
+firebase.cmd use --add
+```
+(`firebase.cmd use --add` projeyi seçtirir ve kimliği `server/.firebaserc`'ye yazar; o dosya git dışında.)
+
+**Kural testleri** (Firestore emülatörü; Java gerekir, `java -version` ile bak):
+```powershell
+npm.cmd test
+```
+
+**Kuralları ve sıralama dizinini yükle:**
+```powershell
+npm.cmd run deploy
+```
+
+**Bir yıllık bulmacayı üret ve yükle** (proje klasöründe üret, `server/`'da yükle):
+```powershell
+& C:\src\flutter\bin\dart.bat run tool/make_daily.dart
+```
+
+```powershell
+node upload_daily.mjs ..\build\daily\daily-YYYY-AA-GG-365.json
+```
+Yüklenmiş günlere dokunulmaz. Ne kadar gün kaldığını görmek için `npm.cmd run check`; 30 günden az
+kalınca uyarır. Üretilen dosyada çözümler var: yükledikten sonra silebilirsin, kimseyle paylaşma.
+
 ## GitHub'da görünmeyecekler
-`lib/firebase_options.dart`, `android/app/google-services.json`, `firebase.json` ve `.firebaserc`
-`.gitignore`'da. Proje kimliği, uygulama kimlikleri ve API anahtarları sadece bu bilgisayarda kalır;
+`lib/firebase_options.dart`, `android/app/google-services.json`, kökteki `firebase.json` ve her
+`.firebaserc` `.gitignore`'da (`server/firebase.json` kimlik içermez, repoda kalır). Proje kimliği, uygulama kimlikleri ve API anahtarları sadece bu bilgisayarda kalır;
 yeni bilgisayarda `flutterfire configure` ile yeniden üretilir. Kodda ve belgelerde proje kimliği
 yazılmaz.
 

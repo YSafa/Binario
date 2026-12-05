@@ -1,0 +1,22 @@
+{
+  "name": "celestial-grid-server",
+  "private": true,
+  "description": "Firestore rules and daily puzzle upload for Celestial Grid (Spark plan, no Cloud Functions).",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "firebase emulators:exec --only firestore --project demo-binario \"node --test test/\"",
+    "upload": "node upload_daily.mjs",
+    "check": "node upload_daily.mjs --check",
+    "deploy": "firebase deploy --only firestore"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.0"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^4.0.0",
+    "firebase": "^11.0.0"
+  }
+}
