@@ -7,17 +7,16 @@ _Son güncelleme: 2026-12-05_
 
 ## Son oturumda yapılanlar
 - 1.9.0+16 derlendi (`dist/CelestialGrid-1.9.0.apk` + `.aab`), etiket `v1.9.0`, GitHub'da. 84 dil, ayarlardan
-  dil seçimi, telefon diliyle açılış, sağdan sola diller (arayüz aynalanır, tahta değil)
+  dil seçimi, telefon diliyle açılış, sağdan sola diller (arayüz aynalanır, tahta değil). Cihazda denendi, sorun yok
 - Kapalı test (Alpha, 16 testçi) 1.8.0 (15) ile sürüyor; testçilere güncelleme GİTMEYECEK (kullanıcı kararı)
 
 ## Sıradaki adım
-1. 1.9.0 APK'yı telefon/tablette dene (Android'e dokunan derleme; Arapça dahil birkaç dil + bir bölüm)
-2. Yeni içerik planı: her özellik için sorular → plan → onay. Konuşulacaklar: sunucu seçimi (ör. Firebase /
+1. Yeni içerik planı: her özellik için sorular → plan → onay. Konuşulacaklar: sunucu seçimi (ör. Firebase /
    Play Games Services), hesap gerekli mi, günlük bulmacanın seed'i (tarih → seed, çevrimdışı da çalışabilir),
    liderlik ölçütü (süre/hamle), hile koruması, gizlilik politikası + Play veri güvenliği formu güncellemesi
-3. Play Billing yayınlarken: İçerik derecelendirme "dijital satın alma: Evet", Veri güvenliği "Satın alma geçmişi"
-4. 14 gün dolunca Play Console → Üretime başvur (anket: test nasıl yapıldı, geri bildirim)
-5. Yayından önce: AdMob gerçek kimlikler + test cihazları; `store/listing-tr.md` güncel değil (mağaza,
+2. Play Billing yayınlarken: İçerik derecelendirme "dijital satın alma: Evet", Veri güvenliği "Satın alma geçmişi"
+3. 14 gün dolunca Play Console → Üretime başvur (anket: test nasıl yapıldı, geri bildirim)
+4. Yayından önce: AdMob gerçek kimlikler + test cihazları; `store/listing-tr.md` güncel değil (mağaza,
    yardımcılar, diller yok; veri güvenliği satırı yanlış), İngilizce ekran görüntüleri yok
 
 ## Denenen ve işe yaramayanlar
