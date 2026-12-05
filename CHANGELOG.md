@@ -6,7 +6,7 @@ Player-facing changes of Celestial Grid, newest first. Versions follow
 `+` in `pubspec.yaml` goes up by one for every APK/AAB that leaves the
 computer. Work that is not in a shared build yet goes under *Unreleased*.
 
-## Unreleased
+## 1.9.0 — 2026-12-05
 
 ### Added
 - The game speaks 84 languages: Turkish, English, German, Spanish, French,
