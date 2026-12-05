@@ -52,3 +52,15 @@ design/figma-make/*.zip
 
 # Built APKs to share (see CHANGELOG.md)
 /dist/
+
+# Firebase project identity (project id, app ids, API keys): kept off GitHub.
+# Recreate on a new machine with `flutterfire configure` (docs/firebase-setup.md).
+/lib/firebase_options.dart
+/android/app/google-services.json
+/firebase.json
+/.firebaserc
+/functions/.env*
+/functions/.runtimeconfig.json
+# Service account keys (full database access): never in the repo.
+*firebase-admin*.json
+*-firebase-adminsdk-*.json

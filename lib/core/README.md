@@ -8,3 +8,4 @@ Pure Dart puzzle engine. **Must not import Flutter.** Every change here ships wi
 - generator: seed -> solution -> clues; rejects puzzles that need guessing
 - difficulty: scores a puzzle by required rules and step count
 - levels: level number -> seed + target difficulty curve
+- daily: UTC day, daily difficulty mix, streak + freezes, result ranking

@@ -34,6 +34,22 @@ abstract final class Economy {
   static const milestoneHintTokens = 1;
   static const milestoneUndoTokens = 2;
 
+  /// Dust for solving the daily puzzle.
+  static const dailySolveReward = 20;
+
+  /// Extra dust when a daily solve completes a streak week.
+  static const dailyWeekBonus = 25;
+
+  /// Dust for the 1st, 2nd and 3rd place of a day's leaderboard.
+  static const dailyPrizes = [75, 50, 25];
+
+  /// Dust for one streak freeze in the shop.
+  static const freezePrice = 150;
+
+  /// Free helpers in a daily puzzle (the only ones allowed there).
+  static const dailyFreeHints = 1;
+  static const dailyFreeUndos = 10;
+
   /// What the first solve of [level] earns. Replays earn nothing, so an easy
   /// level cannot be farmed.
   static Reward rewardFor({
