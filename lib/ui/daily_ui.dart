@@ -15,6 +15,15 @@ import 'theme/app_colors.dart';
 import 'theme/app_theme.dart';
 import 'widgets/glass.dart';
 
+/// The daily button's icon at [now]: a sun from 06:00 to 18:00 UTC, a moon
+/// the rest of the day (the day itself changes at 00:00 UTC).
+IconData dailyTimeIcon(DateTime now) {
+  final hour = now.toUtc().hour;
+  return hour >= 6 && hour < 18
+      ? Icons.wb_sunny_outlined
+      : Icons.nightlight_outlined;
+}
+
 /// The name of a daily difficulty in the app's language.
 String difficultyName(BuildContext context, DailyDifficulty d) => switch (d) {
   DailyDifficulty.easy => context.s.difficultyEasy,
@@ -355,7 +364,7 @@ class _DailyMenuButtonState extends ConsumerState<DailyMenuButton> {
     final difficulty = status.difficultyOf(today);
     final inProgress = game != null && game.day == today && !game.isWon;
 
-    var icon = Icons.wb_sunny_outlined;
+    var icon = dailyTimeIcon(ref.read(clockProvider)());
     String? detail;
     final String label;
     if (result != null) {

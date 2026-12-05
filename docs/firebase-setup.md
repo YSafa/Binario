@@ -64,14 +64,10 @@ Gizli anahtarı sohbete yazma; sadece Firebase konsoluna gir.
 3. "Zorunlu kıl" (Enforce) düğmesine **henüz basma**; uygulama hazır olunca birlikte açacağız.
 
 ## 7. Bilgisayar araçları
-Node LTS kur: https://nodejs.org (kurulumdan sonra terminali yeniden aç). PowerShell .ps1 çalıştırmadığı için komutlar `npm.cmd` / `firebase.cmd` diye yazılır:
+Node LTS kurulu (`winget install OpenJS.NodeJS.LTS`). PowerShell .ps1 çalıştırmadığı için komutlar `npm.cmd` / `npx.cmd` diye yazılır. Firebase CLI `server/` klasörünün paketlerinde (`npm.cmd install` ile gelir), o yüzden `server/` içinde `npx.cmd firebase ...` diye çalışır. Giriş:
 
 ```powershell
-npm.cmd install -g firebase-tools
-```
-
-```powershell
-firebase.cmd login
+npx.cmd firebase login
 ```
 
 ```powershell
@@ -97,9 +93,9 @@ npm.cmd install
 ```
 
 ```powershell
-firebase.cmd use --add
+npx.cmd firebase use --add
 ```
-(`firebase.cmd use --add` projeyi seçtirir ve kimliği `server/.firebaserc`'ye yazar; o dosya git dışında.)
+(`npx.cmd firebase use --add` projeyi seçtirir ve kimliği `server/.firebaserc`'ye yazar; o dosya git dışında.)
 
 **Kural testleri** (Firestore emülatörü; Java gerekir, `java -version` ile bak):
 ```powershell
