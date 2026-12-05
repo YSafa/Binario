@@ -9,10 +9,14 @@ computer. Work that is not in a shared build yet goes under *Unreleased*.
 ## Unreleased
 
 ### Added
-- The game speaks English too: every screen, hint, tutorial lesson and shop
-  item name. It starts in the phone's language (English when the phone's
-  language has no translation yet), and Settings → "Dil / Language" picks a
-  language by hand.
+- The game speaks 42 languages: Turkish, English and 40 more (German,
+  Spanish, French, Italian, Portuguese, Dutch, Polish, the Nordic languages,
+  Czech, Hungarian, Romanian, Indonesian, Swahili, Zulu and others): every
+  screen, hint, tutorial lesson and shop item name. It starts in the phone's
+  language (English when the phone's language has no translation yet), and
+  Settings → language lists every language by its own name; the ones that
+  need other alphabets (Arabic, Japanese, Russian...) show as coming soon.
+- The main menu's buttons keep the same 2 + 2 + 1 layout in every language.
 
 ### Fixed
 - A row-analysis hint about a column no longer says "satırdaki" (row).

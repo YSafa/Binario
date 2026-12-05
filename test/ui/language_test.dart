@@ -74,7 +74,7 @@ void main() {
 
     test('without a pick, the first translated phone language', () {
       expect(
-        resolveGameLocale(null, const [Locale('de'), Locale('tr', 'TR')]),
+        resolveGameLocale(null, const [Locale('zz'), Locale('tr', 'TR')]),
         const Locale('tr'),
       );
       expect(
@@ -87,6 +87,25 @@ void main() {
       expect(resolveGameLocale(null, const [Locale('ja')]), const Locale('en'));
       expect(resolveGameLocale(null, null), const Locale('en'));
       expect(resolveGameLocale('xx', const [Locale('ja')]), const Locale('en'));
+    });
+
+    test('other codes for the same language are understood', () {
+      expect(resolveGameLocale(null, const [Locale('no')]), const Locale('nb'));
+      expect(resolveGameLocale(null, const [Locale('nn')]), const Locale('nb'));
+      expect(
+        resolveGameLocale(null, const [Locale('tl')]),
+        const Locale('fil'),
+      );
+    });
+
+    test('every translated language starts the app in its own language', () {
+      for (final code in languageNames.keys) {
+        expect(
+          resolveGameLocale(null, [Locale(code)]),
+          Locale(code),
+          reason: code,
+        );
+      }
     });
   });
 
@@ -168,6 +187,8 @@ void main() {
             matching: find.byType(Scrollable),
           ),
         );
+        await tester.ensureVisible(find.byKey(ValueKey('language-$code')));
+        await tester.pumpAndSettle();
         await tester.tap(find.byKey(ValueKey('language-$code')));
         await tester.pumpAndSettle();
         if (languageNames.containsKey(code)) current = code;
@@ -179,7 +200,7 @@ void main() {
       expect(find.text('English'), findsOneWidget);
 
       // A language that is not translated yet cannot be picked.
-      await pick('de');
+      await pick('ja');
       expect(find.byKey(const ValueKey('language-list')), findsOneWidget);
       expect(find.text(en.languageSoon), findsWidgets);
       await tester.tap(find.text(en.close).last);

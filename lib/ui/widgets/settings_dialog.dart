@@ -186,11 +186,13 @@ class _SettingsDialog extends ConsumerWidget {
                           style: AppTheme.label(color: c.textMuted),
                         ),
                       ),
-                      _LanguagePicker(
-                        onChanged: (code) {
-                          playSfx(ref, Sfx.click);
-                          controller.setLanguage(code);
-                        },
+                      Flexible(
+                        child: _LanguagePicker(
+                          onChanged: (code) {
+                            playSfx(ref, Sfx.click);
+                            controller.setLanguage(code);
+                          },
+                        ),
                       ),
                     ],
                   ),
@@ -293,9 +295,13 @@ class _LanguagePicker extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
-            languageName(current),
-            style: AppTheme.text(size: 14, color: c.cyan),
+          Flexible(
+            child: Text(
+              languageName(current),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppTheme.text(size: 14, color: c.cyan),
+            ),
           ),
           Icon(Icons.chevron_right_rounded, size: 20, color: c.cyan),
         ],

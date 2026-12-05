@@ -1,0 +1,753 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Bosnian (`bs`).
+class AppLocalizationsBs extends AppLocalizations {
+  AppLocalizationsBs([String locale = 'bs']) : super(locale);
+
+  @override
+  String get subtitle => 'Logička zagonetka sa zvijezdama i mjesecima';
+
+  @override
+  String get play => 'Igraj';
+
+  @override
+  String get continueGame => 'Nastavi';
+
+  @override
+  String get howToPlay => 'Kako igrati';
+
+  @override
+  String get ok => 'U redu';
+
+  @override
+  String get back => 'Nazad';
+
+  @override
+  String level(int n) {
+    return 'Nivo $n';
+  }
+
+  @override
+  String playLevel(int n) {
+    return 'Igraj · Nivo $n';
+  }
+
+  @override
+  String continueLevel(int n) {
+    return 'Nastavi · Nivo $n';
+  }
+
+  @override
+  String get levels => 'Nivoi';
+
+  @override
+  String get levelNotSolved => 'Još nije riješeno';
+
+  @override
+  String get levelNoRecord =>
+      'Ovaj nivo još nema rekord. Riješi ga ponovo da ga vidiš ovdje.';
+
+  @override
+  String get recordTime => 'Najbolje vrijeme';
+
+  @override
+  String get recordMoves => 'Najmanje poteza';
+
+  @override
+  String get recordNoHints => 'Bez savjeta';
+
+  @override
+  String get yes => 'Da';
+
+  @override
+  String get no => 'Ne';
+
+  @override
+  String get cancel => 'Otkaži';
+
+  @override
+  String get abandonTitle => 'Nedovršen nivo';
+
+  @override
+  String abandonBody(int unfinished, int next) {
+    return 'Nivo $unfinished nije završen. Napustiti ga i otvoriti nivo $next? Napredak u nedovršenom nivou bit će izgubljen.';
+  }
+
+  @override
+  String get challenge => 'Izazov ✦';
+
+  @override
+  String get challengeBody =>
+      'Ovaj nivo traži malo više razmišljanja: možda ćeš morati gledati cijeli red ili kolonu odjednom.';
+
+  @override
+  String get time => 'Vrijeme';
+
+  @override
+  String get moves => 'Potezi';
+
+  @override
+  String get levelLabel => 'Nivo';
+
+  @override
+  String get hints => 'Savjeti';
+
+  @override
+  String get winTitle => 'Zagonetka riješena';
+
+  @override
+  String get nextLevel => 'Sljedeći nivo';
+
+  @override
+  String get mainMenu => 'Glavni meni';
+
+  @override
+  String get hint => 'Savjet';
+
+  @override
+  String get hintTitle => 'Savjet';
+
+  @override
+  String get hintMistakeTitle => 'Postoji greška';
+
+  @override
+  String get applyHint => 'Postavi';
+
+  @override
+  String get clearCell => 'Očisti';
+
+  @override
+  String get close => 'Zatvori';
+
+  @override
+  String get undo => 'Poništi';
+
+  @override
+  String get restart => 'Ispočetka';
+
+  @override
+  String get rewind => 'Bez greške';
+
+  @override
+  String get dust => 'Zvjezdana prašina';
+
+  @override
+  String get token => 'Žeton';
+
+  @override
+  String get free => 'Besplatno';
+
+  @override
+  String get shop => 'Prodavnica';
+
+  @override
+  String get shopThemes => 'Teme';
+
+  @override
+  String get shopStars => 'Zvijezde';
+
+  @override
+  String get shopMoons => 'Mjeseci';
+
+  @override
+  String get shopColors => 'Boje';
+
+  @override
+  String get helpers => 'Pomagala';
+
+  @override
+  String helperName(String helper) {
+    String _temp0 = intl.Intl.selectLogic(helper, {
+      'hint': 'Savjet',
+      'undo': 'Poništi',
+      'other': 'Bez greške',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String helperDescription(String helper) {
+    String _temp0 = intl.Intl.selectLogic(helper, {
+      'hint': 'Pokazuje sljedeći korak i zašto; ako na tabli postoji greška, prvo nju.',
+      'undo': 'Poništava tvoj posljednji potez.',
+      'other': 'Vraća tablu na posljednje potpuno ispravno stanje i poništava kasnije poteze.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String ownedCount(int n) {
+    return 'Imaš: $n';
+  }
+
+  @override
+  String get all => 'Sve';
+
+  @override
+  String get confirmPurchase => 'Kupovina';
+
+  @override
+  String buyHelpers(int count, String name, int price) {
+    return 'Kupi · $count × $name · prašina: $price';
+  }
+
+  @override
+  String confirmHelpers(int count, String name, int price) {
+    return '$count × $name za zvjezdanu prašinu: $price. Potvrđuješ?';
+  }
+
+  @override
+  String helpersBought(int count, String name) {
+    return 'Dodano: $count × $name.';
+  }
+
+  @override
+  String get colorFor => 'Boja:';
+
+  @override
+  String get forStars => 'Zvijezde';
+
+  @override
+  String get forMoons => 'Mjeseci';
+
+  @override
+  String get usedOnStars => 'na zvijezdama';
+
+  @override
+  String get usedOnMoons => 'na mjesecima';
+
+  @override
+  String usedOn(String where) {
+    return 'Koristi se $where';
+  }
+
+  @override
+  String colorTaken(String where) {
+    String _temp0 = intl.Intl.selectLogic(where, {
+      'moons': 'mjesecima',
+      'other': 'zvijezdama',
+    });
+    return 'Ova boja se koristi na $_temp0. Zvijezde i mjeseci ne mogu imati istu boju.';
+  }
+
+  @override
+  String get inventory => 'Inventar';
+
+  @override
+  String get inUse => 'U upotrebi';
+
+  @override
+  String get owned => 'Tvoje';
+
+  @override
+  String get use => 'Koristi';
+
+  @override
+  String buyFor(int price) {
+    return 'Kupi · zvjezdana prašina: $price';
+  }
+
+  @override
+  String get bought => 'Kupljeno i u upotrebi.';
+
+  @override
+  String appearance(
+    String theme,
+    String star,
+    String starColor,
+    String moon,
+    String moonColor,
+  ) {
+    return 'Izgled: $theme · $star ($starColor) · $moon ($moonColor)';
+  }
+
+  @override
+  String themeName(String id) {
+    String _temp0 = intl.Intl.selectLogic(id, {
+      'night': 'Noć',
+      'sunset': 'Zalazak sunca',
+      'ocean': 'Okean',
+      'forest': 'Šuma',
+      'lavender': 'Lavanda',
+      'aurora': 'Polarna svjetlost',
+      'desert': 'Pustinja',
+      'glacier': 'Glečer',
+      'nebula': 'Galaksija',
+      'coral': 'Greben',
+      'midnight': 'Ponoć',
+      'other': '?',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String starName(String id) {
+    String _temp0 = intl.Intl.selectLogic(id, {
+      'solar': 'Sunce',
+      'nova': 'Iskra',
+      'polar': 'Sjevernjača',
+      'vega': 'Vega',
+      'halo': 'Oreol',
+      'aurora': 'Zora',
+      'comet': 'Kometa',
+      'zenith': 'Zenit',
+      'ember': 'Žar',
+      'astra': 'Astra',
+      'lyra': 'Lira',
+      'sirius': 'Sirijus',
+      'dawn': 'Svitanje',
+      'pulse': 'Puls',
+      'prism': 'Prizma',
+      'cosmos': 'Kosmos',
+      'flare': 'Plamen',
+      'arctic': 'Mraz',
+      'lotus': 'Lotos',
+      'ion': 'Jon',
+      'crown': 'Kruna',
+      'echo': 'Jeka',
+      'orbit': 'Orbita',
+      'radiant': 'Sjaj',
+      'solstice': 'Solsticij',
+      'mirage': 'Fatamorgana',
+      'nebula': 'Maglina',
+      'photon': 'Foton',
+      'celeste': 'Nebo',
+      'equinox': 'Ekvinocij',
+      'lumen': 'Svjetlo',
+      'quasar': 'Kvazar',
+      'other': '?',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String moonName(String id) {
+    String _temp0 = intl.Intl.selectLogic(id, {
+      'luna': 'Srp',
+      'dusk': 'Sumrak',
+      'eclipse': 'Pomračenje',
+      'tide': 'Plima',
+      'selene': 'Pun mjesec',
+      'noctis': 'Tama',
+      'crescent': 'Krater',
+      'velvet': 'Pliš',
+      'indigo': 'Noćno plava',
+      'twilight': 'Veče',
+      'dream': 'San',
+      'misty': 'Maglovit',
+      'opal': 'Opal',
+      'bluehour': 'Plavi sat',
+      'iris': 'Perunika',
+      'astral': 'Zvjezdan',
+      'rosemoon': 'Ružičasti mjesec',
+      'coral': 'Koral',
+      'blush': 'Rumenilo',
+      'amethyst': 'Ametist',
+      'lavender': 'Mermer',
+      'marine': 'More',
+      'lagoon': 'Uvala',
+      'mint': 'Povjetarac',
+      'jade': 'Žad',
+      'pearl': 'Biser',
+      'frost': 'Inje',
+      'silver': 'Srebro',
+      'cloud': 'Pamuk',
+      'moonstone': 'Mjesečev kamen',
+      'horizon': 'Horizont',
+      'aether': 'Eter',
+      'other': '?',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String colorName(String id) {
+    String _temp0 = intl.Intl.selectLogic(id, {
+      'cf2c94c': 'Zlatna',
+      'cb692f6': 'Ljubičasta',
+      'cfde047': 'Limun',
+      'cfbbf24': 'Suncokret',
+      'cf59e0b': 'Ćilibar',
+      'cd97706': 'Med',
+      'cfdba74': 'Breskva',
+      'cfb923c': 'Mandarina',
+      'cf97316': 'Narandžasta',
+      'cff8a5b': 'Losos',
+      'cfb7185': 'Ruža',
+      'cfda4af': 'Puder roza',
+      'cf472b6': 'Roza',
+      'cf0abfc': 'Orhideja',
+      'ce879f9': 'Fuksija',
+      'cd8b4fe': 'Jorgovan',
+      'cc084fc': 'Ametist',
+      'ca78bfa': 'Ljubica',
+      'c8b5cf6': 'Grožđe',
+      'ca5b4fc': 'Oblak',
+      'c818cf8': 'Zimzelen',
+      'c7c83fd': 'Perunika',
+      'c6366f1': 'Indigo',
+      'c93c5fd': 'Ledeno plava',
+      'c60a5fa': 'Nebesko plava',
+      'c38bdf8': 'More',
+      'c0ea5e9': 'Safir',
+      'c67e8f9': 'Akvamarin',
+      'c22d3ee': 'Tirkizna',
+      'c5eead4': 'Vodeno zelena',
+      'c2dd4bf': 'Laguna',
+      'c14b8a6': 'Plavozelena',
+      'c6ee7b7': 'Nana',
+      'c86efac': 'Klica',
+      'ca3e635': 'Limeta',
+      'cbef264': 'Pistacija',
+      'cd9f99d': 'Čajno zelena',
+      'other': '?',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get watchAdDouble => '2x zvjezdana prašina · Pogledaj reklamu';
+
+  @override
+  String dustAdOffer(int dust) {
+    return 'Pogledaj reklamu +$dust';
+  }
+
+  @override
+  String dustEarned(int dust) {
+    return 'Dobijaš zvjezdanu prašinu: +$dust.';
+  }
+
+  @override
+  String rewardDoubled(int dust) {
+    return 'Nagrada udvostručena: zvjezdana prašina +$dust.';
+  }
+
+  @override
+  String get adUnavailable =>
+      'Reklama se sada nije mogla učitati. Pokušaj ponovo malo kasnije.';
+
+  @override
+  String get privacyOptions => 'Opcije privatnosti';
+
+  @override
+  String get notEnoughDust =>
+      'Nemaš dovoljno zvjezdane prašine. Rješavaj nivoe da zaradiš još.';
+
+  @override
+  String get noMistakes => 'Nema grešaka, tvoja tabla je na dobrom putu.';
+
+  @override
+  String get alreadyChecked =>
+      'Ovu tablu si već provjerio. Prvo odigraj novi potez.';
+
+  @override
+  String dustBalance(int dust, int hintTokens, int undoTokens) {
+    return 'Zvjezdana prašina: $dust · Savjeti: $hintTokens · Poništavanja: $undoTokens';
+  }
+
+  @override
+  String rewardTokens(int hints, int undos) {
+    return 'Savjeti +$hints, Poništavanja +$undos';
+  }
+
+  @override
+  String get settings => 'Postavke';
+
+  @override
+  String get sfxVolume => 'Zvučni efekti';
+
+  @override
+  String get darkTheme => 'Tamna tema';
+
+  @override
+  String get vibration => 'Vibracija';
+
+  @override
+  String get language => 'Jezik';
+
+  @override
+  String get languageSoon => 'Uskoro';
+
+  @override
+  String get backToMenu => 'Nazad na glavni meni';
+
+  @override
+  String versionLabel(String version) {
+    return 'Celestial Grid · Verzija $version';
+  }
+
+  @override
+  String get tutorial => 'Uputstvo';
+
+  @override
+  String get openTutorial => 'Otvori uputstvo';
+
+  @override
+  String get skip => 'Preskoči';
+
+  @override
+  String get start => 'Kreni';
+
+  @override
+  String get tutorialWrong => 'Još ne, dodirni još jednom.';
+
+  @override
+  String get tutorialWell => 'Odlično!';
+
+  @override
+  String tutorialProgress(int step, int total) {
+    return '$step / $total';
+  }
+
+  @override
+  String tutorialTitle(String lesson) {
+    String _temp0 = intl.Intl.selectLogic(lesson, {
+      'tap': 'Dodirni i postavi',
+      'pair': 'Najviše dva jedan do drugog',
+      'lineFull': 'Pola zvijezda, pola mjeseci',
+      'constraint': 'Znakovi = i ×',
+      'other': 'Spreman si!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String tutorialBody(String lesson) {
+    String _temp0 = intl.Intl.selectLogic(lesson, {
+      'tap': 'Svaki dodir mijenja polje: prazno → zvijezda → mjesec. Stavi zvijezdu u polje koje svijetli.',
+      'pair': 'U redu ili koloni ne smiju stajati tri ista simbola jedan do drugog. Ako zapneš, pomaže Savjet: pritisni dugme Savjet dolje.',
+      'lineFull': 'Svaki red i kolona imaju 3 zvijezde i 3 mjeseca. U ovaj red je greškom stavljen četvrti mjesec. Poništi poništava tvoj posljednji potez: pritisni dugme Poništi.',
+      'constraint': 'Polja spojena znakom = su ista, spojena znakom × različita. U tvoja posljednja dva poteza ima greška. Bez greške vraća tablu na posljednje potpuno ispravno stanje: pritisni dugme Bez greške.',
+      'other': 'Svaka se zagonetka rješava samo logikom, bez pogađanja. Savjet, Poništi i Bez greške su uz tebe na svakom nivou. Uživaj!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String tutorialAfterHelper(String lesson) {
+    String _temp0 = intl.Intl.selectLogic(lesson, {
+      'pair': 'Savjet pokazuje sljedeći korak i zašto: pored dva označena mjeseca ne može stajati treći. Stavi zvijezdu u polje koje svijetli.',
+      'lineFull': 'Mjesec je poništen. Red već ima 3 mjeseca; šta ide u posljednje polje?',
+      'constraint': 'Pogrešni potezi su poništeni. Susjedno polje je mjesec, a između njih je =; šta ide u polje koje svijetli?',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get helpersAndRewards => 'Pomagala i nagrade';
+
+  @override
+  String helperRuleFree(int hints, int undos) {
+    return 'Na svakom nivou imaš besplatno: savjeti $hints, poništavanja $undos.';
+  }
+
+  @override
+  String helperRuleMilestone(int every, int hints, int undos) {
+    return 'Svakih $every nivoa, pri prvom rješavanju dobijaš savjete +$hints i poništavanja +$undos.';
+  }
+
+  @override
+  String helperRulePrices(int hint, int undo, int rewind) {
+    return 'Kad potrošiš besplatna korištenja i žetone, pomagala koštaju zvjezdanu prašinu: savjet $hint, poništavanje $undo, Bez greške $rewind. Možeš ih kupiti i unaprijed na kartici Pomagala u prodavnici.';
+  }
+
+  @override
+  String get helperRuleCheck =>
+      'Bez greške ne provjerava istu tablu dvaput; odigraj novi potez prije ponovne upotrebe.';
+
+  @override
+  String helperRuleRewards(int reward, int bonus, int multiplier) {
+    return 'Prvo rješavanje novog nivoa donosi zvjezdanu prašinu: $reward, a bez savjeta još +$bonus. Izazovi donose $multiplier× više.';
+  }
+
+  @override
+  String get statsTitle => 'Statistika';
+
+  @override
+  String get statSolved => 'Riješeno';
+
+  @override
+  String get statBest => 'Najbolje vrijeme';
+
+  @override
+  String get statAverage => 'Prosjek';
+
+  @override
+  String get statNoHints => 'Riješeno bez savjeta';
+
+  @override
+  String get statLevel => 'Trenutni nivo';
+
+  @override
+  String get statTotal => 'Ukupno vrijeme';
+
+  @override
+  String get statHintsUsed => 'Iskorišteni savjeti';
+
+  @override
+  String get statFewestMoves => 'Najmanje poteza';
+
+  @override
+  String get statAverageMoves => 'Prosječno poteza';
+
+  @override
+  String valueWithLevel(String value, int level) {
+    return '$value (N$level)';
+  }
+
+  @override
+  String get newRecord => 'Novi rekord!';
+
+  @override
+  String get record => 'Rekord';
+
+  @override
+  String get statsEmpty =>
+      'Još nema riješenih nivoa. Statistika će se pojaviti ovdje nakon prvog nivoa.';
+
+  @override
+  String get rule1 =>
+      'U svako polje stavi zvijezdu ili mjesec. Svaki dodir ga mijenja: prazno → zvijezda → mjesec → prazno.';
+
+  @override
+  String get rule2 =>
+      'U redu ili koloni mogu stajati najviše dva ista simbola jedan do drugog.';
+
+  @override
+  String get rule3 => 'Svaki red i kolona imaju 3 zvijezde i 3 mjeseca.';
+
+  @override
+  String get rule4 =>
+      'Polja spojena znakom = moraju biti ista, spojena znakom × različita.';
+
+  @override
+  String get rule5 =>
+      'Svaka se zagonetka može riješiti samo logikom, bez pogađanja. Ako zapneš, Savjet ti pokazuje sljedeći korak i zašto.';
+
+  @override
+  String get hintThreeInARow =>
+      'Tri ista simbola ne smiju stajati jedan do drugog. Promijeni jedno od označenih polja.';
+
+  @override
+  String hintTooManyInLine(String line) {
+    String _temp0 = intl.Intl.selectLogic(line, {
+      'row': 'om redu',
+      'other': 'oj koloni',
+    });
+    return 'Svaki red i kolona moraju imati 3 zvijezde i 3 mjeseca. U označen$_temp0 ima previše ovog simbola.';
+  }
+
+  @override
+  String get hintSameBroken =>
+      'Polja spojena znakom = moraju imati isti simbol.';
+
+  @override
+  String get hintDifferentBroken =>
+      'Polja spojena znakom × moraju imati različite simbole.';
+
+  @override
+  String get hintWrongCell =>
+      'Označeno polje je pogrešno. Sada se ne krši nijedno pravilo, ali s ovim simbolom zagonetka nema rješenja. Očisti polje.';
+
+  @override
+  String hintReveal(String symbol) {
+    String _temp0 = intl.Intl.selectLogic(symbol, {
+      'star': 'zvijezda',
+      'other': 'mjesec',
+    });
+    return 'U označenom polju mora biti $_temp0.';
+  }
+
+  @override
+  String hintPair(String symbol, String other) {
+    String _temp0 = intl.Intl.selectLogic(other, {
+      'star': 'zvijezde',
+      'other': 'mjeseci',
+    });
+    String _temp1 = intl.Intl.selectLogic(symbol, {
+      'star': 'zvijezda',
+      'other': 'mjesec',
+    });
+    return 'Jedan do drugog stoje dva simbola: $_temp0. Tri ista zaredom nisu dozvoljena, pa u označenom polju mora biti $_temp1.';
+  }
+
+  @override
+  String hintSandwich(String symbol, String other) {
+    String _temp0 = intl.Intl.selectLogic(other, {
+      'star': 'zvijezde',
+      'other': 'mjeseci',
+    });
+    String _temp1 = intl.Intl.selectLogic(symbol, {
+      'star': 'zvijezda',
+      'other': 'mjesec',
+    });
+    return 'Između dva ista simbola ($_temp0) je samo jedno prazno polje. Isti simbol tu bi dao tri zaredom, pa u označenom polju mora biti $_temp1.';
+  }
+
+  @override
+  String hintConstraintSame(String symbol) {
+    String _temp0 = intl.Intl.selectLogic(symbol, {
+      'star': 'zvijezda',
+      'other': 'mjesec',
+    });
+    String _temp1 = intl.Intl.selectLogic(symbol, {
+      'star': 'zvijezda',
+      'other': 'mjesec',
+    });
+    return 'Znak = znači da su oba polja ista. U susjednom polju je $_temp0, pa i u označenom polju mora biti $_temp1.';
+  }
+
+  @override
+  String hintConstraintDifferent(String symbol, String other) {
+    String _temp0 = intl.Intl.selectLogic(other, {
+      'star': 'zvijezda',
+      'other': 'mjesec',
+    });
+    String _temp1 = intl.Intl.selectLogic(symbol, {
+      'star': 'zvijezda',
+      'other': 'mjesec',
+    });
+    return 'Znak × znači da su polja različita. U susjednom polju je $_temp0, pa u označenom polju mora biti $_temp1.';
+  }
+
+  @override
+  String hintLineFull(String line, String symbol, String other) {
+    String _temp0 = intl.Intl.selectLogic(line, {
+      'row': 'Ovaj red',
+      'other': 'Ova kolona',
+    });
+    String _temp1 = intl.Intl.selectLogic(other, {
+      'star': 'zvijezde',
+      'other': 'mjeseci',
+    });
+    String _temp2 = intl.Intl.selectLogic(symbol, {
+      'star': 'zvijezde',
+      'other': 'mjeseci',
+    });
+    return '$_temp0 već ima 3 simbola: $_temp1. U preostalim poljima moraju biti $_temp2.';
+  }
+
+  @override
+  String hintLineAnalysis(String line, String symbol) {
+    String _temp0 = intl.Intl.selectLogic(line, {
+      'row': 'ovog reda',
+      'other': 'ove kolone',
+    });
+    String _temp1 = intl.Intl.selectLogic(symbol, {
+      'star': 'zvijezda',
+      'other': 'mjesec',
+    });
+    String _temp2 = intl.Intl.selectLogic(line, {
+      'row': 'redu',
+      'other': 'koloni',
+    });
+    return 'Svaki ispravan način popunjavanja $_temp0 stavlja u označeno polje: $_temp1. Razmisli zajedno o praznim poljima i znakovima u $_temp2.';
+  }
+}

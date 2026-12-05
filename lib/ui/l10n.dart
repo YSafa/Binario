@@ -1,5 +1,5 @@
 import 'package:cupertino_ui/cupertino_ui.dart'
-    show GlobalCupertinoLocalizations;
+    show CupertinoLocalizations, GlobalCupertinoLocalizations;
 import 'package:flutter_localizations/flutter_localizations.dart'
     show GlobalWidgetsLocalizations;
 import 'package:material_ui/material_ui.dart';
@@ -17,47 +17,69 @@ const appTitle = 'Celestial Grid';
 ///
 /// Add a language here (and remove it from [upcomingLanguageNames]) when its
 /// `lib/l10n/app_<code>.arb` file is added.
-const languageNames = {'en': 'English', 'tr': 'Türkçe'};
+const languageNames = {
+  'en': 'English',
+  'tr': 'Türkçe',
+  'de': 'Deutsch',
+  'es': 'Español',
+  'fr': 'Français',
+  'it': 'Italiano',
+  'pt': 'Português',
+  'nl': 'Nederlands',
+  'pl': 'Polski',
+  'sv': 'Svenska',
+  'da': 'Dansk',
+  'nb': 'Norsk bokmål',
+  'fi': 'Suomi',
+  'cs': 'Čeština',
+  'sk': 'Slovenčina',
+  'hu': 'Magyar',
+  'ro': 'Română',
+  'hr': 'Hrvatski',
+  'ca': 'Català',
+  'id': 'Bahasa Indonesia',
+  'ms': 'Bahasa Melayu',
+  'bs': 'Bosanski',
+  'sl': 'Slovenščina',
+  'et': 'Eesti',
+  'lt': 'Lietuvių',
+  'lv': 'Latviešu',
+  'is': 'Íslenska',
+  'sq': 'Shqip',
+  'gl': 'Galego',
+  'eu': 'Euskara',
+  'cy': 'Cymraeg',
+  'ga': 'Gaeilge',
+  'mt': 'Malti',
+  'af': 'Afrikaans',
+  'fil': 'Filipino',
+  'sw': 'Kiswahili',
+  'uz': "O'zbekcha",
+  'tk': 'Türkmençe',
+  'jv': 'Basa Jawa',
+  'so': 'Soomaali',
+  'xh': 'isiXhosa',
+  'zu': 'isiZulu',
+};
 
 /// Languages listed in the settings as "coming soon": not translated yet, so
 /// they cannot be picked. Each in its own name.
 const upcomingLanguageNames = {
-  'af': 'Afrikaans',
   'am': 'አማርኛ',
   'ar': 'العربية',
   'az': 'Azərbaycan dili',
   'be': 'Беларуская',
   'bg': 'Български',
   'bn': 'বাংলা',
-  'bs': 'Bosanski',
-  'ca': 'Català',
-  'cs': 'Čeština',
-  'cy': 'Cymraeg',
-  'da': 'Dansk',
-  'de': 'Deutsch',
   'el': 'Ελληνικά',
-  'es': 'Español',
-  'et': 'Eesti',
-  'eu': 'Euskara',
   'fa': 'فارسی',
-  'fi': 'Suomi',
-  'fil': 'Filipino',
-  'fr': 'Français',
-  'ga': 'Gaeilge',
-  'gl': 'Galego',
   'gu': 'ગુજરાતી',
   'ha': 'Hausa',
   'he': 'עברית',
   'hi': 'हिन्दी',
-  'hr': 'Hrvatski',
-  'hu': 'Magyar',
   'hy': 'Հայերեն',
-  'id': 'Bahasa Indonesia',
   'ig': 'Igbo',
-  'is': 'Íslenska',
-  'it': 'Italiano',
   'ja': '日本語',
-  'jv': 'Basa Jawa',
   'ka': 'ქართული',
   'kk': 'Қазақ тілі',
   'km': 'ខ្មែរ',
@@ -65,44 +87,25 @@ const upcomingLanguageNames = {
   'ko': '한국어',
   'ky': 'Кыргызча',
   'lo': 'ລາວ',
-  'lt': 'Lietuvių',
-  'lv': 'Latviešu',
   'mk': 'Македонски',
   'ml': 'മലയാളം',
   'mn': 'Монгол',
   'mr': 'मराठी',
-  'ms': 'Bahasa Melayu',
-  'mt': 'Malti',
   'my': 'မြန်မာ',
-  'nb': 'Norsk bokmål',
   'ne': 'नेपाली',
-  'nl': 'Nederlands',
   'pa': 'ਪੰਜਾਬੀ',
-  'pl': 'Polski',
   'ps': 'پښتو',
-  'pt': 'Português',
-  'ro': 'Română',
   'ru': 'Русский',
   'si': 'සිංහල',
-  'sk': 'Slovenčina',
-  'sl': 'Slovenščina',
-  'so': 'Soomaali',
-  'sq': 'Shqip',
   'sr': 'Српски',
-  'sv': 'Svenska',
-  'sw': 'Kiswahili',
   'ta': 'தமிழ்',
   'te': 'తెలుగు',
   'th': 'ไทย',
-  'tk': 'Türkmençe',
   'uk': 'Українська',
   'ur': 'اردو',
-  'uz': 'Oʻzbekcha',
   'vi': 'Tiếng Việt',
-  'xh': 'isiXhosa',
   'yo': 'Yorùbá',
   'zh': '中文',
-  'zu': 'isiZulu',
 };
 
 /// The game's texts plus the Material, Cupertino and widget texts (e.g. the
@@ -113,10 +116,31 @@ const upcomingLanguageNames = {
 /// to its own package.
 const gameLocalizationsDelegates = <LocalizationsDelegate<Object?>>[
   AppLocalizations.delegate,
-  GlobalMaterialLocalizations.delegate,
-  GlobalCupertinoLocalizations.delegate,
+  _EnglishFallback<MaterialLocalizations>(GlobalMaterialLocalizations.delegate),
+  _EnglishFallback<CupertinoLocalizations>(
+    GlobalCupertinoLocalizations.delegate,
+  ),
   GlobalWidgetsLocalizations.delegate,
 ];
+
+/// Wraps Flutter's own Material or Cupertino texts (tooltips, dialog
+/// buttons) so a language the game is translated into but Flutter is not
+/// (e.g. Javanese) gets them in English instead of failing.
+class _EnglishFallback<T> extends LocalizationsDelegate<T> {
+  const _EnglishFallback(this.inner);
+
+  final LocalizationsDelegate<T> inner;
+
+  @override
+  bool isSupported(Locale locale) => true;
+
+  @override
+  Future<T> load(Locale locale) =>
+      inner.load(inner.isSupported(locale) ? locale : const Locale('en'));
+
+  @override
+  bool shouldReload(_EnglishFallback<T> old) => false;
+}
 
 /// The language used when the phone's language has no translation.
 const fallbackLanguage = 'en';
@@ -129,12 +153,15 @@ Locale resolveGameLocale(String? chosen, List<Locale>? deviceLocales) {
     return Locale(chosen);
   }
   for (final l in deviceLocales ?? const <Locale>[]) {
-    if (languageNames.containsKey(l.languageCode)) {
-      return Locale(l.languageCode);
-    }
+    final code = _languageAliases[l.languageCode] ?? l.languageCode;
+    if (languageNames.containsKey(code)) return Locale(code);
   }
   return const Locale(fallbackLanguage);
 }
+
+/// Phone language codes that mean one of the game's languages under another
+/// code (Norwegian, Filipino).
+const _languageAliases = {'no': 'nb', 'nn': 'nb', 'tl': 'fil'};
 
 /// Short access to the player-facing texts: `context.s.play`.
 extension L10nContext on BuildContext {
