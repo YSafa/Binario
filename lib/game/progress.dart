@@ -5,8 +5,9 @@ import '../storage/game_storage.dart';
 export '../storage/game_storage.dart' show Progress;
 
 /// The player's progress and statistics, loaded from and saved to storage.
-final progressProvider =
-    NotifierProvider<ProgressController, Progress>(ProgressController.new);
+final progressProvider = NotifierProvider<ProgressController, Progress>(
+  ProgressController.new,
+);
 
 /// Keeps [Progress] up to date and persisted.
 class ProgressController extends Notifier<Progress> {
@@ -15,8 +16,12 @@ class ProgressController extends Notifier<Progress> {
 
   /// Records that [level] was solved in [time] with [moves] moves using
   /// [hints] hints, and unlocks the following level.
-  void levelCompleted(int level,
-      {Duration time = Duration.zero, int hints = 0, int? moves}) {
+  void levelCompleted(
+    int level, {
+    Duration time = Duration.zero,
+    int hints = 0,
+    int? moves,
+  }) {
     final p = state;
     final best = p.bestTime;
     final record =

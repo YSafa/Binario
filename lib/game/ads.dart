@@ -26,9 +26,7 @@ abstract final class AdRules {
 int dayKey(DateTime time) => time.year * 10000 + time.month * 100 + time.day;
 
 /// The ad bookkeeping, saved as `ads.v1`.
-final adsProvider = NotifierProvider<AdsController, AdState>(
-  AdsController.new,
-);
+final adsProvider = NotifierProvider<AdsController, AdState>(AdsController.new);
 
 /// Decides when ads may show and counts them. Showing them is the job of
 /// the `AdService` in `ads/`.
@@ -50,8 +48,7 @@ class AdsController extends Notifier<AdState> {
       state.solvesSinceInterstitial >= AdRules.interstitialEvery;
 
   /// Starts counting again after a full-screen ad.
-  void interstitialShown() =>
-      _save(state.copyWith(solvesSinceInterstitial: 0));
+  void interstitialShown() => _save(state.copyWith(solvesSinceInterstitial: 0));
 
   /// "Watch an ad for dust" rewards left on the day of [now].
   int dustAdsLeft(DateTime now) {

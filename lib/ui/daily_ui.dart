@@ -1,0 +1,436 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../core/daily.dart';
+import '../game/daily_controller.dart';
+import '../game/daily_service.dart';
+import '../game/economy.dart';
+import '../game/game_controller.dart';
+import 'app.dart';
+import 'game_screen.dart';
+import 'l10n.dart';
+import 'leaderboard_screen.dart';
+import 'sound.dart';
+import 'theme/app_colors.dart';
+import 'theme/app_theme.dart';
+import 'widgets/glass.dart';
+
+/// The name of a daily difficulty in the app's language.
+String difficultyName(BuildContext context, DailyDifficulty d) => switch (d) {
+  DailyDifficulty.easy => context.s.difficultyEasy,
+  DailyDifficulty.medium => context.s.difficultyMedium,
+  DailyDifficulty.hard => context.s.difficultyHard,
+};
+
+/// "4 sa 20 dk": a countdown in whole minutes.
+String hoursMinutes(BuildContext context, Duration d) =>
+    context.s.hoursMinutes(d.inHours, d.inMinutes % 60);
+
+/// What to tell the player about [problem].
+String dailyProblemText(BuildContext context, DailyProblem problem) =>
+    switch (problem) {
+      DailyProblem.offline => context.s.dailyOfflineBody,
+      DailyProblem.notReady => context.s.dailyNotReady,
+      DailyProblem.closed => context.s.dailyClosed,
+      DailyProblem.rejected || DailyProblem.noName => context.s.dailyFailed,
+    };
+
+/// A short dialog explaining [problem] (no internet, not ready...).
+Future<void> showDailyProblem(BuildContext context, DailyProblem problem) =>
+    showDialog<void>(
+      context: context,
+      builder: (context) {
+        final c = context.colors;
+        return AlertDialog(
+          key: ValueKey('daily-problem-${problem.name}'),
+          title: problem == DailyProblem.offline
+              ? Text(
+                  context.s.dailyOfflineTitle,
+                  style: AppTheme.text(size: 18, color: c.textStrong),
+                )
+              : null,
+          content: Text(
+            dailyProblemText(context, problem),
+            style: AppTheme.text(size: 14, color: c.text),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: Text(context.s.ok, style: AppTheme.text(color: c.cyan)),
+            ),
+          ],
+        );
+      },
+    );
+
+/// Asks for the profile name (shown on the leaderboard) and saves it.
+/// Returns whether a name was saved. [current] fills in the field.
+Future<bool> showProfileNameDialog(
+  BuildContext context,
+  WidgetRef ref, {
+  String? current,
+}) async {
+  final saved = await showDialog<bool>(
+    context: context,
+    barrierDismissible: false,
+    builder: (context) => _ProfileNameDialog(ref: ref, current: current),
+  );
+  return saved ?? false;
+}
+
+class _ProfileNameDialog extends StatefulWidget {
+  const _ProfileNameDialog({required this.ref, this.current});
+
+  final WidgetRef ref;
+  final String? current;
+
+  @override
+  State<_ProfileNameDialog> createState() => _ProfileNameDialogState();
+}
+
+class _ProfileNameDialogState extends State<_ProfileNameDialog> {
+  late final _field = TextEditingController(text: widget.current);
+  String? _error;
+  bool _saving = false;
+
+  @override
+  void dispose() {
+    _field.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    final name = _field.text.trim();
+    if (!DailyRules.isValidName(name)) {
+      setState(() => _error = context.s.profileNameInvalid);
+      return;
+    }
+    setState(() {
+      _saving = true;
+      _error = null;
+    });
+    try {
+      await widget.ref.read(dailyProvider.notifier).setProfileName(name);
+      if (mounted) Navigator.of(context).pop(true);
+    } on DailyException catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _saving = false;
+        _error = dailyProblemText(context, e.problem);
+      });
+    } on ArgumentError {
+      if (!mounted) return;
+      setState(() {
+        _saving = false;
+        _error = context.s.profileNameInvalid;
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return AlertDialog(
+      key: const ValueKey('profile-name-dialog'),
+      title: Text(
+        context.s.upper(context.s.profileNameTitle),
+        style: AppTheme.text(
+          size: 18,
+          weight: 300,
+          spacing: 0.15,
+          color: c.textStrong,
+        ),
+      ),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            context.s.profileNameBody(
+              DailyRules.nameMinLength,
+              DailyRules.nameMaxLength,
+            ),
+            style: AppTheme.text(size: 13, color: c.textMuted),
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            key: const ValueKey('profile-name-field'),
+            controller: _field,
+            autofocus: true,
+            maxLength: DailyRules.nameMaxLength,
+            enabled: !_saving,
+            textInputAction: TextInputAction.done,
+            onSubmitted: (_) => _save(),
+            decoration: InputDecoration(
+              hintText: context.s.profileNameHint,
+              errorText: _error,
+              errorMaxLines: 3,
+            ),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: _saving ? null : () => Navigator.of(context).pop(false),
+          child: Text(
+            context.s.cancel,
+            style: AppTheme.text(color: c.textMuted),
+          ),
+        ),
+        TextButton(
+          key: const ValueKey('profile-name-save'),
+          onPressed: _saving ? null : _save,
+          child: Text(context.s.save, style: AppTheme.text(color: c.cyan)),
+        ),
+      ],
+    );
+  }
+}
+
+/// Explains the daily rules before the clock starts; returns whether the
+/// player chose to start.
+Future<bool> showDailyStartDialog(BuildContext context) async {
+  final start = await showDialog<bool>(
+    context: context,
+    builder: (context) {
+      final c = context.colors;
+      return AlertDialog(
+        key: const ValueKey('daily-start-dialog'),
+        title: Text(
+          context.s.upper(context.s.daily),
+          style: AppTheme.text(
+            size: 18,
+            weight: 300,
+            spacing: 0.15,
+            color: c.textStrong,
+          ),
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              context.s.dailyStartBody,
+              style: AppTheme.text(size: 14, color: c.text),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              context.s.dailyHelpers(
+                Economy.dailyFreeHints,
+                Economy.dailyFreeUndos,
+              ),
+              style: AppTheme.text(size: 13, color: c.textMuted),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(
+              context.s.cancel,
+              style: AppTheme.text(color: c.textMuted),
+            ),
+          ),
+          TextButton(
+            key: const ValueKey('daily-start'),
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(
+              context.s.dailyStart,
+              style: AppTheme.text(color: c.cyan),
+            ),
+          ),
+        ],
+      );
+    },
+  );
+  return start ?? false;
+}
+
+/// What the menu's daily button does: continues today's daily, shows today's
+/// leaderboard once it is solved, or (after asking for a profile name the
+/// first time and explaining the rules) starts it. Problems such as no
+/// internet are explained in a dialog.
+Future<void> openDaily(BuildContext context, WidgetRef ref) async {
+  playSfx(ref, Sfx.click);
+  final navigator = Navigator.of(context);
+  final daily = ref.read(dailyProvider.notifier);
+  final today = daily.today;
+  final game = ref.read(dailyGameControllerProvider);
+  if (game != null && game.day == today && !game.isWon) {
+    navigator.push(fadeRoute<void>(const GameScreen(daily: true)));
+    return;
+  }
+  if (ref.read(dailyProvider).resultOf(today) != null) {
+    navigator.push(fadeRoute<void>(const LeaderboardScreen()));
+    return;
+  }
+  try {
+    final name = await daily.profileName();
+    if (!context.mounted) return;
+    if (name == null && !await showProfileNameDialog(context, ref)) return;
+    if (!context.mounted) return;
+    if (!await showDailyStartDialog(context)) return;
+    final attempt = await daily.open();
+    if (attempt.result != null) {
+      navigator.push(fadeRoute<void>(const LeaderboardScreen()));
+    } else {
+      navigator.push(fadeRoute<void>(const GameScreen(daily: true)));
+    }
+  } on DailyException catch (e) {
+    if (context.mounted) await showDailyProblem(context, e.problem);
+  }
+}
+
+/// The menu's daily button, under "play" and as wide: "daily puzzle ·
+/// medium", "continue", or today's place with the time to the next puzzle.
+///
+/// When it first appears it sends a waiting result and looks up today's
+/// difficulty and place (see [DailyController.refresh]).
+class DailyMenuButton extends ConsumerStatefulWidget {
+  const DailyMenuButton({super.key, required this.onPressed});
+
+  final VoidCallback onPressed;
+
+  @override
+  ConsumerState<DailyMenuButton> createState() => _DailyMenuButtonState();
+}
+
+class _DailyMenuButtonState extends ConsumerState<DailyMenuButton> {
+  @override
+  void initState() {
+    super.initState();
+    Future.microtask(() {
+      if (mounted) ref.read(dailyProvider.notifier).refresh();
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final status = ref.watch(dailyProvider);
+    final daily = ref.read(dailyProvider.notifier);
+    final today = daily.today;
+    final game = ref.watch(dailyGameControllerProvider);
+    final result = status.resultOf(today);
+    final difficulty = status.difficultyOf(today);
+    final inProgress = game != null && game.day == today && !game.isWon;
+
+    var icon = Icons.wb_sunny_outlined;
+    String? detail;
+    final String label;
+    if (result != null) {
+      icon = Icons.emoji_events_outlined;
+      label = context.s.todaysRanking(result.rank);
+      final left = today.timeLeft(ref.read(clockProvider)());
+      detail = context.s.nextDailyIn(hoursMinutes(context, left));
+    } else if (inProgress) {
+      label = context.s.continueDaily;
+    } else if (difficulty != null) {
+      label = context.s.dailyWithDifficulty(
+        difficultyName(context, difficulty),
+      );
+    } else {
+      label = context.s.daily;
+    }
+
+    return GlassCard(
+      key: const ValueKey('daily-button'),
+      radius: 999,
+      padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
+      onTap: widget.onPressed,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(icon, color: c.amber, size: 20),
+          const SizedBox(width: 12),
+          Flexible(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Column(
+                children: [
+                  Text(
+                    context.s.upper(label),
+                    style: AppTheme.text(
+                      size: 13,
+                      weight: 500,
+                      spacing: 0.15,
+                      color: c.textStrong,
+                    ),
+                  ),
+                  if (detail != null)
+                    Text(
+                      detail,
+                      key: const ValueKey('daily-next-in'),
+                      style: AppTheme.text(size: 11, color: c.textMuted),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Under the daily win panel: "sending...", "could not send" with a retry
+/// button, or the player's place and the leaderboard top.
+class DailyWinBox extends ConsumerWidget {
+  const DailyWinBox({super.key, required this.day});
+
+  final DailyDay day;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final c = context.colors;
+    final status = ref.watch(dailyProvider);
+    final result = status.resultOf(day);
+    final Widget top;
+    if (result != null) {
+      top = Text(
+        context.s.upper(context.s.todaysRanking(result.rank)),
+        key: const ValueKey('daily-rank'),
+        textAlign: TextAlign.center,
+        style: AppTheme.text(
+          size: 15,
+          weight: 500,
+          spacing: 0.12,
+          color: c.amber,
+        ),
+      );
+    } else if (status.sending || status.sendProblem == null) {
+      top = Text(
+        context.s.dailySending,
+        key: const ValueKey('daily-sending'),
+        textAlign: TextAlign.center,
+        style: AppTheme.text(size: 14, color: c.textMuted),
+      );
+    } else {
+      top = Column(
+        children: [
+          Text(
+            status.sendProblem == DailyProblem.offline
+                ? context.s.dailySendFailed
+                : dailyProblemText(context, status.sendProblem!),
+            key: const ValueKey('daily-send-failed'),
+            textAlign: TextAlign.center,
+            style: AppTheme.text(size: 14, color: c.textMuted),
+          ),
+          TextButton(
+            key: const ValueKey('daily-retry'),
+            onPressed: () => ref.read(dailyProvider.notifier).submitPending(),
+            child: Text(context.s.retry, style: AppTheme.text(color: c.cyan)),
+          ),
+        ],
+      );
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        top,
+        const SizedBox(height: 12),
+        DailyDayLeaderboard(day: day),
+      ],
+    );
+  }
+}

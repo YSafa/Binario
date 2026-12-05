@@ -52,6 +52,9 @@ class DailyStatus {
     this.sending = false,
     this.sendProblem,
     this.lastResult,
+    this.resultDay,
+    this.infoDay,
+    this.difficulty,
   });
 
   /// Streak, unfinished daily and prize bookkeeping (saved on the phone).
@@ -63,8 +66,25 @@ class DailyStatus {
   /// Why the last attempt to send failed; `null` after a success.
   final DailyProblem? sendProblem;
 
-  /// The player's row after the latest successful send.
+  /// The player's latest known row (after sending, opening a solved day or
+  /// [DailyController.refresh]), for the day [resultDay].
   final DailyEntry? lastResult;
+
+  /// The day of [lastResult].
+  final DailyDay? resultDay;
+
+  /// The day [difficulty] belongs to.
+  final DailyDay? infoDay;
+
+  /// The difficulty of the puzzle of [infoDay], once looked up.
+  final DailyDifficulty? difficulty;
+
+  /// The player's row for [day], if known.
+  DailyEntry? resultOf(DailyDay day) => resultDay == day ? lastResult : null;
+
+  /// The difficulty of [day]'s puzzle, if known.
+  DailyDifficulty? difficultyOf(DailyDay day) =>
+      infoDay == day ? difficulty : null;
 
   DailyStatus copyWith({
     DailyData? data,
@@ -72,11 +92,17 @@ class DailyStatus {
     DailyProblem? sendProblem,
     bool clearProblem = false,
     DailyEntry? lastResult,
+    DailyDay? resultDay,
+    DailyDay? infoDay,
+    DailyDifficulty? difficulty,
   }) => DailyStatus(
     data: data ?? this.data,
     sending: sending ?? this.sending,
     sendProblem: clearProblem ? null : (sendProblem ?? this.sendProblem),
     lastResult: lastResult ?? this.lastResult,
+    resultDay: resultDay ?? this.resultDay,
+    infoDay: infoDay ?? this.infoDay,
+    difficulty: difficulty ?? this.difficulty,
   );
 }
 
@@ -109,16 +135,51 @@ class DailyController extends Notifier<DailyStatus> {
   Future<DailyAttempt> open() async {
     final attempt = await _service.start(today);
     if (attempt.result != null) {
-      state = state.copyWith(lastResult: attempt.result);
+      state = state.copyWith(
+        lastResult: attempt.result,
+        resultDay: attempt.puzzle.day,
+      );
       final saved = state.data.game;
       if (saved != null && _dayOf(saved) == attempt.puzzle.day) {
         _saveData(state.data.copyWith(clearGame: true));
       }
       return attempt;
     }
+    state = state.copyWith(
+      infoDay: attempt.puzzle.day,
+      difficulty: attempt.puzzle.difficulty,
+    );
     ref.read(dailyGameControllerProvider.notifier).begin(attempt);
     return attempt;
   }
+
+  /// Brings the menu's daily info up to date: sends a waiting result, then
+  /// looks up today's difficulty and the player's row. Failures (offline)
+  /// are ignored; the menu just shows less.
+  Future<void> refresh() async {
+    final day = today;
+    await submitPending();
+    try {
+      final puzzle = await _service.puzzle(day);
+      state = state.copyWith(infoDay: day, difficulty: puzzle.difficulty);
+    } on Object {
+      // Offline, or not released yet.
+    }
+    try {
+      final me = (await _service.leaderboard(day)).me;
+      if (me != null) state = state.copyWith(lastResult: me, resultDay: day);
+    } on Object {
+      // Offline.
+    }
+  }
+
+  /// The player's profile name, or `null` before one was chosen. Throws
+  /// [DailyException] (offline).
+  Future<String?> profileName() => _service.profileName();
+
+  /// Sets the profile name. Throws [DailyException] (offline) or
+  /// [ArgumentError] (a name that breaks [DailyRules.isValidName]).
+  Future<void> setProfileName(String name) => _service.setProfileName(name);
 
   /// Records the solve of [day] in the streak and pays its reward (the solve
   /// and, when it completes a streak week, the week bonus). A day already
@@ -163,7 +224,11 @@ class DailyController extends Notifier<DailyStatus> {
         moves: saved.moves,
         helpers: saved.hintsUsed + saved.undosUsed,
       );
-      state = state.copyWith(sending: false, lastResult: entry);
+      state = state.copyWith(
+        sending: false,
+        lastResult: entry,
+        resultDay: puzzle.day,
+      );
       _saveData(state.data.copyWith(clearGame: true));
       return entry;
     } on DailyException catch (e) {
@@ -244,6 +309,9 @@ class DailyController extends Notifier<DailyStatus> {
 /// * it is saved apart from the unfinished level, so both can wait.
 class DailyGameController extends GameController {
   DailyPuzzle? _daily;
+
+  /// The difficulty of the daily being played.
+  DailyDifficulty? get difficulty => _daily?.difficulty;
 
   @override
   GameState? build() {

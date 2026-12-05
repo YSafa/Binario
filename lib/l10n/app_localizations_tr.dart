@@ -763,4 +763,130 @@ class AppLocalizationsTr extends AppLocalizations {
     });
     return 'Bu $_temp0 kurallara uygun doldurmanın her yolunda işaretli hücre $_temp1 çıkıyor. $_temp2 boşlukları ve işaretleri birlikte düşün.';
   }
+
+  @override
+  String get daily => 'Günlük bulmaca';
+
+  @override
+  String dailyWithDifficulty(String difficulty) {
+    return 'Günlük bulmaca · $difficulty';
+  }
+
+  @override
+  String get continueDaily => 'Günlüğe devam et';
+
+  @override
+  String todaysRanking(int rank) {
+    return 'Bugünün sıralaması · #$rank';
+  }
+
+  @override
+  String nextDailyIn(String time) {
+    return 'Yeni bulmaca: $time';
+  }
+
+  @override
+  String hoursMinutes(int hours, int minutes) {
+    return '$hours sa $minutes dk';
+  }
+
+  @override
+  String get difficultyEasy => 'Kolay';
+
+  @override
+  String get difficultyMedium => 'Orta';
+
+  @override
+  String get difficultyHard => 'Zor';
+
+  @override
+  String get dailyLabel => 'Günlük';
+
+  @override
+  String get dailyStartBody =>
+      'Süre başlayınca durmaz, uygulamadan çıksan da işler. Sadece ilk denemen sayılır.';
+
+  @override
+  String dailyHelpers(int hints, int undos) {
+    return 'Bu bulmacadaki yardımcılar: İpucu ×$hints, Geri al ×$undos. Hatasız yok.';
+  }
+
+  @override
+  String get dailyStart => 'Başla';
+
+  @override
+  String get dailyOfflineTitle => 'İnternet yok';
+
+  @override
+  String get dailyOfflineBody =>
+      'Günlük bulmaca için internet bağlantısı gerekli. Bağlanınca tekrar dene.';
+
+  @override
+  String get dailyNotReady =>
+      'Bugünün bulmacası henüz hazır değil. Biraz sonra tekrar dene.';
+
+  @override
+  String get dailyClosed =>
+      'Bu günün bulmacası kapandı. Yeni bulmaca 00:00 UTC\'de başlar.';
+
+  @override
+  String get dailyFailed => 'Bir sorun oldu. Biraz sonra tekrar dene.';
+
+  @override
+  String get dailyHelperUsedUp => 'Bu bulmacada bu yardımcının hakkı bitti.';
+
+  @override
+  String get profileNameTitle => 'Profil adı';
+
+  @override
+  String profileNameBody(int min, int max) {
+    return 'Sıralamada bu adla görüneceksin. $min–$max harf ya da rakam, kelimeler arasında tek boşluk.';
+  }
+
+  @override
+  String get profileNameHint => 'Adın';
+
+  @override
+  String get profileNameInvalid => 'Bu ad kurallara uymuyor.';
+
+  @override
+  String get save => 'Kaydet';
+
+  @override
+  String get dailySending => 'Sonuç gönderiliyor…';
+
+  @override
+  String get dailySendFailed =>
+      'Sonuç gönderilemedi. İnternete bağlanınca tekrar gönderilecek.';
+
+  @override
+  String get retry => 'Tekrar dene';
+
+  @override
+  String dailyYourRank(int rank, int players) {
+    return 'Sıran: $rank / $players';
+  }
+
+  @override
+  String get leaderboard => 'Sıralama';
+
+  @override
+  String get leaderboardToday => 'Bugün';
+
+  @override
+  String get leaderboardYesterday => 'Dün';
+
+  @override
+  String get leaderboardNote => 'Gün 00:00 UTC\'de değişir';
+
+  @override
+  String get leaderboardEmpty => 'Henüz kimse çözmedi.';
+
+  @override
+  String get leaderboardNotPlayed => 'Bu günün bulmacasını çözmedin.';
+
+  @override
+  String leaderboardPrizes(int first, int second, int third) {
+    return 'İlk üçe ödül: $first / $second / $third yıldız tozu';
+  }
 }

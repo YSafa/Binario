@@ -155,8 +155,7 @@ CosmeticItem equippedItem(Cosmetics cosmetics, CosmeticSlot slot) {
 }
 
 /// The other colour slot: the moons for the stars and the other way round.
-CosmeticSlot otherColorSlot(CosmeticSlot slot) =>
-    slot == CosmeticSlot.starColor
+CosmeticSlot otherColorSlot(CosmeticSlot slot) => slot == CosmeticSlot.starColor
     ? CosmeticSlot.moonColor
     : CosmeticSlot.starColor;
 
@@ -194,9 +193,7 @@ class CosmeticsController extends Notifier<Cosmetics> {
     final item = CosmeticCatalog.byId(id);
     if (item == null) return PurchaseResult.unknownItem;
     if (owns(item)) return PurchaseResult.alreadyOwned;
-    final paid = ref
-        .read(walletProvider.notifier)
-        .pay(Cost.dust(item.price));
+    final paid = ref.read(walletProvider.notifier).pay(Cost.dust(item.price));
     if (!paid) return PurchaseResult.notEnoughDust;
     _save(state.copyWith(owned: {...state.owned, item.id}));
     equip(item.id, slot: slot);

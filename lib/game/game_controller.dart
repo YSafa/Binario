@@ -295,6 +295,11 @@ class GameController extends Notifier<GameState?> {
     };
   }
 
+  /// Whether [game] still allows [helper] at all (levels always do, the
+  /// daily puzzle only its free ones). Paying may still fail.
+  bool canUse(Helper helper, GameState game) =>
+      helperCost(helper, game) != null;
+
   /// Pays [cost] for [helper] from the wallet; `false` when it is too little.
   @protected
   bool pay(Cost cost, Helper helper) =>

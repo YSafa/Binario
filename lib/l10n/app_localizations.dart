@@ -1100,6 +1100,216 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Bu {line, select, row{satırı} other{sütunu}} kurallara uygun doldurmanın her yolunda işaretli hücre {symbol, select, star{yıldız} other{ay}} çıkıyor. {line, select, row{Satırdaki} other{Sütundaki}} boşlukları ve işaretleri birlikte düşün.'**
   String hintLineAnalysis(String line, String symbol);
+
+  /// No description provided for @daily.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günlük bulmaca'**
+  String get daily;
+
+  /// No description provided for @dailyWithDifficulty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günlük bulmaca · {difficulty}'**
+  String dailyWithDifficulty(String difficulty);
+
+  /// No description provided for @continueDaily.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günlüğe devam et'**
+  String get continueDaily;
+
+  /// No description provided for @todaysRanking.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünün sıralaması · #{rank}'**
+  String todaysRanking(int rank);
+
+  /// No description provided for @nextDailyIn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni bulmaca: {time}'**
+  String nextDailyIn(String time);
+
+  /// No description provided for @hoursMinutes.
+  ///
+  /// In tr, this message translates to:
+  /// **'{hours} sa {minutes} dk'**
+  String hoursMinutes(int hours, int minutes);
+
+  /// No description provided for @difficultyEasy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kolay'**
+  String get difficultyEasy;
+
+  /// No description provided for @difficultyMedium.
+  ///
+  /// In tr, this message translates to:
+  /// **'Orta'**
+  String get difficultyMedium;
+
+  /// No description provided for @difficultyHard.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zor'**
+  String get difficultyHard;
+
+  /// No description provided for @dailyLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günlük'**
+  String get dailyLabel;
+
+  /// No description provided for @dailyStartBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre başlayınca durmaz, uygulamadan çıksan da işler. Sadece ilk denemen sayılır.'**
+  String get dailyStartBody;
+
+  /// No description provided for @dailyHelpers.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu bulmacadaki yardımcılar: İpucu ×{hints}, Geri al ×{undos}. Hatasız yok.'**
+  String dailyHelpers(int hints, int undos);
+
+  /// No description provided for @dailyStart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başla'**
+  String get dailyStart;
+
+  /// No description provided for @dailyOfflineTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'İnternet yok'**
+  String get dailyOfflineTitle;
+
+  /// No description provided for @dailyOfflineBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günlük bulmaca için internet bağlantısı gerekli. Bağlanınca tekrar dene.'**
+  String get dailyOfflineBody;
+
+  /// No description provided for @dailyNotReady.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünün bulmacası henüz hazır değil. Biraz sonra tekrar dene.'**
+  String get dailyNotReady;
+
+  /// No description provided for @dailyClosed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu günün bulmacası kapandı. Yeni bulmaca 00:00 UTC\'de başlar.'**
+  String get dailyClosed;
+
+  /// No description provided for @dailyFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir sorun oldu. Biraz sonra tekrar dene.'**
+  String get dailyFailed;
+
+  /// No description provided for @dailyHelperUsedUp.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu bulmacada bu yardımcının hakkı bitti.'**
+  String get dailyHelperUsedUp;
+
+  /// No description provided for @profileNameTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Profil adı'**
+  String get profileNameTitle;
+
+  /// No description provided for @profileNameBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıralamada bu adla görüneceksin. {min}–{max} harf ya da rakam, kelimeler arasında tek boşluk.'**
+  String profileNameBody(int min, int max);
+
+  /// No description provided for @profileNameHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adın'**
+  String get profileNameHint;
+
+  /// No description provided for @profileNameInvalid.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ad kurallara uymuyor.'**
+  String get profileNameInvalid;
+
+  /// No description provided for @save.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydet'**
+  String get save;
+
+  /// No description provided for @dailySending.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonuç gönderiliyor…'**
+  String get dailySending;
+
+  /// No description provided for @dailySendFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonuç gönderilemedi. İnternete bağlanınca tekrar gönderilecek.'**
+  String get dailySendFailed;
+
+  /// No description provided for @retry.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar dene'**
+  String get retry;
+
+  /// No description provided for @dailyYourRank.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıran: {rank} / {players}'**
+  String dailyYourRank(int rank, int players);
+
+  /// No description provided for @leaderboard.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıralama'**
+  String get leaderboard;
+
+  /// No description provided for @leaderboardToday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün'**
+  String get leaderboardToday;
+
+  /// No description provided for @leaderboardYesterday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dün'**
+  String get leaderboardYesterday;
+
+  /// No description provided for @leaderboardNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gün 00:00 UTC\'de değişir'**
+  String get leaderboardNote;
+
+  /// No description provided for @leaderboardEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz kimse çözmedi.'**
+  String get leaderboardEmpty;
+
+  /// No description provided for @leaderboardNotPlayed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu günün bulmacasını çözmedin.'**
+  String get leaderboardNotPlayed;
+
+  /// No description provided for @leaderboardPrizes.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlk üçe ödül: {first} / {second} / {third} yıldız tozu'**
+  String leaderboardPrizes(int first, int second, int third);
 }
 
 class _AppLocalizationsDelegate

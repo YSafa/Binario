@@ -38,9 +38,7 @@ class WalletController extends Notifier<Wallet> {
         _save(switch (helper) {
           Helper.hint => state.copyWith(hintTokens: state.hintTokens - 1),
           Helper.undo => state.copyWith(undoTokens: state.undoTokens - 1),
-          Helper.rewind => state.copyWith(
-            rewindTokens: state.rewindTokens - 1,
-          ),
+          Helper.rewind => state.copyWith(rewindTokens: state.rewindTokens - 1),
           null => throw ArgumentError('a token cost needs a helper'),
         });
       case CostKind.dust:

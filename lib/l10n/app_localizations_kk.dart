@@ -754,4 +754,130 @@ class AppLocalizationsKk extends AppLocalizations {
     });
     return 'Бұл $_temp0 ережеге сай толтырудың әр жолында белгіленген ұяшыққа $_temp1 түседі. $_temp2 бос ұяшықтар мен белгілерді бірге ойлаңыз.';
   }
+
+  @override
+  String get daily => 'Daily puzzle';
+
+  @override
+  String dailyWithDifficulty(String difficulty) {
+    return 'Daily puzzle · $difficulty';
+  }
+
+  @override
+  String get continueDaily => 'Continue daily puzzle';
+
+  @override
+  String todaysRanking(int rank) {
+    return 'Today\'s ranking · #$rank';
+  }
+
+  @override
+  String nextDailyIn(String time) {
+    return 'New puzzle in $time';
+  }
+
+  @override
+  String hoursMinutes(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String get difficultyEasy => 'Easy';
+
+  @override
+  String get difficultyMedium => 'Medium';
+
+  @override
+  String get difficultyHard => 'Hard';
+
+  @override
+  String get dailyLabel => 'Daily';
+
+  @override
+  String get dailyStartBody =>
+      'Once the clock starts it never stops, even if you leave the app. Only your first attempt counts.';
+
+  @override
+  String dailyHelpers(int hints, int undos) {
+    return 'Helpers in this puzzle: Hint ×$hints, Undo ×$undos. No Flawless.';
+  }
+
+  @override
+  String get dailyStart => 'Start';
+
+  @override
+  String get dailyOfflineTitle => 'No internet';
+
+  @override
+  String get dailyOfflineBody =>
+      'The daily puzzle needs an internet connection. Try again once you are online.';
+
+  @override
+  String get dailyNotReady =>
+      'Today\'s puzzle is not ready yet. Try again a little later.';
+
+  @override
+  String get dailyClosed =>
+      'This day\'s puzzle is closed. The next one starts at 00:00 UTC.';
+
+  @override
+  String get dailyFailed => 'Something went wrong. Try again a little later.';
+
+  @override
+  String get dailyHelperUsedUp => 'This helper is used up for today\'s puzzle.';
+
+  @override
+  String get profileNameTitle => 'Profile name';
+
+  @override
+  String profileNameBody(int min, int max) {
+    return 'Others see this name on the leaderboard. $min–$max letters or digits, with single spaces between words.';
+  }
+
+  @override
+  String get profileNameHint => 'Your name';
+
+  @override
+  String get profileNameInvalid => 'This name does not fit the rules.';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get dailySending => 'Sending your result…';
+
+  @override
+  String get dailySendFailed =>
+      'Your result could not be sent. It will be sent once you are online.';
+
+  @override
+  String get retry => 'Try again';
+
+  @override
+  String dailyYourRank(int rank, int players) {
+    return 'Your place: $rank of $players';
+  }
+
+  @override
+  String get leaderboard => 'Leaderboard';
+
+  @override
+  String get leaderboardToday => 'Today';
+
+  @override
+  String get leaderboardYesterday => 'Yesterday';
+
+  @override
+  String get leaderboardNote => 'The day changes at 00:00 UTC';
+
+  @override
+  String get leaderboardEmpty => 'Nobody has solved it yet.';
+
+  @override
+  String get leaderboardNotPlayed => 'You did not solve this day\'s puzzle.';
+
+  @override
+  String leaderboardPrizes(int first, int second, int third) {
+    return 'Prizes for the top 3: $first / $second / $third star dust';
+  }
 }

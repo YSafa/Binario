@@ -1,9 +1,12 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
 import 'package:material_ui/material_ui.dart';
 
+import '../core/daily.dart';
 import '../core/model.dart';
+import '../game/daily_controller.dart';
 import '../game/economy.dart';
 import '../game/game_controller.dart';
 import '../game/game_state.dart';
@@ -11,6 +14,9 @@ import '../game/hints.dart';
 import '../ads/ad_service.dart';
 import '../game/ads.dart';
 import '../game/wallet.dart';
+import 'app.dart';
+import 'daily_ui.dart';
+import 'leaderboard_screen.dart';
 import 'loading_screen.dart';
 import 'haptics.dart';
 import 'sound.dart';
@@ -32,14 +38,30 @@ import 'widgets/win_panel.dart';
 ///
 /// Expects a level to be started in [gameControllerProvider]. Pauses the
 /// clock when the app goes to the background or the player leaves.
+///
+/// With [daily] it plays the daily puzzle of [dailyGameControllerProvider]
+/// instead: the day and difficulty in the header, only the day's free hint
+/// and undos, no "Hatasız", and the leaderboard on the win screen.
 class GameScreen extends ConsumerStatefulWidget {
-  const GameScreen({super.key});
+  const GameScreen({super.key, this.daily = false});
+
+  /// Plays the daily puzzle instead of the current level.
+  final bool daily;
 
   @override
   ConsumerState<GameScreen> createState() => _GameScreenState();
 }
 
 class _GameScreenState extends ConsumerState<GameScreen> {
+  /// The game shown: the level or the daily puzzle.
+  ProviderListenable<GameState?> get _gameProvider =>
+      widget.daily ? dailyGameControllerProvider : gameControllerProvider;
+
+  /// The controller of [_gameProvider].
+  GameController get _controller => widget.daily
+      ? ref.read(dailyGameControllerProvider.notifier)
+      : ref.read(gameControllerProvider.notifier);
+
   /// How long a new rule break waits before it is shown, so the player can
   /// fix a slip (or finish a two-tap change) without being flagged.
   static const errorDelay = Duration(seconds: 1);
@@ -57,11 +79,11 @@ class _GameScreenState extends ConsumerState<GameScreen> {
   void initState() {
     super.initState();
     _lifecycle = AppLifecycleListener(
-      onHide: () => ref.read(gameControllerProvider.notifier).pause(),
-      onShow: () => ref.read(gameControllerProvider.notifier).resume(),
+      onHide: () => _controller.pause(),
+      onShow: () => _controller.resume(),
     );
     // A restored game shows its existing mistakes right away.
-    _shownErrors = {...?ref.read(gameControllerProvider)?.errorCells};
+    _shownErrors = {...?ref.read(_gameProvider)?.errorCells};
   }
 
   @override
@@ -93,9 +115,9 @@ class _GameScreenState extends ConsumerState<GameScreen> {
   /// Taps a cell and plays the move sound if the board changed (the win
   /// sound comes from [_onGameChanged]).
   void _tap(CellPosition pos, {bool reverse = false}) {
-    final before = ref.read(gameControllerProvider)?.board;
-    ref.read(gameControllerProvider.notifier).tapCell(pos, reverse: reverse);
-    final after = ref.read(gameControllerProvider);
+    final before = ref.read(_gameProvider)?.board;
+    _controller.tapCell(pos, reverse: reverse);
+    final after = ref.read(_gameProvider);
     if (after != null && !after.isWon && after.board != before) {
       playSfx(ref, Sfx.move);
     }
@@ -113,7 +135,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     if (current.difference(_shownErrors).isEmpty) return;
     _errorTimer = Timer(errorDelay, () {
       if (!mounted) return;
-      final now = ref.read(gameControllerProvider)?.errorCells ?? const {};
+      final now = ref.read(_gameProvider)?.errorCells ?? const {};
       if (now.difference(_shownErrors).isEmpty) return;
       playSfx(ref, Sfx.error);
       buzz(ref, Buzz.mistake);
@@ -153,26 +175,31 @@ class _GameScreenState extends ConsumerState<GameScreen> {
       showGameSnackBar(context, context.s.adUnavailable);
       return;
     }
-    final extra = ref.read(gameControllerProvider.notifier).doubleReward();
+    final extra = _controller.doubleReward();
     if (extra > 0) {
       playSfx(ref, Sfx.win);
       showGameSnackBar(context, context.s.rewardDoubled(extra));
     }
   }
 
+  /// The difficulty of the daily puzzle shown, or `null` for a level.
+  DailyDifficulty? get _dailyDifficulty => widget.daily
+      ? ref.read(dailyGameControllerProvider.notifier).difficulty
+      : null;
+
   void _backToMenu() {
-    ref.read(gameControllerProvider.notifier).pause();
+    _controller.pause();
     Navigator.of(context).popUntil((route) => route.isFirst);
   }
 
   @override
   Widget build(BuildContext context) {
-    ref.listen<GameState?>(gameControllerProvider, _onGameChanged);
-    final game = ref.watch(gameControllerProvider);
+    ref.listen<GameState?>(_gameProvider, _onGameChanged);
+    final game = ref.watch(_gameProvider);
     if (game == null) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
-    final controller = ref.read(gameControllerProvider.notifier);
+    final controller = _controller;
     final hint = game.hint;
 
     void click(VoidCallback action) {
@@ -198,10 +225,8 @@ class _GameScreenState extends ConsumerState<GameScreen> {
         PaidResult.notEnoughDust => null,
         PaidResult.noMistakes => context.s.noMistakes,
         PaidResult.alreadyChecked => context.s.alreadyChecked,
-        // Only in daily puzzles, which hide a helper once it is used up.
-        PaidResult.done ||
-        PaidResult.unavailable ||
-        PaidResult.limitReached => null,
+        PaidResult.limitReached => context.s.dailyHelperUsedUp,
+        PaidResult.done || PaidResult.unavailable => null,
       };
       if (message != null) say(message);
     }
@@ -220,7 +245,17 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
                 children: [
                   _Header(
-                    level: game.level,
+                    label: game.isDaily
+                        ? context.s.dailyLabel
+                        : context.s.levelLabel,
+                    value: game.isDaily
+                        ? MaterialLocalizations.of(context)
+                              .formatShortMonthDay(game.day!.start)
+                        : '${game.level}',
+                    tag: switch (_dailyDifficulty) {
+                      final d? => difficultyName(context, d),
+                      null => null,
+                    },
                     onBack: () => Navigator.of(context).maybePop(),
                     onSettings: () =>
                         showSettingsDialog(context, onBackToMenu: _backToMenu),
@@ -255,7 +290,23 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                         : null,
                   ),
                   const SizedBox(height: 24),
-                  if (game.isWon)
+                  if (game.isWon && game.isDaily) ...[
+                    DailyWinBox(day: game.day!),
+                    const SizedBox(height: 16),
+                    WinActions(
+                      nextLabel: context.s.leaderboard,
+                      onNext: () {
+                        playSfx(ref, Sfx.click);
+                        Navigator.of(context).pushReplacement(
+                          fadeRoute<void>(const LeaderboardScreen()),
+                        );
+                      },
+                      onMenu: () {
+                        playSfx(ref, Sfx.click);
+                        _backToMenu();
+                      },
+                    ),
+                  ] else if (game.isWon)
                     WinActions(
                       onNext: () => _leaveWin(
                         game,
@@ -282,7 +333,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                       puzzle: game.puzzle,
                       onApply: () {
                         controller.applyHint();
-                        final g = ref.read(gameControllerProvider);
+                        final g = ref.read(_gameProvider);
                         if (g != null && !g.isWon) playSfx(ref, Sfx.move);
                       },
                       onClose: () => click(controller.dismissHint),
@@ -300,13 +351,22 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                             label: context.s.hint,
                             variant: ActionVariant.primary,
                             large: true,
-                            badge: CostBadge(
-                              Economy.hintCost(game.hintsUsed, wallet),
-                              freeLeft:
-                                  Economy.freeHintsPerLevel - game.hintsUsed,
-                              tokens: wallet.hintTokens,
-                            ),
-                            onPressed: hint == null
+                            badge: game.isDaily
+                                ? CostBadge(
+                                    Cost.free,
+                                    freeLeft:
+                                        Economy.dailyFreeHints - game.hintsUsed,
+                                  )
+                                : CostBadge(
+                                    Economy.hintCost(game.hintsUsed, wallet),
+                                    freeLeft:
+                                        Economy.freeHintsPerLevel -
+                                        game.hintsUsed,
+                                    tokens: wallet.hintTokens,
+                                  ),
+                            onPressed:
+                                hint == null &&
+                                    controller.canUse(Helper.hint, game)
                                 ? () => paid(controller.showHint)
                                 : null,
                           ),
@@ -318,13 +378,22 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                             icon: Icons.undo,
                             label: context.s.undo,
                             large: true,
-                            badge: CostBadge(
-                              Economy.undoCost(game.undosUsed, wallet),
-                              freeLeft:
-                                  Economy.freeUndosPerLevel - game.undosUsed,
-                              tokens: wallet.undoTokens,
-                            ),
-                            onPressed: game.canUndo
+                            badge: game.isDaily
+                                ? CostBadge(
+                                    Cost.free,
+                                    freeLeft:
+                                        Economy.dailyFreeUndos - game.undosUsed,
+                                  )
+                                : CostBadge(
+                                    Economy.undoCost(game.undosUsed, wallet),
+                                    freeLeft:
+                                        Economy.freeUndosPerLevel -
+                                        game.undosUsed,
+                                    tokens: wallet.undoTokens,
+                                  ),
+                            onPressed:
+                                game.canUndo &&
+                                    controller.canUse(Helper.undo, game)
                                 ? () => paid(controller.undo)
                                 : null,
                           ),
@@ -337,22 +406,25 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                         // Enabled whenever there is a move to take back, not
                         // only when the board has a mistake, so the button
                         // does not give away whether the board is correct.
-                        Expanded(
-                          child: ActionButton(
-                            key: const ValueKey('rewind-button'),
-                            icon: Icons.verified_outlined,
-                            label: context.s.rewind,
-                            variant: ActionVariant.success,
-                            badge: CostBadge(
-                              Economy.rewindCost(wallet),
-                              tokens: wallet.rewindTokens,
+                        // The daily puzzle has no "Hatasız".
+                        if (!game.isDaily) ...[
+                          Expanded(
+                            child: ActionButton(
+                              key: const ValueKey('rewind-button'),
+                              icon: Icons.verified_outlined,
+                              label: context.s.rewind,
+                              variant: ActionVariant.success,
+                              badge: CostBadge(
+                                Economy.rewindCost(wallet),
+                                tokens: wallet.rewindTokens,
+                              ),
+                              onPressed: game.canUndo
+                                  ? () => paid(controller.rewindToLastCorrect)
+                                  : null,
                             ),
-                            onPressed: game.canUndo
-                                ? () => paid(controller.rewindToLastCorrect)
-                                : null,
                           ),
-                        ),
-                        const SizedBox(width: 12),
+                          const SizedBox(width: 12),
+                        ],
                         Expanded(
                           child: ActionButton(
                             key: const ValueKey('restart-button'),
@@ -377,16 +449,27 @@ class _GameScreenState extends ConsumerState<GameScreen> {
   }
 }
 
-/// Back button, the level number and the settings button. The game's big
-/// title is left to the main menu so the board gets the space.
+/// Back button, what is played ("BÖLÜM 12", or "GÜNLÜK 6 Ara" with the
+/// difficulty) and the settings button. The game's big title is left to the
+/// main menu so the board gets the space.
 class _Header extends StatelessWidget {
   const _Header({
-    required this.level,
+    required this.label,
+    required this.value,
+    this.tag,
     required this.onBack,
     required this.onSettings,
   });
 
-  final int level;
+  /// "Bölüm" or "Günlük".
+  final String label;
+
+  /// The level number or the daily's date.
+  final String value;
+
+  /// A small tag after [value] (the daily's difficulty).
+  final String? tag;
+
   final VoidCallback onBack;
   final VoidCallback onSettings;
 
@@ -409,15 +492,23 @@ class _Header extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  context.s.upper(context.s.levelLabel),
+                  context.s.upper(label),
                   style: AppTheme.label(size: 13, color: c.textMuted),
                 ),
                 const SizedBox(width: 10),
                 Text(
-                  '$level',
+                  value,
                   key: const ValueKey('level'),
                   style: AppTheme.monoText(size: 20, color: c.amber),
                 ),
+                if (tag case final tag?) ...[
+                  const SizedBox(width: 10),
+                  Text(
+                    context.s.upper(tag),
+                    key: const ValueKey('daily-difficulty'),
+                    style: AppTheme.label(size: 11, color: c.purple),
+                  ),
+                ],
               ],
             ),
           ),

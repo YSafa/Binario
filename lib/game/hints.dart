@@ -62,7 +62,10 @@ Hint? findHint(GeneratedPuzzle level, Board board) {
   if (violations.isNotEmpty) {
     final v = violations.first;
     return Hint(
-        kind: HintKind.ruleBroken, highlight: v.cells.toSet(), violation: v);
+      kind: HintKind.ruleBroken,
+      highlight: v.cells.toSet(),
+      violation: v,
+    );
   }
 
   for (final pos in board.positions) {
@@ -71,7 +74,10 @@ Hint? findHint(GeneratedPuzzle level, Board board) {
         !puzzle.isLocked(pos) &&
         placed != level.solution[pos]) {
       return Hint(
-          kind: HintKind.wrongCell, target: pos, symbol: CellSymbol.empty);
+        kind: HintKind.wrongCell,
+        target: pos,
+        symbol: CellSymbol.empty,
+      );
     }
   }
 
@@ -88,5 +94,8 @@ Hint? findHint(GeneratedPuzzle level, Board board) {
 
   final empty = board.positions.firstWhere((p) => board[p] == CellSymbol.empty);
   return Hint(
-      kind: HintKind.reveal, target: empty, symbol: level.solution[empty]);
+    kind: HintKind.reveal,
+    target: empty,
+    symbol: level.solution[empty],
+  );
 }

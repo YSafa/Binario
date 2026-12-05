@@ -258,10 +258,15 @@ class WinActions extends StatelessWidget {
     required this.onNext,
     required this.onMenu,
     this.onWatchAd,
+    this.nextLabel,
   });
 
   final VoidCallback onNext;
   final VoidCallback onMenu;
+
+  /// The big button's text; "next level" when `null` (the daily puzzle
+  /// shows "leaderboard" instead).
+  final String? nextLabel;
 
   /// Doubles the solve's dust by watching an ad; `null` hides the button.
   final VoidCallback? onWatchAd;
@@ -288,7 +293,7 @@ class WinActions extends StatelessWidget {
           iconAlignment: IconAlignment.end,
           icon: Icon(Icons.arrow_forward, size: 20, color: c.cyan),
           label: Text(
-            context.s.upper(context.s.nextLevel),
+            context.s.upper(nextLabel ?? context.s.nextLevel),
             style: AppTheme.text(
               size: 15,
               weight: 500,

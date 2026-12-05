@@ -5,6 +5,7 @@ import '../game/game_controller.dart';
 import '../game/progress.dart';
 import '../game/settings.dart';
 import 'app.dart';
+import 'daily_ui.dart';
 import 'game_screen.dart';
 import 'levels_screen.dart';
 import 'loading_screen.dart';
@@ -95,11 +96,23 @@ class HomeScreen extends ConsumerWidget {
                           ),
                         ),
                         const SizedBox(height: 48),
-                        _PlayButton(
-                          label: unfinished
-                              ? context.s.continueLevel(level)
-                              : context.s.playLevel(level),
-                          onPressed: open,
+                        // The daily button sits under "play", as wide.
+                        IntrinsicWidth(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              _PlayButton(
+                                label: unfinished
+                                    ? context.s.continueLevel(level)
+                                    : context.s.playLevel(level),
+                                onPressed: open,
+                              ),
+                              const SizedBox(height: 12),
+                              DailyMenuButton(
+                                onPressed: () => openDaily(context, ref),
+                              ),
+                            ],
+                          ),
                         ),
                         const SizedBox(height: 16),
                         // A fixed 2 + 2 + 1 layout, so the buttons stay in
@@ -219,6 +232,7 @@ class _PlayButtonState extends State<_PlayButton> {
           onTap: widget.onPressed,
           child: Row(
             mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(
                 Icons.play_arrow_rounded,
