@@ -221,6 +221,7 @@ class DailyController extends Notifier<DailyStatus> {
       final entry = await _service.submit(
         puzzle.day,
         board: board,
+        seconds: saved.elapsed.inSeconds,
         moves: saved.moves,
         helpers: saved.hintsUsed + saved.undosUsed,
       );
@@ -301,7 +302,8 @@ class DailyController extends Notifier<DailyStatus> {
 /// * helpers are only the free ones of the day ([Economy.dailyFreeHints]
 ///   hints and [Economy.dailyFreeUndos] undos); no tokens, no dust, no
 ///   "Hatasız";
-/// * the clock runs from the server's start time and never stops;
+/// * the clock stops while the player is away, as in a level; the server
+///   only checks it is not longer than the time since the start;
 /// * "restart" clears the board but not the move counter (moves break ties
 ///   on the leaderboard);
 /// * a win pays the daily reward, updates the streak and sends the result;
@@ -310,9 +312,13 @@ class DailyController extends Notifier<DailyStatus> {
 class DailyGameController extends GameController {
   DailyPuzzle? _daily;
 
+  /// When the server started the attempt (saved with the game).
+  DateTime? _startedAt;
+
   /// The difficulty of the daily being played.
   DailyDifficulty? get difficulty => _daily?.difficulty;
 
+  /// Restores the saved daily with the clock paused, like a level.
   @override
   GameState? build() {
     final saved = ref.read(dailyProvider).data.game;
@@ -324,14 +330,17 @@ class DailyGameController extends GameController {
     }
   }
 
-  /// Starts [attempt]'s puzzle, or resumes the saved game of the same day.
+  /// Starts [attempt]'s puzzle, or resumes the saved game of the same day,
+  /// with the clock running.
   void begin(DailyAttempt attempt) {
     final saved = ref.read(dailyProvider).data.game;
     if (saved != null) {
       try {
         final restored = _restore(saved, startedAt: attempt.startedAt);
         if (restored.day == attempt.puzzle.day) {
-          publish(restored);
+          publish(
+            restored.isWon ? restored : restored.copyWith(runningSince: now()),
+          );
           return;
         }
       } on Object {
@@ -339,13 +348,14 @@ class DailyGameController extends GameController {
       }
     }
     _daily = attempt.puzzle;
+    _startedAt = attempt.startedAt;
     publish(
       GameState(
         level: 0,
         isChallenge: false,
         generated: _generated(attempt.puzzle),
         board: attempt.puzzle.puzzle.initialBoard(),
-        runningSince: attempt.startedAt,
+        runningSince: now(),
         day: attempt.puzzle.day,
       ),
     );
@@ -367,14 +377,6 @@ class DailyGameController extends GameController {
 
   @override
   bool get restartResetsMoves => false;
-
-  /// The daily clock never stops.
-  @override
-  void pause() {}
-
-  /// The daily clock never stops.
-  @override
-  void resume() {}
 
   /// No rewarded ad on the daily win screen.
   @override
@@ -400,7 +402,7 @@ class DailyGameController extends GameController {
   @override
   void save(GameState game) {
     final daily = _daily;
-    final startedAt = game.runningSince ?? _startedAt;
+    final startedAt = _startedAt;
     if (daily == null || startedAt == null) return;
     ref
         .read(dailyProvider.notifier)
@@ -410,6 +412,7 @@ class DailyGameController extends GameController {
             startedAt: startedAt,
             board: game.board.toString(),
             history: [for (final b in game.history) b.toString()],
+            elapsed: game.elapsedAt(now()),
             hintsUsed: game.hintsUsed,
             moves: game.moves,
             undosUsed: game.undosUsed,
@@ -417,12 +420,9 @@ class DailyGameController extends GameController {
         );
   }
 
-  /// The start time of the game in progress, kept for saving after the win
-  /// (when the clock has stopped).
-  DateTime? get _startedAt => ref.read(dailyProvider).data.game?.startedAt;
-
-  /// Rebuilds a daily from [saved]; [startedAt] (from the server) wins over
-  /// the saved start time. Throws if the save is corrupt.
+  /// Rebuilds a daily from [saved] with the clock paused; [startedAt] (from
+  /// the server) wins over the saved start time. Throws if the save is
+  /// corrupt.
   GameState _restore(SavedDaily saved, {DateTime? startedAt}) {
     final daily = DailyPuzzle.fromJson(saved.puzzle);
     final puzzle = daily.puzzle;
@@ -436,8 +436,8 @@ class DailyGameController extends GameController {
     }
 
     _daily = daily;
-    final start = startedAt ?? saved.startedAt;
-    final game = GameState(
+    _startedAt = startedAt ?? saved.startedAt;
+    return GameState(
       level: 0,
       isChallenge: false,
       generated: _generated(daily),
@@ -446,16 +446,9 @@ class DailyGameController extends GameController {
       hintsUsed: saved.hintsUsed,
       undosUsed: saved.undosUsed,
       moves: saved.moves,
-      runningSince: start,
+      elapsedBefore: saved.elapsed,
       day: daily.day,
     );
-    // A solved but unsent daily: show it as won with the clock stopped.
-    return game.isWon
-        ? game.copyWith(
-            elapsedBefore: game.elapsedAt(now()),
-            runningSince: null,
-          )
-        : game;
   }
 
   /// The puzzle with its solution, which the solver finds (every daily has

@@ -18,7 +18,9 @@ void main() {
   });
 
   group('generatePuzzle', () {
-    final generated = [for (var seed = 0; seed < 50; seed++) generatePuzzle(seed)];
+    final generated = [
+      for (var seed = 0; seed < 50; seed++) generatePuzzle(seed),
+    ];
 
     test('is deterministic per seed', () {
       for (final g in generated.take(5)) {
@@ -64,16 +66,21 @@ void main() {
       const easy = GeneratorConfig(maxTechnique: Technique.constraint);
       for (var seed = 0; seed < 20; seed++) {
         final g = generatePuzzle(seed, easy);
-        expect(g.difficulty.hardest!.index,
-            lessThanOrEqualTo(Technique.constraint.index));
+        expect(
+          g.difficulty.hardest!.index,
+          lessThanOrEqualTo(Technique.constraint.index),
+        );
       }
     });
 
     test('meets minTechnique', () {
       const hard = GeneratorConfig(minTechnique: Technique.lineAnalysis);
       for (var seed = 0; seed < 20; seed++) {
-        expect(generatePuzzle(seed, hard).difficulty.needsLineAnalysis, isTrue,
-            reason: 'seed $seed');
+        expect(
+          generatePuzzle(seed, hard).difficulty.needsLineAnalysis,
+          isTrue,
+          reason: 'seed $seed',
+        );
       }
     });
 
@@ -108,10 +115,12 @@ void main() {
     test('rejects a config whose max is easier than its min', () {
       expect(
         () => generatePuzzle(
-            0,
-            const GeneratorConfig(
-                minTechnique: Technique.lineAnalysis,
-                maxTechnique: Technique.pair)),
+          0,
+          const GeneratorConfig(
+            minTechnique: Technique.lineAnalysis,
+            maxTechnique: Technique.pair,
+          ),
+        ),
         throwsArgumentError,
       );
     });
@@ -120,29 +129,36 @@ void main() {
   group('DifficultyScore', () {
     test('weights each step by its technique', () {
       // Row 0 `SMSSM.` -> lineFull for (0,5); nothing else is forced.
-      final puzzle = Puzzle(givens: {
-        CellPosition(0, 0): CellSymbol.star,
-        CellPosition(0, 1): CellSymbol.moon,
-        CellPosition(0, 2): CellSymbol.star,
-        CellPosition(0, 3): CellSymbol.star,
-        CellPosition(0, 4): CellSymbol.moon,
-      });
+      final puzzle = Puzzle(
+        givens: {
+          CellPosition(0, 0): CellSymbol.star,
+          CellPosition(0, 1): CellSymbol.moon,
+          CellPosition(0, 2): CellSymbol.star,
+          CellPosition(0, 3): CellSymbol.star,
+          CellPosition(0, 4): CellSymbol.moon,
+        },
+      );
       final result = solve(puzzle);
       final score = DifficultyScore.fromSolve(result);
       expect(score.steps, result.steps.length);
       expect(score.hardest, result.hardestTechnique);
-      expect(score.score, result.steps
-          .map((s) => techniqueWeights[s.technique]!)
-          .fold(0, (a, b) => a + b));
-      expect(score.techniqueCounts.values.fold(0, (a, b) => a + b),
-          score.steps);
+      expect(
+        score.score,
+        result.steps
+            .map((s) => techniqueWeights[s.technique]!)
+            .fold(0, (a, b) => a + b),
+      );
+      expect(
+        score.techniqueCounts.values.fold(0, (a, b) => a + b),
+        score.steps,
+      );
     });
 
     test('an already full puzzle scores zero', () {
       final g = generatePuzzle(1);
-      final full = Puzzle(givens: {
-        for (final p in g.solution.positions) p: g.solution[p],
-      });
+      final full = Puzzle(
+        givens: {for (final p in g.solution.positions) p: g.solution[p]},
+      );
       final score = DifficultyScore.fromSolve(solve(full));
       expect(score.score, 0);
       expect(score.hardest, isNull);

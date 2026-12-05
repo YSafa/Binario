@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/daily.dart';
+import '../../game/daily_controller.dart';
 import '../../game/economy.dart';
 import '../../game/wallet.dart';
 import '../sound.dart';
@@ -135,6 +137,7 @@ class _HelperShopState extends ConsumerState<HelperShop> {
                 ),
                 const SizedBox(height: 10),
               ],
+              const _FreezeRow(),
             ],
           ),
         ),
@@ -148,6 +151,157 @@ class _HelperShopState extends ConsumerState<HelperShop> {
           onPressed: wallet.dust >= price ? () => _buy(selected, count) : null,
         ),
       ],
+    );
+  }
+}
+
+/// The daily streak freeze: what it does, how many the player holds (of
+/// [DailyRules.maxFreezes]), its price and its own buy button, which asks
+/// first. The dialog always opens; when the most are held or the dust is
+/// too little it says why and its buy button is off.
+class _FreezeRow extends ConsumerWidget {
+  const _FreezeRow();
+
+  Future<void> _buy(BuildContext context, WidgetRef ref) async {
+    playSfx(ref, Sfx.click);
+    final full = !ref.read(dailyProvider.notifier).streak.canAddFreeze;
+    final poor = ref.read(walletProvider).dust < Economy.freezePrice;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (context) {
+        final c = context.colors;
+        final why = full
+            ? context.s.freezeFull(DailyRules.maxFreezes)
+            : poor
+            ? context.s.notEnoughDust
+            : null;
+        return AlertDialog(
+          key: const ValueKey('freeze-confirm'),
+          title: Text(
+            context.s.upper(context.s.confirmPurchase),
+            style: AppTheme.label(size: 14, color: c.textStrong),
+          ),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                context.s.freezeConfirm(Economy.freezePrice),
+                style: AppTheme.text(size: 15, color: c.text),
+              ),
+              if (why != null) ...[
+                const SizedBox(height: 10),
+                Text(
+                  why,
+                  key: const ValueKey('freeze-why'),
+                  style: AppTheme.text(size: 13, color: c.rose),
+                ),
+              ],
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(false),
+              child: Text(
+                context.s.cancel,
+                style: AppTheme.text(color: c.textMuted),
+              ),
+            ),
+            TextButton(
+              key: const ValueKey('freeze-confirm-yes'),
+              onPressed: why == null
+                  ? () => Navigator.of(context).pop(true)
+                  : null,
+              child: Text(
+                context.s.yes,
+                style: AppTheme.text(color: why == null ? c.cyan : c.textMuted),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+    if (ok != true || !context.mounted) return;
+    if (!ref.read(dailyProvider.notifier).buyFreeze()) return;
+    playSfx(ref, Sfx.win);
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(context.s.freezeBought),
+          duration: const Duration(seconds: 2),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final c = context.colors;
+    ref.watch(dailyProvider);
+    final streak = ref.read(dailyProvider.notifier).streak;
+    final dust = ref.watch(walletProvider).dust;
+    final canBuy = streak.canAddFreeze && dust >= Economy.freezePrice;
+    return Container(
+      key: const ValueKey('freeze-row'),
+      decoration: BoxDecoration(
+        color: c.glassFill,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: c.glassBorder),
+      ),
+      padding: const EdgeInsetsDirectional.fromSTEB(14, 12, 10, 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.ac_unit, size: 22, color: c.cyan),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  context.s.freezeName,
+                  style: AppTheme.text(
+                    size: 16,
+                    weight: 500,
+                    color: c.textStrong,
+                  ),
+                ),
+              ),
+              Text(
+                '${streak.freezes} / ${DailyRules.maxFreezes}',
+                key: const ValueKey('freeze-owned'),
+                style: AppTheme.text(size: 13, color: c.emerald),
+              ),
+              const SizedBox(width: 12),
+              Text(
+                '${Economy.freezePrice}',
+                style: AppTheme.monoText(size: 14, color: c.amber),
+              ),
+              const SizedBox(width: 3),
+              const DustIcon(size: 13),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(
+            context.s.freezeInfo(DailyRules.maxFreezes),
+            style: AppTheme.text(size: 13, weight: 300, color: c.text),
+          ),
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: TextButton(
+              key: const ValueKey('freeze-buy'),
+              onPressed: () => _buy(context, ref),
+              child: Text(
+                context.s.upper(context.s.freezeBuy),
+                style: AppTheme.label(
+                  size: 12,
+                  color: canBuy ? c.cyan : c.textMuted,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

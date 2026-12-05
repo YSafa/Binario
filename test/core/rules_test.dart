@@ -3,14 +3,7 @@ import 'package:binario/core/rules.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// A complete, valid 6x6 solution used by several tests.
-const _solution = [
-  'SSMSMM',
-  'MMSMSS',
-  'MSMSSM',
-  'SMSMMS',
-  'SMMSSM',
-  'MSSMMS',
-];
+const _solution = ['SSMSMM', 'MMSMSS', 'MSMSSM', 'SMSMMS', 'SMMSSM', 'MSSMMS'];
 
 CellPosition _p(int r, int c) => CellPosition(r, c);
 
@@ -64,11 +57,17 @@ void main() {
         '......',
         '......',
       ]);
-      final runs = findViolations(plain, board)
-          .where((v) => v.type == ViolationType.threeInARow);
+      final runs = findViolations(
+        plain,
+        board,
+      ).where((v) => v.type == ViolationType.threeInARow);
       expect(runs, [
-        Violation(ViolationType.threeInARow,
-            [_p(0, 0), _p(0, 1), _p(0, 2), _p(0, 3)]),
+        Violation(ViolationType.threeInARow, [
+          _p(0, 0),
+          _p(0, 1),
+          _p(0, 2),
+          _p(0, 3),
+        ]),
       ]);
     });
 
@@ -96,8 +95,12 @@ void main() {
         '......',
       ]);
       expect(findViolations(plain, tooMany), [
-        Violation(ViolationType.tooManyInLine,
-            [_p(0, 0), _p(0, 1), _p(0, 3), _p(0, 4)]),
+        Violation(ViolationType.tooManyInLine, [
+          _p(0, 0),
+          _p(0, 1),
+          _p(0, 3),
+          _p(0, 4),
+        ]),
       ]);
     });
 
@@ -111,8 +114,12 @@ void main() {
         '......',
       ]);
       expect(findViolations(plain, board), [
-        Violation(ViolationType.tooManyInLine,
-            [_p(0, 0), _p(1, 0), _p(3, 0), _p(4, 0)]),
+        Violation(ViolationType.tooManyInLine, [
+          _p(0, 0),
+          _p(1, 0),
+          _p(3, 0),
+          _p(4, 0),
+        ]),
       ]);
     });
 
@@ -174,9 +181,9 @@ void main() {
 
     test('a full board breaking a constraint is not solved', () {
       // (0,0) and (0,1) are both stars in the solution.
-      final puzzle = Puzzle(constraints: [
-        Constraint(_p(0, 0), _p(0, 1), ConstraintType.different),
-      ]);
+      final puzzle = Puzzle(
+        constraints: [Constraint(_p(0, 0), _p(0, 1), ConstraintType.different)],
+      );
       expect(isSolved(puzzle, solution), isFalse);
     });
 

@@ -5,8 +5,11 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../ads/ad_service.dart';
 import '../../game/cosmetics.dart';
+import '../../game/daily_controller.dart';
+import '../../game/daily_service.dart';
 import '../../game/settings.dart';
 import '../../version.dart';
+import '../daily_ui.dart';
 import '../sound.dart';
 import '../l10n.dart';
 import '../theme/app_colors.dart';
@@ -52,6 +55,20 @@ class _SettingsDialog extends ConsumerWidget {
   const _SettingsDialog({this.onBackToMenu});
 
   final VoidCallback? onBackToMenu;
+
+  /// Looks up the profile name (it lives on the server) and lets the player
+  /// change it; explains it when there is no internet.
+  Future<void> _changeProfileName(BuildContext context, WidgetRef ref) async {
+    playSfx(ref, Sfx.click);
+    try {
+      final current = await ref.read(dailyProvider.notifier).profileName();
+      if (context.mounted) {
+        await showProfileNameDialog(context, ref, current: current);
+      }
+    } on DailyException catch (e) {
+      if (context.mounted) await showDailyProblem(context, e.problem);
+    }
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -194,6 +211,24 @@ class _SettingsDialog extends ConsumerWidget {
                             playSfx(ref, Sfx.click);
                             controller.setLanguage(code);
                           },
+                        ),
+                      ),
+                    ],
+                  ),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          context.s.upper(context.s.profileName),
+                          style: AppTheme.label(color: c.textMuted),
+                        ),
+                      ),
+                      TextButton(
+                        key: const ValueKey('profile-name-change'),
+                        onPressed: () => _changeProfileName(context, ref),
+                        child: Text(
+                          context.s.change,
+                          style: AppTheme.text(size: 14, color: c.cyan),
                         ),
                       ),
                     ],

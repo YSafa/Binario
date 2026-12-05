@@ -252,6 +252,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                         ? MaterialLocalizations.of(context)
                               .formatShortMonthDay(game.day!.start)
                         : '${game.level}',
+                    showDust: !game.isDaily,
                     tag: switch (_dailyDifficulty) {
                       final d? => difficultyName(context, d),
                       null => null,
@@ -457,6 +458,7 @@ class _Header extends StatelessWidget {
     required this.label,
     required this.value,
     this.tag,
+    this.showDust = true,
     required this.onBack,
     required this.onSettings,
   });
@@ -469,6 +471,10 @@ class _Header extends StatelessWidget {
 
   /// A small tag after [value] (the daily's difficulty).
   final String? tag;
+
+  /// Whether the star dust is shown (not in the daily puzzle, which
+  /// cannot spend it).
+  final bool showDust;
 
   final VoidCallback onBack;
   final VoidCallback onSettings;
@@ -513,7 +519,7 @@ class _Header extends StatelessWidget {
             ),
           ),
         ),
-        const DustCounter(),
+        if (showDust) const DustCounter(),
         IconButton(
           key: const ValueKey('game-settings'),
           tooltip: context.s.settings,

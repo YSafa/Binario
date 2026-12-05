@@ -18,26 +18,26 @@ enum CellSymbol {
 
   /// The other non-empty symbol. Returns [empty] for [empty].
   CellSymbol get opposite => switch (this) {
-        CellSymbol.star => CellSymbol.moon,
-        CellSymbol.moon => CellSymbol.star,
-        CellSymbol.empty => CellSymbol.empty,
-      };
+    CellSymbol.star => CellSymbol.moon,
+    CellSymbol.moon => CellSymbol.star,
+    CellSymbol.empty => CellSymbol.empty,
+  };
 
   /// One-character code used by [Board.fromRows] and [Board.toString]:
   /// `S` = star, `M` = moon, `.` = empty.
   String get code => switch (this) {
-        CellSymbol.star => 'S',
-        CellSymbol.moon => 'M',
-        CellSymbol.empty => '.',
-      };
+    CellSymbol.star => 'S',
+    CellSymbol.moon => 'M',
+    CellSymbol.empty => '.',
+  };
 
   /// Parses a code produced by [code]. Throws [FormatException] otherwise.
   static CellSymbol fromCode(String c) => switch (c) {
-        'S' => CellSymbol.star,
-        'M' => CellSymbol.moon,
-        '.' => CellSymbol.empty,
-        _ => throw FormatException('Unknown cell code: "$c"'),
-      };
+    'S' => CellSymbol.star,
+    'M' => CellSymbol.moon,
+    '.' => CellSymbol.empty,
+    _ => throw FormatException('Unknown cell code: "$c"'),
+  };
 }
 
 /// A (row, column) coordinate on the board, zero-based.
@@ -148,7 +148,7 @@ class Constraint {
 class Board {
   /// Creates a board of edge length [size] with every cell empty.
   Board.empty([int size = defaultBoardSize])
-      : this._(size, List.filled(size * size, CellSymbol.empty));
+    : this._(size, List.filled(size * size, CellSymbol.empty));
 
   /// Builds a board from text rows such as `['SM..', ...]`, using the codes of
   /// [CellSymbol.code]. Throws [FormatException] if the grid is not square.
@@ -165,7 +165,7 @@ class Board {
   }
 
   Board._(this.size, List<CellSymbol> cells)
-      : _cells = List.unmodifiable(cells) {
+    : _cells = List.unmodifiable(cells) {
     if (size <= 0 || size.isOdd) {
       throw ArgumentError('Board size must be a positive even number: $size');
     }
@@ -221,9 +221,9 @@ class Board {
   /// Rows joined by newlines, e.g. `SM..\n....`. Inverse of [Board.fromRows].
   @override
   String toString() => [
-        for (var r = 0; r < size; r++)
-          _cells.sublist(r * size, (r + 1) * size).map((s) => s.code).join(),
-      ].join('\n');
+    for (var r = 0; r < size; r++)
+      _cells.sublist(r * size, (r + 1) * size).map((s) => s.code).join(),
+  ].join('\n');
 }
 
 /// The fixed definition of a level: board size, pre-filled (locked) cells and
@@ -235,8 +235,8 @@ class Puzzle {
     this.size = defaultBoardSize,
     Map<CellPosition, CellSymbol> givens = const {},
     List<Constraint> constraints = const [],
-  })  : givens = Map.unmodifiable(givens),
-        constraints = List.unmodifiable(constraints) {
+  }) : givens = Map.unmodifiable(givens),
+       constraints = List.unmodifiable(constraints) {
     for (final MapEntry(:key, :value) in givens.entries) {
       if (!key.isInside(size)) {
         throw ArgumentError('Given $key is outside the board');

@@ -1,7 +1,11 @@
+import 'package:binario/core/daily.dart';
+import 'package:binario/core/daily_puzzles.dart';
 import 'package:binario/core/model.dart';
 import 'package:binario/game/daily_controller.dart';
 import 'package:binario/game/daily_service.dart';
+import 'package:binario/game/economy.dart';
 import 'package:binario/game/game_controller.dart';
+import 'package:binario/game/wallet.dart';
 import 'package:binario/storage/game_storage.dart';
 import 'package:binario/ui/app.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -119,6 +123,146 @@ void main() {
     await tester.pumpAndSettle();
     expect(container.read(dailyGameControllerProvider), isNull);
     expect(container.read(dailyProvider).data.game, isNull);
+  });
+
+  testWidgets('the streak pill explains the streak and freezes', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    expect(
+      tester.widget<Text>(find.byKey(const ValueKey('streak-count'))).data,
+      '0',
+    );
+    await tester.tap(find.byKey(const ValueKey('streak-counter')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('streak-dialog')), findsOneWidget);
+    expect(find.text('Dondurma: 1 / 2'), findsOneWidget);
+    expect(
+      find.text('14 günlük bulmaca daha çözünce 1 dondurma kazanırsın.'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('the trophy opens the leaderboard', (tester) async {
+    await pumpApp(tester);
+    await tester.tap(find.byKey(const ValueKey('home-leaderboard')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('leaderboard-note')), findsOneWidget);
+  });
+
+  testWidgets('yesterday\'s first place is announced and paid', (tester) async {
+    await service.setProfileName('Tester');
+    final yesterday = DailyDay(2026, 12, 5);
+    now = DateTime.utc(2026, 12, 5, 12);
+    await service.start(yesterday);
+    await service.submit(
+      yesterday,
+      board: generateDaily(yesterday, service.secret).solution,
+      seconds: 0,
+      moves: 20,
+      helpers: 0,
+    );
+    now = DateTime.utc(2026, 12, 6, 9);
+
+    final container = await pumpApp(tester);
+    expect(find.byKey(const ValueKey('prize-dialog')), findsOneWidget);
+    expect(
+      find.text('Dünkü günlük bulmacada 1. oldun! +75 yıldız tozu'),
+      findsOneWidget,
+    );
+    expect(container.read(walletProvider).dust, Wallet.initial.dust + 75);
+  });
+
+  testWidgets('a freeze is bought in the shop after confirming', (
+    tester,
+  ) async {
+    final container = await pumpApp(tester);
+    await tester.tap(find.byKey(const ValueKey('shop-button')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('shop-tab-helpers')));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('freeze-buy')),
+      100,
+      scrollable: find.descendant(
+        of: find.byKey(const ValueKey('helper-list')),
+        matching: find.byType(Scrollable),
+      ),
+    );
+    expect(find.text('1 / 2'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('freeze-buy')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('freeze-confirm-yes')));
+    await tester.pumpAndSettle();
+    expect(find.text('2 / 2'), findsOneWidget);
+    expect(
+      container.read(walletProvider).dust,
+      Wallet.initial.dust - Economy.freezePrice,
+    );
+    // At the most freezes the dialog still opens but says why and cannot
+    // buy.
+    await tester.tap(find.byKey(const ValueKey('freeze-buy')));
+    await tester.pumpAndSettle();
+    expect(find.text('En fazla 2 dondurma tutabilirsin.'), findsOneWidget);
+    final yes = tester.widget<TextButton>(
+      find.byKey(const ValueKey('freeze-confirm-yes')),
+    );
+    expect(yes.onPressed, isNull);
+  });
+
+  testWidgets('without enough dust the freeze dialog cannot buy', (
+    tester,
+  ) async {
+    final container = await pumpApp(tester);
+    container.read(walletProvider.notifier).pay(const Cost.dust(100));
+    await tester.tap(find.byKey(const ValueKey('shop-button')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('shop-tab-helpers')));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('freeze-buy')),
+      100,
+      scrollable: find.descendant(
+        of: find.byKey(const ValueKey('helper-list')),
+        matching: find.byType(Scrollable),
+      ),
+    );
+    await tester.tap(find.byKey(const ValueKey('freeze-buy')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('freeze-why')), findsOneWidget);
+    final yes = tester.widget<TextButton>(
+      find.byKey(const ValueKey('freeze-confirm-yes')),
+    );
+    expect(yes.onPressed, isNull);
+  });
+
+  testWidgets('the daily game shows no star dust', (tester) async {
+    await service.setProfileName('Tester');
+    await pumpApp(tester);
+    await tester.tap(daily());
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('daily-start')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('dust-counter')), findsNothing);
+  });
+
+  testWidgets('the profile name can be changed in the settings', (
+    tester,
+  ) async {
+    await service.setProfileName('Eski Ad');
+    await pumpApp(tester);
+    await tester.tap(find.byKey(const ValueKey('home-settings')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('profile-name-change')));
+    await tester.pumpAndSettle();
+    expect(find.text('Eski Ad'), findsOneWidget);
+    await tester.enterText(
+      find.byKey(const ValueKey('profile-name-field')),
+      'Yeni Ad',
+    );
+    await tester.tap(find.byKey(const ValueKey('profile-name-save')));
+    await tester.pumpAndSettle();
+    expect(await service.profileName(), 'Yeni Ad');
   });
 
   testWidgets('a daily win shows the place, the top and the leaderboard', (

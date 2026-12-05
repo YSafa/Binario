@@ -10,9 +10,13 @@ void main() {
   final empty = {CellPosition(0, 0), CellPosition(0, 1)};
 
   setUp(() {
-    container = ProviderContainer(overrides: [
-      levelGeneratorProvider.overrideWithValue((_) => testLevel(empty: empty)),
-    ]);
+    container = ProviderContainer(
+      overrides: [
+        levelGeneratorProvider.overrideWithValue(
+          (_) => testLevel(empty: empty),
+        ),
+      ],
+    );
     addTearDown(container.dispose);
   });
 

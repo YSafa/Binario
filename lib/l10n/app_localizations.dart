@@ -1164,7 +1164,7 @@ abstract class AppLocalizations {
   /// No description provided for @dailyStartBody.
   ///
   /// In tr, this message translates to:
-  /// **'Süre başlayınca durmaz, uygulamadan çıksan da işler. Sadece ilk denemen sayılır.'**
+  /// **'Sadece ilk denemen sayılır. Bulmacadan çıkınca süre durur.'**
   String get dailyStartBody;
 
   /// No description provided for @dailyHelpers.
@@ -1310,6 +1310,102 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'İlk üçe ödül: {first} / {second} / {third} yıldız tozu'**
   String leaderboardPrizes(int first, int second, int third);
+
+  /// No description provided for @streakTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günlük seri'**
+  String get streakTitle;
+
+  /// No description provided for @streakDays.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n} gün'**
+  String streakDays(int n);
+
+  /// No description provided for @streakFreezes.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dondurma: {have} / {max}'**
+  String streakFreezes(int have, int max);
+
+  /// No description provided for @streakRules.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günlük bulmacayı her gün çözünce serin büyür. Kaçırdığın bir günü dondurma kurtarır ama seriye eklemez. Her {week} günde bir +{bonus} yıldız tozu kazanırsın.'**
+  String streakRules(int week, int bonus);
+
+  /// No description provided for @streakFreezeRefill.
+  ///
+  /// In tr, this message translates to:
+  /// **'{solves} günlük bulmaca daha çözünce 1 dondurma kazanırsın.'**
+  String streakFreezeRefill(int solves);
+
+  /// No description provided for @streakFreezeFull.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dondurmaların tam. Birini kullanınca yenisi birikmeye başlar.'**
+  String get streakFreezeFull;
+
+  /// No description provided for @prizeTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tebrikler!'**
+  String get prizeTitle;
+
+  /// No description provided for @prizeBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dünkü günlük bulmacada {rank}. oldun! +{dust} yıldız tozu'**
+  String prizeBody(int rank, int dust);
+
+  /// No description provided for @freezeName.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seri dondurma'**
+  String get freezeName;
+
+  /// No description provided for @freezeInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günlük bulmacayı kaçırdığın bir günde serini korur. En fazla {max} tane tutabilirsin.'**
+  String freezeInfo(int max);
+
+  /// No description provided for @freezeBuy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Al'**
+  String get freezeBuy;
+
+  /// No description provided for @freezeConfirm.
+  ///
+  /// In tr, this message translates to:
+  /// **'{price} yıldız tozuna 1 seri dondurma alınsın mı?'**
+  String freezeConfirm(int price);
+
+  /// No description provided for @freezeBought.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seri dondurma alındı.'**
+  String get freezeBought;
+
+  /// No description provided for @profileName.
+  ///
+  /// In tr, this message translates to:
+  /// **'Profil adı'**
+  String get profileName;
+
+  /// No description provided for @change.
+  ///
+  /// In tr, this message translates to:
+  /// **'Değiştir'**
+  String get change;
+
+  /// No description provided for @freezeFull.
+  ///
+  /// In tr, this message translates to:
+  /// **'En fazla {max} dondurma tutabilirsin.'**
+  String freezeFull(int max);
 }
 
 class _AppLocalizationsDelegate

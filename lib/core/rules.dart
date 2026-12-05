@@ -29,7 +29,7 @@ enum ViolationType {
 class Violation {
   /// Creates a violation. [cells] are stored sorted in reading order.
   Violation(this.type, Iterable<CellPosition> cells)
-      : cells = List.unmodifiable(cells.toList()..sort());
+    : cells = List.unmodifiable(cells.toList()..sort());
 
   final ViolationType type;
 
@@ -59,11 +59,11 @@ class Violation {
 /// Every row and column of a board of edge length [size], each as its cell
 /// positions in order. Rows come first, then columns.
 List<List<CellPosition>> boardLines(int size) => [
-      for (var r = 0; r < size; r++)
-        [for (var c = 0; c < size; c++) CellPosition(r, c)],
-      for (var c = 0; c < size; c++)
-        [for (var r = 0; r < size; r++) CellPosition(r, c)],
-    ];
+  for (var r = 0; r < size; r++)
+    [for (var c = 0; c < size; c++) CellPosition(r, c)],
+  for (var c = 0; c < size; c++)
+    [for (var r = 0; r < size; r++) CellPosition(r, c)],
+];
 
 /// Lists every rule broken on [board] for [puzzle].
 ///
@@ -79,10 +79,12 @@ List<Violation> findViolations(Puzzle puzzle, Board board) {
   }
   for (final constraint in puzzle.constraints) {
     if (!constraint.isSatisfiedBy(board)) {
-      violations.add(Violation(
-        ViolationType.constraintBroken,
-        [constraint.first, constraint.second],
-      ));
+      violations.add(
+        Violation(ViolationType.constraintBroken, [
+          constraint.first,
+          constraint.second,
+        ]),
+      );
     }
   }
   return violations;
@@ -120,7 +122,9 @@ Iterable<Violation> _runViolations(Board board, List<CellPosition> line) sync* {
 
 /// Reports a symbol that fills more than half of [line].
 Iterable<Violation> _countViolations(
-    Board board, List<CellPosition> line) sync* {
+  Board board,
+  List<CellPosition> line,
+) sync* {
   final limit = line.length ~/ 2;
   for (final symbol in [CellSymbol.star, CellSymbol.moon]) {
     final cells = line.where((p) => board[p] == symbol).toList();

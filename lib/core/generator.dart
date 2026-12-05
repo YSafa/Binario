@@ -85,16 +85,19 @@ class GeneratedPuzzle {
 /// seed. Once [GeneratorConfig.candidates] attempts qualify, the one with the
 /// highest score is returned; after [GeneratorConfig.maxAttempts] the best
 /// result found so far is returned.
-GeneratedPuzzle generatePuzzle(int seed,
-    [GeneratorConfig config = const GeneratorConfig()]) {
+GeneratedPuzzle generatePuzzle(
+  int seed, [
+  GeneratorConfig config = const GeneratorConfig(),
+]) {
   if (config.maxTechnique.index < config.minTechnique.index) {
     throw ArgumentError('maxTechnique is easier than minTechnique');
   }
   GeneratedPuzzle? best, bestQualified;
   var qualified = 0;
   for (var attempt = 0; attempt < config.maxAttempts; attempt++) {
-    final attemptSeed =
-        attempt == 0 ? seed : SeededRandom.deriveSeed(seed, attempt);
+    final attemptSeed = attempt == 0
+        ? seed
+        : SeededRandom.deriveSeed(seed, attempt);
     final candidate = _generateOnce(seed, SeededRandom(attemptSeed), config);
     final hardest = candidate.difficulty.hardest?.index ?? -1;
     if (hardest >= config.minTechnique.index) {
@@ -117,20 +120,25 @@ bool _isHarder(DifficultyScore a, DifficultyScore b) {
 }
 
 GeneratedPuzzle _generateOnce(
-    int seed, SeededRandom random, GeneratorConfig config) {
+  int seed,
+  SeededRandom random,
+  GeneratorConfig config,
+) {
   final size = config.size;
   final solution = generateSolution(random, size);
 
   final constraints = random
       .shuffle(_adjacentPairs(size))
       .take(config.constraintCount)
-      .map((pair) => Constraint(
-            pair.$1,
-            pair.$2,
-            solution[pair.$1] == solution[pair.$2]
-                ? ConstraintType.same
-                : ConstraintType.different,
-          ))
+      .map(
+        (pair) => Constraint(
+          pair.$1,
+          pair.$2,
+          solution[pair.$1] == solution[pair.$2]
+              ? ConstraintType.same
+              : ConstraintType.different,
+        ),
+      )
       .toList();
   final givens = {for (final p in solution.positions) p: solution[p]};
 
@@ -143,18 +151,21 @@ GeneratedPuzzle _generateOnce(
   for (final pos in random.shuffle(solution.positions.toList())) {
     if (givens.length <= config.minGivens) break;
     final symbol = givens.remove(pos)!;
-    if (!acceptable(Puzzle(
-        size: size, givens: givens, constraints: constraints))) {
+    if (!acceptable(
+      Puzzle(size: size, givens: givens, constraints: constraints),
+    )) {
       givens[pos] = symbol;
     }
   }
-  for (final mark in config.pruneConstraints
-      ? random.shuffle(List.of(constraints))
-      : const <Constraint>[]) {
+  for (final mark
+      in config.pruneConstraints
+          ? random.shuffle(List.of(constraints))
+          : const <Constraint>[]) {
     final index = constraints.indexOf(mark);
     constraints.removeAt(index);
-    if (!acceptable(Puzzle(
-        size: size, givens: givens, constraints: constraints))) {
+    if (!acceptable(
+      Puzzle(size: size, givens: givens, constraints: constraints),
+    )) {
       constraints.insert(index, mark);
     }
   }
@@ -217,10 +228,9 @@ bool _linesOk(Board board, CellPosition pos) {
 
 /// Every pair of edge-adjacent cells, horizontal pairs first.
 List<(CellPosition, CellPosition)> _adjacentPairs(int size) => [
-      for (var r = 0; r < size; r++)
-        for (var c = 0; c + 1 < size; c++)
-          (CellPosition(r, c), CellPosition(r, c + 1)),
-      for (var r = 0; r + 1 < size; r++)
-        for (var c = 0; c < size; c++)
-          (CellPosition(r, c), CellPosition(r + 1, c)),
-    ];
+  for (var r = 0; r < size; r++)
+    for (var c = 0; c + 1 < size; c++)
+      (CellPosition(r, c), CellPosition(r, c + 1)),
+  for (var r = 0; r + 1 < size; r++)
+    for (var c = 0; c < size; c++) (CellPosition(r, c), CellPosition(r + 1, c)),
+];

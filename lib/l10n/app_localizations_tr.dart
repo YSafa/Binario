@@ -804,7 +804,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get dailyStartBody =>
-      'Süre başlayınca durmaz, uygulamadan çıksan da işler. Sadece ilk denemen sayılır.';
+      'Sadece ilk denemen sayılır. Bulmacadan çıkınca süre durur.';
 
   @override
   String dailyHelpers(int hints, int undos) {
@@ -888,5 +888,70 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String leaderboardPrizes(int first, int second, int third) {
     return 'İlk üçe ödül: $first / $second / $third yıldız tozu';
+  }
+
+  @override
+  String get streakTitle => 'Günlük seri';
+
+  @override
+  String streakDays(int n) {
+    return '$n gün';
+  }
+
+  @override
+  String streakFreezes(int have, int max) {
+    return 'Dondurma: $have / $max';
+  }
+
+  @override
+  String streakRules(int week, int bonus) {
+    return 'Günlük bulmacayı her gün çözünce serin büyür. Kaçırdığın bir günü dondurma kurtarır ama seriye eklemez. Her $week günde bir +$bonus yıldız tozu kazanırsın.';
+  }
+
+  @override
+  String streakFreezeRefill(int solves) {
+    return '$solves günlük bulmaca daha çözünce 1 dondurma kazanırsın.';
+  }
+
+  @override
+  String get streakFreezeFull =>
+      'Dondurmaların tam. Birini kullanınca yenisi birikmeye başlar.';
+
+  @override
+  String get prizeTitle => 'Tebrikler!';
+
+  @override
+  String prizeBody(int rank, int dust) {
+    return 'Dünkü günlük bulmacada $rank. oldun! +$dust yıldız tozu';
+  }
+
+  @override
+  String get freezeName => 'Seri dondurma';
+
+  @override
+  String freezeInfo(int max) {
+    return 'Günlük bulmacayı kaçırdığın bir günde serini korur. En fazla $max tane tutabilirsin.';
+  }
+
+  @override
+  String get freezeBuy => 'Al';
+
+  @override
+  String freezeConfirm(int price) {
+    return '$price yıldız tozuna 1 seri dondurma alınsın mı?';
+  }
+
+  @override
+  String get freezeBought => 'Seri dondurma alındı.';
+
+  @override
+  String get profileName => 'Profil adı';
+
+  @override
+  String get change => 'Değiştir';
+
+  @override
+  String freezeFull(int max) {
+    return 'En fazla $max dondurma tutabilirsin.';
   }
 }

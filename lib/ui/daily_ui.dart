@@ -187,6 +187,35 @@ class _ProfileNameDialogState extends State<_ProfileNameDialog> {
   }
 }
 
+/// Announces a top-3 [prize] of yesterday's daily (already paid).
+Future<void> showPrizeDialog(BuildContext context, DailyPrize prize) =>
+    showDialog<void>(
+      context: context,
+      builder: (context) {
+        final c = context.colors;
+        return AlertDialog(
+          key: const ValueKey('prize-dialog'),
+          icon: Icon(Icons.emoji_events, color: c.amber, size: 40),
+          title: Text(
+            context.s.prizeTitle,
+            textAlign: TextAlign.center,
+            style: AppTheme.text(size: 20, weight: 500, color: c.textStrong),
+          ),
+          content: Text(
+            context.s.prizeBody(prize.rank, prize.dust),
+            textAlign: TextAlign.center,
+            style: AppTheme.text(size: 15, color: c.text),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: Text(context.s.ok, style: AppTheme.text(color: c.cyan)),
+            ),
+          ],
+        );
+      },
+    );
+
 /// Explains the daily rules before the clock starts; returns whether the
 /// player chose to start.
 Future<bool> showDailyStartDialog(BuildContext context) async {
@@ -257,6 +286,7 @@ Future<void> openDaily(BuildContext context, WidgetRef ref) async {
   final today = daily.today;
   final game = ref.read(dailyGameControllerProvider);
   if (game != null && game.day == today && !game.isWon) {
+    ref.read(dailyGameControllerProvider.notifier).resume();
     navigator.push(fadeRoute<void>(const GameScreen(daily: true)));
     return;
   }
@@ -299,9 +329,19 @@ class _DailyMenuButtonState extends ConsumerState<DailyMenuButton> {
   @override
   void initState() {
     super.initState();
-    Future.microtask(() {
-      if (mounted) ref.read(dailyProvider.notifier).refresh();
-    });
+    Future.microtask(_checkServer);
+  }
+
+  /// Pays and announces yesterday's prize, if any, and refreshes today.
+  Future<void> _checkServer() async {
+    if (!mounted) return;
+    final daily = ref.read(dailyProvider.notifier);
+    final prize = await daily.checkPrizes();
+    if (prize != null && mounted) {
+      playSfx(ref, Sfx.win);
+      await showPrizeDialog(context, prize);
+    }
+    if (mounted) await daily.refresh();
   }
 
   @override

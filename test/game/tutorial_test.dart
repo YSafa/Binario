@@ -36,9 +36,8 @@ void main() {
       for (final p in board.positions)
         if (board[p] == CellSymbol.empty) p,
     };
-    final mistakesOnly = {
-      for (final s in steps) ...s.wrong.keys,
-    }.difference({for (final s in steps) s.target!});
+    final mistakesOnly = {for (final s in steps) ...s.wrong.keys}
+        .difference({for (final s in steps) s.target!});
     expect(empty, mistakesOnly, reason: 'the end fills these');
     expect(tutorial.steps.last.kind, TutorialStepKind.finish);
   });

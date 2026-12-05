@@ -42,11 +42,16 @@ void main() {
         _ => (12, Technique.lineFull),
       };
       expect(solve(g.puzzle).isSolved, isTrue, reason: 'level $n');
-      expect(g.puzzle.givens.length, greaterThanOrEqualTo(minGivens),
-          reason: 'level $n');
-      expect(g.difficulty.hardest!.index,
-          lessThanOrEqualTo(maxTechnique.index),
-          reason: 'level $n');
+      expect(
+        g.puzzle.givens.length,
+        greaterThanOrEqualTo(minGivens),
+        reason: 'level $n',
+      );
+      expect(
+        g.difficulty.hardest!.index,
+        lessThanOrEqualTo(maxTechnique.index),
+        reason: 'level $n',
+      );
     }
   });
 
@@ -55,14 +60,22 @@ void main() {
       final g = generateLevel(n);
       expect(solve(g.puzzle).isSolved, isTrue, reason: 'level $n');
       if (isChallengeLevel(n)) {
-        expect(g.difficulty.hardest, Technique.lineAnalysis,
-            reason: 'level $n');
+        expect(
+          g.difficulty.hardest,
+          Technique.lineAnalysis,
+          reason: 'level $n',
+        );
       } else {
-        expect(g.difficulty.hardest!.index,
-            lessThanOrEqualTo(Technique.lineFull.index),
-            reason: 'level $n');
-        expect(g.puzzle.givens.length, greaterThanOrEqualTo(n <= 15 ? 11 : 9),
-            reason: 'level $n keeps a fuller board');
+        expect(
+          g.difficulty.hardest!.index,
+          lessThanOrEqualTo(Technique.lineFull.index),
+          reason: 'level $n',
+        );
+        expect(
+          g.puzzle.givens.length,
+          greaterThanOrEqualTo(n <= 15 ? 11 : 9),
+          reason: 'level $n keeps a fuller board',
+        );
       }
     }
   });

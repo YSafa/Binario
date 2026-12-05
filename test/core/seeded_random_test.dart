@@ -38,7 +38,6 @@ void main() {
 
   test('deriveSeed is deterministic and depends on the salt', () {
     expect(SeededRandom.deriveSeed(5, 1), SeededRandom.deriveSeed(5, 1));
-    expect(SeededRandom.deriveSeed(5, 1),
-        isNot(SeededRandom.deriveSeed(5, 2)));
+    expect(SeededRandom.deriveSeed(5, 1), isNot(SeededRandom.deriveSeed(5, 2)));
   });
 }

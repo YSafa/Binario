@@ -12,18 +12,20 @@ void main() {
 
   setUp(() {
     now = DateTime(2026, 1, 1, 12);
-    container = ProviderContainer(overrides: [
-      levelGeneratorProvider.overrideWithValue((_) =>
-          testLevel(empty: {CellPosition(0, 0), CellPosition(0, 1)})),
-      clockProvider.overrideWithValue(() => now),
-    ]);
+    container = ProviderContainer(
+      overrides: [
+        levelGeneratorProvider.overrideWithValue(
+          (_) => testLevel(empty: {CellPosition(0, 0), CellPosition(0, 1)}),
+        ),
+        clockProvider.overrideWithValue(() => now),
+      ],
+    );
     addTearDown(container.dispose);
   });
 
   GameController controller() =>
       container.read(gameControllerProvider.notifier);
-  Duration elapsed() =>
-      container.read(gameControllerProvider)!.elapsedAt(now);
+  Duration elapsed() => container.read(gameControllerProvider)!.elapsedAt(now);
 
   test('the clock runs, pauses and resumes', () {
     controller().startLevel(1);

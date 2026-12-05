@@ -432,17 +432,21 @@ class SavedGame {
 
 /// An unfinished daily puzzle. Unlike [SavedGame] it keeps the puzzle
 /// itself (daily puzzles come from the server) and when the server started
-/// the attempt, since the daily clock never stops.
+/// the attempt.
 class SavedDaily {
   const SavedDaily({
     required this.puzzle,
     required this.startedAt,
     required this.board,
     this.history = const [],
+    this.elapsed = Duration.zero,
     this.hintsUsed = 0,
     this.moves = 0,
     this.undosUsed = 0,
   });
+
+  /// Play time so far (the clock stops while the player is away).
+  final Duration elapsed;
 
   /// The puzzle in its public JSON form (see `DailyPuzzle.toPublicJson`).
   final Map<String, Object?> puzzle;
@@ -468,6 +472,7 @@ class SavedDaily {
     'hintsUsed': hintsUsed,
     'moves': moves,
     'undosUsed': undosUsed,
+    'elapsedSeconds': elapsed.inSeconds,
   };
 
   factory SavedDaily.fromJson(Map<String, Object?> json) => SavedDaily(
@@ -481,6 +486,7 @@ class SavedDaily {
     hintsUsed: json['hintsUsed'] as int? ?? 0,
     moves: json['moves'] as int? ?? 0,
     undosUsed: json['undosUsed'] as int? ?? 0,
+    elapsed: Duration(seconds: json['elapsedSeconds'] as int? ?? 0),
   );
 }
 

@@ -48,29 +48,43 @@ void main() {
     test('rejects non-adjacent cells', () {
       expect(
         () => Constraint(
-            CellPosition(0, 0), CellPosition(1, 1), ConstraintType.same),
+          CellPosition(0, 0),
+          CellPosition(1, 1),
+          ConstraintType.same,
+        ),
         throwsArgumentError,
       );
     });
 
     test('is order-independent', () {
       final a = CellPosition(0, 0), b = CellPosition(0, 1);
-      expect(Constraint(a, b, ConstraintType.same),
-          Constraint(b, a, ConstraintType.same));
+      expect(
+        Constraint(a, b, ConstraintType.same),
+        Constraint(b, a, ConstraintType.same),
+      );
       expect(Constraint(b, a, ConstraintType.same).first, a);
     });
 
     test('is satisfied when a cell is empty', () {
       final c = Constraint(
-          CellPosition(0, 0), CellPosition(0, 1), ConstraintType.different);
+        CellPosition(0, 0),
+        CellPosition(0, 1),
+        ConstraintType.different,
+      );
       expect(c.isSatisfiedBy(Board.fromRows(['S.', '..'])), isTrue);
     });
 
     test('same and different are checked on filled cells', () {
       final same = Constraint(
-          CellPosition(0, 0), CellPosition(0, 1), ConstraintType.same);
+        CellPosition(0, 0),
+        CellPosition(0, 1),
+        ConstraintType.same,
+      );
       final diff = Constraint(
-          CellPosition(0, 0), CellPosition(0, 1), ConstraintType.different);
+        CellPosition(0, 0),
+        CellPosition(0, 1),
+        ConstraintType.different,
+      );
       final equal = Board.fromRows(['SS', '..']);
       final unequal = Board.fromRows(['SM', '..']);
       expect(same.isSatisfiedBy(equal), isTrue);
@@ -85,15 +99,16 @@ void main() {
       final board = Board.empty();
       expect(board.size, 6);
       expect(board.positions, hasLength(36));
-      expect(board.positions.every((p) => board[p] == CellSymbol.empty),
-          isTrue);
+      expect(
+        board.positions.every((p) => board[p] == CellSymbol.empty),
+        isTrue,
+      );
       expect(board.isFull, isFalse);
     });
 
     test('withSymbol returns a new board and leaves the original alone', () {
       final original = Board.empty();
-      final changed =
-          original.withSymbol(CellPosition(1, 2), CellSymbol.moon);
+      final changed = original.withSymbol(CellPosition(1, 2), CellSymbol.moon);
       expect(changed[CellPosition(1, 2)], CellSymbol.moon);
       expect(original[CellPosition(1, 2)], CellSymbol.empty);
     });
@@ -133,8 +148,9 @@ void main() {
     test('initial board contains only the givens', () {
       final board = puzzle.initialBoard();
       expect(board[given], CellSymbol.star);
-      expect(board.positions.where((p) => board[p] != CellSymbol.empty),
-          [given]);
+      expect(board.positions.where((p) => board[p] != CellSymbol.empty), [
+        given,
+      ]);
     });
 
     test('locked cells cannot be changed', () {
@@ -153,15 +169,24 @@ void main() {
     });
 
     test('rejects invalid givens and constraints', () {
-      expect(() => Puzzle(givens: {CellPosition(6, 0): CellSymbol.star}),
-          throwsArgumentError);
-      expect(() => Puzzle(givens: {CellPosition(0, 0): CellSymbol.empty}),
-          throwsArgumentError);
       expect(
-        () => Puzzle(constraints: [
-          Constraint(
-              CellPosition(5, 5), CellPosition(5, 6), ConstraintType.same),
-        ]),
+        () => Puzzle(givens: {CellPosition(6, 0): CellSymbol.star}),
+        throwsArgumentError,
+      );
+      expect(
+        () => Puzzle(givens: {CellPosition(0, 0): CellSymbol.empty}),
+        throwsArgumentError,
+      );
+      expect(
+        () => Puzzle(
+          constraints: [
+            Constraint(
+              CellPosition(5, 5),
+              CellPosition(5, 6),
+              ConstraintType.same,
+            ),
+          ],
+        ),
         throwsArgumentError,
       );
     });

@@ -168,7 +168,7 @@
   "difficultyMedium": "Medium",
   "difficultyHard": "Hard",
   "dailyLabel": "Daily",
-  "dailyStartBody": "Once the clock starts it never stops, even if you leave the app. Only your first attempt counts.",
+  "dailyStartBody": "Only your first attempt counts. The clock stops while you are away from the puzzle.",
   "dailyHelpers": "Helpers in this puzzle: Hint ×{hints}, Undo ×{undos}. No Flawless.",
   "dailyStart": "Start",
   "dailyOfflineTitle": "No internet",
@@ -192,5 +192,23 @@
   "leaderboardNote": "The day changes at 00:00 UTC",
   "leaderboardEmpty": "Nobody has solved it yet.",
   "leaderboardNotPlayed": "You did not solve this day's puzzle.",
-  "leaderboardPrizes": "Prizes for the top 3: {first} / {second} / {third} star dust"
+  "leaderboardPrizes": "Prizes for the top 3: {first} / {second} / {third} star dust",
+
+  "streakTitle": "Daily streak",
+  "streakDays": "{n, plural, =1{1 day} other{{n} days}}",
+  "streakFreezes": "Freezes: {have} / {max}",
+  "streakRules": "Solve the daily puzzle every day to grow your streak. A freeze saves a missed day but does not add to the streak. Every {week} days you earn +{bonus} star dust.",
+  "streakFreezeRefill": "Solve {solves} more daily puzzles to earn a freeze.",
+  "streakFreezeFull": "Your freezes are full. A new one starts building up once you use one.",
+  "prizeTitle": "Congratulations!",
+  "prizeBody": "You placed #{rank} in yesterday's daily puzzle! +{dust} star dust",
+  "freezeName": "Streak freeze",
+  "freezeInfo": "Keeps your daily streak when you miss a day. You can hold up to {max}.",
+  "freezeBuy": "Buy",
+  "freezeConfirm": "Buy 1 streak freeze for {price} star dust?",
+  "freezeBought": "Streak freeze bought.",
+  "profileName": "Profile name",
+  "change": "Change",
+
+  "freezeFull": "You can hold at most {max} freezes."
 }

@@ -88,6 +88,10 @@ abstract final class DailyRules {
   /// After a day ends, results of that day are still accepted this long.
   static const lateWindow = Duration(hours: 1);
 
+  /// How much longer than the time since the start a sent play time may be
+  /// (the phone's and the server's clocks differ a little).
+  static const clockSlack = Duration(seconds: 5);
+
   /// A streak reward is given every this many streak days.
   static const weekLength = 7;
 
@@ -295,8 +299,9 @@ class DailyResult implements Comparable<DailyResult> {
     required this.submittedAt,
   });
 
-  /// Whole seconds from opening the puzzle to sending the solution, measured
-  /// by the server; the clock does not stop when the app is left.
+  /// Whole seconds of play. The clock stops while the player is away from
+  /// the puzzle, so the app measures it; the server only accepts it if it is
+  /// not longer than the time since the attempt started.
   final int seconds;
 
   /// Moves made (consecutive taps on one cell count as one).

@@ -105,12 +105,14 @@ abstract interface class DailyService {
   /// records the start time, later calls return the same attempt.
   Future<DailyAttempt> start(DailyDay day);
 
-  /// Sends the solved [board] of [day]. The server measures the time from
-  /// the start and returns the player's row. Sending again returns the row
-  /// of the first result.
+  /// Sends the solved [board] of [day] with its play time in [seconds] and
+  /// returns the player's row. The server refuses a time longer than the
+  /// time since the start ([DailyProblem.rejected]). Sending again returns
+  /// the row of the first result.
   Future<DailyEntry> submit(
     DailyDay day, {
     required Board board,
+    required int seconds,
     required int moves,
     required int helpers,
   });
@@ -201,6 +203,7 @@ class FakeDailyService implements DailyService {
   Future<DailyEntry> submit(
     DailyDay day, {
     required Board board,
+    required int seconds,
     required int moves,
     required int helpers,
   }) async {
@@ -212,11 +215,14 @@ class FakeDailyService implements DailyService {
     if (startedAt == null || !day.acceptsResultAt(now)) {
       throw const DailyException(DailyProblem.closed);
     }
-    if (board != _solved(day).solution) {
+    final sinceStart = now.difference(startedAt).inSeconds;
+    if (board != _solved(day).solution ||
+        seconds < 0 ||
+        seconds > sinceStart + DailyRules.clockSlack.inSeconds) {
       throw const DailyException(DailyProblem.rejected);
     }
     final result = DailyResult(
-      seconds: now.difference(startedAt).inSeconds,
+      seconds: seconds,
       moves: moves,
       helpers: helpers,
       submittedAt: now,

@@ -4,14 +4,7 @@ import 'package:binario/core/rules.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// A complete, valid 6x6 solution (same as in rules_test.dart).
-const _solution = [
-  'SSMSMM',
-  'MMSMSS',
-  'MSMSSM',
-  'SMSMMS',
-  'SMMSSM',
-  'MSSMMS',
-];
+const _solution = ['SSMSMM', 'MMSMSS', 'MSMSSM', 'SMSMMS', 'SMMSSM', 'MSSMMS'];
 
 CellPosition _p(int r, int c) => CellPosition(r, c);
 
@@ -43,8 +36,7 @@ void main() {
       final same = Constraint(_p(0, 0), _p(1, 0), ConstraintType.same);
       final diff = Constraint(_p(0, 5), _p(1, 5), ConstraintType.different);
 
-      var step = nextDeduction(
-          Puzzle(constraints: [same]), _row('S.....'))!;
+      var step = nextDeduction(Puzzle(constraints: [same]), _row('S.....'))!;
       expect(step.technique, Technique.constraint);
       expect(step.position, _p(1, 0));
       expect(step.symbol, CellSymbol.star);
@@ -120,10 +112,12 @@ void main() {
     final solution = Board.fromRows(_solution);
 
     test('solves a checkerboard of givens back to the solution', () {
-      final puzzle = Puzzle(givens: {
-        for (final p in solution.positions)
-          if ((p.row + p.col).isEven) p: solution[p],
-      });
+      final puzzle = Puzzle(
+        givens: {
+          for (final p in solution.positions)
+            if ((p.row + p.col).isEven) p: solution[p],
+        },
+      );
       final result = solve(puzzle);
       expect(result.status, SolveStatus.solved);
       expect(result.board, solution);
@@ -144,11 +138,13 @@ void main() {
     });
 
     test('reports an invalid starting board', () {
-      final puzzle = Puzzle(givens: {
-        _p(0, 0): CellSymbol.star,
-        _p(0, 1): CellSymbol.star,
-        _p(0, 2): CellSymbol.star,
-      });
+      final puzzle = Puzzle(
+        givens: {
+          _p(0, 0): CellSymbol.star,
+          _p(0, 1): CellSymbol.star,
+          _p(0, 2): CellSymbol.star,
+        },
+      );
       expect(solve(puzzle).status, SolveStatus.invalid);
     });
 
@@ -157,9 +153,7 @@ void main() {
       // (= with (0,0)) and a moon (sandwich) -> invalid after the steps.
       final puzzle = Puzzle(
         givens: {_p(0, 0): CellSymbol.star, _p(0, 2): CellSymbol.star},
-        constraints: [
-          Constraint(_p(0, 0), _p(0, 1), ConstraintType.same),
-        ],
+        constraints: [Constraint(_p(0, 0), _p(0, 1), ConstraintType.same)],
       );
       expect(solve(puzzle).status, SolveStatus.invalid);
     });

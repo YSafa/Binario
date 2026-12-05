@@ -90,7 +90,7 @@ enum SolveStatus {
 /// The outcome of running the solver to the end.
 class SolveResult {
   SolveResult(this.status, this.board, List<Deduction> steps)
-      : steps = List.unmodifiable(steps);
+    : steps = List.unmodifiable(steps);
 
   final SolveStatus status;
 
@@ -106,8 +106,8 @@ class SolveResult {
   Technique? get hardestTechnique => steps.isEmpty
       ? null
       : steps
-          .map((s) => s.technique)
-          .reduce((a, b) => a.index >= b.index ? a : b);
+            .map((s) => s.technique)
+            .reduce((a, b) => a.index >= b.index ? a : b);
 }
 
 /// Returns the easiest forced move on [board], or `null` if [board] breaks a
@@ -142,8 +142,9 @@ SolveResult solve(Puzzle puzzle, {Board? from}) {
     board = board.withSymbol(step.position, step.symbol);
     steps.add(step);
   }
-  final status =
-      isSolved(puzzle, board) ? SolveStatus.solved : SolveStatus.invalid;
+  final status = isSolved(puzzle, board)
+      ? SolveStatus.solved
+      : SolveStatus.invalid;
   return SolveResult(status, board, steps);
 }
 
@@ -153,7 +154,10 @@ Deduction? _findPair(Board board, List<List<CellPosition>> lines) {
       final a = line[i], b = line[i + 1];
       final symbol = board[a];
       if (symbol == CellSymbol.empty || board[b] != symbol) continue;
-      for (final end in [if (i > 0) line[i - 1], if (i + 2 < line.length) line[i + 2]]) {
+      for (final end in [
+        if (i > 0) line[i - 1],
+        if (i + 2 < line.length) line[i + 2],
+      ]) {
         if (board[end] == CellSymbol.empty) {
           return Deduction(
             position: end,
@@ -234,7 +238,10 @@ Deduction? _findLineFull(Board board, List<List<CellPosition>> lines) {
 }
 
 Deduction? _findLineAnalysis(
-    Puzzle puzzle, Board board, List<List<CellPosition>> lines) {
+  Puzzle puzzle,
+  Board board,
+  List<List<CellPosition>> lines,
+) {
   for (final line in lines) {
     final fills = _legalLineFills(puzzle, board, line);
     if (fills.isEmpty) continue; // Dead line: no deduction is possible.
@@ -259,16 +266,20 @@ Deduction? _findLineAnalysis(
 }
 
 /// Whether some line with empty cells has no legal filling at all.
-bool _hasDeadLine(Puzzle puzzle, Board board) =>
-    boardLines(board.size).any((line) =>
-        line.any((p) => board[p] == CellSymbol.empty) &&
-        _legalLineFills(puzzle, board, line).isEmpty);
+bool _hasDeadLine(Puzzle puzzle, Board board) => boardLines(board.size).any(
+  (line) =>
+      line.any((p) => board[p] == CellSymbol.empty) &&
+      _legalLineFills(puzzle, board, line).isEmpty,
+);
 
 /// Every complete filling of [line] that keeps its filled cells, has no run
 /// of three, is balanced, and respects the marks lying entirely inside the
 /// line. Each filling is a list of symbols in line order.
 List<List<CellSymbol>> _legalLineFills(
-    Puzzle puzzle, Board board, List<CellPosition> line) {
+  Puzzle puzzle,
+  Board board,
+  List<CellPosition> line,
+) {
   final indexOf = {for (var i = 0; i < line.length; i++) line[i]: i};
   final innerMarks = [
     for (final c in puzzle.constraints)
@@ -298,8 +309,11 @@ List<List<CellSymbol>> _legalLineFills(
         return type == ConstraintType.same ? current[a] != s : current[a] == s;
       });
       if (!makesRun && !breaksMark) {
-        fill(i + 1, stars + (s == CellSymbol.star ? 1 : 0),
-            moons + (s == CellSymbol.moon ? 1 : 0));
+        fill(
+          i + 1,
+          stars + (s == CellSymbol.star ? 1 : 0),
+          moons + (s == CellSymbol.moon ? 1 : 0),
+        );
       }
     }
     current[i] = fixed;

@@ -7,6 +7,7 @@ import '../game/settings.dart';
 import 'app.dart';
 import 'daily_ui.dart';
 import 'game_screen.dart';
+import 'leaderboard_screen.dart';
 import 'levels_screen.dart';
 import 'loading_screen.dart';
 import 'shop_screen.dart';
@@ -20,6 +21,7 @@ import 'widgets/glass.dart';
 import 'widgets/rule_list.dart';
 import 'widgets/settings_dialog.dart';
 import 'widgets/stats_card.dart';
+import 'widgets/streak_counter.dart';
 
 /// Main menu in the style of the design: sparkle, gradient title, a glowing
 /// pill button that plays or continues the current level, the rules and the
@@ -183,16 +185,32 @@ class HomeScreen extends ConsumerWidget {
             const PositionedDirectional(
               top: 16,
               start: 16,
-              child: DustCounter(),
+              child: Row(
+                children: [DustCounter(), SizedBox(width: 8), StreakCounter()],
+              ),
             ),
             PositionedDirectional(
               top: 8,
               end: 8,
-              child: IconButton(
-                key: const ValueKey('home-settings'),
-                tooltip: context.s.settings,
-                icon: Icon(Icons.settings_outlined, color: c.textMuted),
-                onPressed: () => showSettingsDialog(context),
+              child: Row(
+                children: [
+                  IconButton(
+                    key: const ValueKey('home-leaderboard'),
+                    tooltip: context.s.leaderboard,
+                    icon: Icon(Icons.emoji_events_outlined, color: c.textMuted),
+                    onPressed: () {
+                      playSfx(ref, Sfx.click);
+                      Navigator.of(context)
+                          .push(fadeRoute<void>(const LeaderboardScreen()));
+                    },
+                  ),
+                  IconButton(
+                    key: const ValueKey('home-settings'),
+                    tooltip: context.s.settings,
+                    icon: Icon(Icons.settings_outlined, color: c.textMuted),
+                    onPressed: () => showSettingsDialog(context),
+                  ),
+                ],
               ),
             ),
           ],

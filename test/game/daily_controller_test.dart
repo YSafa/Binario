@@ -80,7 +80,7 @@ void main() {
     expect(container.read(dailyGameControllerProvider), isNull);
   });
 
-  test('open starts today with the server start time as the clock', () async {
+  test('open starts today with the clock running', () async {
     final attempt = await daily().open();
     expect(attempt.puzzle.day, DailyDay(2026, 12, 5));
     expect(state().day, DailyDay(2026, 12, 5));
@@ -88,30 +88,52 @@ void main() {
     expect(state().runningSince, now);
   });
 
-  test('the clock never stops, also when the screen is left', () async {
+  test('the clock stops while the player is away', () async {
     await daily().open();
+    now = now.add(const Duration(minutes: 1));
     game().pause();
-    now = now.add(const Duration(minutes: 3));
+    now = now.add(const Duration(minutes: 30));
     game().resume();
+    now = now.add(const Duration(minutes: 2));
     expect(state().elapsedAt(now), const Duration(minutes: 3));
   });
 
   test(
-    'reopening the same day resumes the board and keeps the start',
+    'reopening the same day resumes the board, time and server start',
     () async {
       final first = await daily().open();
       game().tapCell(firstEmpty());
+      now = now.add(const Duration(minutes: 2));
+      game().pause();
       final board = state().board;
       now = now.add(const Duration(minutes: 5));
 
       container = makeContainer(); // app restart
+      expect(container.read(dailyGameControllerProvider)?.runningSince, isNull);
       final again = await daily().open();
       expect(again.startedAt, first.startedAt);
       expect(state().board, board);
       expect(state().moves, 1);
-      expect(state().runningSince, first.startedAt);
+      expect(state().elapsedAt(now), const Duration(minutes: 2));
+      expect(storage.loadDaily().game?.startedAt, first.startedAt);
     },
   );
+
+  test('a play time longer than the time since the start is refused', () async {
+    await daily().open();
+    final day = daily().today;
+    final solution = state().generated.solution;
+    await expectLater(
+      service.submit(day, board: solution, seconds: 600, moves: 30, helpers: 0),
+      throwsA(
+        isA<DailyException>().having(
+          (e) => e.problem,
+          'problem',
+          DailyProblem.rejected,
+        ),
+      ),
+    );
+  });
 
   test('only the free helpers of the day, never paid', () async {
     await daily().open();

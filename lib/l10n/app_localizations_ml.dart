@@ -792,7 +792,7 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get dailyStartBody =>
-      'Once the clock starts it never stops, even if you leave the app. Only your first attempt counts.';
+      'Only your first attempt counts. The clock stops while you are away from the puzzle.';
 
   @override
   String dailyHelpers(int hints, int undos) {
@@ -876,5 +876,76 @@ class AppLocalizationsMl extends AppLocalizations {
   @override
   String leaderboardPrizes(int first, int second, int third) {
     return 'Prizes for the top 3: $first / $second / $third star dust';
+  }
+
+  @override
+  String get streakTitle => 'Daily streak';
+
+  @override
+  String streakDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String streakFreezes(int have, int max) {
+    return 'Freezes: $have / $max';
+  }
+
+  @override
+  String streakRules(int week, int bonus) {
+    return 'Solve the daily puzzle every day to grow your streak. A freeze saves a missed day but does not add to the streak. Every $week days you earn +$bonus star dust.';
+  }
+
+  @override
+  String streakFreezeRefill(int solves) {
+    return 'Solve $solves more daily puzzles to earn a freeze.';
+  }
+
+  @override
+  String get streakFreezeFull =>
+      'Your freezes are full. A new one starts building up once you use one.';
+
+  @override
+  String get prizeTitle => 'Congratulations!';
+
+  @override
+  String prizeBody(int rank, int dust) {
+    return 'You placed #$rank in yesterday\'s daily puzzle! +$dust star dust';
+  }
+
+  @override
+  String get freezeName => 'Streak freeze';
+
+  @override
+  String freezeInfo(int max) {
+    return 'Keeps your daily streak when you miss a day. You can hold up to $max.';
+  }
+
+  @override
+  String get freezeBuy => 'Buy';
+
+  @override
+  String freezeConfirm(int price) {
+    return 'Buy 1 streak freeze for $price star dust?';
+  }
+
+  @override
+  String get freezeBought => 'Streak freeze bought.';
+
+  @override
+  String get profileName => 'Profile name';
+
+  @override
+  String get change => 'Change';
+
+  @override
+  String freezeFull(int max) {
+    return 'You can hold at most $max freezes.';
   }
 }
