@@ -2,42 +2,37 @@
 _Son güncelleme: 2026-12-05_
 
 ## Şu anki hedef
-1.9.0: dil desteği (önce İngilizce, sonra başka diller; oyun global olacak). Bu sırada kapalı test 14 gün sürüyor.
+2.0 için yeni içerik planı: toz satın alma (Play Billing), hesap, günlük bulmaca, liderlik tablosu vb.
+Önce konuşup plan çıkarılacak; bunlar CLAUDE.md'deki "Bilerek yok" kararlarını değiştiriyor ve sunucu ister.
 
 ## Son oturumda yapılanlar
-- Yükleme anahtarı `C:\Users\safat\binario-upload.jks` + `android/key.properties` (alias `upload`) hazır;
-  1.8.0+15 AAB bununla imzalandı. Play App Signing açık (anahtar kaybolursa Google'dan sıfırlatılabilir)
-- Play Console: uygulama oluşturuldu (varsayılan dil en-US, ad "Celestial Grid: Stars & Moons"), formlar tamam:
-  reklam evet + reklam kimliği beyanı, veri güvenliği (yaklaşık konum, uygulama etkileşimleri, teşhis, cihaz
-  kimlikleri; toplanır + paylaşılır), hedef kitle 13+, tüccar evet, AI öğe etiketi yok, PC form faktörü kaldırıldı
-- Gizlilik politikası GitHub Pages'te (main `/docs`): https://ysafa.github.io/Binario/privacy-policy
-- Dahili test + kapalı test (Alpha, Türkiye) 1.8.0 (15) incelemeye gönderildi; 16 testçi katıldı
-- İngilizce mağaza metni `store/listing-en.md`
+- 1.9.0+16 derlendi (`dist/CelestialGrid-1.9.0.apk` + `.aab`), etiket `v1.9.0`, GitHub'da. 84 dil, ayarlardan
+  dil seçimi, telefon diliyle açılış, sağdan sola diller (arayüz aynalanır, tahta değil)
+- Kapalı test (Alpha, 16 testçi) 1.8.0 (15) ile sürüyor; testçilere güncelleme GİTMEYECEK (kullanıcı kararı)
 
 ## Sıradaki adım
-1. 1.9.0 dil desteği: planı kullanıcıya anlat, onay al, sonra uygula
-2. Kullanıcı kararı: test sırasında testçilere güncelleme GİTMEYECEK; yeni sürümleri kullanıcı kendi
-   bilgisayar/tabletinde dener, toplu güncelleme yayından sonra
-3. 14 gün dolunca Play Console → Üretime başvur (anket: test nasıl yapıldı, geri bildirim)
-4. Yayından hemen önce: AdMob hesabı + gerçek kimlikler. Türkçe mağaza çevirisi (`store/listing-tr.md` eski:
-   mağaza/yardımcılar yok, veri güvenliği satırı yanlış; güncellenip Play'e çeviri olarak eklenecek)
-5. Sonra C3b (Play Billing; yayınlarken Play'de İçerik derecelendirme "dijital satın alma: Evet" + Veri
-   güvenliği "Satın alma geçmişi" güncellenecek)
+1. 1.9.0 APK'yı telefon/tablette dene (Android'e dokunan derleme; Arapça dahil birkaç dil + bir bölüm)
+2. Yeni içerik planı: her özellik için sorular → plan → onay. Konuşulacaklar: sunucu seçimi (ör. Firebase /
+   Play Games Services), hesap gerekli mi, günlük bulmacanın seed'i (tarih → seed, çevrimdışı da çalışabilir),
+   liderlik ölçütü (süre/hamle), hile koruması, gizlilik politikası + Play veri güvenliği formu güncellemesi
+3. Play Billing yayınlarken: İçerik derecelendirme "dijital satın alma: Evet", Veri güvenliği "Satın alma geçmişi"
+4. 14 gün dolunca Play Console → Üretime başvur (anket: test nasıl yapıldı, geri bildirim)
+5. Yayından önce: AdMob gerçek kimlikler + test cihazları; `store/listing-tr.md` güncel değil (mağaza,
+   yardımcılar, diller yok; veri güvenliği satırı yanlış), İngilizce ekran görüntüleri yok
 
 ## Denenen ve işe yaramayanlar
-- perl `s|...|...|` deseninde `\|` alternation olur, eşleşme dosyanın başına yazar → `s{}{}` ya da Edit aracı;
-  Türkçe karakter ve `{}` içeren uzun değişikliklerde doğrudan Edit/Write kullan
-- Sandbox'ta node ve python yok; dosya değişikliği için Edit/Write
-- Sandbox'tan adb → "unauthorized"; adb'yi kullanıcının terminal sekmesinde çalıştır
-- `run_in_terminal`: `$env:`, `if`, pipe kabul etmez; tam yolları açık yaz. Kullanıcının yazdığı sekme tekrar kullanılamaz
-- Claude'un yazdığı bir dosyayı kullanıcı düzenlerse değişiklik Claude'a gösterilir → şifre içeren dosyaları
-  (key.properties) kullanıcı sıfırdan kendisi oluşturmalı
-- Widget testlerinde art arda iki `tap` arasında `pump()` yoksa ikinci dokunuş eski değeri kullanır;
-  rota açılınca önce `pump()` sonra `pump(süre)`
-- Testte gerçek `generateLevel` + `Isolate.run` sahte saatte bitmez → testte üreticiyi override et
-- Ekran görüntüsü aracında `Text`'ler `Material` dışında sarı alt çizgi alır → `Material(transparency)` sar
+- perl `s|...|...|` deseninde `\|` alternation olur → `s{}{}` ya da Edit aracı
+- Sandbox'ta node ve python yok; adb sandbox'tan "unauthorized" → kullanıcının terminal sekmesinde
+- `run_in_terminal`: `$env:`, `if`, pipe kabul etmez; tam yolları açık yaz
+- Şifre içeren dosyaları (key.properties) kullanıcı sıfırdan kendisi oluşturmalı (Claude'un yazdığı dosyadaki
+  değişiklik Claude'a gösterilir)
+- `flutter run` l10n dosyalarını yeniden üretir; derleme sürerken `git add` "short read" verir → bitmesini bekle
+- `dart format lib test` ilgisiz core dosyalarını da biçimler → sadece değişen dosyaları biçimle
+- Widget testlerinde art arda iki `tap` arasında `pump()` şart; gerçek `generateLevel` + `Isolate.run` sahte
+  saatte bitmez → üreticiyi override et; ekran görüntüsünde `Text`'i `Material(transparency)` ile sar
+- Çevirilerde Romence ţ (sedilla) yazı tipinde yok → ț; boş const map `<String, String>{}` yazılmalı
 
 ## Açık sorular
-- Arka plan müziği, başarımlar (dil desteğinden sonra)
-- Mağaza açılınca: gerçek AdMob kimlikleri + test cihazları, başlangıç tozu 150 kalacak mı
+- Arka plan müziği, başarımlar
+- Az konuşulan dillerin çevirileri anadili konuşan biri tarafından kontrol edilmedi
 - Test sırasında solver/generator/zorluk değişirse bölümler değişir, testçilerin kaydı gider
