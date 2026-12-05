@@ -75,37 +75,38 @@ const languageNames = {
   'yo': 'Yorùbá',
   'ha': 'Hausa',
   'ig': 'Igbo',
+  'ja': '日本語',
+  'ko': '한국어',
+  'zh': '简体中文',
+  'zh_Hant': '繁體中文',
+  'th': 'ไทย',
+  'hi': 'हिन्दी',
+  'bn': 'বাংলা',
+  'ta': 'தமிழ்',
+  'te': 'తెలుగు',
+  'mr': 'मराठी',
+  'gu': 'ગુજરાતી',
+  'kn': 'ಕನ್ನಡ',
+  'ml': 'മലയാളം',
+  'pa': 'ਪੰਜਾਬੀ',
+  'ne': 'नेपाली',
+  'si': 'සිංහල',
+  'km': 'ខ្មែរ',
+  'lo': 'ລາວ',
+  'my': 'မြန်မာ',
+  'ka': 'ქართული',
+  'hy': 'Հայերեն',
+  'am': 'አማርኛ',
 };
 
 /// Languages listed in the settings as "coming soon": not translated yet, so
 /// they cannot be picked. Each in its own name.
 const upcomingLanguageNames = {
-  'am': 'አማርኛ',
   'ar': 'العربية',
-  'bn': 'বাংলা',
   'fa': 'فارسی',
-  'gu': 'ગુજરાતી',
   'he': 'עברית',
-  'hi': 'हिन्दी',
-  'hy': 'Հայերեն',
-  'ja': '日本語',
-  'ka': 'ქართული',
-  'km': 'ខ្មែរ',
-  'kn': 'ಕನ್ನಡ',
-  'ko': '한국어',
-  'lo': 'ລາວ',
-  'ml': 'മലയാളം',
-  'mr': 'मराठी',
-  'my': 'မြန်မာ',
-  'ne': 'नेपाली',
-  'pa': 'ਪੰਜਾਬੀ',
   'ps': 'پښتو',
-  'si': 'සිංහල',
-  'ta': 'தமிழ்',
-  'te': 'తెలుగు',
-  'th': 'ไทย',
   'ur': 'اردو',
-  'zh': '中文',
 };
 
 /// The game's texts plus the Material, Cupertino and widget texts (e.g. the
@@ -150,11 +151,11 @@ const fallbackLanguage = 'en';
 /// translated into, or else [fallbackLanguage].
 Locale resolveGameLocale(String? chosen, List<Locale>? deviceLocales) {
   if (chosen != null && languageNames.containsKey(chosen)) {
-    return Locale(chosen);
+    return localeOfCode(chosen);
   }
   for (final l in deviceLocales ?? const <Locale>[]) {
-    final code = _languageAliases[l.languageCode] ?? l.languageCode;
-    if (languageNames.containsKey(code)) return Locale(code);
+    final code = _gameCodeOfDevice(l);
+    if (languageNames.containsKey(code)) return localeOfCode(code);
   }
   return const Locale(fallbackLanguage);
 }
@@ -162,6 +163,33 @@ Locale resolveGameLocale(String? chosen, List<Locale>? deviceLocales) {
 /// Phone language codes that mean one of the game's languages under another
 /// code (Norwegian, Filipino).
 const _languageAliases = {'no': 'nb', 'nn': 'nb', 'tl': 'fil'};
+
+/// The game's language code for a phone locale: Chinese in Taiwan, Hong Kong
+/// and Macau, or written in traditional script, is `zh_Hant`.
+String _gameCodeOfDevice(Locale l) {
+  if (l.languageCode == 'zh') {
+    final traditional =
+        l.scriptCode == 'Hant' ||
+        (l.scriptCode == null &&
+            const {'TW', 'HK', 'MO'}.contains(l.countryCode));
+    return traditional ? 'zh_Hant' : 'zh';
+  }
+  return _languageAliases[l.languageCode] ?? l.languageCode;
+}
+
+/// The locale of a code from [languageNames] (`zh_Hant` has a script).
+Locale localeOfCode(String code) {
+  final parts = code.split('_');
+  return parts.length == 1
+      ? Locale(code)
+      : Locale.fromSubtags(languageCode: parts[0], scriptCode: parts[1]);
+}
+
+/// The [languageNames] code of the game's current [locale].
+String codeOfLocale(Locale locale) =>
+    locale.scriptCode == null || locale.scriptCode!.isEmpty
+    ? locale.languageCode
+    : '${locale.languageCode}_${locale.scriptCode}';
 
 /// Short access to the player-facing texts: `context.s.play`.
 extension L10nContext on BuildContext {
@@ -174,10 +202,13 @@ extension L10nContext on BuildContext {
 extension AppStrings on AppLocalizations {
   /// Upper case for the design's all-caps labels. Turkish and Azerbaijani
   /// map `i` to `İ` and `ı` to `I`; Greek capitals drop their accents.
+  /// Georgian stays as it is: its capital letters (Mtavruli) are missing from
+  /// many phones' fonts.
   String upper(String text) => switch (localeName) {
     'tr' ||
     'az' => text.replaceAll('i', 'İ').replaceAll('ı', 'I').toUpperCase(),
     'el' => _withoutGreekAccents(text.toUpperCase()),
+    'ka' => text,
     _ => text.toUpperCase(),
   };
 

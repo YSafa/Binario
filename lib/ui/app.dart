@@ -22,7 +22,7 @@ class BinarioApp extends ConsumerWidget {
     return MaterialApp(
       title: appTitle,
       debugShowCheckedModeBanner: false,
-      locale: language == null ? null : Locale(language),
+      locale: language == null ? null : localeOfCode(language),
       localizationsDelegates: gameLocalizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       localeListResolutionCallback: (locales, _) =>

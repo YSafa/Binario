@@ -9,15 +9,18 @@ computer. Work that is not in a shared build yet goes under *Unreleased*.
 ## Unreleased
 
 ### Added
-- The game speaks 57 languages: Turkish, English, German, Spanish, French,
-  Italian, Portuguese, Russian, Ukrainian, Greek, Vietnamese, Polish, the
-  Nordic languages, Indonesian, Swahili, Zulu and many more: every screen,
+- The game speaks 79 languages: Turkish, English, German, Spanish, French,
+  Italian, Portuguese, Russian, Ukrainian, Greek, Vietnamese, Japanese,
+  Chinese (simplified and traditional), Korean, Thai, Hindi, Bengali, Tamil
+  and other South Asian languages, Indonesian, Swahili and many more: every screen,
   hint, tutorial lesson and shop item name. It starts in the phone's
-  language (English when the phone's language has no translation yet), and
+  language (English when the phone's language has no translation yet;
+  Chinese in Taiwan, Hong Kong and Macau starts in traditional script), and
   Settings → language lists every language by its own name; the ones still
-  to come (Arabic, Japanese, Hindi...) show as coming soon.
+  to come (Arabic, Persian, Hebrew...) show as coming soon.
 - Cyrillic, Greek, Vietnamese and some African languages use the Noto Sans
-  font, so every letter matches.
+  font, so every letter matches; Asian and Indian scripts use the phone's
+  own fonts.
 - The main menu's buttons keep the same 2 + 2 + 1 layout in every language.
 
 ### Fixed

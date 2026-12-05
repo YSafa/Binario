@@ -33,7 +33,7 @@ void main() {
 
     test('every listed language has a translation and the other way round', () {
       expect(
-        AppLocalizations.supportedLocales.map((l) => l.languageCode).toSet(),
+        AppLocalizations.supportedLocales.map(codeOfLocale).toSet(),
         languageNames.keys.toSet(),
       );
     });
@@ -84,9 +84,26 @@ void main() {
     });
 
     test('an untranslated phone language falls back to English', () {
-      expect(resolveGameLocale(null, const [Locale('ja')]), const Locale('en'));
+      expect(resolveGameLocale(null, const [Locale('zz')]), const Locale('en'));
       expect(resolveGameLocale(null, null), const Locale('en'));
-      expect(resolveGameLocale('xx', const [Locale('ja')]), const Locale('en'));
+      expect(resolveGameLocale('xx', const [Locale('zz')]), const Locale('en'));
+    });
+
+    test('Chinese picks simplified or traditional script', () {
+      final hant = localeOfCode('zh_Hant');
+      final hans = localeOfCode('zh');
+      expect(resolveGameLocale(null, const [Locale('zh', 'CN')]), hans);
+      expect(resolveGameLocale(null, const [Locale('zh', 'TW')]), hant);
+      expect(resolveGameLocale(null, const [Locale('zh', 'HK')]), hant);
+      expect(
+        resolveGameLocale(null, const [
+          Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'),
+        ]),
+        hant,
+      );
+      expect(resolveGameLocale('zh_Hant', const [Locale('en')]), hant);
+      expect(codeOfLocale(hant), 'zh_Hant');
+      expect(codeOfLocale(hans), 'zh');
     });
 
     test('other codes for the same language are understood', () {
@@ -101,8 +118,8 @@ void main() {
     test('every translated language starts the app in its own language', () {
       for (final code in languageNames.keys) {
         expect(
-          resolveGameLocale(null, [Locale(code)]),
-          Locale(code),
+          resolveGameLocale(null, [localeOfCode(code)]),
+          localeOfCode(code),
           reason: code,
         );
       }
@@ -155,7 +172,7 @@ void main() {
     testWidgets('a phone in an untranslated language shows English', (
       tester,
     ) async {
-      tester.platformDispatcher.localesTestValue = const [Locale('ja', 'JP')];
+      tester.platformDispatcher.localesTestValue = const [Locale('zz', 'ZZ')];
       await pumpApp(tester);
       expect(find.text(en.upper(en.subtitle)), findsOneWidget);
     });
@@ -200,12 +217,15 @@ void main() {
       expect(find.text('English'), findsOneWidget);
 
       // A language that is not translated yet cannot be picked.
-      await pick('ja');
-      expect(find.byKey(const ValueKey('language-list')), findsOneWidget);
-      expect(find.text(en.languageSoon), findsWidgets);
-      await tester.tap(find.text(en.close).last);
-      await tester.pumpAndSettle();
-      expect(storage.loadSettings().language, 'en');
+      final upcoming = upcomingLanguageNames.keys.firstOrNull;
+      if (upcoming != null) {
+        await pick(upcoming);
+        expect(find.byKey(const ValueKey('language-list')), findsOneWidget);
+        expect(find.text(en.languageSoon), findsWidgets);
+        await tester.tap(find.text(en.close).last);
+        await tester.pumpAndSettle();
+        expect(storage.loadSettings().language, 'en');
+      }
 
       await pick('tr');
       expect(storage.loadSettings().language, 'tr');
@@ -227,7 +247,9 @@ void main() {
         );
         expect(picker.right, toggle.right, reason: code);
         await tester.tap(
-          find.byTooltip(lookupAppLocalizations(Locale(code)).close).first,
+          find
+              .byTooltip(lookupAppLocalizations(localeOfCode(code)).close)
+              .first,
         );
         await tester.pumpAndSettle();
       }

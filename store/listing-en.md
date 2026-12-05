@@ -28,7 +28,7 @@ Why Celestial Grid?
 • No account needed; your game data stays on your device. Calm ads: never
   during a level, and rewarded ads are always optional.
 
-Available in 57 languages, from English, Spanish, Russian and Vietnamese to Indonesian, Swahili and Zulu.
+Available in 79 languages, from English, Spanish, Japanese and Hindi to Russian, Thai and Swahili.
 
 **Category:** Games › Puzzle
 **Contact website:** https://github.com/YSafa/Binario

@@ -4,7 +4,6 @@ import 'package:binario/core/rules.dart';
 import 'package:binario/game/hints.dart';
 import 'package:binario/ui/hint_text.dart';
 import 'package:binario/ui/l10n.dart';
-import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers.dart';
@@ -65,7 +64,7 @@ void main() {
         .withSymbol(_p(0, 1), CellSymbol.moon)
         .withSymbol(_p(0, 2), CellSymbol.moon);
     for (final code in languageNames.keys) {
-      final s = lookupAppLocalizations(Locale(code));
+      final s = lookupAppLocalizations(localeOfCode(code));
       for (final b in [start, broken]) {
         final text = hintText(s, findHint(level, b)!, level.puzzle);
         expect(text, isNotEmpty, reason: code);

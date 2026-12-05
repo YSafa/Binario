@@ -280,7 +280,7 @@ class _LanguagePicker extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final current = Localizations.localeOf(context).languageCode;
+    final current = codeOfLocale(Localizations.localeOf(context));
     return TextButton(
       key: const ValueKey('language-picker'),
       style: TextButton.styleFrom(

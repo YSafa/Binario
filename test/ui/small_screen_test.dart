@@ -75,7 +75,7 @@ void main() {
           await tester.pump(const Duration(milliseconds: 600));
         }
 
-        final s = lookupAppLocalizations(Locale(language));
+        final s = lookupAppLocalizations(localeOfCode(language));
         await openAndClose(
           find.byKey(const ValueKey('home-settings')),
           find.byKey(const ValueKey('settings-dialog')),

@@ -63,27 +63,38 @@ class HintPanel extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 6),
+          // Long translations shrink to fit instead of overflowing.
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              TextButton(
-                onPressed: onClose,
-                child: Text(
-                  context.s.upper(context.s.close),
-                  style: AppTheme.label(color: c.textMuted),
+              Flexible(
+                child: TextButton(
+                  onPressed: onClose,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      context.s.upper(context.s.close),
+                      style: AppTheme.label(color: c.textMuted),
+                    ),
+                  ),
                 ),
               ),
               if (hint.canApply)
-                TextButton(
-                  key: const ValueKey('apply-hint'),
-                  onPressed: onApply,
-                  child: Text(
-                    context.s.upper(
-                      hint.kind == HintKind.wrongCell
-                          ? context.s.clearCell
-                          : context.s.applyHint,
+                Flexible(
+                  child: TextButton(
+                    key: const ValueKey('apply-hint'),
+                    onPressed: onApply,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        context.s.upper(
+                          hint.kind == HintKind.wrongCell
+                              ? context.s.clearCell
+                              : context.s.applyHint,
+                        ),
+                        style: AppTheme.label(color: c.cyan),
+                      ),
                     ),
-                    style: AppTheme.label(color: c.cyan),
                   ),
                 ),
             ],

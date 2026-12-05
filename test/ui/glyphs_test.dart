@@ -47,7 +47,7 @@ void main() {
 
   test('every shop item has its own name in every language', () {
     for (final code in languageNames.keys) {
-      final s = lookupAppLocalizations(Locale(code));
+      final s = lookupAppLocalizations(localeOfCode(code));
       for (final kind in CosmeticKind.values) {
         final names = [
           for (final item in CosmeticCatalog.ofKind(kind))

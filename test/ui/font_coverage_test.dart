@@ -66,10 +66,14 @@ void main() {
       final fonts = AppTheme.notoLanguages.contains(code)
           ? noto.union(outfit)
           : outfit;
+      // Asian and Indian scripts come from the phone's fonts; only the
+      // Latin letters, digits and signs mixed into them must be in Outfit.
+      final phoneScript = AppTheme.phoneFontLanguages.contains(code);
       final missing = <String>{};
       for (final entry in json.entries) {
         if (entry.key.startsWith('@')) continue;
         for (final rune in (entry.value as String).runes) {
+          if (phoneScript && rune >= 0x0370 && !_signs.contains(rune)) continue;
           if (rune > 0x20 && !fonts.contains(rune) && !allowed.contains(rune)) {
             missing.add(String.fromCharCode(rune));
           }
@@ -97,3 +101,7 @@ void main() {
     );
   });
 }
+
+/// Signs above the Latin range the game uses in every language (they must be
+/// in the bundled fonts even in Asian translations).
+const _signs = {0x00D7 /* × */, 0x2192 /* → */, 0x00B7 /* · */};
