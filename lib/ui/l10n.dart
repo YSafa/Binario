@@ -60,6 +60,21 @@ const languageNames = {
   'so': 'Soomaali',
   'xh': 'isiXhosa',
   'zu': 'isiZulu',
+  'ru': 'Русский',
+  'uk': 'Українська',
+  'bg': 'Български',
+  'sr': 'Српски',
+  'mk': 'Македонски',
+  'be': 'Беларуская',
+  'kk': 'Қазақ тілі',
+  'ky': 'Кыргызча',
+  'mn': 'Монгол',
+  'el': 'Ελληνικά',
+  'vi': 'Tiếng Việt',
+  'az': 'Azərbaycan dili',
+  'yo': 'Yorùbá',
+  'ha': 'Hausa',
+  'ig': 'Igbo',
 };
 
 /// Languages listed in the settings as "coming soon": not translated yet, so
@@ -67,44 +82,29 @@ const languageNames = {
 const upcomingLanguageNames = {
   'am': 'አማርኛ',
   'ar': 'العربية',
-  'az': 'Azərbaycan dili',
-  'be': 'Беларуская',
-  'bg': 'Български',
   'bn': 'বাংলা',
-  'el': 'Ελληνικά',
   'fa': 'فارسی',
   'gu': 'ગુજરાતી',
-  'ha': 'Hausa',
   'he': 'עברית',
   'hi': 'हिन्दी',
   'hy': 'Հայերեն',
-  'ig': 'Igbo',
   'ja': '日本語',
   'ka': 'ქართული',
-  'kk': 'Қазақ тілі',
   'km': 'ខ្មែរ',
   'kn': 'ಕನ್ನಡ',
   'ko': '한국어',
-  'ky': 'Кыргызча',
   'lo': 'ລາວ',
-  'mk': 'Македонски',
   'ml': 'മലയാളം',
-  'mn': 'Монгол',
   'mr': 'मराठी',
   'my': 'မြန်မာ',
   'ne': 'नेपाली',
   'pa': 'ਪੰਜਾਬੀ',
   'ps': 'پښتو',
-  'ru': 'Русский',
   'si': 'සිංහල',
-  'sr': 'Српски',
   'ta': 'தமிழ்',
   'te': 'తెలుగు',
   'th': 'ไทย',
-  'uk': 'Українська',
   'ur': 'اردو',
-  'vi': 'Tiếng Việt',
-  'yo': 'Yorùbá',
   'zh': '中文',
 };
 
@@ -172,11 +172,14 @@ extension L10nContext on BuildContext {
 /// Texts built from several messages or from ids, on top of the generated
 /// [AppLocalizations].
 extension AppStrings on AppLocalizations {
-  /// Upper case for the design's all-caps labels; Turkish maps `i` to `İ`
-  /// and `ı` to `I`.
-  String upper(String text) => localeName == 'tr'
-      ? text.replaceAll('i', 'İ').replaceAll('ı', 'I').toUpperCase()
-      : text.toUpperCase();
+  /// Upper case for the design's all-caps labels. Turkish and Azerbaijani
+  /// map `i` to `İ` and `ı` to `I`; Greek capitals drop their accents.
+  String upper(String text) => switch (localeName) {
+    'tr' ||
+    'az' => text.replaceAll('i', 'İ').replaceAll('ı', 'I').toUpperCase(),
+    'el' => _withoutGreekAccents(text.toUpperCase()),
+    _ => text.toUpperCase(),
+  };
 
   /// A helper's name, as on the game screen's buttons.
   String helper(Helper helper) => helperName(helper.name);
@@ -265,6 +268,24 @@ String _sortKey(String name) {
     final ch = String.fromCharCode(rune);
     final i = _accents.indexOf(ch);
     out.write(i < 0 ? ch : _plain[i]);
+  }
+  return out.toString();
+}
+
+/// Greek capitals with accents and their plain forms (all-caps Greek is
+/// written without accents).
+const _greekAccented = 'ΆΈΉΊΌΎΏΪΫ';
+const _greekPlain = 'ΑΕΗΙΟΥΩΙΥ';
+
+String _withoutGreekAccents(String text) {
+  final out = StringBuffer();
+  for (final rune in text.runes) {
+    final ch = String.fromCharCode(rune);
+    final i = _greekAccented.indexOf(ch);
+    // ΐ and ΰ upper-case to two letters plus marks; drop the marks.
+    out.write(
+      i >= 0 ? _greekPlain[i] : (rune == 0x0301 || rune == 0x0308 ? '' : ch),
+    );
   }
   return out.toString();
 }

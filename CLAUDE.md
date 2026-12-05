@@ -30,8 +30,9 @@ seçimi, hesap/sunucu, liderlik tablosu, farklı tahta boyutları, günlük bulm
 - Metinler `lib/l10n/app_<dil>.arb` (kaynak `app_tr.arb`, `flutter gen-l10n` üretir, üretilenler commit'lenir);
   ekranda `context.s.x`, birleşik metinler `ui/l10n.dart` (`AppStrings`), ipucu `ui/hint_text.dart`; core metin
   üretmez. Büyük harf `s.upper`. Yeni dil: arb dosyası + `languageNames` (adı kendi dilinde, alfabetik).
-  Telefon dili desteklenmiyorsa İngilizce; ayarda `language` (null = telefon dili). 42 dil Latin alfabeli
-  (Outfit'in harfleri yetiyor); Kiril/Arap/Asya dilleri `upcomingLanguageNames`'te "Yakında", yazı tipi gerekir
+  Telefon dili desteklenmiyorsa İngilizce; ayarda `language` (null = telefon dili). 57 dil; Outfit'te harfi
+  olmayan diller (Kiril, Yunan, Vietnam...) `AppTheme.notoLanguages`: arayüz tümüyle Noto Sans. Arap/Asya/Hint
+  dilleri `upcomingLanguageNames`'te "Yakında". `font_coverage_test` her çevirinin harflerini yazı tipinde arar
 - Kayıt `GameStorage` (testte `MemoryStorage`): `progress.v1`, `savedGame.v1`, `settings.v1`, `levelRecords.v1`,
   `wallet.v1`, `cosmetics.v1`, `ads.v1`. Yeni anahtar SharedPreferences `allowList`'e de eklenmeli
 - REKOR: aynı bölümün önceki çözümünü geçince. Çözülmüş bölüm = `< currentLevel`. Hamle: aynı hücreye ardışık

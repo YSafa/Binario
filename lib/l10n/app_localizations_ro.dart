@@ -339,7 +339,7 @@ class AppLocalizationsRo extends AppLocalizations {
       'indigo': 'Albastru de noapte',
       'twilight': 'Seară',
       'dream': 'Vis',
-      'misty': 'Ceţoasă',
+      'misty': 'Cețoasă',
       'opal': 'Opal',
       'bluehour': 'Ora albastră',
       'iris': 'Iris',

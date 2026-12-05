@@ -74,6 +74,11 @@ flutter:
     - family: Outfit
       fonts:
         - asset: assets/fonts/Outfit-Variable.ttf
+    # Noto Sans (SIL OFL): the body font for languages whose letters Outfit
+    # lacks (Cyrillic, Greek, Vietnamese...), see AppTheme.useFontFor.
+    - family: NotoSans
+      fonts:
+        - asset: assets/fonts/NotoSans-Variable.ttf
     - family: SpaceMono
       fonts:
         - asset: assets/fonts/SpaceMono-Regular.ttf

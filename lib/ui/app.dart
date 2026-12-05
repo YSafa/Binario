@@ -35,8 +35,21 @@ class BinarioApp extends ConsumerWidget {
         starColor: equippedItem(cosmetics, CosmeticSlot.starColor).id,
         moonColor: equippedItem(cosmetics, CosmeticSlot.moonColor).id,
       ),
-      builder: (context, child) =>
-          CelestialBackground(child: child ?? const SizedBox()),
+      builder: (context, child) {
+        // The body font depends on the language (Noto Sans for Cyrillic,
+        // Greek, Vietnamese...): set it before the screens build.
+        AppTheme.useFontFor(Localizations.localeOf(context).languageCode);
+        final theme = Theme.of(context);
+        return Theme(
+          data: theme.copyWith(
+            textTheme: theme.textTheme.apply(
+              fontFamily: AppTheme.body,
+              fontFamilyFallback: const [AppTheme.outfit, AppTheme.noto],
+            ),
+          ),
+          child: CelestialBackground(child: child ?? const SizedBox()),
+        );
+      },
       home: const HomeScreen(),
     );
   }

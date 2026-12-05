@@ -212,6 +212,27 @@ void main() {
       expect(find.text(tr.upper(tr.settings)), findsOneWidget);
     });
 
+    testWidgets('the language button lines up with the switches', (
+      tester,
+    ) async {
+      for (final code in ['tr', 'en', 'id']) {
+        await pumpApp(tester, language: code);
+        await tester.tap(find.byKey(const ValueKey('home-settings')));
+        await tester.pumpAndSettle();
+        final picker = tester.getRect(
+          find.byKey(const ValueKey('language-picker')),
+        );
+        final toggle = tester.getRect(
+          find.byKey(const ValueKey('vibration-switch')),
+        );
+        expect(picker.right, toggle.right, reason: code);
+        await tester.tap(
+          find.byTooltip(lookupAppLocalizations(Locale(code)).close).first,
+        );
+        await tester.pumpAndSettle();
+      }
+    });
+
     testWidgets('a picked language is used at the next start', (tester) async {
       await pumpApp(tester, language: 'en');
       expect(find.text(en.upper(en.subtitle)), findsOneWidget);

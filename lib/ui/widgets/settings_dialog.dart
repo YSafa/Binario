@@ -179,6 +179,8 @@ class _SettingsDialog extends ConsumerWidget {
                     ],
                   ),
                   Row(
+                    // The picker sits at the right edge, like the switches above.
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Expanded(
                         child: Text(
@@ -283,7 +285,7 @@ class _LanguagePicker extends StatelessWidget {
       key: const ValueKey('language-picker'),
       style: TextButton.styleFrom(
         minimumSize: const Size(0, 48),
-        padding: const EdgeInsets.only(left: 12, right: 4),
+        padding: const EdgeInsets.only(left: 12),
       ),
       onPressed: () async {
         final code = await showDialog<String>(
@@ -303,7 +305,12 @@ class _LanguagePicker extends StatelessWidget {
               style: AppTheme.text(size: 14, color: c.cyan),
             ),
           ),
-          Icon(Icons.chevron_right_rounded, size: 20, color: c.cyan),
+          // The chevron's glyph ends 7 px before its box; shifted so it
+          // lines up with the switch tracks' right edge (4 px inside the row).
+          Transform.translate(
+            offset: const Offset(3, 0),
+            child: Icon(Icons.chevron_right_rounded, size: 20, color: c.cyan),
+          ),
         ],
       ),
     );

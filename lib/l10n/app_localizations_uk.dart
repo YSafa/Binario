@@ -1,0 +1,754 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Ukrainian (`uk`).
+class AppLocalizationsUk extends AppLocalizations {
+  AppLocalizationsUk([String locale = 'uk']) : super(locale);
+
+  @override
+  String get subtitle => 'Логічна головоломка із зірками та місяцями';
+
+  @override
+  String get play => 'Грати';
+
+  @override
+  String get continueGame => 'Продовжити';
+
+  @override
+  String get howToPlay => 'Як грати';
+
+  @override
+  String get ok => 'ОК';
+
+  @override
+  String get back => 'Назад';
+
+  @override
+  String level(int n) {
+    return 'Рівень $n';
+  }
+
+  @override
+  String playLevel(int n) {
+    return 'Грати · Рівень $n';
+  }
+
+  @override
+  String continueLevel(int n) {
+    return 'Продовжити · Рівень $n';
+  }
+
+  @override
+  String get levels => 'Рівні';
+
+  @override
+  String get levelNotSolved => 'Ще не розв\'язано';
+
+  @override
+  String get levelNoRecord =>
+      'Цей рівень ще не має рекорду. Розв\'яжіть його ще раз, і він з\'явиться тут.';
+
+  @override
+  String get recordTime => 'Найкращий час';
+
+  @override
+  String get recordMoves => 'Найменше ходів';
+
+  @override
+  String get recordNoHints => 'Без підказок';
+
+  @override
+  String get yes => 'Так';
+
+  @override
+  String get no => 'Ні';
+
+  @override
+  String get cancel => 'Скасувати';
+
+  @override
+  String get abandonTitle => 'Незавершений рівень';
+
+  @override
+  String abandonBody(int unfinished, int next) {
+    return 'Рівень $unfinished не завершено. Залишити його і відкрити рівень $next? Прогрес незавершеного рівня буде втрачено.';
+  }
+
+  @override
+  String get challenge => 'Випробування ✦';
+
+  @override
+  String get challengeBody =>
+      'Цей рівень потребує трохи більше роздумів: можливо, доведеться розглядати цілий рядок або стовпець одразу.';
+
+  @override
+  String get time => 'Час';
+
+  @override
+  String get moves => 'Ходи';
+
+  @override
+  String get levelLabel => 'Рівень';
+
+  @override
+  String get hints => 'Підказки';
+
+  @override
+  String get winTitle => 'Головоломку розв\'язано';
+
+  @override
+  String get nextLevel => 'Наступний рівень';
+
+  @override
+  String get mainMenu => 'Головне меню';
+
+  @override
+  String get hint => 'Підказка';
+
+  @override
+  String get hintTitle => 'Підказка';
+
+  @override
+  String get hintMistakeTitle => 'Є помилка';
+
+  @override
+  String get applyHint => 'Поставити';
+
+  @override
+  String get clearCell => 'Очистити';
+
+  @override
+  String get close => 'Закрити';
+
+  @override
+  String get undo => 'Скасувати хід';
+
+  @override
+  String get restart => 'Заново';
+
+  @override
+  String get rewind => 'Без помилок';
+
+  @override
+  String get dust => 'Зоряний пил';
+
+  @override
+  String get token => 'Жетон';
+
+  @override
+  String get free => 'Безкоштовно';
+
+  @override
+  String get shop => 'Крамниця';
+
+  @override
+  String get shopThemes => 'Теми';
+
+  @override
+  String get shopStars => 'Зірки';
+
+  @override
+  String get shopMoons => 'Місяці';
+
+  @override
+  String get shopColors => 'Кольори';
+
+  @override
+  String get helpers => 'Помічники';
+
+  @override
+  String helperName(String helper) {
+    String _temp0 = intl.Intl.selectLogic(helper, {
+      'hint': 'Підказка',
+      'undo': 'Скасувати хід',
+      'other': 'Без помилок',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String helperDescription(String helper) {
+    String _temp0 = intl.Intl.selectLogic(helper, {
+      'hint':
+          'Показує наступний крок і чому; якщо на полі є помилка, спершу її.',
+      'undo': 'Скасовує ваш останній хід.',
+      'other': 'Повертає поле до останнього повністю правильного стану і скасовує ходи після нього.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String ownedCount(int n) {
+    return 'У вас: $n';
+  }
+
+  @override
+  String get all => 'Усі';
+
+  @override
+  String get confirmPurchase => 'Купівля';
+
+  @override
+  String buyHelpers(int count, String name, int price) {
+    return 'Купити · $count × $name · пил: $price';
+  }
+
+  @override
+  String confirmHelpers(int count, String name, int price) {
+    return '$count × $name за зоряний пил: $price. Підтвердити?';
+  }
+
+  @override
+  String helpersBought(int count, String name) {
+    return 'Додано: $count × $name.';
+  }
+
+  @override
+  String get colorFor => 'Колір:';
+
+  @override
+  String get forStars => 'Зірки';
+
+  @override
+  String get forMoons => 'Місяці';
+
+  @override
+  String get usedOnStars => 'на зірках';
+
+  @override
+  String get usedOnMoons => 'на місяцях';
+
+  @override
+  String usedOn(String where) {
+    return 'Використовується $where';
+  }
+
+  @override
+  String colorTaken(String where) {
+    String _temp0 = intl.Intl.selectLogic(where, {
+      'moons': 'місяцях',
+      'other': 'зірках',
+    });
+    return 'Цей колір використовується на $_temp0. Зірки й місяці не можуть бути одного кольору.';
+  }
+
+  @override
+  String get inventory => 'Інвентар';
+
+  @override
+  String get inUse => 'Використовується';
+
+  @override
+  String get owned => 'Ваше';
+
+  @override
+  String get use => 'Використати';
+
+  @override
+  String buyFor(int price) {
+    return 'Купити · зоряний пил: $price';
+  }
+
+  @override
+  String get bought => 'Куплено й використовується.';
+
+  @override
+  String appearance(
+    String theme,
+    String star,
+    String starColor,
+    String moon,
+    String moonColor,
+  ) {
+    return 'Вигляд: $theme · $star ($starColor) · $moon ($moonColor)';
+  }
+
+  @override
+  String themeName(String id) {
+    String _temp0 = intl.Intl.selectLogic(id, {
+      'night': 'Ніч',
+      'sunset': 'Захід сонця',
+      'ocean': 'Океан',
+      'forest': 'Ліс',
+      'lavender': 'Лаванда',
+      'aurora': 'Північне сяйво',
+      'desert': 'Пустеля',
+      'glacier': 'Льодовик',
+      'nebula': 'Галактика',
+      'coral': 'Риф',
+      'midnight': 'Північ',
+      'other': '?',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String starName(String id) {
+    String _temp0 = intl.Intl.selectLogic(id, {
+      'solar': 'Сонце',
+      'nova': 'Іскра',
+      'polar': 'Полярна',
+      'vega': 'Вега',
+      'halo': 'Ореол',
+      'aurora': 'Зоря',
+      'comet': 'Комета',
+      'zenith': 'Зеніт',
+      'ember': 'Жарина',
+      'astra': 'Астра',
+      'lyra': 'Ліра',
+      'sirius': 'Сіріус',
+      'dawn': 'Світанок',
+      'pulse': 'Пульс',
+      'prism': 'Призма',
+      'cosmos': 'Космос',
+      'flare': 'Полум\'я',
+      'arctic': 'Мороз',
+      'lotus': 'Лотос',
+      'ion': 'Іон',
+      'crown': 'Корона',
+      'echo': 'Луна',
+      'orbit': 'Орбіта',
+      'radiant': 'Сяйво',
+      'solstice': 'Сонцестояння',
+      'mirage': 'Міраж',
+      'nebula': 'Туманність',
+      'photon': 'Фотон',
+      'celeste': 'Небо',
+      'equinox': 'Рівнодення',
+      'lumen': 'Світло',
+      'quasar': 'Квазар',
+      'other': '?',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String moonName(String id) {
+    String _temp0 = intl.Intl.selectLogic(id, {
+      'luna': 'Серп',
+      'dusk': 'Сутінки',
+      'eclipse': 'Затемнення',
+      'tide': 'Приплив',
+      'selene': 'Повня',
+      'noctis': 'Темрява',
+      'crescent': 'Кратер',
+      'velvet': 'Оксамит',
+      'indigo': 'Нічна синь',
+      'twilight': 'Вечір',
+      'dream': 'Сон',
+      'misty': 'Туманний',
+      'opal': 'Опал',
+      'bluehour': 'Синя година',
+      'iris': 'Ірис',
+      'astral': 'Зоряний',
+      'rosemoon': 'Рожевий місяць',
+      'coral': 'Корал',
+      'blush': 'Рум\'янець',
+      'amethyst': 'Аметист',
+      'lavender': 'Мармур',
+      'marine': 'Море',
+      'lagoon': 'Затока',
+      'mint': 'Бриз',
+      'jade': 'Нефрит',
+      'pearl': 'Перлина',
+      'frost': 'Іній',
+      'silver': 'Срібло',
+      'cloud': 'Бавовна',
+      'moonstone': 'Місячний камінь',
+      'horizon': 'Обрій',
+      'aether': 'Ефір',
+      'other': '?',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String colorName(String id) {
+    String _temp0 = intl.Intl.selectLogic(id, {
+      'cf2c94c': 'Золотий',
+      'cb692f6': 'Пурпуровий',
+      'cfde047': 'Лимонний',
+      'cfbbf24': 'Соняшниковий',
+      'cf59e0b': 'Бурштиновий',
+      'cd97706': 'Медовий',
+      'cfdba74': 'Персиковий',
+      'cfb923c': 'Мандариновий',
+      'cf97316': 'Помаранчевий',
+      'cff8a5b': 'Лососевий',
+      'cfb7185': 'Трояндовий',
+      'cfda4af': 'Пудровий',
+      'cf472b6': 'Рожевий',
+      'cf0abfc': 'Орхідея',
+      'ce879f9': 'Фуксія',
+      'cd8b4fe': 'Бузковий',
+      'cc084fc': 'Аметистовий',
+      'ca78bfa': 'Фіалковий',
+      'c8b5cf6': 'Виноградний',
+      'ca5b4fc': 'Хмарний',
+      'c818cf8': 'Барвінок',
+      'c7c83fd': 'Ірисовий',
+      'c6366f1': 'Індиго',
+      'c93c5fd': 'Крижаний',
+      'c60a5fa': 'Небесний',
+      'c38bdf8': 'Морський',
+      'c0ea5e9': 'Сапфіровий',
+      'c67e8f9': 'Аквамарин',
+      'c22d3ee': 'Бірюзовий',
+      'c5eead4': 'Колір морської хвилі',
+      'c2dd4bf': 'Лагуна',
+      'c14b8a6': 'Синьо-зелений',
+      'c6ee7b7': 'М\'ятний',
+      'c86efac': 'Паросток',
+      'ca3e635': 'Лайм',
+      'cbef264': 'Фісташковий',
+      'cd9f99d': 'Чайний',
+      'other': '?',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get watchAdDouble => '2x зоряний пил · Переглянути рекламу';
+
+  @override
+  String dustAdOffer(int dust) {
+    return 'Переглянути рекламу +$dust';
+  }
+
+  @override
+  String dustEarned(int dust) {
+    return 'Ви отримали зоряний пил: +$dust.';
+  }
+
+  @override
+  String rewardDoubled(int dust) {
+    return 'Нагороду подвоєно: зоряний пил +$dust.';
+  }
+
+  @override
+  String get adUnavailable =>
+      'Зараз не вдалося завантажити рекламу. Спробуйте трохи пізніше.';
+
+  @override
+  String get privacyOptions => 'Налаштування конфіденційності';
+
+  @override
+  String get notEnoughDust =>
+      'Недостатньо зоряного пилу. Розв\'язуйте рівні, щоб отримати більше.';
+
+  @override
+  String get noMistakes => 'Помилок немає, ваше поле на правильному шляху.';
+
+  @override
+  String get alreadyChecked =>
+      'Ви вже перевіряли це поле. Спершу зробіть новий хід.';
+
+  @override
+  String dustBalance(int dust, int hintTokens, int undoTokens) {
+    return 'Зоряний пил: $dust · Підказки: $hintTokens · Скасування: $undoTokens';
+  }
+
+  @override
+  String rewardTokens(int hints, int undos) {
+    return 'Підказки +$hints, Скасування +$undos';
+  }
+
+  @override
+  String get settings => 'Налаштування';
+
+  @override
+  String get sfxVolume => 'Звукові ефекти';
+
+  @override
+  String get darkTheme => 'Темна тема';
+
+  @override
+  String get vibration => 'Вібрація';
+
+  @override
+  String get language => 'Мова';
+
+  @override
+  String get languageSoon => 'Незабаром';
+
+  @override
+  String get backToMenu => 'До головного меню';
+
+  @override
+  String versionLabel(String version) {
+    return 'Celestial Grid · Версія $version';
+  }
+
+  @override
+  String get tutorial => 'Навчання';
+
+  @override
+  String get openTutorial => 'Відкрити навчання';
+
+  @override
+  String get skip => 'Пропустити';
+
+  @override
+  String get start => 'Почати';
+
+  @override
+  String get tutorialWrong => 'Ще ні, натисніть ще раз.';
+
+  @override
+  String get tutorialWell => 'Чудово!';
+
+  @override
+  String tutorialProgress(int step, int total) {
+    return '$step / $total';
+  }
+
+  @override
+  String tutorialTitle(String lesson) {
+    String _temp0 = intl.Intl.selectLogic(lesson, {
+      'tap': 'Натисніть і поставте',
+      'pair': 'Не більше двох поспіль',
+      'lineFull': 'Половина зірок, половина місяців',
+      'constraint': 'Знаки = і ×',
+      'other': 'Ви готові!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String tutorialBody(String lesson) {
+    String _temp0 = intl.Intl.selectLogic(lesson, {
+      'tap': 'Кожне натискання змінює клітинку: порожньо → зірка → місяць. Поставте зірку в клітинку, що світиться.',
+      'pair': 'У рядку чи стовпці не може бути трьох однакових символів поспіль. Якщо застрягли, допоможе Підказка: натисніть кнопку Підказка внизу.',
+      'lineFull': 'У кожному рядку і стовпці 3 зірки та 3 місяці. У цей рядок помилково поставили четвертий місяць. Скасувати хід скасовує ваш останній хід: натисніть кнопку Скасувати хід.',
+      'constraint': 'Клітинки, з\'єднані знаком =, однакові, а знаком × різні. У двох останніх ходах є помилка. Без помилок повертає поле до останнього повністю правильного стану: натисніть кнопку Без помилок.',
+      'other': 'Кожна головоломка розв\'язується лише логікою, без вгадування. Підказка, Скасувати хід і Без помилок з вами на кожному рівні. Приємної гри!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String tutorialAfterHelper(String lesson) {
+    String _temp0 = intl.Intl.selectLogic(lesson, {
+      'pair': 'Підказка показує наступний крок і чому: поруч із двома позначеними місяцями не може бути третього. Поставте зірку в клітинку, що світиться.',
+      'lineFull': 'Місяць скасовано. У рядку вже 3 місяці; що має бути в останній клітинці?',
+      'constraint': 'Помилкові ходи скасовано. Сусідня клітинка — місяць, і між ними стоїть =; що має бути в клітинці, що світиться?',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get helpersAndRewards => 'Помічники та нагороди';
+
+  @override
+  String helperRuleFree(int hints, int undos) {
+    return 'На кожному рівні безкоштовно: підказки $hints, скасування $undos.';
+  }
+
+  @override
+  String helperRuleMilestone(int every, int hints, int undos) {
+    return 'Кожні $every рівнів перше розв\'язання дає підказки +$hints і скасування +$undos.';
+  }
+
+  @override
+  String helperRulePrices(int hint, int undo, int rewind) {
+    return 'Коли безкоштовні використання й жетони закінчаться, помічники коштують зоряного пилу: підказка $hint, скасування $undo, Без помилок $rewind. Їх можна купити й заздалегідь на вкладці Помічники в крамниці.';
+  }
+
+  @override
+  String get helperRuleCheck =>
+      'Без помилок не перевіряє те саме поле двічі; зробіть новий хід, перш ніж використати знову.';
+
+  @override
+  String helperRuleRewards(int reward, int bonus, int multiplier) {
+    return 'Перше розв\'язання нового рівня дає зоряний пил: $reward, а без підказок ще +$bonus. Випробування дають у $multiplier рази більше.';
+  }
+
+  @override
+  String get statsTitle => 'Статистика';
+
+  @override
+  String get statSolved => 'Розв\'язано';
+
+  @override
+  String get statBest => 'Найкращий час';
+
+  @override
+  String get statAverage => 'У середньому';
+
+  @override
+  String get statNoHints => 'Розв\'язано без підказок';
+
+  @override
+  String get statLevel => 'Поточний рівень';
+
+  @override
+  String get statTotal => 'Загальний час';
+
+  @override
+  String get statHintsUsed => 'Використано підказок';
+
+  @override
+  String get statFewestMoves => 'Найменше ходів';
+
+  @override
+  String get statAverageMoves => 'Ходів у середньому';
+
+  @override
+  String valueWithLevel(String value, int level) {
+    return '$value (Р$level)';
+  }
+
+  @override
+  String get newRecord => 'Новий рекорд!';
+
+  @override
+  String get record => 'Рекорд';
+
+  @override
+  String get statsEmpty =>
+      'Розв\'язаних рівнів поки немає. Статистика з\'явиться тут після першого рівня.';
+
+  @override
+  String get rule1 =>
+      'Поставте в кожну клітинку зірку або місяць. Кожне натискання змінює її: порожньо → зірка → місяць → порожньо.';
+
+  @override
+  String get rule2 =>
+      'У рядку чи стовпці поспіль може стояти не більше двох однакових символів.';
+
+  @override
+  String get rule3 => 'У кожному рядку і стовпці 3 зірки та 3 місяці.';
+
+  @override
+  String get rule4 =>
+      'Клітинки, з\'єднані знаком =, мають бути однаковими, а знаком × різними.';
+
+  @override
+  String get rule5 =>
+      'Кожну головоломку можна розв\'язати лише логікою, без вгадування. Якщо застрягли, Підказка покаже наступний крок і чому.';
+
+  @override
+  String get hintThreeInARow =>
+      'Три однакові символи не можуть стояти поспіль. Змініть одну з позначених клітинок.';
+
+  @override
+  String hintTooManyInLine(String line) {
+    String _temp0 = intl.Intl.selectLogic(line, {
+      'row': 'рядку',
+      'other': 'стовпці',
+    });
+    return 'У кожному рядку і стовпці має бути 3 зірки та 3 місяці. У позначеному $_temp0 забагато цього символу.';
+  }
+
+  @override
+  String get hintSameBroken =>
+      'У клітинках, з\'єднаних знаком =, має бути той самий символ.';
+
+  @override
+  String get hintDifferentBroken =>
+      'У клітинках, з\'єднаних знаком ×, мають бути різні символи.';
+
+  @override
+  String get hintWrongCell =>
+      'Позначена клітинка неправильна. Зараз жодне правило не порушено, але з цим символом головоломку не розв\'язати. Очистьте клітинку.';
+
+  @override
+  String hintReveal(String symbol) {
+    String _temp0 = intl.Intl.selectLogic(symbol, {
+      'star': 'зірка',
+      'other': 'місяць',
+    });
+    return 'У позначеній клітинці має бути $_temp0.';
+  }
+
+  @override
+  String hintPair(String symbol, String other) {
+    String _temp0 = intl.Intl.selectLogic(other, {
+      'star': 'зірки',
+      'other': 'місяці',
+    });
+    String _temp1 = intl.Intl.selectLogic(symbol, {
+      'star': 'зірка',
+      'other': 'місяць',
+    });
+    return 'Поруч стоять два символи: $_temp0. Три поспіль не можна, тому в позначеній клітинці має бути $_temp1.';
+  }
+
+  @override
+  String hintSandwich(String symbol, String other) {
+    String _temp0 = intl.Intl.selectLogic(other, {
+      'star': 'зірки',
+      'other': 'місяці',
+    });
+    String _temp1 = intl.Intl.selectLogic(symbol, {
+      'star': 'зірка',
+      'other': 'місяць',
+    });
+    return 'Між двома однаковими символами ($_temp0) лише одна порожня клітинка. Такий самий символ там дав би три поспіль, тому в позначеній клітинці має бути $_temp1.';
+  }
+
+  @override
+  String hintConstraintSame(String symbol) {
+    String _temp0 = intl.Intl.selectLogic(symbol, {
+      'star': 'зірка',
+      'other': 'місяць',
+    });
+    String _temp1 = intl.Intl.selectLogic(symbol, {
+      'star': 'зірка',
+      'other': 'місяць',
+    });
+    return 'Знак = означає, що клітинки однакові. У сусідній клітинці $_temp0, тому й у позначеній клітинці має бути $_temp1.';
+  }
+
+  @override
+  String hintConstraintDifferent(String symbol, String other) {
+    String _temp0 = intl.Intl.selectLogic(other, {
+      'star': 'зірка',
+      'other': 'місяць',
+    });
+    String _temp1 = intl.Intl.selectLogic(symbol, {
+      'star': 'зірка',
+      'other': 'місяць',
+    });
+    return 'Знак × означає, що клітинки різні. У сусідній клітинці $_temp0, тому в позначеній клітинці має бути $_temp1.';
+  }
+
+  @override
+  String hintLineFull(String line, String symbol, String other) {
+    String _temp0 = intl.Intl.selectLogic(line, {
+      'row': 'цьому рядку',
+      'other': 'цьому стовпці',
+    });
+    String _temp1 = intl.Intl.selectLogic(other, {
+      'star': 'зірки',
+      'other': 'місяці',
+    });
+    String _temp2 = intl.Intl.selectLogic(symbol, {
+      'star': 'зірки',
+      'other': 'місяці',
+    });
+    return 'У $_temp0 вже 3 символи: $_temp1. В інших клітинках мають бути $_temp2.';
+  }
+
+  @override
+  String hintLineAnalysis(String line, String symbol) {
+    String _temp0 = intl.Intl.selectLogic(line, {
+      'row': 'цього рядка',
+      'other': 'цього стовпця',
+    });
+    String _temp1 = intl.Intl.selectLogic(symbol, {
+      'star': 'зірка',
+      'other': 'місяць',
+    });
+    String _temp2 = intl.Intl.selectLogic(line, {
+      'row': 'рядка',
+      'other': 'стовпця',
+    });
+    return 'За будь-якого правильного заповнення $_temp0 у позначеній клітинці опиняється $_temp1. Розгляньте порожні клітинки й знаки $_temp2 разом.';
+  }
+}
