@@ -6,6 +6,18 @@ Player-facing changes of Celestial Grid, newest first. Versions follow
 `+` in `pubspec.yaml` goes up by one for every APK/AAB that leaves the
 computer. Work that is not in a shared build yet goes under *Unreleased*.
 
+## 1.11.0 — 2026-12-07
+
+Test build (phone only).
+
+### Added
+- Cloud save: with Google Play linked, levels, star dust, helper tokens,
+  shop items and ad-free play move to a new phone. When the account
+  already has other progress, you choose which one to keep.
+- Redeem codes: Shop → "Kod kullan" gives star dust, helper tokens, shop
+  items or ad-free play. Each code works once per account.
+- Ad-free play: no full-screen ads; the shop shows it.
+
 ## 1.10.0 — 2026-12-07
 
 Internal test build (Google Play internal testing only).
