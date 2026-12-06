@@ -275,11 +275,15 @@ class FirebaseDailyService implements DailyService {
     try {
       await GameAuth.signIn();
       final code = await GameAuth.getAuthCode(playGamesWebClientId);
-      if (code == null) throw const DailyException(DailyProblem.linkFailed);
+      if (code == null) {
+        debugPrint('Daily: Play Games gave no server auth code');
+        throw const DailyException(DailyProblem.linkFailed);
+      }
       return PlayGamesAuthProvider.credential(serverAuthCode: code);
     } on DailyException {
       rethrow;
-    } on Object {
+    } on Object catch (e) {
+      debugPrint('Daily: Play Games sign-in failed: $e');
       throw const DailyException(DailyProblem.linkFailed);
     }
   }
@@ -293,6 +297,7 @@ class FirebaseDailyService implements DailyService {
       return false;
     } on FirebaseAuthException catch (e) {
       if (e.code != 'credential-already-in-use') {
+        debugPrint('Daily: linking failed: ${e.code}: ${e.message}');
         throw const DailyException(DailyProblem.linkFailed);
       }
       // This Google Play account has a profile from another phone: switch

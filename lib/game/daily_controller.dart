@@ -298,6 +298,10 @@ class DailyController extends Notifier<DailyStatus> {
     if (yesterday.acceptsResultAt(_now())) return null;
     final DailyLeaderboard board;
     try {
+      // The phone's clock could be set ahead to claim a day that is still
+      // open: only once the server hands out today's puzzle has "yesterday"
+      // really ended there.
+      await _service.puzzle(today);
       board = await _service.leaderboard(yesterday);
     } on Object {
       return null;

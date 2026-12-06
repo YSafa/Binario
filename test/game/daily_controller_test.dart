@@ -12,6 +12,9 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   late DateTime now;
+
+  /// The server's clock when it differs from the phone's ([now]).
+  DateTime? serverNow;
   late FakeDailyService service;
   late MemoryStorage storage;
   late ProviderContainer container;
@@ -30,7 +33,8 @@ void main() {
 
   setUp(() {
     now = DateTime.utc(2026, 12, 5, 10);
-    service = FakeDailyService(clock: () => now, name: 'Tester');
+    serverNow = null;
+    service = FakeDailyService(clock: () => serverNow ?? now, name: 'Tester');
     storage = MemoryStorage();
     container = makeContainer();
   });
@@ -263,6 +267,24 @@ void main() {
     expect(prize?.dust, Economy.dailyPrizes[0]);
     expect(dust(), before + Economy.dailyPrizes[0]);
     expect(await daily().checkPrizes(), isNull);
+  });
+
+  test('a phone clock set ahead cannot claim a day still open', () async {
+    await daily().open();
+    solveBoard(); // first place so far
+    await Future<void>.delayed(Duration.zero);
+
+    // The phone says Dec 6, but the server is still on Dec 5.
+    serverNow = DateTime.utc(2026, 12, 5, 12);
+    now = DateTime.utc(2026, 12, 6, 2);
+    final before = dust();
+    expect(await daily().checkPrizes(), isNull);
+    expect(dust(), before);
+    expect(container.read(dailyProvider).data.prizesCheckedDay, isNull);
+
+    // Once the day really ended, the prize comes.
+    serverNow = null;
+    expect((await daily().checkPrizes())?.rank, 1);
   });
 
   test('no prize without a top-3 place, and it is not asked again', () async {
