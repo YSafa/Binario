@@ -946,6 +946,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get delete => 'Delete';
+
+  @override
+  String dailyServerError(String code) {
+    return 'Something went wrong on the server ($code). Try again a little later.';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -1889,4 +1894,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get delete => 'Delete';
+
+  @override
+  String dailyServerError(String code) {
+    return 'Something went wrong on the server ($code). Try again a little later.';
+  }
 }

@@ -1472,6 +1472,12 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Sil'**
   String get delete;
+
+  /// No description provided for @dailyServerError.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sunucuda bir sorun oldu ({code}). Biraz sonra tekrar dene.'**
+  String dailyServerError(String code);
 }
 
 class _AppLocalizationsDelegate

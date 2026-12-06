@@ -238,7 +238,7 @@ void main() {
       expect(ranked[2].submittedAt.isBefore(ranked[3].submittedAt), isTrue);
     });
 
-    test('sortKey sorts the same way as compareTo', () {
+    test('scoreKey then arrival sorts the same way as compareTo', () {
       final results = [
         r(9, 30, 0),
         r(100, 2, 0),
@@ -251,8 +251,12 @@ void main() {
       ];
       final byCompare = [...results]..sort();
       final byKey = [...results]
-        ..sort((a, b) => a.sortKey.compareTo(b.sortKey));
+        ..sort((a, b) {
+          final c = a.scoreKey.compareTo(b.scoreKey);
+          return c != 0 ? c : a.submittedAt.compareTo(b.submittedAt);
+        });
       expect(byKey, byCompare);
+      expect(DailyResult.scoreKeyOf(412, 31, 2), '000412-0031-002');
     });
   });
 }

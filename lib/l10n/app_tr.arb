@@ -279,5 +279,8 @@
   "deleteAccountTitle": "Hesap silinsin mi?",
   "deleteAccountBody": "Profil adın, serin ve sıralamadaki satırların silinir. Bölüm ilerlemen ve yıldız tozun telefonda kalır. Bu geri alınamaz.",
   "deleteAccountDone": "Hesabın silindi.",
-  "delete": "Sil"
+  "delete": "Sil",
+
+  "dailyServerError": "Sunucuda bir sorun oldu ({code}). Biraz sonra tekrar dene.",
+  "@dailyServerError": {"placeholders":{"code":{"type":"String"}}}
 }

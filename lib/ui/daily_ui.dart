@@ -35,43 +35,52 @@ String difficultyName(BuildContext context, DailyDifficulty d) => switch (d) {
 String hoursMinutes(BuildContext context, Duration d) =>
     context.s.hoursMinutes(d.inHours, d.inMinutes % 60);
 
-/// What to tell the player about [problem].
-String dailyProblemText(BuildContext context, DailyProblem problem) =>
-    switch (problem) {
-      DailyProblem.offline => context.s.dailyOfflineBody,
-      DailyProblem.notReady => context.s.dailyNotReady,
-      DailyProblem.closed => context.s.dailyClosed,
-      DailyProblem.rejected || DailyProblem.noName => context.s.dailyFailed,
-      DailyProblem.linkFailed => context.s.linkFailed,
-    };
+/// What to tell the player about [problem]; [detail] is the server's error
+/// code for [DailyProblem.server].
+String dailyProblemText(
+  BuildContext context,
+  DailyProblem problem, [
+  String? detail,
+]) => switch (problem) {
+  DailyProblem.offline => context.s.dailyOfflineBody,
+  DailyProblem.notReady => context.s.dailyNotReady,
+  DailyProblem.closed => context.s.dailyClosed,
+  DailyProblem.rejected || DailyProblem.noName => context.s.dailyFailed,
+  DailyProblem.linkFailed => context.s.linkFailed,
+  DailyProblem.server => context.s.dailyServerError(detail ?? '?'),
+};
 
-/// A short dialog explaining [problem] (no internet, not ready...).
-Future<void> showDailyProblem(BuildContext context, DailyProblem problem) =>
-    showDialog<void>(
-      context: context,
-      builder: (context) {
-        final c = context.colors;
-        return AlertDialog(
-          key: ValueKey('daily-problem-${problem.name}'),
-          title: problem == DailyProblem.offline
-              ? Text(
-                  context.s.dailyOfflineTitle,
-                  style: AppTheme.text(size: 18, color: c.textStrong),
-                )
-              : null,
-          content: Text(
-            dailyProblemText(context, problem),
-            style: AppTheme.text(size: 14, color: c.text),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(context).pop(),
-              child: Text(context.s.ok, style: AppTheme.text(color: c.cyan)),
-            ),
-          ],
-        );
-      },
+/// A short dialog explaining [problem] (no internet, not ready, a server
+/// error with its [detail] code...).
+Future<void> showDailyProblem(
+  BuildContext context,
+  DailyProblem problem, [
+  String? detail,
+]) => showDialog<void>(
+  context: context,
+  builder: (context) {
+    final c = context.colors;
+    return AlertDialog(
+      key: ValueKey('daily-problem-${problem.name}'),
+      title: problem == DailyProblem.offline
+          ? Text(
+              context.s.dailyOfflineTitle,
+              style: AppTheme.text(size: 18, color: c.textStrong),
+            )
+          : null,
+      content: Text(
+        dailyProblemText(context, problem, detail),
+        style: AppTheme.text(size: 14, color: c.text),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(context.s.ok, style: AppTheme.text(color: c.cyan)),
+        ),
+      ],
     );
+  },
+);
 
 /// Asks for the profile name (shown on the leaderboard) and saves it.
 /// Returns whether a name was saved. [current] fills in the field.
@@ -126,7 +135,7 @@ class _ProfileNameDialogState extends State<_ProfileNameDialog> {
       if (!mounted) return;
       setState(() {
         _saving = false;
-        _error = dailyProblemText(context, e.problem);
+        _error = dailyProblemText(context, e.problem, e.detail);
       });
     } on ArgumentError {
       if (!mounted) return;
@@ -317,7 +326,7 @@ Future<void> openDaily(BuildContext context, WidgetRef ref) async {
       navigator.push(fadeRoute<void>(const GameScreen(daily: true)));
     }
   } on DailyException catch (e) {
-    if (context.mounted) await showDailyProblem(context, e.problem);
+    if (context.mounted) await showDailyProblem(context, e.problem, e.detail);
   }
 }
 

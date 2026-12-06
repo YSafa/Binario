@@ -94,8 +94,8 @@ service cloud.firestore {
       allow delete: if isMe(uid) && request.time >= puzzle(day).closesAt;
     }
 
-    // A leaderboard row. Ranked by seconds, then moves, then helpers, then
-    // submittedAt (see DailyResult in lib/core/daily.dart).
+    // A leaderboard row. Ranked by key ("seconds-moves-helpers", zero-padded:
+    // DailyResult.scoreKey in lib/core/daily.dart), then submittedAt.
     match /dailyResults/{day}/entries/{uid} {
       allow read: if signedIn();
       allow create: if isMe(uid) && validResult(day, uid);
@@ -108,8 +108,8 @@ service cloud.firestore {
         let r = request.resource.data;
         let attemptPath = /databases/$(database)/documents/dailyAttempts/$(day)/players/$(uid);
         let profile = get(/databases/$(database)/documents/profiles/$(uid));
-        return r.keys().hasOnly(['uid', 'name', 'seconds', 'moves', 'helpers', 'submittedAt'])
-          && r.keys().hasAll(['uid', 'name', 'seconds', 'moves', 'helpers', 'submittedAt'])
+        return r.keys().hasOnly(['uid', 'name', 'seconds', 'moves', 'helpers', 'key', 'submittedAt'])
+          && r.keys().hasAll(['uid', 'name', 'seconds', 'moves', 'helpers', 'key', 'submittedAt'])
           && r.uid == uid
           && dayOpen(day)
           && exists(attemptPath)
@@ -120,7 +120,8 @@ service cloud.firestore {
           && r.submittedAt == request.time
           && r.moves is int && r.moves >= puzzle(day).empty
           // At most the day's free helpers: 1 hint + 10 undos.
-          && r.helpers is int && r.helpers >= 0 && r.helpers <= 11;
+          && r.helpers is int && r.helpers >= 0 && r.helpers <= 11
+          && validKey(r);
       }
 
       // The clock stops while the player is away, so the time can be shorter
@@ -129,6 +130,16 @@ service cloud.firestore {
       function validTime(r, startedAt) {
         return r.seconds is int && r.seconds >= 0
           && r.seconds <= (request.time - startedAt).seconds() + 5;
+      }
+
+      // The score key spells out the row's own seconds, moves and helpers.
+      function validKey(r) {
+        let parts = r.key.split('-');
+        return r.key is string
+          && r.key.matches('^[0-9]{6}-[0-9]{4}-[0-9]{3}$')
+          && int(parts[0]) == r.seconds
+          && int(parts[1]) == r.moves
+          && int(parts[2]) == r.helpers;
       }
     }
   }

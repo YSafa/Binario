@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:games_services/games_services.dart';
 
 import '../core/daily.dart';
@@ -63,8 +64,16 @@ class FirebaseDailyService implements DailyService {
     return user.uid;
   }
 
-  /// Runs [request], turning network failures into [DailyProblem.offline]
-  /// and a refusal by the rules into [denied].
+  /// Firebase error codes that mean the phone could not reach the server.
+  static const _networkCodes = {
+    'unavailable',
+    'network-request-failed',
+    'deadline-exceeded',
+  };
+
+  /// Runs [request]. Network failures become [DailyProblem.offline], a
+  /// refusal by the rules [denied], and any other server error
+  /// [DailyProblem.server] with its code (also written to the log).
   Future<T> _call<T>(
     Future<T> Function() request, {
     DailyProblem denied = DailyProblem.rejected,
@@ -74,12 +83,19 @@ class FirebaseDailyService implements DailyService {
     } on DailyException {
       rethrow;
     } on FirebaseException catch (e) {
+      debugPrint('Daily: ${e.plugin}/${e.code}: ${e.message}');
       if (e.code == 'permission-denied') throw DailyException(denied);
-      throw const DailyException(DailyProblem.offline);
+      if (_networkCodes.contains(e.code)) {
+        throw const DailyException(DailyProblem.offline);
+      }
+      throw DailyException(DailyProblem.server, '${e.plugin}/${e.code}');
     } on TimeoutException {
       throw const DailyException(DailyProblem.offline);
     } on SocketException {
       throw const DailyException(DailyProblem.offline);
+    } on Object catch (e) {
+      debugPrint('Daily: $e');
+      throw DailyException(DailyProblem.server, '${e.runtimeType}');
     }
   }
 
@@ -156,6 +172,7 @@ class FirebaseDailyService implements DailyService {
         'seconds': seconds,
         'moves': moves,
         'helpers': helpers,
+        'key': DailyResult.scoreKeyOf(seconds, moves, helpers),
         'submittedAt': FieldValue.serverTimestamp(),
       });
     await batch.commit();
@@ -167,9 +184,7 @@ class FirebaseDailyService implements DailyService {
     final uid = await _uid();
     final entries = _entries(day);
     final top = await entries
-        .orderBy('seconds')
-        .orderBy('moves')
-        .orderBy('helpers')
+        .orderBy('key')
         .orderBy('submittedAt')
         .limit(DailyRules.leaderboardTop)
         .get(_server);
@@ -187,27 +202,23 @@ class FirebaseDailyService implements DailyService {
   });
 
   /// The player's row with its place: one plus the number of better
-  /// results, counted on the server in four steps (seconds, then moves,
-  /// then helpers, then who sent first).
+  /// results, counted on the server in two steps (a smaller score key, then
+  /// the same key sent earlier); see [DailyResult.scoreKey].
   Future<DailyEntry> _entryOf(
     DailyDay day,
     DocumentSnapshot<Map<String, dynamic>> row,
     String uid,
   ) async {
     final data = row.data()!;
-    final r = _result(data);
+    final key = data['key'] as String? ?? _result(data).scoreKey;
     final entries = _entries(day);
     Future<int> count(Query<Map<String, dynamic>> q) async =>
         (await q.count().get()).count ?? 0;
-    final sameTime = entries.where('seconds', isEqualTo: r.seconds);
-    final sameMoves = sameTime.where('moves', isEqualTo: r.moves);
     final better = await Future.wait([
-      count(entries.where('seconds', isLessThan: r.seconds)),
-      count(sameTime.where('moves', isLessThan: r.moves)),
-      count(sameMoves.where('helpers', isLessThan: r.helpers)),
+      count(entries.where('key', isLessThan: key)),
       count(
-        sameMoves
-            .where('helpers', isEqualTo: r.helpers)
+        entries
+            .where('key', isEqualTo: key)
             .where('submittedAt', isLessThan: data['submittedAt']),
       ),
     ]);

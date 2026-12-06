@@ -324,11 +324,16 @@ class DailyResult implements Comparable<DailyResult> {
     return submittedAt.compareTo(other.submittedAt);
   }
 
-  /// A string that sorts like [compareTo], so a database can order and count
-  /// results with one field. Fields are zero-padded and clamped to fit.
-  String get sortKey =>
-      '${_pad(seconds, 6)}-${_pad(moves, 4)}-${_pad(helpers, 3)}-'
-      '${_pad(submittedAt.toUtc().millisecondsSinceEpoch, 15)}';
+  /// A string that sorts like [compareTo] apart from the last tie-break (who
+  /// sent first), e.g. `000412-0031-002`; see [scoreKeyOf].
+  String get scoreKey => scoreKeyOf(seconds, moves, helpers);
+
+  /// The score key of a result before it is sent (the server adds the time
+  /// it arrived). One indexed field lets the database order and count
+  /// results; equal keys are ordered by arrival. Fields are zero-padded and
+  /// clamped to 6, 4 and 3 digits.
+  static String scoreKeyOf(int seconds, int moves, int helpers) =>
+      '${_pad(seconds, 6)}-${_pad(moves, 4)}-${_pad(helpers, 3)}';
 
   static String _pad(int value, int width) {
     final max = int.parse('9' * width);

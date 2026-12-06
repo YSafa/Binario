@@ -99,7 +99,7 @@ class _SettingsDialog extends ConsumerWidget {
       await ref.read(dailyProvider.notifier).deleteAccount();
       if (context.mounted) _say(context, context.s.deleteAccountDone);
     } on DailyException catch (e) {
-      if (context.mounted) await showDailyProblem(context, e.problem);
+      if (context.mounted) await showDailyProblem(context, e.problem, e.detail);
     }
   }
 
@@ -113,7 +113,7 @@ class _SettingsDialog extends ConsumerWidget {
         await showProfileNameDialog(context, ref, current: current);
       }
     } on DailyException catch (e) {
-      if (context.mounted) await showDailyProblem(context, e.problem);
+      if (context.mounted) await showDailyProblem(context, e.problem, e.detail);
     }
   }
 
@@ -562,7 +562,7 @@ class _GooglePlayRowState extends ConsumerState<_GooglePlayRow> {
             : context.s.linkedGooglePlayDone,
       );
     } on DailyException catch (e) {
-      if (mounted) await showDailyProblem(context, e.problem);
+      if (mounted) await showDailyProblem(context, e.problem, e.detail);
     } finally {
       if (mounted) {
         setState(() {

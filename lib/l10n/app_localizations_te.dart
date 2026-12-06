@@ -986,4 +986,9 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get delete => 'Delete';
+
+  @override
+  String dailyServerError(String code) {
+    return 'Something went wrong on the server ($code). Try again a little later.';
+  }
 }

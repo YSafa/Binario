@@ -4,9 +4,7 @@
       "collectionGroup": "entries",
       "queryScope": "COLLECTION",
       "fields": [
-        { "fieldPath": "seconds", "order": "ASCENDING" },
-        { "fieldPath": "moves", "order": "ASCENDING" },
-        { "fieldPath": "helpers", "order": "ASCENDING" },
+        { "fieldPath": "key", "order": "ASCENDING" },
         { "fieldPath": "submittedAt", "order": "ASCENDING" }
       ]
     }

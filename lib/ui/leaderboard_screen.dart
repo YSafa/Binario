@@ -107,7 +107,11 @@ class _LeaderboardScreenState extends ConsumerState<LeaderboardScreen> {
                       final error = snapshot.error;
                       return _Message(
                         error is DailyException
-                            ? dailyProblemText(context, error.problem)
+                            ? dailyProblemText(
+                                context,
+                                error.problem,
+                                error.detail,
+                              )
                             : context.s.dailyFailed,
                       );
                     }

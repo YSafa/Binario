@@ -204,5 +204,7 @@
   "deleteAccountTitle": "Delete your account?",
   "deleteAccountBody": "Your profile name, streak and leaderboard rows are deleted. Your level progress and star dust stay on the phone. This cannot be undone.",
   "deleteAccountDone": "Your account was deleted.",
-  "delete": "Delete"
+  "delete": "Delete",
+
+  "dailyServerError": "Something went wrong on the server ({code}). Try again a little later."
 }

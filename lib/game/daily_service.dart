@@ -23,17 +23,26 @@ enum DailyProblem {
   /// Linking to Google Play did not work (cancelled, or Play Games is
   /// missing or failed).
   linkFailed,
+
+  /// The server (Firebase) answered with an error other than the ones
+  /// above; [DailyException.detail] holds its code.
+  server,
 }
 
 /// Thrown by [DailyService] calls that fail for a reason the app can tell the
 /// player about.
 class DailyException implements Exception {
-  const DailyException(this.problem);
+  const DailyException(this.problem, [this.detail]);
 
   final DailyProblem problem;
 
+  /// The server's error code for [DailyProblem.server], shown to the player
+  /// so a report can name it.
+  final String? detail;
+
   @override
-  String toString() => 'DailyException(${problem.name})';
+  String toString() =>
+      'DailyException(${problem.name}${detail == null ? '' : ', $detail'})';
 }
 
 /// The player's attempt at one day's puzzle, as the server sees it.

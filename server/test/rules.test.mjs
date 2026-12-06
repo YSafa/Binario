@@ -94,11 +94,16 @@ async function startToday(db) {
   });
 }
 
-/** Sends a result for today in one batch (board + row). */
+/** "000002-0002-000", like DailyResult.scoreKeyOf in lib/core/daily.dart. */
+function scoreKey(seconds, moves, helpers) {
+  const pad = (n, w) => String(n).padStart(w, '0');
+  return `${pad(seconds, 6)}-${pad(moves, 4)}-${pad(helpers, 3)}`;
+}
+
+/** Sends a result for today in one batch (board + row). The key follows the
+ * row's numbers unless [overrides] sets one. */
 function sendResult(db, overrides = {}, board = SOLUTION) {
-  const batch = writeBatch(db);
-  batch.set(doc(db, 'dailyBoards', today, 'players', 'alice'), { board });
-  batch.set(doc(db, 'dailyResults', today, 'entries', 'alice'), {
+  const row = {
     uid: 'alice',
     name: 'Alice',
     seconds: 2,
@@ -106,7 +111,13 @@ function sendResult(db, overrides = {}, board = SOLUTION) {
     helpers: 0,
     submittedAt: serverTimestamp(),
     ...overrides,
-  });
+  };
+  if (!('key' in overrides)) {
+    row.key = scoreKey(row.seconds, row.moves, row.helpers);
+  }
+  const batch = writeBatch(db);
+  batch.set(doc(db, 'dailyBoards', today, 'players', 'alice'), { board });
+  batch.set(doc(db, 'dailyResults', today, 'entries', 'alice'), row);
   return batch.commit();
 }
 
@@ -288,6 +299,16 @@ describe('results', () => {
 
   test('the leaderboard is not readable without signing in', async () => {
     await assertFails(getDoc(doc(nobody(), 'dailyResults', today, 'entries', 'bob')));
+  });
+
+  test('a score key that does not match the numbers is refused', async () => {
+    const db = alice();
+    await makeProfile(db);
+    await startToday(db);
+    await assertFails(sendResult(db, { key: '000001-0002-000' }));
+    await assertFails(sendResult(db, { key: '2-2-0' }));
+    await assertFails(sendResult(db, { key: 5 }));
+    await assertSucceeds(sendResult(db, { seconds: 3, moves: 2, helpers: 1 }));
   });
 
   test('a row whose uid is not the player is refused', async () => {

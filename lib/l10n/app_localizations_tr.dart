@@ -990,4 +990,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get delete => 'Sil';
+
+  @override
+  String dailyServerError(String code) {
+    return 'Sunucuda bir sorun oldu ($code). Biraz sonra tekrar dene.';
+  }
 }
