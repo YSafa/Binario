@@ -59,7 +59,12 @@ liderlik tablosu + seri. Bilerek yok: zorluk seçimi, farklı tahta boyutları.
   aynı renk olamaz. Envanter ana menüde ayrı (`ShopScreen(inventory: true)`)
 - Reklam: kurallar `game/ads.dart` (ilk 10 bölüm yok, 3 çözümde bir geçiş reklamı sadece kazanma ekranından
   çıkarken, toz reklamı +10 günde 5). `AdMobService` (UMP izin), Windows/test `NoAdService`/`FakeAdService`.
-  Şu an Google TEST kimlikleri; gerçekleri ancak mağazaya çıktıktan sonra, test cihazları eklenerek
+  Şu an Google TEST kimlikleri; gerçekleri ancak mağazaya çıktıktan sonra, test cihazları eklenerek.
+  Reklamsız (`AdState.adFree`): geçiş reklamı yok, toz reklamı kalır; koddan (ileride satın almadan) gelir
+- Bulut kaydı `game/cloud_save.dart`: sadece Google Play'e bağlı profil, `profiles/{uid}.save` (ayarlar ve yarım
+  bölüm hariç). Bağlanınca farklı kayıt → oyuncu seçer; seçmeden asla yüklenmez; reklamsızlık hiç kaybolmaz
+- Kodlar: 8 karakter (`RedeemCodes.alphabet`, 0/O/1/I yok), hesap başına bir kez, `maxUses`/`expiresAt`
+  kurallarda. Üretim `server/make_codes.mjs` (kodlar `server/codes/`, git dışı). Mağaza → Kod kullan
 - Release R8 ile küçültülür: reflection sınıfları `android/app/proguard-rules.pro`'da korunur (WorkManager
   silinince 1.7.0-1.7.1 açılmadan kapanıyordu). Android'e dokunan her değişiklikten sonra APK telefonda denenir
 - Performans: sonsuz animasyon yok (`test/ui/performance_test.dart`), semboller resim önbelleğinde, her hücre
