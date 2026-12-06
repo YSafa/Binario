@@ -1,42 +1,48 @@
 # HANDOFF
-_Son güncelleme: 2026-12-06_
+_Son güncelleme: 2026-12-07_
 
 ## Şu anki hedef
-2.0: günlük bulmaca + liderlik tablosu + seri + profil (Firebase, Spark planı). Adım 1-6 kodu bitti, commit'li;
-telefonda denenmedi. Sonra Adım 7 (çeviri, gizlilik, sürüm), ardından toz satın alma (Play Billing).
+2.0: günlük bulmaca + liderlik tablosu + seri + profil (Firebase, Spark planı). Kod bitti ve telefonda (debug)
+denendi; Google Play bağlantısı ve release APK kaldı. Sonra Adım 7 (çeviri, gizlilik, sürüm), ardından Play Billing.
 
-## Son oturumda yapılanlar
-- Plan ve kararlar konuşuldu (CLAUDE.md "Kalıcı kararlar"a taşındı). Firebase konsolu kuruldu (Spark, Firestore
-  europe-west1, anonim + Play Games girişi, OAuth rıza ekranı yayında, App Check kayıtlı, Play Integrity bağlı)
-- core: `daily.dart`, `daily_puzzles.dart`; game: `daily_controller.dart`, `daily_service.dart` (+Fake),
-  `firebase_daily_service.dart`; ui: günlük butonu, oyun ekranı günlük modu, sıralama ekranı, seri sayacı,
-  ödül penceresi, mağazada dondurma, ayarlarda profil adı / Google Play'e bağla / hesabımı sil
-- `server/`: kurallar + dizin YÜKLENDİ, 365 günlük bulmaca YÜKLENDİ (2026-12-06 .. 2027-12-05), 26 emülatör testi
-- Node v26 kuruldu; Firebase CLI hem global hem `server/` paketlerinde. 555 Flutter testi geçiyor
-- README güncellendi
+## Son oturumda yapılanlar (telefon testi, Galaxy A35, debug)
+- 1.8.0 kaldırıldı; Android otomatik yedeği eski ilerlemeyi geri yükledi (o yüzden bölüm 7'den başladı)
+- ÇALIŞIYOR: günlüğü çözme + gönderme, sıralama (bugün/dün), seri, dondurma (satın alma, saat ileri alınınca
+  gösterimde düşüp geri gelmesi), profil adı, dünün ilk 3 ödülü, hesap silme (seri + sıralama satırı gitti)
+- Düzeltilenler: Firebase'de anonim giriş kapalıydı (açıldı); sıra hesabı emülatörün kontrol etmediği bileşik
+  dizinler istiyordu → satırda tek `key` ("saniye-hamle-yardımcı") + tek (key, submittedAt) dizini; sunucu
+  hataları artık kodlarıyla görünür ("internet yok" sadece ağ hatasında); saat ileri alınarak açık günün ödülü
+  alınamaz (önce sunucudan bugünün bulmacası istenir). 27 emülatör testi, kurallar + dizin YÜKLÜ
+- App Check debug token'ı kaydedildi (CLI ile). Play Oyun Hizmetleri yapılandırması YAYINLANDI (açıklama,
+  Puzzle kategorisi, simge, özellik grafiği eklendi); debug ve upload Android kimlik bilgileri eklendi
+- Bugünün (2026-12-06) test satırları silinip yeniden gönderildi; sonra hesap silme testiyle temizlendi
 
 ## Sıradaki adım
-1. Telefon testi (Galaxy A35, USB): `flutter run` → logdaki App Check debug token'ı Firebase'e ekle (kılavuz
-   bölüm 10) → günlüğü çöz, sıralama, Google Play'e bağla, hesap sil. Sonra release APK ile tekrar dene
-   (Play'den gelmeyen APK'da Play Integrity "tanınmayan sürüm" verebilir; Enforce kapalıyken sorun değil)
-2. Adım 7: yeni metinlerin 82 dile çevirisi (şu an İngilizce yer tutucu), gizlilik politikası (Firebase,
-   profil adı, web'den hesap silme yolu), Play veri güvenliği formu, CLAUDE.md "Bilerek yok" satırı,
-   sürüm 2.0.0 (pubspec + version.dart + CHANGELOG), mağaza metni
-3. Her şey çalışınca: App Check → Enforce; Play Oyun Hizmetleri → "İncele ve yayınla"
-4. Toz satın alma + "Reklamları kaldır" (Play Billing): soruları sonra konuşacağız (S10-S12)
-5. 14 gün dolunca Üretime başvur; yayından önce AdMob gerçek kimlikler, `store/listing-tr.md` güncelle
+1. Google Play bağlantısı: `failed_to_authenticate` / `DEVELOPER_ERROR`. Paket, debug SHA-1 ve App ID doğru
+   (Play Games logu doğruladı), hesap seçme ekranı çıkıyor. Muhtemelen yeni kimlik bilgisinin etkinleşmesi ya
+   da Google Play Hizmetleri önbelleği → yeniden dene. Olmazsa: Play Console'daki 3 Android kimlik bilgisinin
+   doğru OAuth istemcilerine bağlı olduğunu kontrol et, ya da dahili test kanalına AAB yükleyip Play imzalı
+   sürümle dene (logda ayrıntı: `adb logcat -s "PlayGamesServices[SignInAuthenticator]"`)
+2. Release APK'yı telefonda dene (R8 + Firebase); boyutunu kontrol et (debug APK 182 MB normal)
+3. Adım 7: yeni metinlerin 82 dile çevirisi, gizlilik politikası (Firebase, profil adı, web'den hesap silme),
+   Play veri güvenliği formu, sürüm 2.0.0 (pubspec + version.dart + CHANGELOG), mağaza metni
+4. Her şey çalışınca App Check → Enforce
+5. Toz satın alma + "Reklamları kaldır" (Play Billing): soruları sonra konuşacağız (S10-S12)
+6. 14 gün dolunca Üretime başvur; yayından önce AdMob gerçek kimlikler, `store/listing-tr.md` güncelle
 
 ## Denenen ve işe yaramayanlar
+- Firestore emülatörü dizin istemez; gerçek Firestore'da eşitlik + aralık sorguları bileşik dizin ister
+- Hata kodlarını yutma: `_call` her Firebase hatasını loglar (`adb logcat -s flutter`, satırlar "Daily:" ile)
+- `adb logcat -d -t N -s tag` beklenen satırı vermeyebilir → `-T "AA-GG SS:DD:ss.000"` ile zamandan sonrası
+- `flutter run` sekmesine komut gönderilemez (r/R yok) → sekmeyi kapatıp yeniden `flutter run`
+- PowerShell `>` ikili dosyayı bozar → ekran görüntüsü: `adb shell screencap` + `adb pull`
 - perl `s{}{}` değiştirmesinde dengesiz `{}` ya da `\b` (backspace olur!) bozar → Edit aracı kullan
 - `run_in_terminal`: `$env:`, pipe, ASCII dışı karakter kabul etmez; kullanıcının yazdığı sekmeye komut gönderilemez
 - PowerShell .ps1 çalıştırmaz → `npm.cmd`, `npx.cmd`; Node kurulduktan sonra açılan yeni sekme PATH'i görür
-- npm 11 install script'lerini çalıştırmaz (re2, protobufjs uyarısı) → emülatör testleri yine de çalışıyor
 - Windows derlemesi Firebase C++ SDK'sını indirir: ilk derleme ~10 dk, LNK4099 uyarıları zararsız
-- `flutter analyze` `server/node_modules` içindeki Dart şablonlarını tarıyordu → analysis_options'ta hariç
 - Widget testinde ListView altındaki düğmeler çizilmez → `tester.view.physicalSize` ile uzun ekran
-- `flutter run` l10n dosyalarını yeniden üretir; derleme sürerken `git add` "short read" verir → bitmesini bekle
 - `dart format lib test` ilgisiz dosyaları da biçimler → sadece değişen dosyaları biçimle
-- Şifre içeren dosyaları kullanıcı kendisi oluşturmalı; gizli anahtar ekran görüntüsüne girerse anahtarı yenile
+- Gizli anahtar ekran görüntüsüne girerse anahtarı yenile
 
 ## Açık sorular
 - Toz satın alma: paketler ve fiyatlar, "Reklamları kaldır", doğrulama (sadece cihazda önerildi)
