@@ -6,6 +6,17 @@ Player-facing changes of Celestial Grid, newest first. Versions follow
 `+` in `pubspec.yaml` goes up by one for every APK/AAB that leaves the
 computer. Work that is not in a shared build yet goes under *Unreleased*.
 
+## 1.10.0 — 2026-12-07
+
+Internal test build (Google Play internal testing only).
+
+### Added
+- Daily puzzle: one new puzzle for everyone each day (00:00 UTC), one try,
+  1 hint and 10 undos, and a leaderboard for today and yesterday.
+- Daily streak with freezes, a weekly bonus and prizes for yesterday's top 3.
+- Profile name, an optional Google Play link and account deletion.
+- The daily button shows a sun by day and a moon by night.
+
 ## 1.9.0 — 2026-12-05
 
 ### Added
