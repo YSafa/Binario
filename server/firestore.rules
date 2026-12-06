@@ -16,6 +16,12 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    // A player may list their own leaderboard rows across all days (to
+    // delete them with their account); see the uid field below.
+    match /{path=**}/entries/{entry} {
+      allow list: if signedIn() && resource.data.uid == request.auth.uid;
+    }
+
     function signedIn() {
       return request.auth != null;
     }
@@ -94,14 +100,17 @@ service cloud.firestore {
       allow read: if signedIn();
       allow create: if isMe(uid) && validResult(day, uid);
       allow update: if false;
-      allow delete: if isMe(uid) && request.time >= puzzle(day).closesAt;
+      // The own row can always be deleted (account deletion): sending again
+      // is still impossible, because the private board document stays.
+      allow delete: if isMe(uid);
 
       function validResult(day, uid) {
         let r = request.resource.data;
         let attemptPath = /databases/$(database)/documents/dailyAttempts/$(day)/players/$(uid);
         let profile = get(/databases/$(database)/documents/profiles/$(uid));
-        return r.keys().hasOnly(['name', 'seconds', 'moves', 'helpers', 'submittedAt'])
-          && r.keys().hasAll(['name', 'seconds', 'moves', 'helpers', 'submittedAt'])
+        return r.keys().hasOnly(['uid', 'name', 'seconds', 'moves', 'helpers', 'submittedAt'])
+          && r.keys().hasAll(['uid', 'name', 'seconds', 'moves', 'helpers', 'submittedAt'])
+          && r.uid == uid
           && dayOpen(day)
           && exists(attemptPath)
           && validTime(r, get(attemptPath).data.startedAt)

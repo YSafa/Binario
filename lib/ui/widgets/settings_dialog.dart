@@ -56,6 +56,53 @@ class _SettingsDialog extends ConsumerWidget {
 
   final VoidCallback? onBackToMenu;
 
+  /// Asks first, then deletes the account (profile, streak, leaderboard
+  /// rows) and says when it is done or why it failed.
+  Future<void> _deleteAccount(BuildContext context, WidgetRef ref) async {
+    playSfx(ref, Sfx.click);
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (context) {
+        final c = context.colors;
+        return AlertDialog(
+          key: const ValueKey('delete-account-confirm'),
+          title: Text(
+            context.s.deleteAccountTitle,
+            style: AppTheme.text(size: 18, color: c.textStrong),
+          ),
+          content: Text(
+            context.s.deleteAccountBody,
+            style: AppTheme.text(size: 14, color: c.text),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(false),
+              child: Text(
+                context.s.cancel,
+                style: AppTheme.text(color: c.textMuted),
+              ),
+            ),
+            TextButton(
+              key: const ValueKey('delete-account-yes'),
+              onPressed: () => Navigator.of(context).pop(true),
+              child: Text(
+                context.s.delete,
+                style: AppTheme.text(color: c.rose),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+    if (ok != true || !context.mounted) return;
+    try {
+      await ref.read(dailyProvider.notifier).deleteAccount();
+      if (context.mounted) _say(context, context.s.deleteAccountDone);
+    } on DailyException catch (e) {
+      if (context.mounted) await showDailyProblem(context, e.problem);
+    }
+  }
+
   /// Looks up the profile name (it lives on the server) and lets the player
   /// change it; explains it when there is no internet.
   Future<void> _changeProfileName(BuildContext context, WidgetRef ref) async {
@@ -93,7 +140,8 @@ class _SettingsDialog extends ConsumerWidget {
                 color: dark ? const Color(0x1AFFFFFF) : Colors.white,
               ),
             ),
-            child: Padding(
+            // Scrolls on small screens with large text.
+            child: SingleChildScrollView(
               padding: const EdgeInsets.all(24),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -233,6 +281,7 @@ class _SettingsDialog extends ConsumerWidget {
                       ),
                     ],
                   ),
+                  const _GooglePlayRow(),
                   if (onBackToMenu != null) ...[
                     const SizedBox(height: 24),
                     OutlinedButton.icon(
@@ -270,7 +319,15 @@ class _SettingsDialog extends ConsumerWidget {
                       ),
                     ),
                   ],
-                  const SizedBox(height: 16),
+                  TextButton(
+                    key: const ValueKey('delete-account'),
+                    onPressed: () => _deleteAccount(context, ref),
+                    child: Text(
+                      context.s.deleteAccount,
+                      style: AppTheme.text(size: 13, color: c.rose),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
                   Text(
                     context.s.appearance(
                       name(CosmeticSlot.theme),
@@ -458,6 +515,109 @@ class _LanguageTile extends StatelessWidget {
               ),
             ),
       onTap: ready ? () => Navigator.of(context).pop(code) : null,
+    );
+  }
+}
+
+/// A short message at the bottom of the screen.
+void _say(BuildContext context, String message) =>
+    ScaffoldMessenger.maybeOf(context)
+      ?..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(message),
+          duration: const Duration(seconds: 3),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+
+/// "GOOGLE PLAY  [Bağla]" or "GOOGLE PLAY  Bağlı": links the daily profile
+/// to the player's Google Play account, so it moves to a new phone.
+class _GooglePlayRow extends ConsumerStatefulWidget {
+  const _GooglePlayRow();
+
+  @override
+  ConsumerState<_GooglePlayRow> createState() => _GooglePlayRowState();
+}
+
+class _GooglePlayRowState extends ConsumerState<_GooglePlayRow> {
+  late Future<bool> _linked = _check();
+  bool _linking = false;
+
+  Future<bool> _check() => ref
+      .read(dailyProvider.notifier)
+      .isLinkedToGooglePlay()
+      .catchError((Object _) => false);
+
+  Future<void> _link() async {
+    playSfx(ref, Sfx.click);
+    setState(() => _linking = true);
+    try {
+      final switched = await ref.read(dailyProvider.notifier).linkGooglePlay();
+      if (!mounted) return;
+      _say(
+        context,
+        switched
+            ? context.s.linkedGooglePlaySwitched
+            : context.s.linkedGooglePlayDone,
+      );
+    } on DailyException catch (e) {
+      if (mounted) await showDailyProblem(context, e.problem);
+    } finally {
+      if (mounted) {
+        setState(() {
+          _linking = false;
+          _linked = _check();
+        });
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Row(
+      children: [
+        Expanded(
+          child: Text(
+            context.s.upper(context.s.googlePlay),
+            style: AppTheme.label(color: c.textMuted),
+          ),
+        ),
+        FutureBuilder<bool>(
+          future: _linked,
+          builder: (context, snapshot) {
+            if (snapshot.data ?? false) {
+              return Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 8,
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(Icons.check_circle, size: 16, color: c.emerald),
+                    const SizedBox(width: 6),
+                    Text(
+                      context.s.linkedGooglePlay,
+                      key: const ValueKey('google-play-linked'),
+                      style: AppTheme.text(size: 14, color: c.emerald),
+                    ),
+                  ],
+                ),
+              );
+            }
+            return TextButton(
+              key: const ValueKey('google-play-link'),
+              onPressed: _linking || !snapshot.hasData ? null : _link,
+              child: Text(
+                context.s.linkGooglePlay,
+                style: AppTheme.text(size: 14, color: c.cyan),
+              ),
+            );
+          },
+        ),
+      ],
     );
   }
 }

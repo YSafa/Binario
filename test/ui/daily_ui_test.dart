@@ -283,6 +283,56 @@ void main() {
     expect(find.byKey(const ValueKey('dust-counter')), findsNothing);
   });
 
+  testWidgets('the settings link the profile to Google Play', (tester) async {
+    await service.setProfileName('Tester');
+    await pumpApp(tester);
+    await tester.tap(find.byKey(const ValueKey('home-settings')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('google-play-linked')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('google-play-link')));
+    await tester.pumpAndSettle();
+    expect(service.linked, isTrue);
+    expect(find.byKey(const ValueKey('google-play-linked')), findsOneWidget);
+    expect(find.textContaining('Google Play\'e bağlandı'), findsOneWidget);
+  });
+
+  testWidgets('a failed link is explained', (tester) async {
+    service.linkFails = true;
+    await pumpApp(tester);
+    await tester.tap(find.byKey(const ValueKey('home-settings')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('google-play-link')));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Google Play\'e bağlanılamadı. Tekrar dene.'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('the account is deleted only after confirming', (tester) async {
+    await service.setProfileName('Tester');
+    await pumpApp(tester);
+    await tester.tap(find.byKey(const ValueKey('home-settings')));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byKey(const ValueKey('delete-account')));
+    await tester.tap(find.byKey(const ValueKey('delete-account')));
+    await tester.pumpAndSettle();
+    expect(
+      find.byKey(const ValueKey('delete-account-confirm')),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Vazgeç'));
+    await tester.pumpAndSettle();
+    expect(await service.profileName(), 'Tester');
+
+    await tester.tap(find.byKey(const ValueKey('delete-account')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('delete-account-yes')));
+    await tester.pumpAndSettle();
+    expect(await service.profileName(), isNull);
+    expect(find.text('Hesabın silindi.'), findsOneWidget);
+  });
+
   testWidgets('the profile name can be changed in the settings', (
     tester,
   ) async {

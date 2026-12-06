@@ -19,6 +19,10 @@ enum DailyProblem {
 
   /// The player has no profile name yet.
   noName,
+
+  /// Linking to Google Play did not work (cancelled, or Play Games is
+  /// missing or failed).
+  linkFailed,
 }
 
 /// Thrown by [DailyService] calls that fail for a reason the app can tell the
@@ -125,6 +129,28 @@ abstract interface class DailyService {
 
   /// Sets the profile name (trimmed; see [DailyRules.isValidName]).
   Future<void> setProfileName(String name);
+
+  /// Whether the profile is linked to Google Play (so it survives a new
+  /// phone).
+  Future<bool> isLinkedToGooglePlay();
+
+  /// Links the profile to the player's Google Play account. Returns `true`
+  /// when that account already had a profile (from another phone) and the
+  /// app switched to it: its name and saved streak apply from now on.
+  /// [DailyProblem.linkFailed] when the player cancels or Play Games fails.
+  Future<bool> linkGooglePlay();
+
+  /// Deletes the profile, the player's leaderboard rows and the account
+  /// itself. A row of a day that is still open cannot be deleted before the
+  /// day closes (see firestore.rules), so it remains on that one
+  /// leaderboard.
+  Future<void> deleteAccount();
+
+  /// Keeps a copy of [streak] with the profile, for a new phone.
+  Future<void> saveStreak(DailyStreak streak);
+
+  /// The streak kept with the profile, or `null` if there is none.
+  Future<DailyStreak?> loadStreak();
 }
 
 /// A [DailyService] that runs on the phone itself, for Windows (development)
@@ -257,6 +283,58 @@ class FakeDailyService implements DailyService {
       throw ArgumentError.value(name, 'name', 'not a valid profile name');
     }
     _name = trimmed;
+  }
+
+  /// Whether [linkGooglePlay] was called (and not undone by deletion).
+  bool linked = false;
+
+  /// What [linkGooglePlay] does: link (false), switch to an older profile
+  /// with this name and streak (a pair), or fail (throws).
+  ({String name, DailyStreak streak})? linkSwitchesTo;
+
+  /// Set to make [linkGooglePlay] fail as if the player cancelled.
+  bool linkFails = false;
+
+  DailyStreak? _streak;
+
+  @override
+  Future<bool> isLinkedToGooglePlay() async => linked;
+
+  @override
+  Future<bool> linkGooglePlay() async {
+    _checkOnline();
+    if (linkFails) throw const DailyException(DailyProblem.linkFailed);
+    linked = true;
+    final other = linkSwitchesTo;
+    if (other == null) return false;
+    _name = other.name;
+    _streak = other.streak;
+    _starts.clear();
+    _results.clear();
+    return true;
+  }
+
+  @override
+  Future<void> deleteAccount() async {
+    _checkOnline();
+    _name = null;
+    _streak = null;
+    linked = false;
+    final today = _today;
+    // Like the real rules: an open day's row cannot be deleted yet.
+    _results.removeWhere((day, _) => day != today);
+  }
+
+  @override
+  Future<void> saveStreak(DailyStreak streak) async {
+    _checkOnline();
+    _streak = streak;
+  }
+
+  @override
+  Future<DailyStreak?> loadStreak() async {
+    _checkOnline();
+    return _streak;
   }
 
   DailyEntry _rowOf(DailyDay day, DailyResult result) =>

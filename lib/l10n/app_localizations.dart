@@ -1406,6 +1406,72 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'En fazla {max} dondurma tutabilirsin.'**
   String freezeFull(int max);
+
+  /// No description provided for @googlePlay.
+  ///
+  /// In tr, this message translates to:
+  /// **'Google Play'**
+  String get googlePlay;
+
+  /// No description provided for @linkGooglePlay.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağla'**
+  String get linkGooglePlay;
+
+  /// No description provided for @linkedGooglePlay.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlı'**
+  String get linkedGooglePlay;
+
+  /// No description provided for @linkedGooglePlayDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Profilin Google Play\'e bağlandı. Yeni telefonda da bağlayınca adın ve serin gelir.'**
+  String get linkedGooglePlayDone;
+
+  /// No description provided for @linkedGooglePlaySwitched.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu Google Play hesabındaki profile geçildi.'**
+  String get linkedGooglePlaySwitched;
+
+  /// No description provided for @linkFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Google Play\'e bağlanılamadı. Tekrar dene.'**
+  String get linkFailed;
+
+  /// No description provided for @deleteAccount.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hesabımı sil'**
+  String get deleteAccount;
+
+  /// No description provided for @deleteAccountTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hesap silinsin mi?'**
+  String get deleteAccountTitle;
+
+  /// No description provided for @deleteAccountBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Profil adın, serin ve sıralamadaki satırların silinir. Bölüm ilerlemen ve yıldız tozun telefonda kalır. Bu geri alınamaz.'**
+  String get deleteAccountBody;
+
+  /// No description provided for @deleteAccountDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hesabın silindi.'**
+  String get deleteAccountDone;
+
+  /// No description provided for @delete.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sil'**
+  String get delete;
 }
 
 class _AppLocalizationsDelegate

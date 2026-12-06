@@ -960,4 +960,40 @@ class AppLocalizationsDe extends AppLocalizations {
   String freezeFull(int max) {
     return 'You can hold at most $max freezes.';
   }
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get linkGooglePlay => 'Link';
+
+  @override
+  String get linkedGooglePlay => 'Linked';
+
+  @override
+  String get linkedGooglePlayDone =>
+      'Your profile is linked to Google Play. Link it on a new phone too and your name and streak come along.';
+
+  @override
+  String get linkedGooglePlaySwitched =>
+      'Switched to the profile of this Google Play account.';
+
+  @override
+  String get linkFailed => 'Could not link to Google Play. Try again.';
+
+  @override
+  String get deleteAccount => 'Delete my account';
+
+  @override
+  String get deleteAccountTitle => 'Delete your account?';
+
+  @override
+  String get deleteAccountBody =>
+      'Your profile name, streak and leaderboard rows are deleted. Your level progress and star dust stay on the phone. This cannot be undone.';
+
+  @override
+  String get deleteAccountDone => 'Your account was deleted.';
+
+  @override
+  String get delete => 'Delete';
 }

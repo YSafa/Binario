@@ -210,5 +210,17 @@
   "profileName": "Profile name",
   "change": "Change",
 
-  "freezeFull": "You can hold at most {max} freezes."
+  "freezeFull": "You can hold at most {max} freezes.",
+
+  "googlePlay": "Google Play",
+  "linkGooglePlay": "Link",
+  "linkedGooglePlay": "Linked",
+  "linkedGooglePlayDone": "Your profile is linked to Google Play. Link it on a new phone too and your name and streak come along.",
+  "linkedGooglePlaySwitched": "Switched to the profile of this Google Play account.",
+  "linkFailed": "Could not link to Google Play. Try again.",
+  "deleteAccount": "Delete my account",
+  "deleteAccountTitle": "Delete your account?",
+  "deleteAccountBody": "Your profile name, streak and leaderboard rows are deleted. Your level progress and star dust stay on the phone. This cannot be undone.",
+  "deleteAccountDone": "Your account was deleted.",
+  "delete": "Delete"
 }

@@ -118,11 +118,39 @@ node upload_daily.mjs ..\build\daily\daily-YYYY-AA-GG-365.json
 Yüklenmiş günlere dokunulmaz. Ne kadar gün kaldığını görmek için `npm.cmd run check`; 30 günden az
 kalınca uyarır. Üretilen dosyada çözümler var: yükledikten sonra silebilirsin, kimseyle paylaşma.
 
+## 9. Uygulamanın Firebase dosyaları (yeni bilgisayarda)
+Hepsi git dışında; yoksa Android derlemesi hata verir.
+
+1. Proje klasöründe (Firebase'e giriş yapılmış olmalı):
+   ```powershell
+   & C:\Users\safat\AppData\Local\Pub\Cache\bin\flutterfire.bat configure --project=<proje-kimliği> --platforms=android --android-package-name=com.ysafa.binario --yes
+   ```
+   `lib/firebase_options.dart`, `android/app/google-services.json` ve kökteki `firebase.json` gelir.
+2. `android/app/src/main/res/values/game_services.xml` (Play Games proje numarası: Play Console →
+   Play Oyun Hizmetleri → Yapılandırma → "Proje Kimliği"):
+   ```xml
+   <?xml version="1.0" encoding="utf-8"?>
+   <resources>
+       <string name="game_services_project_id" translatable="false">PROJE_NUMARASI</string>
+   </resources>
+   ```
+3. `lib/game_services_ids.dart` (Google Cloud → Google Auth Platform → Clients →
+   "Web - Play Games server" istemcisinin kimliği; gizli anahtar değil):
+   ```dart
+   const playGamesWebClientId = 'XXXX.apps.googleusercontent.com';
+   ```
+
+## 10. App Check debug token (telefonda `flutter run` için)
+Debug sürüm Play Integrity yerine debug token kullanır. Uygulama telefonda ilk açılınca logda
+`Enter this debug secret into the allow list in the Firebase Console for your project: ...` satırı
+çıkar. Firebase → App Check → Apps → Android uygulaması → ⋮ → **Manage debug tokens** → ekle.
+Token gizlidir: sohbete yazma. **Enforce** ancak her şey denendikten sonra açılır.
+
 ## GitHub'da görünmeyecekler
-`lib/firebase_options.dart`, `android/app/google-services.json`, kökteki `firebase.json` ve her
-`.firebaserc` `.gitignore`'da (`server/firebase.json` kimlik içermez, repoda kalır). Proje kimliği, uygulama kimlikleri ve API anahtarları sadece bu bilgisayarda kalır;
-yeni bilgisayarda `flutterfire configure` ile yeniden üretilir. Kodda ve belgelerde proje kimliği
-yazılmaz.
+`lib/firebase_options.dart`, `android/app/google-services.json`, kökteki `firebase.json`, her
+`.firebaserc`, `game_services.xml` ve `lib/game_services_ids.dart` `.gitignore`'da
+(`server/firebase.json` kimlik içermez, repoda kalır). Proje kimliği, uygulama kimlikleri ve
+anahtarlar sadece bu bilgisayarda kalır. Kodda ve belgelerde proje kimliği yazılmaz.
 
 ## Bitince Claude'a söyle
 - Hangi bölümler tamam, nerede takıldın

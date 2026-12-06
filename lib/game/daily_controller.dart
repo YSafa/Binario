@@ -181,6 +181,47 @@ class DailyController extends Notifier<DailyStatus> {
   /// [ArgumentError] (a name that breaks [DailyRules.isValidName]).
   Future<void> setProfileName(String name) => _service.setProfileName(name);
 
+  /// Keeps a copy of the streak with the profile (for a new phone). Best
+  /// effort: offline or without a profile it is simply skipped.
+  void _syncStreak() {
+    unawaited(_service.saveStreak(state.data.streak).catchError((Object _) {}));
+  }
+
+  /// Whether the profile is linked to Google Play.
+  Future<bool> isLinkedToGooglePlay() => _service.isLinkedToGooglePlay();
+
+  /// Links the profile to Google Play. When that Google Play account
+  /// already had a profile, the app switches to it and takes over its saved
+  /// streak (and forgets this phone's unsent daily). Returns whether it
+  /// switched. Throws [DailyException].
+  Future<bool> linkGooglePlay() async {
+    final switched = await _service.linkGooglePlay();
+    if (switched) {
+      final saved = await _service.loadStreak().catchError((Object _) => null);
+      _saveData(
+        DailyData(
+          streak: saved ?? state.data.streak,
+          prizesCheckedDay: state.data.prizesCheckedDay,
+        ),
+      );
+      state = DailyStatus(data: state.data);
+      ref.invalidate(dailyGameControllerProvider);
+    } else {
+      _syncStreak();
+    }
+    return switched;
+  }
+
+  /// Deletes the account on the server and the daily data on the phone
+  /// (streak, freezes, unfinished daily). Level progress and star dust stay.
+  /// Throws [DailyException].
+  Future<void> deleteAccount() async {
+    await _service.deleteAccount();
+    _saveData(const DailyData());
+    state = DailyStatus(data: state.data);
+    ref.invalidate(dailyGameControllerProvider);
+  }
+
   /// Records the solve of [day] in the streak and pays its reward (the solve
   /// and, when it completes a streak week, the week bonus). A day already
   /// solved earns nothing.
@@ -194,6 +235,7 @@ class DailyController extends Notifier<DailyStatus> {
     );
     ref.read(walletProvider.notifier).add(reward);
     _saveData(state.data.copyWith(streak: solve.streak));
+    _syncStreak();
     return reward;
   }
 
@@ -280,6 +322,7 @@ class DailyController extends Notifier<DailyStatus> {
       return false;
     }
     _saveData(state.data.copyWith(streak: current.withFreezeAdded()));
+    _syncStreak();
     return true;
   }
 

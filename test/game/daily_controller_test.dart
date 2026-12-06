@@ -301,6 +301,82 @@ void main() {
     expect(board.me?.rank, board.players);
     expect(board.me?.name, 'Tester');
   });
+
+  test('the streak is copied to the profile after a solve', () async {
+    await daily().open();
+    solveBoard();
+    await Future<void>.delayed(Duration.zero);
+    expect((await service.loadStreak())?.count, 1);
+  });
+
+  test('linking keeps this phone\'s streak and profile', () async {
+    await daily().open();
+    solveBoard();
+    await Future<void>.delayed(Duration.zero);
+    expect(await daily().linkGooglePlay(), isFalse);
+    expect(await daily().isLinkedToGooglePlay(), isTrue);
+    expect(daily().streak.count, 1);
+    expect(await service.profileName(), 'Tester');
+  });
+
+  test('linking to an older profile takes over its name and streak', () async {
+    await daily().open();
+    game().tapCell(firstEmpty());
+    service.linkSwitchesTo = (
+      name: 'Eski Telefon',
+      streak: DailyStreak(count: 9, lastDay: DailyDay(2026, 12, 4)),
+    );
+    expect(await daily().linkGooglePlay(), isTrue);
+    expect(daily().streak.count, 9);
+    expect(await service.profileName(), 'Eski Telefon');
+    // This phone's unfinished daily belonged to the other profile.
+    expect(container.read(dailyProvider).data.game, isNull);
+    expect(container.read(dailyGameControllerProvider), isNull);
+  });
+
+  test('a failed link changes nothing', () async {
+    service.linkFails = true;
+    await expectLater(
+      daily().linkGooglePlay(),
+      throwsA(
+        isA<DailyException>().having(
+          (e) => e.problem,
+          'problem',
+          DailyProblem.linkFailed,
+        ),
+      ),
+    );
+    expect(await daily().isLinkedToGooglePlay(), isFalse);
+  });
+
+  test('deleting the account clears the daily data, not the levels', () async {
+    storage = MemoryStorage(
+      progress: const Progress(currentLevel: 12),
+      wallet: const Wallet(dust: 500),
+    );
+    container = makeContainer();
+    await daily().open();
+    solveBoard();
+    await Future<void>.delayed(Duration.zero);
+    expect(daily().buyFreeze(), isTrue);
+
+    await daily().deleteAccount();
+    expect(daily().streak, DailyStreak.initial);
+    expect(storage.loadDaily().streak, DailyStreak.initial);
+    expect(await service.profileName(), isNull);
+    expect(await service.loadStreak(), isNull);
+    expect(storage.loadProgress().currentLevel, 12);
+    expect(container.read(walletProvider).dust, greaterThan(0));
+  });
+
+  test('deleting the account offline fails and keeps everything', () async {
+    await daily().open();
+    solveBoard();
+    await Future<void>.delayed(Duration.zero);
+    service.offline = true;
+    await expectLater(daily().deleteAccount(), throwsA(isA<DailyException>()));
+    expect(daily().streak.count, 1);
+  });
 }
 
 extension on CellSymbol {

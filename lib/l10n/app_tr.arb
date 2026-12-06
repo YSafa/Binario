@@ -267,5 +267,17 @@
   "change": "Değiştir",
 
   "freezeFull": "En fazla {max} dondurma tutabilirsin.",
-  "@freezeFull": {"placeholders":{"max":{"type":"int"}}}
+  "@freezeFull": {"placeholders":{"max":{"type":"int"}}},
+
+  "googlePlay": "Google Play",
+  "linkGooglePlay": "Bağla",
+  "linkedGooglePlay": "Bağlı",
+  "linkedGooglePlayDone": "Profilin Google Play'e bağlandı. Yeni telefonda da bağlayınca adın ve serin gelir.",
+  "linkedGooglePlaySwitched": "Bu Google Play hesabındaki profile geçildi.",
+  "linkFailed": "Google Play'e bağlanılamadı. Tekrar dene.",
+  "deleteAccount": "Hesabımı sil",
+  "deleteAccountTitle": "Hesap silinsin mi?",
+  "deleteAccountBody": "Profil adın, serin ve sıralamadaki satırların silinir. Bölüm ilerlemen ve yıldız tozun telefonda kalır. Bu geri alınamaz.",
+  "deleteAccountDone": "Hesabın silindi.",
+  "delete": "Sil"
 }

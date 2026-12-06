@@ -42,6 +42,7 @@ String dailyProblemText(BuildContext context, DailyProblem problem) =>
       DailyProblem.notReady => context.s.dailyNotReady,
       DailyProblem.closed => context.s.dailyClosed,
       DailyProblem.rejected || DailyProblem.noName => context.s.dailyFailed,
+      DailyProblem.linkFailed => context.s.linkFailed,
     };
 
 /// A short dialog explaining [problem] (no internet, not ready...).

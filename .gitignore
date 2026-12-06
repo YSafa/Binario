@@ -71,3 +71,7 @@ node_modules/
 firebase-debug.log
 firestore-debug.log
 ui-debug.log
+
+# Play Games Services ids (project number, web client id): kept off GitHub.
+/android/app/src/main/res/values/game_services.xml
+/lib/game_services_ids.dart

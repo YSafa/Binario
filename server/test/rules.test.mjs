@@ -11,9 +11,13 @@ import {
 } from '@firebase/rules-unit-testing';
 import {
   Timestamp,
+  collectionGroup,
   deleteDoc,
   doc,
   getDoc,
+  getDocs,
+  query,
+  where,
   serverTimestamp,
   setDoc,
   updateDoc,
@@ -95,6 +99,7 @@ function sendResult(db, overrides = {}, board = SOLUTION) {
   const batch = writeBatch(db);
   batch.set(doc(db, 'dailyBoards', today, 'players', 'alice'), { board });
   batch.set(doc(db, 'dailyResults', today, 'entries', 'alice'), {
+    uid: 'alice',
     name: 'Alice',
     seconds: 2,
     moves: 2,
@@ -232,6 +237,7 @@ describe('results', () => {
     await startToday(db);
     await assertFails(
       setDoc(doc(db, 'dailyResults', today, 'entries', 'alice'), {
+        uid: 'alice',
         name: 'Alice',
         seconds: 2,
         moves: 2,
@@ -270,6 +276,7 @@ describe('results', () => {
     const db = bob();
     await assertFails(
       setDoc(doc(db, 'dailyResults', today, 'entries', 'alice'), {
+        uid: 'alice',
         name: 'Bob',
         seconds: 2,
         moves: 2,
@@ -281,5 +288,81 @@ describe('results', () => {
 
   test('the leaderboard is not readable without signing in', async () => {
     await assertFails(getDoc(doc(nobody(), 'dailyResults', today, 'entries', 'bob')));
+  });
+
+  test('a row whose uid is not the player is refused', async () => {
+    const db = alice();
+    await makeProfile(db);
+    await startToday(db);
+    await assertFails(sendResult(db, { uid: 'bob' }));
+  });
+});
+
+describe('account deletion', () => {
+  test('own rows of all days can be listed, others cannot', async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      const db = ctx.firestore();
+      for (const [day, uid] of [
+        [lastWeek, 'alice'],
+        [today, 'alice'],
+        [today, 'bob'],
+      ]) {
+        await setDoc(doc(db, 'dailyResults', day, 'entries', uid), {
+          uid,
+          name: uid,
+          seconds: 9,
+          moves: 9,
+          helpers: 0,
+          submittedAt: Timestamp.now(),
+        });
+      }
+    });
+    const db = alice();
+    const mine = await assertSucceeds(
+      getDocs(query(collectionGroup(db, 'entries'), where('uid', '==', 'alice'))),
+    );
+    if (mine.size !== 2) throw new Error(`expected 2 rows, got ${mine.size}`);
+    await assertFails(
+      getDocs(query(collectionGroup(db, 'entries'), where('uid', '==', 'bob'))),
+    );
+  });
+
+  test('own rows can be deleted any day, others\' never', async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      const db = ctx.firestore();
+      for (const day of [lastWeek, today]) {
+        await setDoc(doc(db, 'dailyResults', day, 'entries', 'alice'), {
+          uid: 'alice',
+          name: 'Alice',
+          seconds: 9,
+          moves: 9,
+          helpers: 0,
+          submittedAt: Timestamp.now(),
+        });
+      }
+    });
+    await assertFails(deleteDoc(doc(bob(), 'dailyResults', lastWeek, 'entries', 'alice')));
+    const db = alice();
+    await assertSucceeds(deleteDoc(doc(db, 'dailyResults', lastWeek, 'entries', 'alice')));
+    await assertSucceeds(deleteDoc(doc(db, 'dailyResults', today, 'entries', 'alice')));
+  });
+
+  test('deleting the own row does not allow sending again', async () => {
+    const db = alice();
+    await makeProfile(db);
+    await startToday(db);
+    await sendResult(db, { seconds: 4 });
+    await assertSucceeds(deleteDoc(doc(db, 'dailyResults', today, 'entries', 'alice')));
+    // The private board document stays, so the batch is refused.
+    await assertFails(sendResult(db, { seconds: 1 }));
+    await assertFails(
+      deleteDoc(doc(db, 'dailyBoards', today, 'players', 'alice')),
+    );
+  });
+
+  test('the profile can be deleted by its owner only', async () => {
+    await makeProfile(alice());
+    await assertFails(deleteDoc(doc(bob(), 'profiles', 'alice')));
+    await assertSucceeds(deleteDoc(doc(alice(), 'profiles', 'alice')));
   });
 });

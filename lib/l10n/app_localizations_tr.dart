@@ -954,4 +954,40 @@ class AppLocalizationsTr extends AppLocalizations {
   String freezeFull(int max) {
     return 'En fazla $max dondurma tutabilirsin.';
   }
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get linkGooglePlay => 'Bağla';
+
+  @override
+  String get linkedGooglePlay => 'Bağlı';
+
+  @override
+  String get linkedGooglePlayDone =>
+      'Profilin Google Play\'e bağlandı. Yeni telefonda da bağlayınca adın ve serin gelir.';
+
+  @override
+  String get linkedGooglePlaySwitched =>
+      'Bu Google Play hesabındaki profile geçildi.';
+
+  @override
+  String get linkFailed => 'Google Play\'e bağlanılamadı. Tekrar dene.';
+
+  @override
+  String get deleteAccount => 'Hesabımı sil';
+
+  @override
+  String get deleteAccountTitle => 'Hesap silinsin mi?';
+
+  @override
+  String get deleteAccountBody =>
+      'Profil adın, serin ve sıralamadaki satırların silinir. Bölüm ilerlemen ve yıldız tozun telefonda kalır. Bu geri alınamaz.';
+
+  @override
+  String get deleteAccountDone => 'Hesabın silindi.';
+
+  @override
+  String get delete => 'Sil';
 }
