@@ -2,19 +2,20 @@
 
 ## Ne yapıyor
 LinkedIn Tango kurallarıyla (yıldız/ay, =/×) oynanan, sonsuz bölümlü, her bulmacası tahminsiz
-mantıkla çözülebilen, açıklamalı ipucu veren mobil öncelikli bulmaca oyunu. Bilerek yok: zorluk
-seçimi, hesap/sunucu, liderlik tablosu, farklı tahta boyutları, günlük bulmaca.
+mantıkla çözülebilen, açıklamalı ipucu veren mobil öncelikli bulmaca oyunu; 2.0'da günlük bulmaca +
+liderlik tablosu + seri. Bilerek yok: zorluk seçimi, farklı tahta boyutları.
 
 ## Teknoloji ve çalıştırma
 - Flutter 3.50 / Dart 3.14 (`C:\src\flutter`), Android + Windows. Material: `package:material_ui/material_ui.dart`
-- Riverpod, `shared_preferences`, `audioplayers`, `google_mobile_ads`; test: unit + widget
+- Riverpod, `shared_preferences`, `audioplayers`, `google_mobile_ads`, Firebase (Auth, Firestore, App Check),
+  `games_services`; test: unit + widget; `server/` Node (kurallar, yükleme, emülatör testi)
 - `flutter run -d windows --dart-entrypoint-args=--phone` (telefon boyutu) · `flutter test` · `flutter analyze`
 
 ## Klasör yapısı
 - `lib/core/` saf Dart motor (model, rules, logic_solver, generator, difficulty, levels) · `lib/game/` durum
   (Riverpod) · `lib/ui/` ekranlar · `lib/storage/` kayıt · `lib/ads/` reklam servisi
 - `tool/` ölçüm/ikon/ses/ekran görüntüsü araçları · `docs/` gizlilik + yayın rehberi · `store/` mağaza
-  metni, ikon, öne çıkan görsel · `design/figma-make/` Figma tasarımı (renkler, `appearance.tsx` şekiller)
+  metni, ikon, öne çıkan görsel · `design/figma-make/` Figma tasarımı · `server/` Firestore kuralları + yükleme
 
 ## Kurallar
 - Kodu tamamen Claude yazar. Kod/yorum İngilizce, her sınıf ve önemli fonksiyona doc yorumu; kullanıcıya Türkçe.
@@ -32,12 +33,11 @@ seçimi, hesap/sunucu, liderlik tablosu, farklı tahta boyutları, günlük bulm
   üretmez. Büyük harf `s.upper`. Yeni dil: arb dosyası + `languageNames` (adı kendi dilinde, alfabetik).
   Telefon dili desteklenmiyorsa İngilizce; ayarda `language` (null = telefon dili). 84 dil; Outfit'te harfi
   olmayan diller (Kiril, Yunan, Vietnam...) `AppTheme.notoLanguages`: arayüz tümüyle Noto Sans. Asya/Hint/Arap/İbrani
-  dilleri `AppTheme.phoneFontLanguages`: harfler telefonun yazı tipinden. Çince `zh` + `zh_Hant` (kod↔locale
-  `localeOfCode`/`codeOfLocale`). Sağdan sola diller (ar, fa, he, ps, ur) arayüzü aynalar, tahta soldan sağa kalır;
+  dilleri `AppTheme.phoneFontLanguages`: harfler telefonun yazı tipinden. Çince `zh` + `zh_Hant`. Sağdan sola diller (ar, fa, he, ps, ur) arayüzü aynalar, tahta soldan sağa kalır;
   sol/sağ yerine `EdgeInsetsDirectional`/`PositionedDirectional`. Çevrilmemiş dil `upcomingLanguageNames`'te "Yakında".
   `font_coverage_test` her çevirinin harflerini yazı tipinde arar
 - Kayıt `GameStorage` (testte `MemoryStorage`): `progress.v1`, `savedGame.v1`, `settings.v1`, `levelRecords.v1`,
-  `wallet.v1`, `cosmetics.v1`, `ads.v1`. Yeni anahtar SharedPreferences `allowList`'e de eklenmeli
+  `wallet.v1`, `cosmetics.v1`, `ads.v1`, `daily.v1`. Yeni anahtar SharedPreferences `allowList`'e de eklenmeli
 - REKOR: aynı bölümün önceki çözümünü geçince. Çözülmüş bölüm = `< currentLevel`. Hamle: aynı hücreye ardışık
   dokunuş tek hamle. Hata 1 sn gecikmeli gösterilir. Süre: `elapsedBefore` + `runningSince`, Timer yok
 - Ekonomi: sayılar `game/economy.dart`, başlangıç 150 toz, ödül sadece ilk çözümde
@@ -45,6 +45,14 @@ seçimi, hesap/sunucu, liderlik tablosu, farklı tahta boyutları, günlük bulm
   haklar, cüzdanda hak (`hint/undo/rewindTokens`), önce hak sonra toz. Mağazada tek kullanım fiyatına (5/1/5)
   `[−][X][+][Tümü]` + onaylı satın alma. Hatasız hep ücretli (doğruluğu bedava ele vermesin), aynı tahtada
   ikinci basış ücretsiz reddedilir (`checkedBoard`). Kural metni sayılardan (`s.helperRules`)
+- Günlük (`core/daily*.dart`, `game/daily_*.dart`): gün 00:00 UTC, zorluk %20/55/25, tek deneme, sadece 1 ipucu
+  + 10 geri al (Hatasız yok), süre çıkınca durur (telefon ölçer; sunucu "başlangıçtan beri geçenden uzun değil"
+  der). Sıra: süre→hamle→yardımcı→önce gönderen. Ödül 20, hafta +25, ilk 3 75/50/25 (ertesi gün). Dondurma: başta
+  1, en fazla 2, 14 çözümde +1, 150 toz. Profil adı 3-16 harf/rakam, Google Play'e bağlanır. Bölüm istatistiğini
+  etkilemez. Simge 06-18 UTC güneş, diğer saatler ay
+- Sunucu: Firebase Spark (Functions yok); kontroller `server/firestore.rules` (değişince `npm.cmd test` +
+  `npm.cmd run deploy`). Bulmacalar önceden yüklenir (`tool/make_daily.dart` gizli seed → `server/upload_daily.mjs`,
+  30 gün kala uyarır). Windows'ta `FakeDailyService`. Kimlik dosyaları git dışında (`docs/firebase-setup.md`)
 - Öğretici: her derste bir yardımcı (2 İpucu, 3 Geri al, 4 Hatasız), sonda yardımcı kuralları penceresi
 - Mağaza: katalog `game/cosmetics.dart` (id'ler kalıcı). 11 tema (sadece arka plan), 32 yıldız + 32 ay şekli
   (`ui/widgets/glyphs.dart`, sıra = şekil no, adlar Türkçe), 37 renk (`color.<hex>`) yıldıza VEYA aya, ikisi
@@ -65,7 +73,7 @@ seçimi, hesap/sunucu, liderlik tablosu, farklı tahta boyutları, günlük bulm
   `pubspec.yaml` + `lib/version.dart` + `CHANGELOG.md` birlikte (test kontrol eder), arada "Unreleased". Etiket `v<sürüm>`
 
 ## Ortam notları
-- PowerShell'de .ps1 çalışmaz; komutları doğrudan çalıştır. Terminalde `& C:\src\flutter\bin\flutter.bat`
+- PowerShell'de .ps1 çalışmaz (`npm.cmd`, `npx.cmd`). Terminalde `& C:\src\flutter\bin\flutter.bat`
 - Claude'un kabuğu sandbox'lı: ağ yok, `pub add` ve `flutter build` kullanıcının terminal sekmesinde. adb de
   orada (sandbox'taki adb "unauthorized" görür): `C:\Users\safat\AppData\Local\Android\Sdk\platform-tools\adb.exe`
 - Telefon: Galaxy A35 (`R6CX601589F`). APK'lar `dist/` (gitignore'da). Windows kaydı:
