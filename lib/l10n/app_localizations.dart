@@ -1428,7 +1428,7 @@ abstract class AppLocalizations {
   /// No description provided for @linkedGooglePlayDone.
   ///
   /// In tr, this message translates to:
-  /// **'Profilin Google Play\'e bağlandı. Yeni telefonda da bağlayınca adın ve serin gelir.'**
+  /// **'Profilin Google Play\'e bağlandı. Yeni telefonda da bağlayınca adın, serin ve ilerlemen gelir.'**
   String get linkedGooglePlayDone;
 
   /// No description provided for @linkedGooglePlaySwitched.
@@ -1442,6 +1442,144 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Google Play\'e bağlanılamadı. Tekrar dene.'**
   String get linkFailed;
+
+  /// No description provided for @adFreeActive.
+  ///
+  /// In tr, this message translates to:
+  /// **'Reklamsız'**
+  String get adFreeActive;
+
+  /// No description provided for @redeemCode.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kod kullan'**
+  String get redeemCode;
+
+  /// No description provided for @redeemCodeBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sana verilen kodu yaz. Her kod bir hesapta bir kez kullanılabilir.'**
+  String get redeemCodeBody;
+
+  /// No description provided for @redeem.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kullan'**
+  String get redeem;
+
+  /// No description provided for @codeInvalid.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu kod geçersiz. Harfleri kontrol et.'**
+  String get codeInvalid;
+
+  /// No description provided for @codeAlreadyUsed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu kodu zaten kullandın.'**
+  String get codeAlreadyUsed;
+
+  /// No description provided for @codeUsedUp.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu kodun kullanım hakkı doldu.'**
+  String get codeUsedUp;
+
+  /// No description provided for @codeExpired.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu kodun süresi doldu.'**
+  String get codeExpired;
+
+  /// No description provided for @codeOffline.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kod kullanmak için internet bağlantısı gerekli.'**
+  String get codeOffline;
+
+  /// No description provided for @codeRedeemed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kod kullanıldı'**
+  String get codeRedeemed;
+
+  /// No description provided for @codeRewardDust.
+  ///
+  /// In tr, this message translates to:
+  /// **'+{dust} yıldız tozu'**
+  String codeRewardDust(int dust);
+
+  /// No description provided for @codeRewardTokens.
+  ///
+  /// In tr, this message translates to:
+  /// **'+{count} {name} hakkı'**
+  String codeRewardTokens(int count, String name);
+
+  /// No description provided for @codeRewardAdFree.
+  ///
+  /// In tr, this message translates to:
+  /// **'Reklamlar kaldırıldı'**
+  String get codeRewardAdFree;
+
+  /// No description provided for @codeRewardItem.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni: {name}'**
+  String codeRewardItem(String name);
+
+  /// No description provided for @codeRewardNothingNew.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu koddakilerin hepsine zaten sahipsin.'**
+  String get codeRewardNothingNew;
+
+  /// No description provided for @codeAdFreeLinkTip.
+  ///
+  /// In tr, this message translates to:
+  /// **'Google Play\'e bağlarsan reklamsızlık yeni telefonuna da gelir (Ayarlar).'**
+  String get codeAdFreeLinkTip;
+
+  /// No description provided for @cloudSaveTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bulut kaydı bulundu'**
+  String get cloudSaveTitle;
+
+  /// No description provided for @cloudSaveBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu Google Play hesabında başka bir ilerleme kayıtlı. Hangisiyle devam edilsin? Seçilmeyen silinir.'**
+  String get cloudSaveBody;
+
+  /// No description provided for @cloudSaveCloud.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bulutta: Bölüm {level} · {dust} yıldız tozu'**
+  String cloudSaveCloud(int level, int dust);
+
+  /// No description provided for @cloudSavePhone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu telefonda: Bölüm {level} · {dust} yıldız tozu'**
+  String cloudSavePhone(int level, int dust);
+
+  /// No description provided for @cloudSaveUseCloud.
+  ///
+  /// In tr, this message translates to:
+  /// **'Buluttaki'**
+  String get cloudSaveUseCloud;
+
+  /// No description provided for @cloudSaveUsePhone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu telefondaki'**
+  String get cloudSaveUsePhone;
+
+  /// No description provided for @cloudSaveRestored.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bulut kaydı yüklendi: Bölüm {level}.'**
+  String cloudSaveRestored(int level);
 
   /// No description provided for @deleteAccount.
   ///
@@ -1458,7 +1596,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteAccountBody.
   ///
   /// In tr, this message translates to:
-  /// **'Profil adın, serin ve sıralamadaki satırların silinir. Bölüm ilerlemen ve yıldız tozun telefonda kalır. Bu geri alınamaz.'**
+  /// **'Profil adın, serin, bulut kaydın ve sıralamadaki satırların silinir. Bölüm ilerlemen ve yıldız tozun bu telefonda kalır. Bu geri alınamaz.'**
   String get deleteAccountBody;
 
   /// No description provided for @deleteAccountDone.

@@ -40,9 +40,11 @@ class AdsController extends Notifier<AdState> {
   );
 
   /// Whether leaving the win screen of [level] should show a full-screen
-  /// ad. Never in the first [AdRules.adFreeLevels] levels, and not right
-  /// after the player chose to watch an ad on that win screen.
+  /// ad. Never for an ad-free player, in the first [AdRules.adFreeLevels]
+  /// levels, or right after the player chose to watch an ad on that win
+  /// screen.
   bool interstitialDue(int level, {bool watchedRewarded = false}) =>
+      !state.adFree &&
       level > AdRules.adFreeLevels &&
       !watchedRewarded &&
       state.solvesSinceInterstitial >= AdRules.interstitialEvery;
@@ -61,6 +63,13 @@ class AdsController extends Notifier<AdState> {
     final today = dayKey(now);
     final used = state.dustAdsDay == today ? state.dustAdsToday : 0;
     _save(state.copyWith(dustAdsDay: today, dustAdsToday: used + 1));
+  }
+
+  /// Switches full-screen ads off for good (or on again with `false`, only
+  /// used by tests). The "watch an ad for dust" offer stays: it is the
+  /// player's choice.
+  void setAdFree(bool adFree) {
+    if (state.adFree != adFree) _save(state.copyWith(adFree: adFree));
   }
 
   void _save(AdState ads) {

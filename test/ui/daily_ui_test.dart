@@ -5,6 +5,7 @@ import 'package:binario/game/daily_controller.dart';
 import 'package:binario/game/daily_service.dart';
 import 'package:binario/game/economy.dart';
 import 'package:binario/game/game_controller.dart';
+import 'package:binario/game/progress.dart';
 import 'package:binario/game/wallet.dart';
 import 'package:binario/storage/game_storage.dart';
 import 'package:binario/ui/app.dart';
@@ -17,7 +18,10 @@ void main() {
   late DateTime now;
   late FakeDailyService service;
 
-  Future<ProviderContainer> pumpApp(WidgetTester tester) async {
+  Future<ProviderContainer> pumpApp(
+    WidgetTester tester, {
+    Progress progress = const Progress(),
+  }) async {
     // A tall phone, so the game screen's buttons and win box are on screen.
     tester.view.physicalSize = const Size(1000, 3000);
     tester.view.devicePixelRatio = 2;
@@ -26,7 +30,10 @@ void main() {
       overrides: [
         clockProvider.overrideWithValue(() => now),
         storageProvider.overrideWithValue(
-          MemoryStorage(settings: const AppSettings(tutorialDone: true)),
+          MemoryStorage(
+            progress: progress,
+            settings: const AppSettings(tutorialDone: true),
+          ),
         ),
         dailyServiceProvider.overrideWithValue(service),
       ],
@@ -294,6 +301,63 @@ void main() {
     expect(service.linked, isTrue);
     expect(find.byKey(const ValueKey('google-play-linked')), findsOneWidget);
     expect(find.textContaining('Google Play\'e bağlandı'), findsOneWidget);
+  });
+
+  group('cloud save after linking', () {
+    final cloud = CloudSave(
+      progress: const Progress(currentLevel: 120, solvedCount: 130),
+      levelRecords: const {},
+      wallet: const Wallet(dust: 900),
+      cosmetics: const Cosmetics(),
+      tutorialDone: true,
+    );
+
+    Future<ProviderContainer> link(
+      WidgetTester tester, {
+      Progress progress = const Progress(currentLevel: 7, solvedCount: 6),
+    }) async {
+      await service.setProfileName('Tester');
+      service.linkSwitchesTo = (name: 'Tester', streak: DailyStreak.initial);
+      service.linkSwitchCloud = cloud;
+      final container = await pumpApp(tester, progress: progress);
+      await tester.tap(find.byKey(const ValueKey('home-settings')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('google-play-link')));
+      await tester.pumpAndSettle();
+      return container;
+    }
+
+    testWidgets('the player picks the cloud save', (tester) async {
+      final container = await link(tester);
+      expect(find.byKey(const ValueKey('cloud-save-dialog')), findsOneWidget);
+      expect(find.text('Bulutta: Bölüm 120 · 900 yıldız tozu'), findsOneWidget);
+      expect(
+        find.text('Bu telefonda: Bölüm 7 · 150 yıldız tozu'),
+        findsOneWidget,
+      );
+      await tester.tap(find.byKey(const ValueKey('cloud-save-cloud')));
+      await tester.pumpAndSettle();
+      expect(container.read(progressProvider).currentLevel, 120);
+      expect(container.read(walletProvider).dust, 900);
+      expect(find.text('Bulut kaydı yüklendi: Bölüm 120.'), findsOneWidget);
+      expect(find.byKey(const ValueKey('cloud-save-dialog')), findsNothing);
+    });
+
+    testWidgets("the player keeps this phone's progress", (tester) async {
+      final container = await link(tester);
+      await tester.tap(find.byKey(const ValueKey('cloud-save-phone')));
+      await tester.pumpAndSettle();
+      expect(container.read(progressProvider).currentLevel, 7);
+      expect(service.cloud!.level, 7, reason: "the phone's data is uploaded");
+    });
+
+    testWidgets('a new phone takes the cloud save without asking', (
+      tester,
+    ) async {
+      final container = await link(tester, progress: const Progress());
+      expect(find.byKey(const ValueKey('cloud-save-dialog')), findsNothing);
+      expect(container.read(progressProvider).currentLevel, 120);
+    });
   });
 
   testWidgets('a failed link is explained', (tester) async {

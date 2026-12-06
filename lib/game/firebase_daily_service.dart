@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -6,10 +7,12 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:games_services/games_services.dart';
 
+import '../core/codes.dart';
 import '../core/daily.dart';
 import '../core/daily_puzzles.dart';
 import '../core/model.dart';
 import '../game_services_ids.dart';
+import '../storage/game_storage.dart' show CloudSave;
 import 'daily_service.dart';
 
 /// The real [DailyService] on Firebase (Android): anonymous sign-in, the
@@ -81,6 +84,8 @@ class FirebaseDailyService implements DailyService {
     try {
       return await request().timeout(_timeout);
     } on DailyException {
+      rethrow;
+    } on CodeException {
       rethrow;
     } on FirebaseException catch (e) {
       debugPrint('Daily: ${e.plugin}/${e.code}: ${e.message}');
@@ -337,6 +342,72 @@ class FirebaseDailyService implements DailyService {
     final uid = await _uid();
     await _profileDoc(uid)
         .set({'streak': streak.toJson()}, SetOptions(merge: true));
+  });
+
+  @override
+  Future<CodeReward> redeemCode(String code) async {
+    try {
+      return await _call(() async {
+        final uid = await _uid();
+        final codeDoc = _db.collection('codes').doc(code);
+        final useDoc = codeDoc.collection('uses').doc(uid);
+        final data = (await codeDoc.get(_server)).data();
+        if (data == null) throw const CodeException(CodeProblem.invalid);
+        if ((await useDoc.get(_server)).exists) {
+          throw const CodeException(CodeProblem.alreadyUsed);
+        }
+        final expires = data['expiresAt'];
+        if (expires is Timestamp && !_clock().isBefore(expires.toDate())) {
+          throw const CodeException(CodeProblem.expired);
+        }
+        final uses = data['uses'] as int? ?? 0;
+        if (uses >= (data['maxUses'] as int? ?? 1)) {
+          throw const CodeException(CodeProblem.usedUp);
+        }
+        // Together, as the rules require (see codes in firestore.rules).
+        await (_db.batch()
+              ..set(useDoc, {'usedAt': FieldValue.serverTimestamp()})
+              ..update(codeDoc, {'uses': FieldValue.increment(1)}))
+            .commit();
+        final rewards = data['rewards'];
+        return CodeReward.fromJson(
+          rewards is Map ? rewards.cast<String, Object?>() : const {},
+        );
+      });
+    } on DailyException catch (e) {
+      throw switch (e.problem) {
+        DailyProblem.offline => const CodeException(CodeProblem.offline),
+        // Refused although the checks above passed: the last use or the
+        // last moment went in the meantime.
+        DailyProblem.rejected => const CodeException(CodeProblem.usedUp),
+        _ => CodeException(CodeProblem.server, e.detail),
+      };
+    }
+  }
+
+  @override
+  Future<void> saveCloud(CloudSave save) => _call(() async {
+    final uid = await _uid();
+    // mergeFields replaces the whole save (a plain merge would keep entries
+    // that are gone from it) and leaves the name and streak alone.
+    await _profileDoc(uid).set({
+      'save': {...save.toJson(), 'savedAt': FieldValue.serverTimestamp()},
+    }, SetOptions(mergeFields: ['save']));
+  });
+
+  @override
+  Future<CloudSave?> loadCloud() => _call(() async {
+    final uid = await _uid();
+    final data = (await _profileDoc(uid).get(_server)).data()?['save'];
+    if (data is! Map) return null;
+    final savedAt = data['savedAt'];
+    final rest = {...data}..remove('savedAt');
+    // Through JSON so every nested map and list has plain Dart types.
+    final json = jsonDecode(jsonEncode(rest)) as Map<String, Object?>;
+    return CloudSave.fromJson(
+      json,
+      savedAt: savedAt is Timestamp ? savedAt.toDate() : null,
+    );
   });
 
   @override

@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/codes.dart';
 import '../storage/game_storage.dart';
 import 'economy.dart';
 
@@ -23,6 +24,24 @@ class WalletController extends Notifier<Wallet> {
         dust: state.dust + reward.dust,
         hintTokens: state.hintTokens + reward.hintTokens,
         undoTokens: state.undoTokens + reward.undoTokens,
+      ),
+    );
+  }
+
+  /// Adds the dust and tokens of a redeem code.
+  void addCodeReward(CodeReward reward) {
+    if (reward.dust == 0 &&
+        reward.hintTokens == 0 &&
+        reward.undoTokens == 0 &&
+        reward.rewindTokens == 0) {
+      return;
+    }
+    _save(
+      state.copyWith(
+        dust: state.dust + reward.dust,
+        hintTokens: state.hintTokens + reward.hintTokens,
+        undoTokens: state.undoTokens + reward.undoTokens,
+        rewindTokens: state.rewindTokens + reward.rewindTokens,
       ),
     );
   }

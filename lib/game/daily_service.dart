@@ -1,7 +1,9 @@
+import '../core/codes.dart';
 import '../core/daily.dart';
 import '../core/daily_puzzles.dart';
 import '../core/model.dart';
 import '../core/seeded_random.dart';
+import '../storage/game_storage.dart' show CloudSave;
 
 /// Why a daily-puzzle request did not work.
 enum DailyProblem {
@@ -160,6 +162,27 @@ abstract interface class DailyService {
 
   /// The streak kept with the profile, or `null` if there is none.
   Future<DailyStreak?> loadStreak();
+
+  /// Replaces the profile's cloud save with [save] (see [CloudSave]).
+  Future<void> saveCloud(CloudSave save);
+
+  /// The profile's cloud save, or `null` if there is none.
+  Future<CloudSave?> loadCloud();
+
+  /// Uses the redeem [code] (normalized, see [RedeemCodes.normalize]) for
+  /// this account and returns what it gives; the caller hands that out.
+  /// Throws [CodeException].
+  Future<CodeReward> redeemCode(String code);
+}
+
+/// A code of [FakeDailyService].
+class FakeCode {
+  FakeCode(this.reward, {this.maxUses = 1, this.expiresAt});
+
+  final CodeReward reward;
+  final int maxUses;
+  final DateTime? expiresAt;
+  int uses = 0;
 }
 
 /// A [DailyService] that runs on the phone itself, for Windows (development)
@@ -301,6 +324,9 @@ class FakeDailyService implements DailyService {
   /// with this name and streak (a pair), or fail (throws).
   ({String name, DailyStreak streak})? linkSwitchesTo;
 
+  /// The cloud save of the profile [linkSwitchesTo] switches to.
+  CloudSave? linkSwitchCloud;
+
   /// Set to make [linkGooglePlay] fail as if the player cancelled.
   bool linkFails = false;
 
@@ -318,6 +344,7 @@ class FakeDailyService implements DailyService {
     if (other == null) return false;
     _name = other.name;
     _streak = other.streak;
+    cloud = linkSwitchCloud;
     _starts.clear();
     _results.clear();
     return true;
@@ -328,6 +355,7 @@ class FakeDailyService implements DailyService {
     _checkOnline();
     _name = null;
     _streak = null;
+    cloud = null;
     linked = false;
     final today = _today;
     // Like the real rules: an open day's row cannot be deleted yet.
@@ -344,6 +372,60 @@ class FakeDailyService implements DailyService {
   Future<DailyStreak?> loadStreak() async {
     _checkOnline();
     return _streak;
+  }
+
+  /// Redeem codes "on the server", by code.
+  final codes = <String, FakeCode>{
+    // A code to try the shop's code window on Windows.
+    'TEST2345': FakeCode(
+      const CodeReward(
+        dust: 500,
+        hintTokens: 3,
+        adFree: true,
+        items: ['ocean'],
+      ),
+      maxUses: 1000,
+    ),
+  };
+  final _usedCodes = <String>{};
+
+  @override
+  Future<CodeReward> redeemCode(String code) async {
+    if (offline) throw const CodeException(CodeProblem.offline);
+    final entry = codes[code];
+    if (entry == null) throw const CodeException(CodeProblem.invalid);
+    if (_usedCodes.contains(code)) {
+      throw const CodeException(CodeProblem.alreadyUsed);
+    }
+    final expires = entry.expiresAt;
+    if (expires != null && !_clock().isBefore(expires)) {
+      throw const CodeException(CodeProblem.expired);
+    }
+    if (entry.uses >= entry.maxUses) {
+      throw const CodeException(CodeProblem.usedUp);
+    }
+    entry.uses++;
+    _usedCodes.add(code);
+    return entry.reward;
+  }
+
+  /// The cloud save kept "on the server" (tests may set it).
+  CloudSave? cloud;
+
+  /// How many times [saveCloud] stored a save.
+  int cloudSaves = 0;
+
+  @override
+  Future<void> saveCloud(CloudSave save) async {
+    _checkOnline();
+    cloud = CloudSave.fromJson(save.toJson(), savedAt: _clock());
+    cloudSaves++;
+  }
+
+  @override
+  Future<CloudSave?> loadCloud() async {
+    _checkOnline();
+    return cloud;
   }
 
   DailyEntry _rowOf(DailyDay day, DailyResult result) =>

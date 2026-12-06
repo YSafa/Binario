@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../ads/ad_service.dart';
+import '../../game/cloud_save.dart';
 import '../../game/cosmetics.dart';
 import '../../game/daily_controller.dart';
 import '../../game/daily_service.dart';
@@ -554,7 +555,13 @@ class _GooglePlayRowState extends ConsumerState<_GooglePlayRow> {
     setState(() => _linking = true);
     try {
       final switched = await ref.read(dailyProvider.notifier).linkGooglePlay();
+      final sync = ref.read(cloudSyncProvider);
+      final cloud = await sync.afterLink();
       if (!mounted) return;
+      if (cloud != null) {
+        await _offerCloudSave(sync, cloud);
+        return;
+      }
       _say(
         context,
         switched
@@ -571,6 +578,35 @@ class _GooglePlayRowState extends ConsumerState<_GooglePlayRow> {
         });
       }
     }
+  }
+
+  /// The Google Play account has a cloud save that differs from this phone:
+  /// a phone that has not solved anything takes it, otherwise the player
+  /// chooses. Taking it returns to the main menu first, since the open
+  /// level may belong to the replaced progress.
+  Future<void> _offerCloudSave(CloudSync sync, CloudSave cloud) async {
+    final useCloud =
+        sync.phoneIsNew ||
+        await showCloudSaveDialog(context, cloud: cloud, phone: sync.collect());
+    if (!mounted) return;
+    if (!useCloud) {
+      await sync.upload();
+      if (mounted) _say(context, context.s.linkedGooglePlayDone);
+      return;
+    }
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    final message = context.s.cloudSaveRestored(cloud.level);
+    Navigator.of(context).popUntil((route) => route.isFirst);
+    await sync.restore(cloud);
+    messenger
+      ?..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(message),
+          duration: const Duration(seconds: 3),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
   }
 
   @override
@@ -620,4 +656,76 @@ class _GooglePlayRowState extends ConsumerState<_GooglePlayRow> {
       ],
     );
   }
+}
+
+/// Asks which progress to keep after linking: the Google Play account's
+/// [cloud] save or this [phone]'s data. Returns whether the cloud save was
+/// chosen; the player has to pick one.
+Future<bool> showCloudSaveDialog(
+  BuildContext context, {
+  required CloudSave cloud,
+  required CloudSave phone,
+}) async {
+  final useCloud = await showDialog<bool>(
+    context: context,
+    barrierDismissible: false,
+    builder: (context) {
+      final c = context.colors;
+      final s = context.s;
+      return PopScope(
+        canPop: false,
+        child: AlertDialog(
+          key: const ValueKey('cloud-save-dialog'),
+          title: Text(
+            s.upper(s.cloudSaveTitle),
+            style: AppTheme.text(
+              size: 18,
+              weight: 300,
+              spacing: 0.15,
+              color: c.textStrong,
+            ),
+          ),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                s.cloudSaveBody,
+                style: AppTheme.text(size: 14, color: c.text),
+              ),
+              const SizedBox(height: 12),
+              Text(
+                s.cloudSaveCloud(cloud.level, cloud.wallet.dust),
+                style: AppTheme.text(size: 14, color: c.textStrong),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                s.cloudSavePhone(phone.level, phone.wallet.dust),
+                style: AppTheme.text(size: 14, color: c.textStrong),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              key: const ValueKey('cloud-save-phone'),
+              onPressed: () => Navigator.of(context).pop(false),
+              child: Text(
+                s.cloudSaveUsePhone,
+                style: AppTheme.text(color: c.textMuted),
+              ),
+            ),
+            TextButton(
+              key: const ValueKey('cloud-save-cloud'),
+              onPressed: () => Navigator.of(context).pop(true),
+              child: Text(
+                s.cloudSaveUseCloud,
+                style: AppTheme.text(color: c.cyan),
+              ),
+            ),
+          ],
+        ),
+      );
+    },
+  );
+  return useCloud ?? false;
 }

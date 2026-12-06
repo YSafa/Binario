@@ -75,3 +75,6 @@ ui-debug.log
 # Play Games Services ids (project number, web client id): kept off GitHub.
 /android/app/src/main/res/values/game_services.xml
 /lib/game_services_ids.dart
+
+# Redeem codes made by server/make_codes.mjs (anyone with a code can use it)
+server/codes/

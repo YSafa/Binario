@@ -10,7 +10,11 @@ rules_version = '2';
 //   dailyAttempts/{day}/players/{uid}  start of the only attempt
 //   dailyBoards/{day}/players/{uid}    the solved board (private)
 //   dailyResults/{day}/entries/{uid}   leaderboard row (public)
-//   profiles/{uid}                     profile name and streak (private)
+//   profiles/{uid}                     profile name, streak and cloud save
+//                                      (private)
+//   codes/{code}                       redeem code: rewards, maxUses, uses,
+//                                      optional expiresAt (server/make_codes.mjs)
+//   codes/{code}/uses/{uid}            who used a code (once per account)
 //
 // Puzzles and solutions are uploaded with server/upload_daily.mjs.
 service cloud.firestore {
@@ -58,14 +62,60 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // The name is optional (a player may save a streak or a cloud save
+    // before choosing one), but a leaderboard row needs it (validResult).
+    // "save" is the cloud save of a player linked to Google Play
+    // (CloudSave in lib/game/cloud_save.dart).
     match /profiles/{uid} {
       allow read: if isMe(uid);
-      allow create, update: if isMe(uid)
-        && request.resource.data.keys().hasOnly(['name', 'streak'])
-        && validName(request.resource.data.name)
-        && (!('streak' in request.resource.data)
-            || request.resource.data.streak is map);
+      allow create, update: if isMe(uid) && validProfile(request.resource.data);
       allow delete: if isMe(uid);
+
+      function validProfile(p) {
+        return p.keys().hasOnly(['name', 'streak', 'save'])
+          && (!('name' in p) || validName(p.name))
+          && (!('streak' in p) || p.streak is map)
+          && (!('save' in p) || validSave(p.save));
+      }
+
+      function validSave(s) {
+        return s is map
+          && s.keys().hasOnly(['version', 'savedAt', 'progress', 'levelRecords',
+                               'wallet', 'cosmetics', 'tutorialDone', 'adFree'])
+          && s.version is int
+          && s.progress is map
+          && s.levelRecords is map
+          && s.wallet is map
+          && s.cosmetics is map;
+      }
+    }
+
+    // A redeem code. The id is the code itself (8 characters, too many to
+    // guess), so it can only be read by someone who has it; codes are never
+    // listed. Using it is one batch: the own uses/{uid} document plus
+    // "uses" counted up by one, within maxUses and before expiresAt. Writes
+    // to one document are serialized, so the last use cannot be taken twice.
+    match /codes/{code} {
+      allow get: if signedIn();
+      allow list, create, delete: if false;
+      allow update: if signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['uses'])
+        && request.resource.data.uses == resource.data.uses + 1
+        && request.resource.data.uses <= resource.data.maxUses
+        && (!('expiresAt' in resource.data) || request.time < resource.data.expiresAt)
+        && !exists(/databases/$(database)/documents/codes/$(code)/uses/$(request.auth.uid))
+        && existsAfter(/databases/$(database)/documents/codes/$(code)/uses/$(request.auth.uid));
+
+      match /uses/{uid} {
+        allow get: if isMe(uid);
+        allow list, update, delete: if false;
+        // Only together with the count going up (see above).
+        allow create: if isMe(uid)
+          && request.resource.data.keys().hasOnly(['usedAt'])
+          && request.resource.data.usedAt == request.time
+          && getAfter(/databases/$(database)/documents/codes/$(code)).data.uses
+             == get(/databases/$(database)/documents/codes/$(code)).data.uses + 1;
+      }
     }
 
     // The only attempt of a day: created once with the server's time, never

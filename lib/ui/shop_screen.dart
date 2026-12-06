@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/model.dart';
+import '../game/ads.dart';
 import '../game/cosmetics.dart';
 import '../game/settings.dart';
 import '../game/wallet.dart';
@@ -11,6 +12,7 @@ import 'theme/app_colors.dart';
 import 'theme/app_theme.dart';
 import 'theme/cosmetic_themes.dart';
 import 'widgets/ad_offers.dart';
+import 'widgets/code_dialog.dart';
 import 'widgets/dust_counter.dart';
 import 'widgets/glass.dart';
 import 'widgets/helper_shop.dart';
@@ -284,11 +286,59 @@ class _ShopScreenState extends ConsumerState<ShopScreen> {
                       onUse: () => _use(selected),
                     ),
                   ],
+                  if (!inventory) const _ShopFooter(),
                 ],
               ),
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// The line under the shop: "Redeem a code" and, for an ad-free account,
+/// a mark saying so.
+class _ShopFooter extends ConsumerWidget {
+  const _ShopFooter();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final adFree = ref.watch(adsProvider.select((a) => a.adFree));
+    final c = context.colors;
+    return Padding(
+      padding: const EdgeInsets.only(top: 6),
+      child: Wrap(
+        alignment: WrapAlignment.center,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: 16,
+        children: [
+          TextButton.icon(
+            key: const ValueKey('shop-redeem-code'),
+            onPressed: () {
+              playSfx(ref, Sfx.click);
+              showRedeemCodeDialog(context, ref);
+            },
+            icon: Icon(Icons.redeem, size: 18, color: c.cyan),
+            label: Text(
+              context.s.redeemCode,
+              style: AppTheme.text(size: 14, color: c.cyan),
+            ),
+          ),
+          if (adFree)
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.check_circle, size: 16, color: c.emerald),
+                const SizedBox(width: 6),
+                Text(
+                  context.s.adFreeActive,
+                  key: const ValueKey('shop-ad-free'),
+                  style: AppTheme.text(size: 14, color: c.emerald),
+                ),
+              ],
+            ),
+        ],
       ),
     );
   }

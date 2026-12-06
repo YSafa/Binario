@@ -200,6 +200,24 @@ class CosmeticsController extends Notifier<Cosmetics> {
     return PurchaseResult.bought;
   }
 
+  /// Adds the items [ids] to the inventory for free (a redeem code), without
+  /// putting them in use. Unknown, free and already owned ids are skipped;
+  /// returns the items that were added.
+  List<CosmeticItem> grant(Iterable<String> ids) {
+    final added = <CosmeticItem>[];
+    for (final id in ids) {
+      final item = CosmeticCatalog.byId(id);
+      if (item == null || owns(item) || added.contains(item)) continue;
+      added.add(item);
+    }
+    if (added.isNotEmpty) {
+      _save(
+        state.copyWith(owned: {...state.owned, for (final i in added) i.id}),
+      );
+    }
+    return added;
+  }
+
   /// Puts an owned item [id] in use in [slot] (see [buy]). Returns `false`
   /// for items the player does not own, a slot of another kind, or a colour
   /// the other symbol already wears (see [colorTakenByOther]).

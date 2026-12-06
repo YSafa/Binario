@@ -270,16 +270,21 @@ class Cosmetics {
 }
 
 /// Bookkeeping of the ads (see `game/ads.dart`): solves since the last
-/// full-screen ad, and how many "watch an ad for dust" rewards were taken
-/// on which day.
+/// full-screen ad, how many "watch an ad for dust" rewards were taken on
+/// which day, and whether full-screen ads are switched off.
 class AdState {
   const AdState({
     this.solvesSinceInterstitial = 0,
     this.dustAdsDay = 0,
     this.dustAdsToday = 0,
+    this.adFree = false,
   });
 
   final int solvesSinceInterstitial;
+
+  /// No full-screen ads any more (from a code; later also a purchase).
+  /// Kept with the cloud save, so it moves to a new phone.
+  final bool adFree;
 
   /// The day [dustAdsToday] counts, as `yyyymmdd` (0 = never).
   final int dustAdsDay;
@@ -289,23 +294,27 @@ class AdState {
     int? solvesSinceInterstitial,
     int? dustAdsDay,
     int? dustAdsToday,
+    bool? adFree,
   }) => AdState(
     solvesSinceInterstitial:
         solvesSinceInterstitial ?? this.solvesSinceInterstitial,
     dustAdsDay: dustAdsDay ?? this.dustAdsDay,
     dustAdsToday: dustAdsToday ?? this.dustAdsToday,
+    adFree: adFree ?? this.adFree,
   );
 
   Map<String, Object?> toJson() => {
     'solvesSinceInterstitial': solvesSinceInterstitial,
     'dustAdsDay': dustAdsDay,
     'dustAdsToday': dustAdsToday,
+    if (adFree) 'adFree': true,
   };
 
   factory AdState.fromJson(Map<String, Object?> json) => AdState(
     solvesSinceInterstitial: json['solvesSinceInterstitial'] as int? ?? 0,
     dustAdsDay: json['dustAdsDay'] as int? ?? 0,
     dustAdsToday: json['dustAdsToday'] as int? ?? 0,
+    adFree: json['adFree'] as bool? ?? false,
   );
 }
 
@@ -538,6 +547,74 @@ class DailyData {
       prizesCheckedDay: json['prizesCheckedDay'] as String?,
     );
   }
+}
+
+/// The copy of the player's data kept with the profile on the server for a
+/// player linked to Google Play, so it moves to a new phone: progress,
+/// per-level records, wallet, shop inventory, the tutorial and ad-free
+/// state. Settings (sound, language, theme) and the unfinished level stay on
+/// the phone; the daily streak is saved separately.
+///
+/// Its server shape is checked by `validSave` in server/firestore.rules.
+class CloudSave {
+  const CloudSave({
+    required this.progress,
+    required this.levelRecords,
+    required this.wallet,
+    required this.cosmetics,
+    required this.tutorialDone,
+    this.adFree = false,
+    this.savedAt,
+  });
+
+  /// Format version, for changes to this layout.
+  static const version = 1;
+
+  final Progress progress;
+  final Map<int, LevelRecord> levelRecords;
+  final Wallet wallet;
+  final Cosmetics cosmetics;
+  final bool tutorialDone;
+
+  /// Whether full-screen ads are switched off for this account.
+  final bool adFree;
+
+  /// When the server stored it (`null` for a save made on the phone).
+  final DateTime? savedAt;
+
+  /// The level the player would continue with.
+  int get level => progress.currentLevel;
+
+  /// The saved data without [savedAt] (the server adds its own time).
+  Map<String, Object?> toJson() => {
+    'version': version,
+    'progress': progress.toJson(),
+    'levelRecords': LevelRecord.mapToJson(levelRecords),
+    'wallet': wallet.toJson(),
+    'cosmetics': cosmetics.toJson(),
+    'tutorialDone': tutorialDone,
+    'adFree': adFree,
+  };
+
+  /// Reads [toJson]'s output as it comes back from the server (nested maps
+  /// may have any key and value types).
+  factory CloudSave.fromJson(Map<String, Object?> json, {DateTime? savedAt}) {
+    Map<String, Object?> map(Object? value) =>
+        value is Map ? value.cast<String, Object?>() : const {};
+    return CloudSave(
+      progress: Progress.fromJson(map(json['progress'])),
+      levelRecords: LevelRecord.mapFromJson(map(json['levelRecords'])),
+      wallet: Wallet.fromJson(map(json['wallet'])),
+      cosmetics: Cosmetics.fromJson(map(json['cosmetics'])),
+      tutorialDone: json['tutorialDone'] as bool? ?? false,
+      adFree: json['adFree'] as bool? ?? false,
+      savedAt: savedAt,
+    );
+  }
+
+  /// Whether [other] holds the same data (ignoring [savedAt]).
+  bool sameDataAs(CloudSave other) =>
+      jsonEncode(toJson()) == jsonEncode(other.toJson());
 }
 
 /// Where progress and the unfinished game are kept.

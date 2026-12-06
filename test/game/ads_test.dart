@@ -38,6 +38,22 @@ void main() {
     expect(storage.loadAds().solvesSinceInterstitial, 0);
   });
 
+  test('an ad-free player never gets a full-screen ad', () {
+    for (var i = 0; i < 5; i++) {
+      ads().recordSolve();
+    }
+    expect(ads().interstitialDue(20), isTrue);
+    ads().setAdFree(true);
+    expect(ads().interstitialDue(20), isFalse);
+    expect(storage.loadAds().adFree, isTrue);
+    expect(
+      AdState.fromJson(storage.loadAds().toJson()).adFree,
+      isTrue,
+      reason: 'saved',
+    );
+    expect(ads().dustAdsLeft(DateTime(2026, 12, 7)), AdRules.dustAdsPerDay);
+  });
+
   test('dust ads are limited per day and the count resets the next day', () {
     final today = DateTime(2026, 12, 3, 22);
     expect(ads().dustAdsLeft(today), AdRules.dustAdsPerDay);

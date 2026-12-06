@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../game/cloud_save.dart';
 import '../game/cosmetics.dart';
 import '../game/settings.dart';
 import 'home_screen.dart';
@@ -10,12 +11,14 @@ import 'widgets/celestial_background.dart';
 
 /// Root widget of Celestial Grid: theme (dark or light, from the settings),
 /// language (picked in the settings, else the phone's), the shared starry
-/// background and the main menu.
+/// background and the main menu. It also starts the cloud save sync.
 class BinarioApp extends ConsumerWidget {
   const BinarioApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // Starts keeping the cloud save up to date (linked profiles only).
+    ref.watch(cloudSyncProvider);
     final dark = ref.watch(settingsProvider.select((s) => s.darkMode));
     final cosmetics = ref.watch(cosmeticsProvider);
     final language = ref.watch(settingsProvider.select((s) => s.language));

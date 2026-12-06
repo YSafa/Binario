@@ -11,11 +11,13 @@ import {
 } from '@firebase/rules-unit-testing';
 import {
   Timestamp,
+  collection,
   collectionGroup,
   deleteDoc,
   doc,
   getDoc,
   getDocs,
+  increment,
   query,
   where,
   serverTimestamp,
@@ -77,6 +79,22 @@ beforeEach(async () => {
       await setDoc(doc(db, 'dailySolutions', day), { solution: SOLUTION });
     }
     await setDoc(doc(db, 'profiles', 'bob'), { name: 'Bob' });
+    await setDoc(doc(db, 'codes', 'GZFT2345'), {
+      rewards: { dust: 500 },
+      maxUses: 1,
+      uses: 0,
+    });
+    await setDoc(doc(db, 'codes', 'MANY2345'), {
+      rewards: { adFree: true },
+      maxUses: 2,
+      uses: 0,
+    });
+    await setDoc(doc(db, 'codes', 'XPRD2345'), {
+      rewards: { dust: 5 },
+      maxUses: 10,
+      uses: 0,
+      expiresAt: Timestamp.fromMillis(Date.now() - DAY_MS),
+    });
   });
 });
 
@@ -169,6 +187,113 @@ describe('profiles', () => {
         name: 'Alice',
         streak: { count: 3 },
       }),
+    );
+  });
+
+  test('a profile without a name can keep a streak and a cloud save', async () => {
+    await assertSucceeds(
+      setDoc(doc(alice(), 'profiles', 'alice'), { streak: { count: 1 } }),
+    );
+    await assertSucceeds(
+      setDoc(doc(alice(), 'profiles', 'alice'), { save: validSave() }, { merge: true }),
+    );
+  });
+
+  test('a cloud save must have the expected shape', async () => {
+    const db = alice();
+    await assertSucceeds(setDoc(doc(db, 'profiles', 'alice'), { save: validSave() }));
+    await assertFails(
+      setDoc(doc(db, 'profiles', 'alice'), { save: { ...validSave(), extra: 1 } }),
+    );
+    await assertFails(
+      setDoc(doc(db, 'profiles', 'alice'), { save: { ...validSave(), progress: 5 } }),
+    );
+    await assertFails(setDoc(doc(db, 'profiles', 'alice'), { save: 'all levels' }));
+    await assertFails(setDoc(doc(bob(), 'profiles', 'alice'), { save: validSave() }));
+  });
+
+  test('a row still needs a profile name', async () => {
+    const db = alice();
+    await setDoc(doc(db, 'profiles', 'alice'), { save: validSave() });
+    await startToday(db);
+    await assertFails(sendResult(db));
+    await setDoc(doc(db, 'profiles', 'alice'), { name: 'Alice' }, { merge: true });
+    await assertSucceeds(sendResult(db));
+  });
+});
+
+/** A cloud save as the app writes it (lib/game/cloud_save.dart). */
+function validSave() {
+  return {
+    version: 1,
+    savedAt: Timestamp.now(),
+    progress: { currentLevel: 12, solvedCount: 11 },
+    levelRecords: { 3: { bestSeconds: 40, fewestMoves: 20, noHints: true } },
+    wallet: { dust: 300, hintTokens: 1, undoTokens: 0, rewindTokens: 0 },
+    cosmetics: { owned: ['theme.aurora'], theme: 'theme.aurora' },
+    tutorialDone: true,
+    adFree: false,
+  };
+}
+
+/** Uses [code] for [uid] (the signed-in player of [db] unless a test
+ * cheats), the way the app does: one batch. */
+function redeem(db, code, uid = 'alice', count = increment(1)) {
+  const batch = writeBatch(db);
+  batch.set(doc(db, 'codes', code, 'uses', uid), { usedAt: serverTimestamp() });
+  batch.update(doc(db, 'codes', code), { uses: count });
+  return batch.commit();
+}
+
+const carol = () => env.authenticatedContext('carol').firestore();
+
+describe('codes', () => {
+  test('a code can be read by id but never listed', async () => {
+    await assertSucceeds(getDoc(doc(alice(), 'codes', 'GZFT2345')));
+    await assertSucceeds(getDoc(doc(alice(), 'codes', 'NXNE2345')));
+    await assertFails(getDocs(collection(alice(), 'codes')));
+    await assertFails(getDoc(doc(nobody(), 'codes', 'GZFT2345')));
+  });
+
+  test('a code is used once per account', async () => {
+    await assertSucceeds(redeem(alice(), 'MANY2345'));
+    await assertFails(redeem(alice(), 'MANY2345'));
+    await assertSucceeds(getDoc(doc(alice(), 'codes', 'MANY2345', 'uses', 'alice')));
+    await assertFails(getDoc(doc(bob(), 'codes', 'MANY2345', 'uses', 'alice')));
+  });
+
+  test('no more uses than maxUses', async () => {
+    await assertSucceeds(redeem(alice(), 'GZFT2345'));
+    await assertFails(redeem(bob(), 'GZFT2345', 'bob'));
+    await assertSucceeds(redeem(alice(), 'MANY2345'));
+    await assertSucceeds(redeem(bob(), 'MANY2345', 'bob'));
+    await assertFails(redeem(carol(), 'MANY2345', 'carol'));
+  });
+
+  test('an expired code is refused', async () => {
+    await assertFails(redeem(alice(), 'XPRD2345'));
+  });
+
+  test('the count and the use go together, nothing else changes', async () => {
+    const db = alice();
+    // A use without counting, or counting without a use.
+    await assertFails(
+      setDoc(doc(db, 'codes', 'MANY2345', 'uses', 'alice'), { usedAt: serverTimestamp() }),
+    );
+    await assertFails(updateDoc(doc(db, 'codes', 'MANY2345'), { uses: increment(1) }));
+    // Resetting the count, or using it for someone else.
+    await assertFails(redeem(db, 'MANY2345', 'alice', 0));
+    await assertFails(redeem(db, 'MANY2345', 'bob'));
+    // Changing the rewards.
+    await assertFails(
+      updateDoc(doc(db, 'codes', 'MANY2345'), { rewards: { dust: 99999 } }),
+    );
+    // A use cannot be deleted to use the code again.
+    await assertSucceeds(redeem(db, 'MANY2345'));
+    await assertFails(deleteDoc(doc(db, 'codes', 'MANY2345', 'uses', 'alice')));
+    // Players cannot make codes.
+    await assertFails(
+      setDoc(doc(db, 'codes', 'MXNE2345'), { rewards: { dust: 9 }, maxUses: 9, uses: 0 }),
     );
   });
 });

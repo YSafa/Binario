@@ -959,7 +959,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get linkedGooglePlayDone =>
-      'Your profile is linked to Google Play. Link it on a new phone too and your name and streak come along.';
+      'Your profile is linked to Google Play. Link it on a new phone too and your name, streak and progress come along.';
 
   @override
   String get linkedGooglePlaySwitched =>
@@ -969,6 +969,91 @@ class AppLocalizationsPl extends AppLocalizations {
   String get linkFailed => 'Could not link to Google Play. Try again.';
 
   @override
+  String get adFreeActive => 'Ad-free';
+
+  @override
+  String get redeemCode => 'Redeem a code';
+
+  @override
+  String get redeemCodeBody =>
+      'Type the code you were given. Each code works once per account.';
+
+  @override
+  String get redeem => 'Redeem';
+
+  @override
+  String get codeInvalid => 'This code is not valid. Check the letters.';
+
+  @override
+  String get codeAlreadyUsed => 'You already used this code.';
+
+  @override
+  String get codeUsedUp => 'This code has been used up.';
+
+  @override
+  String get codeExpired => 'This code has expired.';
+
+  @override
+  String get codeOffline => 'Redeeming a code needs an internet connection.';
+
+  @override
+  String get codeRedeemed => 'Code redeemed';
+
+  @override
+  String codeRewardDust(int dust) {
+    return '+$dust star dust';
+  }
+
+  @override
+  String codeRewardTokens(int count, String name) {
+    return '+$count × $name';
+  }
+
+  @override
+  String get codeRewardAdFree => 'Ads removed';
+
+  @override
+  String codeRewardItem(String name) {
+    return 'New: $name';
+  }
+
+  @override
+  String get codeRewardNothingNew =>
+      'You already have everything this code gives.';
+
+  @override
+  String get codeAdFreeLinkTip =>
+      'Link Google Play (Settings) and ad-free play comes along to a new phone.';
+
+  @override
+  String get cloudSaveTitle => 'Cloud save found';
+
+  @override
+  String get cloudSaveBody =>
+      'This Google Play account has other progress saved. Which one do you want to keep? The other one is replaced.';
+
+  @override
+  String cloudSaveCloud(int level, int dust) {
+    return 'Cloud: Level $level · $dust star dust';
+  }
+
+  @override
+  String cloudSavePhone(int level, int dust) {
+    return 'This phone: Level $level · $dust star dust';
+  }
+
+  @override
+  String get cloudSaveUseCloud => 'Cloud';
+
+  @override
+  String get cloudSaveUsePhone => 'This phone';
+
+  @override
+  String cloudSaveRestored(int level) {
+    return 'Cloud save loaded: Level $level.';
+  }
+
+  @override
   String get deleteAccount => 'Delete my account';
 
   @override
@@ -976,7 +1061,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get deleteAccountBody =>
-      'Your profile name, streak and leaderboard rows are deleted. Your level progress and star dust stay on the phone. This cannot be undone.';
+      'Your profile name, streak, cloud save and leaderboard rows are deleted. Your level progress and star dust stay on this phone. This cannot be undone.';
 
   @override
   String get deleteAccountDone => 'Your account was deleted.';

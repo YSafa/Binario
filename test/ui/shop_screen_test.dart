@@ -14,6 +14,7 @@ void main() {
     int dust = 300,
     String button = 'shop-button',
     Cosmetics cosmetics = const Cosmetics(),
+    AdState ads = const AdState(),
   }) async {
     tester.view.physicalSize = const Size(400, 860);
     tester.view.devicePixelRatio = 1;
@@ -25,6 +26,7 @@ void main() {
             settings: const AppSettings(tutorialDone: true),
             wallet: Wallet(dust: dust),
             cosmetics: cosmetics,
+            ads: ads,
           ),
         ),
       ],
@@ -40,6 +42,49 @@ void main() {
     await tester.pumpAndSettle();
     return container;
   }
+
+  testWidgets('an account with ads sees no ad-free mark', (tester) async {
+    await openShop(tester);
+    expect(find.byKey(const ValueKey('shop-ad-free')), findsNothing);
+  });
+
+  testWidgets('an ad-free account sees it in the shop', (tester) async {
+    await openShop(tester, ads: const AdState(adFree: true));
+    expect(find.byKey(const ValueKey('shop-ad-free')), findsOneWidget);
+    expect(find.text('Reklamsız'), findsOneWidget);
+  });
+
+  testWidgets('a code is redeemed in the shop and its reward listed', (
+    tester,
+  ) async {
+    final container = await openShop(tester);
+    await tester.tap(find.byKey(const ValueKey('shop-redeem-code')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('code-dialog')), findsOneWidget);
+
+    await tester.enterText(find.byKey(const ValueKey('code-field')), 'nope');
+    await tester.tap(find.byKey(const ValueKey('code-redeem')));
+    await tester.pumpAndSettle();
+    expect(find.text('Bu kod geçersiz. Harfleri kontrol et.'), findsOneWidget);
+
+    // The Windows test code of FakeDailyService.
+    await tester.enterText(
+      find.byKey(const ValueKey('code-field')),
+      'test-2345',
+    );
+    await tester.tap(find.byKey(const ValueKey('code-redeem')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('code-reward-dialog')), findsOneWidget);
+    expect(find.text('+500 yıldız tozu'), findsOneWidget);
+    expect(find.text('+3 İpucu hakkı'), findsOneWidget);
+    expect(find.text('Reklamlar kaldırıldı'), findsOneWidget);
+    expect(find.textContaining('Yeni: '), findsOneWidget);
+    expect(find.textContaining("Google Play'e bağlarsan"), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('code-reward-ok')));
+    await tester.pumpAndSettle();
+    expect(container.read(walletProvider).dust, 800);
+    expect(find.byKey(const ValueKey('shop-ad-free')), findsOneWidget);
+  });
 
   List<Color> previewBackground(WidgetTester tester) =>
       Theme.of(tester.element(find.byKey(const ValueKey('shop-preview'))))

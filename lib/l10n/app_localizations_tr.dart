@@ -966,7 +966,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get linkedGooglePlayDone =>
-      'Profilin Google Play\'e bağlandı. Yeni telefonda da bağlayınca adın ve serin gelir.';
+      'Profilin Google Play\'e bağlandı. Yeni telefonda da bağlayınca adın, serin ve ilerlemen gelir.';
 
   @override
   String get linkedGooglePlaySwitched =>
@@ -976,6 +976,90 @@ class AppLocalizationsTr extends AppLocalizations {
   String get linkFailed => 'Google Play\'e bağlanılamadı. Tekrar dene.';
 
   @override
+  String get adFreeActive => 'Reklamsız';
+
+  @override
+  String get redeemCode => 'Kod kullan';
+
+  @override
+  String get redeemCodeBody =>
+      'Sana verilen kodu yaz. Her kod bir hesapta bir kez kullanılabilir.';
+
+  @override
+  String get redeem => 'Kullan';
+
+  @override
+  String get codeInvalid => 'Bu kod geçersiz. Harfleri kontrol et.';
+
+  @override
+  String get codeAlreadyUsed => 'Bu kodu zaten kullandın.';
+
+  @override
+  String get codeUsedUp => 'Bu kodun kullanım hakkı doldu.';
+
+  @override
+  String get codeExpired => 'Bu kodun süresi doldu.';
+
+  @override
+  String get codeOffline => 'Kod kullanmak için internet bağlantısı gerekli.';
+
+  @override
+  String get codeRedeemed => 'Kod kullanıldı';
+
+  @override
+  String codeRewardDust(int dust) {
+    return '+$dust yıldız tozu';
+  }
+
+  @override
+  String codeRewardTokens(int count, String name) {
+    return '+$count $name hakkı';
+  }
+
+  @override
+  String get codeRewardAdFree => 'Reklamlar kaldırıldı';
+
+  @override
+  String codeRewardItem(String name) {
+    return 'Yeni: $name';
+  }
+
+  @override
+  String get codeRewardNothingNew => 'Bu koddakilerin hepsine zaten sahipsin.';
+
+  @override
+  String get codeAdFreeLinkTip =>
+      'Google Play\'e bağlarsan reklamsızlık yeni telefonuna da gelir (Ayarlar).';
+
+  @override
+  String get cloudSaveTitle => 'Bulut kaydı bulundu';
+
+  @override
+  String get cloudSaveBody =>
+      'Bu Google Play hesabında başka bir ilerleme kayıtlı. Hangisiyle devam edilsin? Seçilmeyen silinir.';
+
+  @override
+  String cloudSaveCloud(int level, int dust) {
+    return 'Bulutta: Bölüm $level · $dust yıldız tozu';
+  }
+
+  @override
+  String cloudSavePhone(int level, int dust) {
+    return 'Bu telefonda: Bölüm $level · $dust yıldız tozu';
+  }
+
+  @override
+  String get cloudSaveUseCloud => 'Buluttaki';
+
+  @override
+  String get cloudSaveUsePhone => 'Bu telefondaki';
+
+  @override
+  String cloudSaveRestored(int level) {
+    return 'Bulut kaydı yüklendi: Bölüm $level.';
+  }
+
+  @override
   String get deleteAccount => 'Hesabımı sil';
 
   @override
@@ -983,7 +1067,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get deleteAccountBody =>
-      'Profil adın, serin ve sıralamadaki satırların silinir. Bölüm ilerlemen ve yıldız tozun telefonda kalır. Bu geri alınamaz.';
+      'Profil adın, serin, bulut kaydın ve sıralamadaki satırların silinir. Bölüm ilerlemen ve yıldız tozun bu telefonda kalır. Bu geri alınamaz.';
 
   @override
   String get deleteAccountDone => 'Hesabın silindi.';
