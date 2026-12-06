@@ -23,7 +23,9 @@ denendi; Google Play bağlantısı ve release APK kaldı. Sonra Adım 7 (çeviri
    da Google Play Hizmetleri önbelleği → yeniden dene. Olmazsa: Play Console'daki 3 Android kimlik bilgisinin
    doğru OAuth istemcilerine bağlı olduğunu kontrol et, ya da dahili test kanalına AAB yükleyip Play imzalı
    sürümle dene (logda ayrıntı: `adb logcat -s "PlayGamesServices[SignInAuthenticator]"`)
-2. Release APK'yı telefonda dene (R8 + Firebase); boyutunu kontrol et (debug APK 182 MB normal)
+2. Release APK'yı telefonda dene (R8 + Firebase); boyutunu kontrol et (debug APK 182 MB normal).
+   Kullanıcı onayladı: gerekirse Play'in DAHİLİ test kanalına yükle (sadece dahili test listesi alır; kapalı
+   testteki 16 testçiye gitmez, 14 günü etkilemez). Sürümü artır (CLAUDE.md "Sürüm" kuralı), AAB'yi kullanıcı yükler
 3. Adım 7: yeni metinlerin 82 dile çevirisi, gizlilik politikası (Firebase, profil adı, web'den hesap silme),
    Play veri güvenliği formu, sürüm 2.0.0 (pubspec + version.dart + CHANGELOG), mağaza metni
 4. Her şey çalışınca App Check → Enforce
