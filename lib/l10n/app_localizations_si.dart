@@ -1030,6 +1030,52 @@ class AppLocalizationsSi extends AppLocalizations {
       'Link Google Play (Settings) and ad-free play comes along to a new phone.';
 
   @override
+  String get shopDust => 'Dust';
+
+  @override
+  String dustPack(int dust) {
+    final intl.NumberFormat dustNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String dustString = dustNumberFormat.format(dust);
+
+    return '$dustString star dust';
+  }
+
+  @override
+  String dustBonus(int percent) {
+    return '$percent% more';
+  }
+
+  @override
+  String get removeAds => 'Remove ads';
+
+  @override
+  String get removeAdsBody =>
+      'No more ads between levels. Stays with your Google account, also on a new phone.';
+
+  @override
+  String dustBought(int dust) {
+    final intl.NumberFormat dustNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String dustString = dustNumberFormat.format(dust);
+
+    return '$dustString star dust added.';
+  }
+
+  @override
+  String get storePending =>
+      'Payment pending. It is added as soon as it goes through.';
+
+  @override
+  String get storeFailed => 'The purchase did not go through. Try again.';
+
+  @override
+  String get storeUnavailable =>
+      'Purchases are not available right now. Make sure Google Play Store is installed and up to date.';
+
+  @override
   String get cloudSaveTitle => 'Cloud save found';
 
   @override

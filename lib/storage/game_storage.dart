@@ -651,6 +651,11 @@ abstract interface class GameStorage {
   /// Daily puzzle streak and unfinished daily game.
   DailyData loadDaily();
   Future<void> saveDaily(DailyData daily);
+
+  /// Ids of the store purchases already delivered (so a purchase that Play
+  /// reports again is not given twice).
+  Set<String> loadDeliveredPurchases();
+  Future<void> saveDeliveredPurchases(Set<String> ids);
 }
 
 /// The storage used by the app. Defaults to an in-memory store; `main`
@@ -669,6 +674,7 @@ class MemoryStorage implements GameStorage {
     Cosmetics cosmetics = const Cosmetics(),
     AdState ads = const AdState(),
     DailyData daily = const DailyData(),
+    Set<String> deliveredPurchases = const {},
   })
     // ignore: prefer_initializing_formals
     : _progress = progress,
@@ -685,7 +691,9 @@ class MemoryStorage implements GameStorage {
        // ignore: prefer_initializing_formals
        _ads = ads,
        // ignore: prefer_initializing_formals
-       _daily = daily;
+       _daily = daily,
+       // ignore: prefer_initializing_formals
+       _deliveredPurchases = deliveredPurchases;
 
   Progress _progress;
   SavedGame? _game;
@@ -695,6 +703,14 @@ class MemoryStorage implements GameStorage {
   Cosmetics _cosmetics;
   AdState _ads;
   DailyData _daily;
+  Set<String> _deliveredPurchases;
+
+  @override
+  Set<String> loadDeliveredPurchases() => _deliveredPurchases;
+
+  @override
+  Future<void> saveDeliveredPurchases(Set<String> ids) async =>
+      _deliveredPurchases = Set.unmodifiable(ids);
 
   @override
   DailyData loadDaily() => _daily;
@@ -762,6 +778,7 @@ class SharedPreferencesStorage implements GameStorage {
   static const _cosmeticsKey = 'cosmetics.v1';
   static const _adsKey = 'ads.v1';
   static const _dailyKey = 'daily.v1';
+  static const _purchasesKey = 'purchases.v1';
 
   final SharedPreferencesWithCache _prefs;
 
@@ -779,6 +796,7 @@ class SharedPreferencesStorage implements GameStorage {
               _cosmeticsKey,
               _adsKey,
               _dailyKey,
+              _purchasesKey,
             },
           ),
         ),
@@ -837,6 +855,23 @@ class SharedPreferencesStorage implements GameStorage {
   @override
   Future<void> saveDaily(DailyData daily) =>
       _prefs.setString(_dailyKey, jsonEncode(daily.toJson()));
+
+  @override
+  Set<String> loadDeliveredPurchases() =>
+      _decode(
+        _prefs.getString(_purchasesKey),
+        (json) => {
+          for (final id in json['delivered'] as List<Object?>? ?? const [])
+            if (id is String) id,
+        },
+      ) ??
+      const {};
+
+  @override
+  Future<void> saveDeliveredPurchases(Set<String> ids) => _prefs.setString(
+    _purchasesKey,
+    jsonEncode({'delivered': ids.toList()..sort()}),
+  );
 
   @override
   Cosmetics loadCosmetics() =>

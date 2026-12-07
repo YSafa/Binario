@@ -14,22 +14,24 @@ import 'theme/cosmetic_themes.dart';
 import 'widgets/ad_offers.dart';
 import 'widgets/code_dialog.dart';
 import 'widgets/dust_counter.dart';
+import 'widgets/dust_shop.dart';
 import 'widgets/glass.dart';
 import 'widgets/helper_shop.dart';
 import 'widgets/symbol_view.dart';
 
 /// The tabs of the shop and the inventory: one per item kind, plus the
-/// helper tokens (shop only).
+/// helper tokens and star dust for real money (shop only).
 enum _Tab {
   themes(CosmeticKind.theme),
   stars(CosmeticKind.star),
   moons(CosmeticKind.moon),
   colors(CosmeticKind.color),
-  helpers(null);
+  helpers(null),
+  dust(null);
 
   const _Tab(this.kind);
 
-  /// The cosmetic kind listed, or `null` for the helpers tab.
+  /// The cosmetic kind listed, or `null` for the helpers and dust tabs.
   final CosmeticKind? kind;
 
   /// The tab's title in the game's language.
@@ -39,6 +41,7 @@ enum _Tab {
     moons => s.shopMoons,
     colors => s.shopColors,
     helpers => s.helpers,
+    dust => s.shopDust,
   };
 }
 
@@ -170,6 +173,7 @@ class _ShopScreenState extends ConsumerState<ShopScreen> {
           if (!inventory || ownsItem(cosmetics, item)) item,
     ];
     final helpers = _tab == _Tab.helpers;
+    final dustTab = _tab == _Tab.dust;
     final wide = _tab != _Tab.themes;
 
     return Scaffold(
@@ -206,7 +210,11 @@ class _ShopScreenState extends ConsumerState<ShopScreen> {
                       if (inventory)
                         const SizedBox(width: 48)
                       else
-                        const DustCounter(),
+                        GestureDetector(
+                          key: const ValueKey('shop-dust-counter'),
+                          onTap: () => _openTab(_Tab.dust),
+                          child: const DustCounter(),
+                        ),
                     ],
                   ),
                   const SizedBox(height: 12),
@@ -214,7 +222,7 @@ class _ShopScreenState extends ConsumerState<ShopScreen> {
                     const HelperCounts(),
                     const SizedBox(height: 12),
                   ],
-                  if (!helpers) ...[
+                  if (!helpers && !dustTab) ...[
                     _LookTheme(
                       dark: dark,
                       look: look,
@@ -225,7 +233,7 @@ class _ShopScreenState extends ConsumerState<ShopScreen> {
                   _Tabs(
                     tabs: [
                       for (final tab in _Tab.values)
-                        if (!inventory || tab != _Tab.helpers) tab,
+                        if (!inventory || tab.kind != null) tab,
                     ],
                     current: _tab,
                     onTap: _openTab,
@@ -240,6 +248,8 @@ class _ShopScreenState extends ConsumerState<ShopScreen> {
                   const SizedBox(height: 12),
                   if (helpers)
                     const Expanded(child: HelperShop())
+                  else if (dustTab)
+                    const Expanded(child: DustShop())
                   else
                     Expanded(
                       child: GridView.builder(

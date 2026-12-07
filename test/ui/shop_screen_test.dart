@@ -86,6 +86,34 @@ void main() {
     expect(find.byKey(const ValueKey('shop-ad-free')), findsOneWidget);
   });
 
+  testWidgets('dust packs are bought in the dust tab', (tester) async {
+    final container = await openShop(tester);
+    // Tapping the dust counter opens the tab.
+    await tester.tap(find.byKey(const ValueKey('shop-dust-counter')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('dust-shop')), findsOneWidget);
+    expect(find.text('1.500 yıldız tozu'), findsOneWidget);
+    expect(find.text('%30 avantajlı'), findsOneWidget);
+    expect(find.text('₺99,99'), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('store-buy-dust_1500')));
+    await tester.pumpAndSettle();
+    expect(container.read(walletProvider).dust, 1800);
+    expect(find.text('1.500 yıldız tozu eklendi.'), findsOneWidget);
+
+    await tester.ensureVisible(
+      find.byKey(const ValueKey('store-buy-remove_ads')),
+    );
+    await tester.tap(find.byKey(const ValueKey('store-buy-remove_ads')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('store-ads-removed')), findsOneWidget);
+  });
+
+  testWidgets('the inventory has no dust tab', (tester) async {
+    await openShop(tester, button: 'inventory-button');
+    expect(find.byKey(const ValueKey('shop-tab-dust')), findsNothing);
+  });
+
   List<Color> previewBackground(WidgetTester tester) =>
       Theme.of(tester.element(find.byKey(const ValueKey('shop-preview'))))
           .extension<AppColors>()!

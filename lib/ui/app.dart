@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../game/cloud_save.dart';
 import '../game/cosmetics.dart';
+import '../game/purchases.dart';
 import '../game/settings.dart';
 import 'home_screen.dart';
 import 'l10n.dart';
@@ -11,7 +12,8 @@ import 'widgets/celestial_background.dart';
 
 /// Root widget of Celestial Grid: theme (dark or light, from the settings),
 /// language (picked in the settings, else the phone's), the shared starry
-/// background and the main menu. It also starts the cloud save sync.
+/// background and the main menu. It also starts the cloud save sync and
+/// the store.
 class BinarioApp extends ConsumerWidget {
   const BinarioApp({super.key});
 
@@ -19,6 +21,9 @@ class BinarioApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     // Starts keeping the cloud save up to date (linked profiles only).
     ref.watch(cloudSyncProvider);
+    // Delivers purchases that finished while the app was closed and
+    // restores "remove ads" (without rebuilding the app on store changes).
+    ref.listen(storeProvider, (_, _) {});
     final dark = ref.watch(settingsProvider.select((s) => s.darkMode));
     final cosmetics = ref.watch(cosmeticsProvider);
     final language = ref.watch(settingsProvider.select((s) => s.language));

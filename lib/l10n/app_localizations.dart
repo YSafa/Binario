@@ -1539,6 +1539,60 @@ abstract class AppLocalizations {
   /// **'Google Play\'e bağlarsan reklamsızlık yeni telefonuna da gelir (Ayarlar).'**
   String get codeAdFreeLinkTip;
 
+  /// No description provided for @shopDust.
+  ///
+  /// In tr, this message translates to:
+  /// **'Toz'**
+  String get shopDust;
+
+  /// No description provided for @dustPack.
+  ///
+  /// In tr, this message translates to:
+  /// **'{dust} yıldız tozu'**
+  String dustPack(int dust);
+
+  /// No description provided for @dustBonus.
+  ///
+  /// In tr, this message translates to:
+  /// **'%{percent} avantajlı'**
+  String dustBonus(int percent);
+
+  /// No description provided for @removeAds.
+  ///
+  /// In tr, this message translates to:
+  /// **'Reklamları kaldır'**
+  String get removeAds;
+
+  /// No description provided for @removeAdsBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bölüm aralarındaki reklamlar bir daha çıkmaz. Google hesabında kalır, yeni telefonda da geçerli.'**
+  String get removeAdsBody;
+
+  /// No description provided for @dustBought.
+  ///
+  /// In tr, this message translates to:
+  /// **'{dust} yıldız tozu eklendi.'**
+  String dustBought(int dust);
+
+  /// No description provided for @storePending.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödeme bekleniyor. Tamamlanınca kendiliğinden eklenecek.'**
+  String get storePending;
+
+  /// No description provided for @storeFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satın alma tamamlanamadı. Tekrar dene.'**
+  String get storeFailed;
+
+  /// No description provided for @storeUnavailable.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satın alma şu an kullanılamıyor. Google Play Store\'un yüklü ve güncel olduğundan emin ol.'**
+  String get storeUnavailable;
+
   /// No description provided for @cloudSaveTitle.
   ///
   /// In tr, this message translates to:

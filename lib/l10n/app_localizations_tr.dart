@@ -1032,6 +1032,52 @@ class AppLocalizationsTr extends AppLocalizations {
       'Google Play\'e bağlarsan reklamsızlık yeni telefonuna da gelir (Ayarlar).';
 
   @override
+  String get shopDust => 'Toz';
+
+  @override
+  String dustPack(int dust) {
+    final intl.NumberFormat dustNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String dustString = dustNumberFormat.format(dust);
+
+    return '$dustString yıldız tozu';
+  }
+
+  @override
+  String dustBonus(int percent) {
+    return '%$percent avantajlı';
+  }
+
+  @override
+  String get removeAds => 'Reklamları kaldır';
+
+  @override
+  String get removeAdsBody =>
+      'Bölüm aralarındaki reklamlar bir daha çıkmaz. Google hesabında kalır, yeni telefonda da geçerli.';
+
+  @override
+  String dustBought(int dust) {
+    final intl.NumberFormat dustNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String dustString = dustNumberFormat.format(dust);
+
+    return '$dustString yıldız tozu eklendi.';
+  }
+
+  @override
+  String get storePending =>
+      'Ödeme bekleniyor. Tamamlanınca kendiliğinden eklenecek.';
+
+  @override
+  String get storeFailed => 'Satın alma tamamlanamadı. Tekrar dene.';
+
+  @override
+  String get storeUnavailable =>
+      'Satın alma şu an kullanılamıyor. Google Play Store\'un yüklü ve güncel olduğundan emin ol.';
+
+  @override
   String get cloudSaveTitle => 'Bulut kaydı bulundu';
 
   @override
