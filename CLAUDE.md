@@ -28,16 +28,13 @@ liderlik tablosu + seri. Bilerek yok: zorluk seçimi, farklı tahta boyutları.
   Solver/generator/levels değişirse bölümler değişir, yarım kayıt atılır. Paket `com.ysafa.binario`
 - Zorluk (`core/levels.dart`, ölçüm `dart run tool/measure_curve.dart`): asgari verili 11/9/8, satır analizi
   51'den (%10→%50), meydan okuma 3 adaydan en zoru (25/35/45, sonra 5→4→3'te bir). Oyun "chill" kalmalı
-- Metinler `lib/l10n/app_<dil>.arb` (kaynak `app_tr.arb`, `flutter gen-l10n` üretir, üretilenler commit'lenir);
-  ekranda `context.s.x`, birleşik metinler `ui/l10n.dart` (`AppStrings`), ipucu `ui/hint_text.dart`; core metin
-  üretmez. Büyük harf `s.upper`. Yeni dil: arb dosyası + `languageNames` (adı kendi dilinde, alfabetik).
-  Telefon dili desteklenmiyorsa İngilizce; ayarda `language` (null = telefon dili). 84 dil; Outfit'te harfi
-  olmayan diller (Kiril, Yunan, Vietnam...) `AppTheme.notoLanguages`: arayüz tümüyle Noto Sans. Asya/Hint/Arap/İbrani
-  dilleri `AppTheme.phoneFontLanguages`: harfler telefonun yazı tipinden. Çince `zh` + `zh_Hant`. Sağdan sola diller (ar, fa, he, ps, ur) arayüzü aynalar, tahta soldan sağa kalır;
-  sol/sağ yerine `EdgeInsetsDirectional`/`PositionedDirectional`. Çevrilmemiş dil `upcomingLanguageNames`'te "Yakında".
-  `font_coverage_test` her çevirinin harflerini yazı tipinde arar
+- Metinler `lib/l10n/app_<dil>.arb` (kaynak `app_tr.arb`, `flutter gen-l10n`, üretilenler commit'lenir); ekranda
+  `context.s.x`, birleşik metinler `ui/l10n.dart`, ipucu `ui/hint_text.dart`; core metin üretmez. 84 dil, yeni metin
+  önce TR+EN (diğerleri İngilizce, toplu çeviriyle). Yeni dil: arb + `languageNames`. Noto/telefon yazı tipi dilleri
+  `AppTheme.notoLanguages`/`phoneFontLanguages`; sağdan sola (ar, fa, he, ps, ur) aynalanır, tahta değil
+  (`EdgeInsetsDirectional`). `font_coverage_test` her çevirinin harflerini yazı tipinde arar
 - Kayıt `GameStorage` (testte `MemoryStorage`): `progress.v1`, `savedGame.v1`, `settings.v1`, `levelRecords.v1`,
-  `wallet.v1`, `cosmetics.v1`, `ads.v1`, `daily.v1`. Yeni anahtar SharedPreferences `allowList`'e de eklenmeli
+  `wallet.v1`, `cosmetics.v1`, `ads.v1`, `daily.v1`, `purchases.v1`. Yeni anahtar `allowList`'e de eklenmeli
 - REKOR: aynı bölümün önceki çözümünü geçince. Çözülmüş bölüm = `< currentLevel`. Hamle: aynı hücreye ardışık
   dokunuş tek hamle. Hata 1 sn gecikmeli gösterilir. Süre: `elapsedBefore` + `runningSince`, Timer yok
 - Ekonomi: sayılar `game/economy.dart`, başlangıç 150 toz, ödül sadece ilk çözümde
@@ -60,7 +57,10 @@ liderlik tablosu + seri. Bilerek yok: zorluk seçimi, farklı tahta boyutları.
 - Reklam: kurallar `game/ads.dart` (ilk 10 bölüm yok, 3 çözümde bir geçiş reklamı sadece kazanma ekranından
   çıkarken, toz reklamı +10 günde 5). `AdMobService` (UMP izin), Windows/test `NoAdService`/`FakeAdService`.
   Şu an Google TEST kimlikleri; gerçekleri ancak mağazaya çıktıktan sonra, test cihazları eklenerek.
-  Reklamsız (`AdState.adFree`): geçiş reklamı yok, toz reklamı kalır; koddan (ileride satın almadan) gelir
+  Reklamsız (`AdState.adFree`): geçiş reklamı yok, toz reklamı kalır; koddan ya da satın almadan gelir
+- Satın alma `game/purchases.dart` (Play: `play_purchase_service.dart`, Windows/test `FakePurchaseService`): ürün
+  id'leri kalıcı (dust_500/1500/4000/10000, remove_ads). Önce teslim, sonra tüket (`autoConsume: false`); doğrulama
+  sadece cihazda (Spark). Fiyatlar Play Console'da (dünya $, Türkiye TL ayrı)
 - Bulut kaydı `game/cloud_save.dart`: sadece Google Play'e bağlı profil, `profiles/{uid}.save` (ayarlar ve yarım
   bölüm hariç). Bağlanınca farklı kayıt → oyuncu seçer; seçmeden asla yüklenmez; reklamsızlık hiç kaybolmaz
 - Kodlar: 8 karakter (`RedeemCodes.alphabet`, 0/O/1/I yok), hesap başına bir kez, `maxUses`/`expiresAt`
