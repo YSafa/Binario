@@ -14,6 +14,9 @@ The daily puzzle's "server" on the Firebase Spark plan (no Cloud Functions):
   ad-free, shop items; how many accounts, last day); `--list` shows how often
   each was used. New codes go to `codes/codes.txt` (git-ignored). Example:
   `npm.cmd run codes -- --dust 500 --adfree --uses 1`
+- `delete_account.mjs`: deletes an account on e-mail request
+  (`docs/delete-account.md`): `--name "Profil Adı"` lists what is stored,
+  `--yes` deletes it (profile, rows, attempts, boards, code uses, auth).
 - `test/rules.test.mjs`: rule tests against the Firestore emulator.
 
 The Firebase project id lives only in `.firebaserc` (git-ignored). Steps are

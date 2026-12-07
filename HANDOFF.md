@@ -17,17 +17,18 @@ politikası, Play Billing; çeviri ve veri güvenliği formu en sonda toplu (kap
   `server/codes/codes.txt` (git dışı). Windows'ta sahte kod `TEST-2345`
 - Kurallar: profil adı isteğe bağlı (sıralama için şart), `save` şekli, kodlar. 35 emülatör testi, YÜKLÜ.
   584 Flutter testi. 1.11.0+18 commit + push, `dist/CelestialGrid-1.11.0.apk`
+- 2026-12-07 telefonda 1.11.0 DENENDİ, ÇALIŞIYOR: gerçek kod (N378-MQT7, 1/1 kullanıldı), Google Play bağlama,
+  bulut kaydı (sunucuda bölüm 4, 695 toz, adFree), kaldır-kur-Bağla → sormadan geri geldi (yeni telefon)
 
 ## Sıradaki adım
-1. Telefonda 1.11.0: `adb install -r dist\CelestialGrid-1.11.0.apk` (1.10.0'ın üstüne, aynı imza). Gerçek kod
-   üret ve kullan (ödül penceresi, mağazada ✓ Reklamsız, ikinci kez "zaten kullandın"); bölüm çöz → Firebase'de
-   `profiles/<uid>.save` (adFree: true); kaldır-kur-Bağla → ilerleme + reklamsızlık geri gelmeli
-2. ÜRETİMDEN ÖNCE ŞART: Play uygulama imzalama anahtarının SHA-1'i Play Games kimlik bilgisine + Firebase'e
-3. Gizlilik politikası: Firebase, profil adı, bulut kaydı, kodlar (uses/{uid} hesap silinince kalır), Google
+1. ÜRETİMDEN ÖNCE ŞART: Play uygulama imzalama anahtarının SHA-1'i Play Games kimlik bilgisine + Firebase'e
+2. Gizlilik politikası: Firebase, profil adı, bulut kaydı, kodlar (uses/{uid} hesap silinince kalır), Google
    Play satın almaları, hesap silme. Kullanıcı Play Console'da ödeme profilini açacak (Billing için)
-4. Play Billing: toz paketleri + "Reklamları kaldır" (aynı `adFree` alanı). Sorular S10-S12
-5. En sonda: yeni metinlerin 82 dile çevirisi, veri güvenliği formu, sürüm 2.0.0, mağaza metni, App Check → Enforce
-6. 14 gün dolunca Üretime başvur; yayından önce AdMob gerçek kimlikler, `store/listing-tr.md` güncelle
+3. Play Billing: toz paketleri + "Reklamları kaldır" (aynı `adFree` alanı). Sorular S10-S12
+4. En sonda: yeni metinlerin 82 dile çevirisi, veri güvenliği formu, sürüm 2.0.0, mağaza metni, App Check → Enforce
+5. 14 gün dolunca Üretime başvur; yayından önce AdMob gerçek kimlikler, `store/listing-tr.md` güncelle
+6. Sonra: Ayarlarda "Bağlantıyı kes / Hesap değiştir" (Firebase oturumunu kapatır; hesap Play Oyunlar
+   uygulamasından değişir, sonra Bağla → o hesabın profili + seçim penceresi). README'deki "Tango" ifadesini markasız yap
 
 ## Denenen ve işe yaramayanlar
 - Firestore emülatörü dizin istemez; gerçek Firestore'da eşitlik + aralık sorguları bileşik dizin ister
