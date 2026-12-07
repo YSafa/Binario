@@ -6,6 +6,15 @@ Player-facing changes of Celestial Grid, newest first. Versions follow
 `+` in `pubspec.yaml` goes up by one for every APK/AAB that leaves the
 computer. Work that is not in a shared build yet goes under *Unreleased*.
 
+## 1.12.0 — 2026-12-07
+
+Test build (Google Play testing).
+
+### Added
+- Shop → "Toz": star dust packs (500, 1,500, 4,000 and 10,000) and
+  "Reklamları kaldır", bought through Google Play. Removing ads stays with
+  the Google account, also on a new phone.
+
 ## 1.11.0 — 2026-12-07
 
 Test build (phone only).
