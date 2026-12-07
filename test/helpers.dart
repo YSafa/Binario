@@ -3,6 +3,8 @@ import 'package:binario/core/difficulty.dart';
 import 'package:binario/core/generator.dart';
 import 'package:binario/core/logic_solver.dart';
 import 'package:binario/core/model.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart' show ValueKey;
 
 /// A complete, valid 6x6 solution shared by tests.
 const testSolutionRows = [
@@ -66,4 +68,13 @@ class FakeAdService implements AdService {
 
   @override
   Future<void> showPrivacyOptions() async {}
+}
+
+/// Opens the shop tab [name] (e.g. `helpers`). The tab row may scroll
+/// sideways on narrow screens, so the tab is scrolled into view first.
+Future<void> tapShopTab(WidgetTester tester, String name) async {
+  final tab = find.byKey(ValueKey('shop-tab-$name'));
+  await tester.ensureVisible(tab);
+  await tester.pumpAndSettle();
+  await tester.tap(tab);
 }

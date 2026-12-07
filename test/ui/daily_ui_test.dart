@@ -14,6 +14,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../helpers.dart';
+
 void main() {
   late DateTime now;
   late FakeDailyService service;
@@ -223,7 +225,7 @@ void main() {
     final container = await pumpApp(tester);
     await tester.tap(find.byKey(const ValueKey('shop-button')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('shop-tab-helpers')));
+    await tapShopTab(tester, 'helpers');
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
       find.byKey(const ValueKey('freeze-buy')),
@@ -261,7 +263,7 @@ void main() {
     container.read(walletProvider.notifier).pay(const Cost.dust(100));
     await tester.tap(find.byKey(const ValueKey('shop-button')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('shop-tab-helpers')));
+    await tapShopTab(tester, 'helpers');
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
       find.byKey(const ValueKey('freeze-buy')),

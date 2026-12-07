@@ -8,6 +8,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../helpers.dart';
+
 void main() {
   Future<ProviderContainer> openShop(
     WidgetTester tester, {
@@ -109,6 +111,28 @@ void main() {
     expect(find.byKey(const ValueKey('store-ads-removed')), findsOneWidget);
   });
 
+  testWidgets('tabs keep their size and scroll when they do not fit', (
+    tester,
+  ) async {
+    await openShop(tester);
+    // Six tabs do not fit 400 px at full size: the row scrolls.
+    expect(find.byKey(const ValueKey('shop-tabs-scroll')), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('shop-tabs-scroll')),
+        matching: find.byType(FittedBox),
+      ),
+      findsNothing,
+      reason: 'labels are not shrunk',
+    );
+    // Opening the dust tab from the counter brings its chip into view.
+    await tester.tap(find.byKey(const ValueKey('shop-dust-counter')));
+    await tester.pumpAndSettle();
+    final chip = tester.getRect(find.byKey(const ValueKey('shop-tab-dust')));
+    expect(chip.left, greaterThanOrEqualTo(0));
+    expect(chip.right, lessThanOrEqualTo(400));
+  });
+
   testWidgets('the inventory has no dust tab', (tester) async {
     await openShop(tester, button: 'inventory-button');
     expect(find.byKey(const ValueKey('shop-tab-dust')), findsNothing);
@@ -159,7 +183,7 @@ void main() {
 
   testWidgets('a bought star shape is used by the whole app', (tester) async {
     final container = await openShop(tester);
-    await tester.tap(find.byKey(const ValueKey('shop-tab-stars')));
+    await tapShopTab(tester, 'stars');
     await tester.pump();
     await tester.tap(find.byKey(const ValueKey('shop-item-star.nova')));
     await tester.pump();
@@ -188,7 +212,7 @@ void main() {
       tester.element(find.byKey(const ValueKey('shop-back'))),
     ).extension<AppColors>()!.star;
 
-    await tester.tap(find.byKey(const ValueKey('shop-tab-colors')));
+    await tapShopTab(tester, 'colors');
     await tester.pump();
     await tester.tap(find.byKey(const ValueKey('color-slot-moon')));
     await tester.pump();
@@ -226,7 +250,7 @@ void main() {
     expect(find.byKey(const ValueKey('shop-buy')), findsNothing);
 
     // Recolour the stars with an owned colour.
-    await tester.tap(find.byKey(const ValueKey('shop-tab-colors')));
+    await tapShopTab(tester, 'colors');
     await tester.pump();
     await tester.tap(find.byKey(const ValueKey('shop-item-color.fde047')));
     await tester.pump();
@@ -243,7 +267,7 @@ void main() {
     tester,
   ) async {
     final container = await openShop(tester, button: 'inventory-button');
-    await tester.tap(find.byKey(const ValueKey('shop-tab-colors')));
+    await tapShopTab(tester, 'colors');
     await tester.pump();
     await tester.tap(find.byKey(const ValueKey('color-slot-moon')));
     await tester.pump();
@@ -263,7 +287,7 @@ void main() {
 
   testWidgets('helpers: pick an amount, confirm, buy', (tester) async {
     final container = await openShop(tester, dust: 32);
-    await tester.tap(find.byKey(const ValueKey('shop-tab-helpers')));
+    await tapShopTab(tester, 'helpers');
     await tester.pump();
     String amount(String helper) => tester
         .widget<Text>(find.byKey(ValueKey('helper-$helper-amount')))

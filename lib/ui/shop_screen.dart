@@ -528,8 +528,11 @@ class _PreviewBoard extends StatelessWidget {
   }
 }
 
-/// The row of tab chips.
-class _Tabs extends StatelessWidget {
+/// The row of tab chips. When they all fit, they share the width evenly;
+/// otherwise each keeps its natural size and the row scrolls sideways
+/// (with a fade at the cut-off edge), and the tab in use is scrolled into
+/// view, so labels are never shrunk.
+class _Tabs extends StatefulWidget {
   const _Tabs({required this.tabs, required this.current, required this.onTap});
 
   final List<_Tab> tabs;
@@ -537,43 +540,137 @@ class _Tabs extends StatelessWidget {
   final ValueChanged<_Tab> onTap;
 
   @override
+  State<_Tabs> createState() => _TabsState();
+}
+
+class _TabsState extends State<_Tabs> {
+  static const _gap = 6.0;
+  static const _padding = 14.0;
+
+  final _keys = <_Tab, GlobalKey>{};
+
+  GlobalKey _keyOf(_Tab tab) => _keys.putIfAbsent(tab, GlobalKey.new);
+
+  @override
+  void didUpdateWidget(_Tabs old) {
+    super.didUpdateWidget(old);
+    if (old.current != widget.current) _showCurrent();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _showCurrent();
+  }
+
+  /// Scrolls the tab in use into view (after this frame's layout).
+  void _showCurrent() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final chip = _keys[widget.current]?.currentContext;
+      if (chip == null || !chip.mounted) return;
+      Scrollable.ensureVisible(
+        chip,
+        alignment: 0.5,
+        duration: const Duration(milliseconds: 250),
+        curve: Curves.easeOut,
+      );
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    return Row(
-      children: [
-        for (final tab in tabs) ...[
-          if (tab != _Tab.themes) const SizedBox(width: 6),
-          Expanded(
-            child: InkWell(
-              key: ValueKey('shop-tab-${tab.name}'),
-              borderRadius: BorderRadius.circular(999),
-              onTap: () => onTap(tab),
-              child: Container(
-                padding: const EdgeInsets.symmetric(vertical: 9),
-                decoration: BoxDecoration(
-                  color: tab == current
-                      ? c.cyan.withValues(alpha: 0.12)
-                      : c.glassFill,
-                  borderRadius: BorderRadius.circular(999),
-                  border: Border.all(
-                    color: tab == current ? c.cyanBorder : c.glassBorder,
-                  ),
-                ),
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    context.s.upper(tab.label(context.s)),
-                    style: AppTheme.label(
-                      size: 11,
-                      color: tab == current ? c.cyan : c.textMuted,
-                    ),
-                  ),
-                ),
-              ),
+    final s = context.s;
+    final scaler = MediaQuery.textScalerOf(context);
+    TextStyle styleOf(_Tab tab) => AppTheme.label(
+      size: 11,
+      color: tab == widget.current ? c.cyan : c.textMuted,
+    );
+    // The width every label needs at its normal size.
+    double labelWidth(_Tab tab) {
+      final painter = TextPainter(
+        text: TextSpan(text: s.upper(tab.label(s)), style: styleOf(tab)),
+        textDirection: Directionality.of(context),
+        textScaler: scaler,
+        maxLines: 1,
+      )..layout();
+      final width = painter.width;
+      painter.dispose();
+      return width;
+    }
+
+    Widget chip(_Tab tab, {required bool natural}) => InkWell(
+      key: ValueKey('shop-tab-${tab.name}'),
+      borderRadius: BorderRadius.circular(999),
+      onTap: () => widget.onTap(tab),
+      child: Container(
+        key: _keyOf(tab),
+        padding: EdgeInsets.symmetric(
+          vertical: 9,
+          horizontal: natural ? _padding : 4,
+        ),
+        decoration: BoxDecoration(
+          color: tab == widget.current
+              ? c.cyan.withValues(alpha: 0.12)
+              : c.glassFill,
+          borderRadius: BorderRadius.circular(999),
+          border: Border.all(
+            color: tab == widget.current ? c.cyanBorder : c.glassBorder,
+          ),
+        ),
+        child: Text(
+          s.upper(tab.label(s)),
+          maxLines: 1,
+          textAlign: TextAlign.center,
+          style: styleOf(tab),
+        ),
+      ),
+    );
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final tabs = widget.tabs;
+        // Room each chip needs when the width is shared evenly.
+        final share =
+            (constraints.maxWidth - _gap * (tabs.length - 1)) / tabs.length;
+        final fits = tabs.every((tab) => labelWidth(tab) + 2 * 4 + 2 <= share);
+        if (fits) {
+          return Row(
+            children: [
+              for (final tab in tabs) ...[
+                if (tab != tabs.first) const SizedBox(width: _gap),
+                Expanded(child: chip(tab, natural: false)),
+              ],
+            ],
+          );
+        }
+        return ShaderMask(
+          // Fades the edges, so the row reads as scrollable.
+          shaderCallback: (rect) => const LinearGradient(
+            colors: [
+              Colors.transparent,
+              Colors.black,
+              Colors.black,
+              Colors.transparent,
+            ],
+            stops: [0, 0.04, 0.92, 1],
+          ).createShader(rect),
+          blendMode: BlendMode.dstIn,
+          child: SingleChildScrollView(
+            key: const ValueKey('shop-tabs-scroll'),
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 4),
+            child: Row(
+              children: [
+                for (final tab in tabs) ...[
+                  if (tab != tabs.first) const SizedBox(width: _gap),
+                  chip(tab, natural: true),
+                ],
+              ],
             ),
           ),
-        ],
-      ],
+        );
+      },
     );
   }
 }
