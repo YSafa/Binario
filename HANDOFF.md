@@ -2,7 +2,7 @@
 _Son güncelleme: 2026-12-08_
 
 ## Şu anki hedef
-2.0.0 Google incelemesinde (kapalı test). Onaylanınca telefonda dene; 14 gün dolunca (≈ 2026-12-20) üretime başvur.
+2.0.0 onaylandı, kapalı testte (Alpha) yayında. Telefonda dene; 14 gün dolunca (≈ 2026-12-20) üretime başvur.
 
 ## Son oturumda yapılanlar
 - 1.13.0: günlük bulmaca bildirimi (çözümden 24 sa sonra, gece → 09:00), telefonda `dumpsys alarm` ile doğrulandı
@@ -12,14 +12,13 @@ _Son güncelleme: 2026-12-08_
 - Veri güvenliği formu 2.0'a göre (ad, kullanıcı kimliği, işlem geçmişi, diğer işlemler; anonim hesap + silme URL'si)
 - 2.0.0+21: CHANGELOG, `store/listing-*.md`, yeni ekran görüntüleri (TR + `docs/screenshots/en/`, günlük/sıralama/
   mağaza dahil), AAB `dist/CelestialGrid-2.0.0.aab`. Play: kapalı test (Alpha) sürümü + sürüm notları + İngilizce
-  mağaza metni + 7 EN görüntü + veri güvenliği → 5 değişiklik incelemeye gönderildi
-- Türkçe (tr-TR) mağaza girişi eklendi ve kaydedildi: Yayın özeti'nde bekliyor, görsel yok (yoksa EN görüntüler
-  kullanılır). Şimdi göndermek 2.0.0 incelemesini baştan başlatır → bilinçli olarak bekletildi
+  mağaza metni + 7 EN görüntü + veri güvenliği → 8 Aralık'ta onaylandı ve yayınlandı
+- Türkçe (tr-TR) mağaza girişi (görselsiz, EN görüntüler kullanılır) 2.0.0 onayından sonra incelemeye gönderildi
 - Günlük bulmaca stoku: son gün 2027-12-05 (362 gün)
 
 ## Sıradaki adım
-1. 2.0.0 onaylanınca Yayın özeti'nden Türkçe girişi gönder (istersen önce `docs/screenshots/*.png` TR görüntüleri)
-2. 2.0.0 onaylanınca telefonda Play'den güncelle, günlük + satın alma + bulut kaydını dene
+1. Türkçe giriş onayını bekle (istersen sonra `docs/screenshots/*.png` TR görüntülerini ekle)
+2. Telefonda Play'den 2.0.0'a güncelle, günlük + satın alma + bulut kaydını dene
 3. Testerlar sürümü aldıktan sonra Firebase'de App Check isteklerine bak → Enforce
 4. ≈ 2026-12-20: Kontrol paneli → Üretime başvur (12 tester × 14 gün; 08.12'de 2. gündü). Yayından önce AdMob
    gerçek kimlikler (test cihazı ekleyerek), Play ürün adlarının Türkçesi (ürün → Çevirileri yönet)
