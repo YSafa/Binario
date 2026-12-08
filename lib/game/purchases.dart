@@ -146,7 +146,7 @@ class FakePurchaseService implements PurchaseService {
     StoreItem.dust1500: '₺79,99',
     StoreItem.dust4000: '₺179,99',
     StoreItem.dust10000: '₺379,99',
-    StoreItem.removeAds: '₺99,99',
+    StoreItem.removeAds: '₺69,90',
   };
 
   @override

@@ -715,269 +715,256 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get daily => 'Daily puzzle';
+  String get daily => '每日谜题';
 
   @override
   String dailyWithDifficulty(String difficulty) {
-    return 'Daily puzzle · $difficulty';
+    return '每日谜题 · $difficulty';
   }
 
   @override
-  String get continueDaily => 'Continue daily puzzle';
+  String get continueDaily => '继续每日谜题';
 
   @override
   String todaysRanking(int rank) {
-    return 'Today\'s ranking · #$rank';
+    return '今日排名 · 第$rank名';
   }
 
   @override
   String nextDailyIn(String time) {
-    return 'New puzzle in $time';
+    return '距新谜题 $time';
   }
 
   @override
   String hoursMinutes(int hours, int minutes) {
-    return '$hours h $minutes min';
+    return '$hours小时$minutes分';
   }
 
   @override
-  String get difficultyEasy => 'Easy';
+  String get difficultyEasy => '简单';
 
   @override
-  String get difficultyMedium => 'Medium';
+  String get difficultyMedium => '中等';
 
   @override
-  String get difficultyHard => 'Hard';
+  String get difficultyHard => '困难';
 
   @override
-  String get dailyLabel => 'Daily';
+  String get dailyLabel => '每日';
 
   @override
-  String get dailyStartBody =>
-      'Only your first attempt counts. The clock stops while you are away from the puzzle.';
+  String get dailyStartBody => '只有第一次尝试才算数。离开谜题时计时会暂停。';
 
   @override
   String dailyHelpers(int hints, int undos) {
-    return 'Helpers in this puzzle: Hint ×$hints, Undo ×$undos. No Flawless.';
+    return '本谜题的助手：提示 ×$hints，撤销 ×$undos。没有无误。';
   }
 
   @override
-  String get dailyStart => 'Start';
+  String get dailyStart => '开始';
 
   @override
-  String get dailyOfflineTitle => 'No internet';
+  String get dailyOfflineTitle => '无网络连接';
 
   @override
-  String get dailyOfflineBody =>
-      'The daily puzzle needs an internet connection. Try again once you are online.';
+  String get dailyOfflineBody => '每日谜题需要网络连接。联网后请再试一次。';
 
   @override
-  String get dailyNotReady =>
-      'Today\'s puzzle is not ready yet. Try again a little later.';
+  String get dailyNotReady => '今天的谜题还没准备好。请稍后再试。';
 
   @override
-  String get dailyClosed =>
-      'This day\'s puzzle is closed. The next one starts at 00:00 UTC.';
+  String get dailyClosed => '这一天的谜题已关闭。下一个谜题在 00:00 UTC 开始。';
 
   @override
-  String get dailyFailed => 'Something went wrong. Try again a little later.';
+  String get dailyFailed => '出了点问题。请稍后再试。';
 
   @override
-  String get dailyHelperUsedUp => 'This helper is used up for today\'s puzzle.';
+  String get dailyHelperUsedUp => '本次每日谜题中，这个助手已用完。';
 
   @override
-  String get profileNameTitle => 'Profile name';
+  String get profileNameTitle => '昵称';
 
   @override
   String profileNameBody(int min, int max) {
-    return 'Others see this name on the leaderboard. $min–$max letters or digits, with single spaces between words.';
+    return '其他玩家会在排行榜上看到这个名字。$min–$max 个字母或数字，单词之间只能有一个空格。';
   }
 
   @override
-  String get profileNameHint => 'Your name';
+  String get profileNameHint => '你的名字';
 
   @override
-  String get profileNameInvalid => 'This name does not fit the rules.';
+  String get profileNameInvalid => '这个名字不符合规则。';
 
   @override
-  String get save => 'Save';
+  String get save => '保存';
 
   @override
-  String get dailySending => 'Sending your result…';
+  String get dailySending => '正在发送成绩…';
 
   @override
-  String get dailySendFailed =>
-      'Your result could not be sent. It will be sent once you are online.';
+  String get dailySendFailed => '成绩发送失败。联网后会自动发送。';
 
   @override
-  String get retry => 'Try again';
+  String get retry => '重试';
 
   @override
   String dailyYourRank(int rank, int players) {
-    return 'Your place: $rank of $players';
+    return '你的名次：$players 人中第 $rank 名';
   }
 
   @override
-  String get leaderboard => 'Leaderboard';
+  String get leaderboard => '排行榜';
 
   @override
-  String get leaderboardToday => 'Today';
+  String get leaderboardToday => '今天';
 
   @override
-  String get leaderboardYesterday => 'Yesterday';
+  String get leaderboardYesterday => '昨天';
 
   @override
-  String get leaderboardNote => 'The day changes at 00:00 UTC';
+  String get leaderboardNote => '每天 00:00 UTC 换日';
 
   @override
-  String get leaderboardEmpty => 'Nobody has solved it yet.';
+  String get leaderboardEmpty => '还没有人解开。';
 
   @override
-  String get leaderboardNotPlayed => 'You did not solve this day\'s puzzle.';
+  String get leaderboardNotPlayed => '你没有解开这一天的谜题。';
 
   @override
   String leaderboardPrizes(int first, int second, int third) {
-    return 'Prizes for the top 3: $first / $second / $third star dust';
+    return '前三名奖励：$first / $second / $third 星尘';
   }
 
   @override
-  String get streakTitle => 'Daily streak';
+  String get streakTitle => '每日连胜';
 
   @override
   String streakDays(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n days',
-      one: '1 day',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n天');
     return '$_temp0';
   }
 
   @override
   String streakFreezes(int have, int max) {
-    return 'Freezes: $have / $max';
+    return '冻结：$have / $max';
   }
 
   @override
   String streakRules(int week, int bonus) {
-    return 'Solve the daily puzzle every day to grow your streak. A freeze saves a missed day but does not add to the streak. Every $week days you earn +$bonus star dust.';
+    return '每天完成每日谜题，连胜就会增长。冻结可以保住错过的一天，但不会增加连胜天数。每 $week 天可获得 +$bonus 星尘。';
   }
 
   @override
   String streakFreezeRefill(int solves) {
-    return 'Solve $solves more daily puzzles to earn a freeze.';
+    return '再完成 $solves 个每日谜题即可获得一个冻结。';
   }
 
   @override
-  String get streakFreezeFull =>
-      'Your freezes are full. A new one starts building up once you use one.';
+  String get streakFreezeFull => '冻结已满。用掉一个后，新的冻结会开始积累。';
 
   @override
-  String get prizeTitle => 'Congratulations!';
+  String get prizeTitle => '恭喜！';
 
   @override
   String prizeBody(int rank, int dust) {
-    return 'You placed #$rank in yesterday\'s daily puzzle! +$dust star dust';
+    return '你在昨天的每日谜题中获得第$rank名！+$dust 星尘';
   }
 
   @override
-  String get freezeName => 'Streak freeze';
+  String get freezeName => '连胜冻结';
 
   @override
   String freezeInfo(int max) {
-    return 'Keeps your daily streak when you miss a day. You can hold up to $max.';
+    return '错过一天时保住你的每日连胜。最多可持有 $max 个。';
   }
 
   @override
-  String get freezeBuy => 'Buy';
+  String get freezeBuy => '购买';
 
   @override
   String freezeConfirm(int price) {
-    return 'Buy 1 streak freeze for $price star dust?';
+    return '花 $price 星尘购买 1 个连胜冻结？';
   }
 
   @override
-  String get freezeBought => 'Streak freeze bought.';
+  String get freezeBought => '已购买连胜冻结。';
 
   @override
-  String get profileName => 'Profile name';
+  String get profileName => '昵称';
 
   @override
-  String get change => 'Change';
+  String get change => '更改';
 
   @override
   String freezeFull(int max) {
-    return 'You can hold at most $max freezes.';
+    return '最多只能持有 $max 个冻结。';
   }
 
   @override
   String get googlePlay => 'Google Play';
 
   @override
-  String get linkGooglePlay => 'Link';
+  String get linkGooglePlay => '关联';
 
   @override
-  String get linkedGooglePlay => 'Linked';
+  String get linkedGooglePlay => '已关联';
 
   @override
   String get linkedGooglePlayDone =>
-      'Your profile is linked to Google Play. Link it on a new phone too and your name, streak and progress come along.';
+      '你的资料已关联到 Google Play。在新手机上也关联后，名字、连胜和进度都会一起带过来。';
 
   @override
-  String get linkedGooglePlaySwitched =>
-      'Switched to the profile of this Google Play account.';
+  String get linkedGooglePlaySwitched => '已切换到此 Google Play 账号的资料。';
 
   @override
-  String get linkFailed => 'Could not link to Google Play. Try again.';
+  String get linkFailed => '无法关联 Google Play。请重试。';
 
   @override
-  String get unlinkTitle => 'Unlink Google Play?';
+  String get unlinkTitle => '取消关联 Google Play？';
 
   @override
   String get unlinkBody =>
-      'Your progress stays on this phone; your cloud save, name and streak stay with the Google Play account. To switch accounts, change the account in the Play Games app first, then tap Link here again.';
+      '你的进度保留在这台手机上；云存档、名字和连胜保留在 Google Play 账号中。要切换账号，请先在 Play Games 应用中更换账号，然后在这里再次点按“关联”。';
 
   @override
-  String get unlink => 'Unlink';
+  String get unlink => '取消关联';
 
   @override
-  String get unlinkDone => 'Google Play is unlinked.';
+  String get unlinkDone => '已取消关联 Google Play。';
 
   @override
-  String get adFreeActive => 'Ad-free';
+  String get adFreeActive => '无广告';
 
   @override
-  String get redeemCode => 'Redeem a code';
+  String get redeemCode => '使用兑换码';
 
   @override
-  String get redeemCodeBody =>
-      'Type the code you were given. Each code works once per account.';
+  String get redeemCodeBody => '输入你收到的兑换码。每个兑换码每个账号只能使用一次。';
 
   @override
-  String get redeem => 'Redeem';
+  String get redeem => '兑换';
 
   @override
-  String get codeInvalid => 'This code is not valid. Check the letters.';
+  String get codeInvalid => '兑换码无效。请检查字母。';
 
   @override
-  String get codeAlreadyUsed => 'You already used this code.';
+  String get codeAlreadyUsed => '你已经使用过这个兑换码。';
 
   @override
-  String get codeUsedUp => 'This code has been used up.';
+  String get codeUsedUp => '这个兑换码的使用次数已满。';
 
   @override
-  String get codeExpired => 'This code has expired.';
+  String get codeExpired => '这个兑换码已过期。';
 
   @override
-  String get codeOffline => 'Redeeming a code needs an internet connection.';
+  String get codeOffline => '使用兑换码需要网络连接。';
 
   @override
-  String get codeRedeemed => 'Code redeemed';
+  String get codeRedeemed => '兑换成功';
 
   @override
   String codeRewardDust(int dust) {
-    return '+$dust star dust';
+    return '+$dust 星尘';
   }
 
   @override
@@ -986,23 +973,21 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get codeRewardAdFree => 'Ads removed';
+  String get codeRewardAdFree => '已移除广告';
 
   @override
   String codeRewardItem(String name) {
-    return 'New: $name';
+    return '新获得：$name';
   }
 
   @override
-  String get codeRewardNothingNew =>
-      'You already have everything this code gives.';
+  String get codeRewardNothingNew => '这个兑换码的内容你都已拥有。';
 
   @override
-  String get codeAdFreeLinkTip =>
-      'Link Google Play (Settings) and ad-free play comes along to a new phone.';
+  String get codeAdFreeLinkTip => '关联 Google Play（设置）后，换新手机也能免广告。';
 
   @override
-  String get shopDust => 'Dust';
+  String get shopDust => '星尘';
 
   @override
   String dustPack(int dust) {
@@ -1011,20 +996,19 @@ class AppLocalizationsZh extends AppLocalizations {
     );
     final String dustString = dustNumberFormat.format(dust);
 
-    return '$dustString star dust';
+    return '$dustString 星尘';
   }
 
   @override
   String dustBonus(int percent) {
-    return '$percent% more';
+    return '多送 $percent%';
   }
 
   @override
-  String get removeAds => 'Remove ads';
+  String get removeAds => '移除广告';
 
   @override
-  String get removeAdsBody =>
-      'No more ads between levels. Stays with your Google account, also on a new phone.';
+  String get removeAdsBody => '关卡之间不再出现广告。保存在你的 Google 账号中，新手机上同样有效。';
 
   @override
   String dustBought(int dust) {
@@ -1033,98 +1017,93 @@ class AppLocalizationsZh extends AppLocalizations {
     );
     final String dustString = dustNumberFormat.format(dust);
 
-    return '$dustString star dust added.';
+    return '已添加 $dustString 星尘。';
   }
 
   @override
-  String get storePending =>
-      'Payment pending. It is added as soon as it goes through.';
+  String get storePending => '付款处理中。完成后会立即添加。';
 
   @override
-  String get storeFailed => 'The purchase did not go through. Try again.';
+  String get storeFailed => '购买未完成。请重试。';
 
   @override
-  String get storeUnavailable =>
-      'Purchases are not available right now. Make sure Google Play Store is installed and up to date.';
+  String get storeUnavailable => '目前无法购买。请确认已安装最新版 Google Play 商店。';
 
   @override
-  String get dailyReminder => 'Daily reminder';
+  String get dailyReminder => '每日提醒';
 
   @override
-  String get reminderTitle => 'A new daily puzzle is ready';
+  String get reminderTitle => '新的每日谜题已就绪';
 
   @override
-  String get reminderBody => 'Today\'s puzzle is waiting for you.';
+  String get reminderBody => '今天的谜题在等你。';
 
   @override
   String reminderBodyStreak(int count) {
-    return 'Keep your $count-day streak going!';
+    return '继续保持你的 $count 天连胜！';
   }
 
   @override
-  String get reminderAskTitle => 'Remind you tomorrow?';
+  String get reminderAskTitle => '明天提醒你？';
 
   @override
-  String get reminderAskBody =>
-      'We can send a notification when the next daily puzzle is ready. You can turn it off in Settings any time.';
+  String get reminderAskBody => '下一个每日谜题准备好时，我们可以发通知给你。你随时可以在设置中关闭。';
 
   @override
-  String get reminderAskYes => 'Yes, remind me';
+  String get reminderAskYes => '好，提醒我';
 
   @override
-  String get reminderAskNo => 'Not now';
+  String get reminderAskNo => '以后再说';
 
   @override
-  String get reminderDenied =>
-      'Notifications are off for this app. You can allow them in the phone\'s settings.';
+  String get reminderDenied => '此应用的通知已关闭。你可以在手机设置中开启。';
 
   @override
-  String get cloudSaveTitle => 'Cloud save found';
+  String get cloudSaveTitle => '发现云存档';
 
   @override
-  String get cloudSaveBody =>
-      'This Google Play account has other progress saved. Which one do you want to keep? The other one is replaced.';
+  String get cloudSaveBody => '此 Google Play 账号中保存了其他进度。要保留哪一个？另一个将被替换。';
 
   @override
   String cloudSaveCloud(int level, int dust) {
-    return 'Cloud: Level $level · $dust star dust';
+    return '云端：第$level关 · $dust 星尘';
   }
 
   @override
   String cloudSavePhone(int level, int dust) {
-    return 'This phone: Level $level · $dust star dust';
+    return '本机：第$level关 · $dust 星尘';
   }
 
   @override
-  String get cloudSaveUseCloud => 'Cloud';
+  String get cloudSaveUseCloud => '云端';
 
   @override
-  String get cloudSaveUsePhone => 'This phone';
+  String get cloudSaveUsePhone => '本机';
 
   @override
   String cloudSaveRestored(int level) {
-    return 'Cloud save loaded: Level $level.';
+    return '已载入云存档：第$level关。';
   }
 
   @override
-  String get deleteAccount => 'Delete my account';
+  String get deleteAccount => '删除我的账号';
 
   @override
-  String get deleteAccountTitle => 'Delete your account?';
+  String get deleteAccountTitle => '删除你的账号？';
 
   @override
   String get deleteAccountBody =>
-      'Your profile name, streak, cloud save and leaderboard rows are deleted. Your level progress and star dust stay on this phone. This cannot be undone.';
+      '你的昵称、连胜、云存档和排行榜记录将被删除。关卡进度和星尘保留在这台手机上。此操作无法撤销。';
 
   @override
-  String get deleteAccountDone => 'Your account was deleted.';
+  String get deleteAccountDone => '你的账号已删除。';
 
   @override
-  String get delete => 'Delete';
+  String get delete => '删除';
 
   @override
   String dailyServerError(String code) {
-    return 'Something went wrong on the server ($code). Try again a little later.';
+    return '服务器出了问题（$code）。请稍后再试。';
   }
 }
 
@@ -1838,269 +1817,256 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get daily => 'Daily puzzle';
+  String get daily => '每日謎題';
 
   @override
   String dailyWithDifficulty(String difficulty) {
-    return 'Daily puzzle · $difficulty';
+    return '每日謎題 · $difficulty';
   }
 
   @override
-  String get continueDaily => 'Continue daily puzzle';
+  String get continueDaily => '繼續每日謎題';
 
   @override
   String todaysRanking(int rank) {
-    return 'Today\'s ranking · #$rank';
+    return '今日排名 · 第$rank名';
   }
 
   @override
   String nextDailyIn(String time) {
-    return 'New puzzle in $time';
+    return '距新謎題 $time';
   }
 
   @override
   String hoursMinutes(int hours, int minutes) {
-    return '$hours h $minutes min';
+    return '$hours小時$minutes分';
   }
 
   @override
-  String get difficultyEasy => 'Easy';
+  String get difficultyEasy => '簡單';
 
   @override
-  String get difficultyMedium => 'Medium';
+  String get difficultyMedium => '中等';
 
   @override
-  String get difficultyHard => 'Hard';
+  String get difficultyHard => '困難';
 
   @override
-  String get dailyLabel => 'Daily';
+  String get dailyLabel => '每日';
 
   @override
-  String get dailyStartBody =>
-      'Only your first attempt counts. The clock stops while you are away from the puzzle.';
+  String get dailyStartBody => '只有第一次嘗試才算數。離開謎題時計時會暫停。';
 
   @override
   String dailyHelpers(int hints, int undos) {
-    return 'Helpers in this puzzle: Hint ×$hints, Undo ×$undos. No Flawless.';
+    return '本謎題的幫手：提示 ×$hints，復原 ×$undos。沒有無誤。';
   }
 
   @override
-  String get dailyStart => 'Start';
+  String get dailyStart => '開始';
 
   @override
-  String get dailyOfflineTitle => 'No internet';
+  String get dailyOfflineTitle => '沒有網路連線';
 
   @override
-  String get dailyOfflineBody =>
-      'The daily puzzle needs an internet connection. Try again once you are online.';
+  String get dailyOfflineBody => '每日謎題需要網路連線。連上網路後請再試一次。';
 
   @override
-  String get dailyNotReady =>
-      'Today\'s puzzle is not ready yet. Try again a little later.';
+  String get dailyNotReady => '今天的謎題還沒準備好。請稍後再試。';
 
   @override
-  String get dailyClosed =>
-      'This day\'s puzzle is closed. The next one starts at 00:00 UTC.';
+  String get dailyClosed => '這一天的謎題已關閉。下一個謎題在 00:00 UTC 開始。';
 
   @override
-  String get dailyFailed => 'Something went wrong. Try again a little later.';
+  String get dailyFailed => '發生了一點問題。請稍後再試。';
 
   @override
-  String get dailyHelperUsedUp => 'This helper is used up for today\'s puzzle.';
+  String get dailyHelperUsedUp => '本次每日謎題中，這個幫手已用完。';
 
   @override
-  String get profileNameTitle => 'Profile name';
+  String get profileNameTitle => '暱稱';
 
   @override
   String profileNameBody(int min, int max) {
-    return 'Others see this name on the leaderboard. $min–$max letters or digits, with single spaces between words.';
+    return '其他玩家會在排行榜上看到這個名字。$min–$max 個字母或數字，單字之間只能有一個空格。';
   }
 
   @override
-  String get profileNameHint => 'Your name';
+  String get profileNameHint => '你的名字';
 
   @override
-  String get profileNameInvalid => 'This name does not fit the rules.';
+  String get profileNameInvalid => '這個名字不符合規則。';
 
   @override
-  String get save => 'Save';
+  String get save => '儲存';
 
   @override
-  String get dailySending => 'Sending your result…';
+  String get dailySending => '正在傳送成績…';
 
   @override
-  String get dailySendFailed =>
-      'Your result could not be sent. It will be sent once you are online.';
+  String get dailySendFailed => '成績傳送失敗。連上網路後會自動傳送。';
 
   @override
-  String get retry => 'Try again';
+  String get retry => '重試';
 
   @override
   String dailyYourRank(int rank, int players) {
-    return 'Your place: $rank of $players';
+    return '你的名次：$players 人中第 $rank 名';
   }
 
   @override
-  String get leaderboard => 'Leaderboard';
+  String get leaderboard => '排行榜';
 
   @override
-  String get leaderboardToday => 'Today';
+  String get leaderboardToday => '今天';
 
   @override
-  String get leaderboardYesterday => 'Yesterday';
+  String get leaderboardYesterday => '昨天';
 
   @override
-  String get leaderboardNote => 'The day changes at 00:00 UTC';
+  String get leaderboardNote => '每天 00:00 UTC 換日';
 
   @override
-  String get leaderboardEmpty => 'Nobody has solved it yet.';
+  String get leaderboardEmpty => '還沒有人解開。';
 
   @override
-  String get leaderboardNotPlayed => 'You did not solve this day\'s puzzle.';
+  String get leaderboardNotPlayed => '你沒有解開這一天的謎題。';
 
   @override
   String leaderboardPrizes(int first, int second, int third) {
-    return 'Prizes for the top 3: $first / $second / $third star dust';
+    return '前三名獎勵：$first / $second / $third 星塵';
   }
 
   @override
-  String get streakTitle => 'Daily streak';
+  String get streakTitle => '每日連勝';
 
   @override
   String streakDays(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n days',
-      one: '1 day',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n天');
     return '$_temp0';
   }
 
   @override
   String streakFreezes(int have, int max) {
-    return 'Freezes: $have / $max';
+    return '凍結：$have / $max';
   }
 
   @override
   String streakRules(int week, int bonus) {
-    return 'Solve the daily puzzle every day to grow your streak. A freeze saves a missed day but does not add to the streak. Every $week days you earn +$bonus star dust.';
+    return '每天完成每日謎題，連勝就會增長。凍結可以保住錯過的一天，但不會增加連勝天數。每 $week 天可獲得 +$bonus 星塵。';
   }
 
   @override
   String streakFreezeRefill(int solves) {
-    return 'Solve $solves more daily puzzles to earn a freeze.';
+    return '再完成 $solves 個每日謎題即可獲得一個凍結。';
   }
 
   @override
-  String get streakFreezeFull =>
-      'Your freezes are full. A new one starts building up once you use one.';
+  String get streakFreezeFull => '凍結已滿。用掉一個後，新的凍結會開始累積。';
 
   @override
-  String get prizeTitle => 'Congratulations!';
+  String get prizeTitle => '恭喜！';
 
   @override
   String prizeBody(int rank, int dust) {
-    return 'You placed #$rank in yesterday\'s daily puzzle! +$dust star dust';
+    return '你在昨天的每日謎題中獲得第$rank名！+$dust 星塵';
   }
 
   @override
-  String get freezeName => 'Streak freeze';
+  String get freezeName => '連勝凍結';
 
   @override
   String freezeInfo(int max) {
-    return 'Keeps your daily streak when you miss a day. You can hold up to $max.';
+    return '錯過一天時保住你的每日連勝。最多可持有 $max 個。';
   }
 
   @override
-  String get freezeBuy => 'Buy';
+  String get freezeBuy => '購買';
 
   @override
   String freezeConfirm(int price) {
-    return 'Buy 1 streak freeze for $price star dust?';
+    return '花 $price 星塵購買 1 個連勝凍結？';
   }
 
   @override
-  String get freezeBought => 'Streak freeze bought.';
+  String get freezeBought => '已購買連勝凍結。';
 
   @override
-  String get profileName => 'Profile name';
+  String get profileName => '暱稱';
 
   @override
-  String get change => 'Change';
+  String get change => '變更';
 
   @override
   String freezeFull(int max) {
-    return 'You can hold at most $max freezes.';
+    return '最多只能持有 $max 個凍結。';
   }
 
   @override
   String get googlePlay => 'Google Play';
 
   @override
-  String get linkGooglePlay => 'Link';
+  String get linkGooglePlay => '連結';
 
   @override
-  String get linkedGooglePlay => 'Linked';
+  String get linkedGooglePlay => '已連結';
 
   @override
   String get linkedGooglePlayDone =>
-      'Your profile is linked to Google Play. Link it on a new phone too and your name, streak and progress come along.';
+      '你的個人資料已連結到 Google Play。在新手機上也連結後，名字、連勝和進度都會一起帶過來。';
 
   @override
-  String get linkedGooglePlaySwitched =>
-      'Switched to the profile of this Google Play account.';
+  String get linkedGooglePlaySwitched => '已切換到此 Google Play 帳號的個人資料。';
 
   @override
-  String get linkFailed => 'Could not link to Google Play. Try again.';
+  String get linkFailed => '無法連結 Google Play。請重試。';
 
   @override
-  String get unlinkTitle => 'Unlink Google Play?';
+  String get unlinkTitle => '取消連結 Google Play？';
 
   @override
   String get unlinkBody =>
-      'Your progress stays on this phone; your cloud save, name and streak stay with the Google Play account. To switch accounts, change the account in the Play Games app first, then tap Link here again.';
+      '你的進度會保留在這支手機上；雲端存檔、名字和連勝保留在 Google Play 帳號中。若要切換帳號，請先在 Play Games 應用程式中更換帳號，然後在這裡再次輕觸「連結」。';
 
   @override
-  String get unlink => 'Unlink';
+  String get unlink => '取消連結';
 
   @override
-  String get unlinkDone => 'Google Play is unlinked.';
+  String get unlinkDone => '已取消連結 Google Play。';
 
   @override
-  String get adFreeActive => 'Ad-free';
+  String get adFreeActive => '無廣告';
 
   @override
-  String get redeemCode => 'Redeem a code';
+  String get redeemCode => '使用兌換碼';
 
   @override
-  String get redeemCodeBody =>
-      'Type the code you were given. Each code works once per account.';
+  String get redeemCodeBody => '輸入你收到的兌換碼。每個兌換碼每個帳號只能使用一次。';
 
   @override
-  String get redeem => 'Redeem';
+  String get redeem => '兌換';
 
   @override
-  String get codeInvalid => 'This code is not valid. Check the letters.';
+  String get codeInvalid => '兌換碼無效。請檢查字母。';
 
   @override
-  String get codeAlreadyUsed => 'You already used this code.';
+  String get codeAlreadyUsed => '你已經使用過這個兌換碼。';
 
   @override
-  String get codeUsedUp => 'This code has been used up.';
+  String get codeUsedUp => '這個兌換碼的使用次數已滿。';
 
   @override
-  String get codeExpired => 'This code has expired.';
+  String get codeExpired => '這個兌換碼已過期。';
 
   @override
-  String get codeOffline => 'Redeeming a code needs an internet connection.';
+  String get codeOffline => '使用兌換碼需要網路連線。';
 
   @override
-  String get codeRedeemed => 'Code redeemed';
+  String get codeRedeemed => '兌換成功';
 
   @override
   String codeRewardDust(int dust) {
-    return '+$dust star dust';
+    return '+$dust 星塵';
   }
 
   @override
@@ -2109,23 +2075,21 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get codeRewardAdFree => 'Ads removed';
+  String get codeRewardAdFree => '已移除廣告';
 
   @override
   String codeRewardItem(String name) {
-    return 'New: $name';
+    return '新獲得：$name';
   }
 
   @override
-  String get codeRewardNothingNew =>
-      'You already have everything this code gives.';
+  String get codeRewardNothingNew => '這個兌換碼的內容你都已擁有。';
 
   @override
-  String get codeAdFreeLinkTip =>
-      'Link Google Play (Settings) and ad-free play comes along to a new phone.';
+  String get codeAdFreeLinkTip => '連結 Google Play（設定）後，換新手機也能免廣告。';
 
   @override
-  String get shopDust => 'Dust';
+  String get shopDust => '星塵';
 
   @override
   String dustPack(int dust) {
@@ -2134,20 +2098,19 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
     );
     final String dustString = dustNumberFormat.format(dust);
 
-    return '$dustString star dust';
+    return '$dustString 星塵';
   }
 
   @override
   String dustBonus(int percent) {
-    return '$percent% more';
+    return '多送 $percent%';
   }
 
   @override
-  String get removeAds => 'Remove ads';
+  String get removeAds => '移除廣告';
 
   @override
-  String get removeAdsBody =>
-      'No more ads between levels. Stays with your Google account, also on a new phone.';
+  String get removeAdsBody => '關卡之間不再出現廣告。保存在你的 Google 帳號中，新手機上同樣有效。';
 
   @override
   String dustBought(int dust) {
@@ -2156,97 +2119,92 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
     );
     final String dustString = dustNumberFormat.format(dust);
 
-    return '$dustString star dust added.';
+    return '已新增 $dustString 星塵。';
   }
 
   @override
-  String get storePending =>
-      'Payment pending. It is added as soon as it goes through.';
+  String get storePending => '付款處理中。完成後會立即新增。';
 
   @override
-  String get storeFailed => 'The purchase did not go through. Try again.';
+  String get storeFailed => '購買未完成。請重試。';
 
   @override
-  String get storeUnavailable =>
-      'Purchases are not available right now. Make sure Google Play Store is installed and up to date.';
+  String get storeUnavailable => '目前無法購買。請確認已安裝最新版 Google Play 商店。';
 
   @override
-  String get dailyReminder => 'Daily reminder';
+  String get dailyReminder => '每日提醒';
 
   @override
-  String get reminderTitle => 'A new daily puzzle is ready';
+  String get reminderTitle => '新的每日謎題已準備好';
 
   @override
-  String get reminderBody => 'Today\'s puzzle is waiting for you.';
+  String get reminderBody => '今天的謎題在等你。';
 
   @override
   String reminderBodyStreak(int count) {
-    return 'Keep your $count-day streak going!';
+    return '繼續保持你的 $count 天連勝！';
   }
 
   @override
-  String get reminderAskTitle => 'Remind you tomorrow?';
+  String get reminderAskTitle => '明天提醒你？';
 
   @override
-  String get reminderAskBody =>
-      'We can send a notification when the next daily puzzle is ready. You can turn it off in Settings any time.';
+  String get reminderAskBody => '下一個每日謎題準備好時，我們可以傳送通知給你。你隨時可以在設定中關閉。';
 
   @override
-  String get reminderAskYes => 'Yes, remind me';
+  String get reminderAskYes => '好，提醒我';
 
   @override
-  String get reminderAskNo => 'Not now';
+  String get reminderAskNo => '以後再說';
 
   @override
-  String get reminderDenied =>
-      'Notifications are off for this app. You can allow them in the phone\'s settings.';
+  String get reminderDenied => '此應用程式的通知已關閉。你可以在手機設定中開啟。';
 
   @override
-  String get cloudSaveTitle => 'Cloud save found';
+  String get cloudSaveTitle => '找到雲端存檔';
 
   @override
-  String get cloudSaveBody =>
-      'This Google Play account has other progress saved. Which one do you want to keep? The other one is replaced.';
+  String get cloudSaveBody => '此 Google Play 帳號中儲存了其他進度。要保留哪一個？另一個將被取代。';
 
   @override
   String cloudSaveCloud(int level, int dust) {
-    return 'Cloud: Level $level · $dust star dust';
+    return '雲端：第$level關 · $dust 星塵';
   }
 
   @override
   String cloudSavePhone(int level, int dust) {
-    return 'This phone: Level $level · $dust star dust';
+    return '本機：第$level關 · $dust 星塵';
   }
 
   @override
-  String get cloudSaveUseCloud => 'Cloud';
+  String get cloudSaveUseCloud => '雲端';
 
   @override
-  String get cloudSaveUsePhone => 'This phone';
+  String get cloudSaveUsePhone => '本機';
 
   @override
   String cloudSaveRestored(int level) {
-    return 'Cloud save loaded: Level $level.';
+    return '已載入雲端存檔：第$level關。';
   }
 
   @override
-  String get deleteAccount => 'Delete my account';
+  String get deleteAccount => '刪除我的帳號';
 
   @override
-  String get deleteAccountTitle => 'Delete your account?';
+  String get deleteAccountTitle => '刪除你的帳號？';
 
   @override
   String get deleteAccountBody =>
-      'Your profile name, streak, cloud save and leaderboard rows are deleted. Your level progress and star dust stay on this phone. This cannot be undone.';
+      '你的暱稱、連勝、雲端存檔和排行榜紀錄將被刪除。關卡進度和星塵會保留在這支手機上。此操作無法復原。';
 
   @override
-  String get deleteAccountDone => 'Your account was deleted.';
+  String get deleteAccountDone => '你的帳號已刪除。';
 
   @override
-  String get delete => 'Delete';
+  String get delete => '刪除';
 
   @override
   String dailyServerError(String code) {
-    return 'Something went wrong on the server ($code). Try again a little later.';
+    return '伺服器發生問題（$code）。請稍後再試。';
   }
 }

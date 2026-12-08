@@ -96,7 +96,7 @@ void main() {
     expect(find.byKey(const ValueKey('dust-shop')), findsOneWidget);
     expect(find.text('1.500 yıldız tozu'), findsOneWidget);
     expect(find.text('%30 avantajlı'), findsOneWidget);
-    expect(find.text('₺99,99'), findsOneWidget);
+    expect(find.text('₺69,90'), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('store-buy-dust_1500')));
     await tester.pumpAndSettle();

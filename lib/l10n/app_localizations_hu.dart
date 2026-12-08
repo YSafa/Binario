@@ -756,269 +756,271 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get daily => 'Daily puzzle';
+  String get daily => 'Napi rejtvény';
 
   @override
   String dailyWithDifficulty(String difficulty) {
-    return 'Daily puzzle · $difficulty';
+    return 'Napi rejtvény · $difficulty';
   }
 
   @override
-  String get continueDaily => 'Continue daily puzzle';
+  String get continueDaily => 'Napi rejtvény folytatása';
 
   @override
   String todaysRanking(int rank) {
-    return 'Today\'s ranking · #$rank';
+    return 'Mai helyezés · #$rank';
   }
 
   @override
   String nextDailyIn(String time) {
-    return 'New puzzle in $time';
+    return 'Új rejtvény: $time múlva';
   }
 
   @override
   String hoursMinutes(int hours, int minutes) {
-    return '$hours h $minutes min';
+    return '$hours ó $minutes p';
   }
 
   @override
-  String get difficultyEasy => 'Easy';
+  String get difficultyEasy => 'Könnyű';
 
   @override
-  String get difficultyMedium => 'Medium';
+  String get difficultyMedium => 'Közepes';
 
   @override
-  String get difficultyHard => 'Hard';
+  String get difficultyHard => 'Nehéz';
 
   @override
-  String get dailyLabel => 'Daily';
+  String get dailyLabel => 'Napi';
 
   @override
   String get dailyStartBody =>
-      'Only your first attempt counts. The clock stops while you are away from the puzzle.';
+      'Csak az első próbálkozásod számít. Az óra megáll, amíg nem vagy a rejtvénynél.';
 
   @override
   String dailyHelpers(int hints, int undos) {
-    return 'Helpers in this puzzle: Hint ×$hints, Undo ×$undos. No Flawless.';
+    return 'Segítségek ebben a rejtvényben: Tipp ×$hints, Visszavonás ×$undos. Hibátlan nincs.';
   }
 
   @override
-  String get dailyStart => 'Start';
+  String get dailyStart => 'Indítás';
 
   @override
-  String get dailyOfflineTitle => 'No internet';
+  String get dailyOfflineTitle => 'Nincs internet';
 
   @override
   String get dailyOfflineBody =>
-      'The daily puzzle needs an internet connection. Try again once you are online.';
+      'A napi rejtvényhez internetkapcsolat kell. Próbáld újra, ha online vagy.';
 
   @override
   String get dailyNotReady =>
-      'Today\'s puzzle is not ready yet. Try again a little later.';
+      'A mai rejtvény még nincs kész. Próbáld újra kicsit később.';
 
   @override
   String get dailyClosed =>
-      'This day\'s puzzle is closed. The next one starts at 00:00 UTC.';
+      'Ennek a napnak a rejtvénye lezárult. A következő 00:00 UTC-kor indul.';
 
   @override
-  String get dailyFailed => 'Something went wrong. Try again a little later.';
+  String get dailyFailed => 'Valami hiba történt. Próbáld újra kicsit később.';
 
   @override
-  String get dailyHelperUsedUp => 'This helper is used up for today\'s puzzle.';
+  String get dailyHelperUsedUp =>
+      'Ezt a segítséget már elhasználtad a mai rejtvényben.';
 
   @override
-  String get profileNameTitle => 'Profile name';
+  String get profileNameTitle => 'Profilnév';
 
   @override
   String profileNameBody(int min, int max) {
-    return 'Others see this name on the leaderboard. $min–$max letters or digits, with single spaces between words.';
+    return 'Mások ezt a nevet látják a ranglistán. $min–$max betű vagy számjegy, a szavak között egy szóközzel.';
   }
 
   @override
-  String get profileNameHint => 'Your name';
+  String get profileNameHint => 'A neved';
 
   @override
-  String get profileNameInvalid => 'This name does not fit the rules.';
+  String get profileNameInvalid => 'Ez a név nem felel meg a szabályoknak.';
 
   @override
-  String get save => 'Save';
+  String get save => 'Mentés';
 
   @override
-  String get dailySending => 'Sending your result…';
+  String get dailySending => 'Eredmény küldése…';
 
   @override
   String get dailySendFailed =>
-      'Your result could not be sent. It will be sent once you are online.';
+      'Az eredményedet nem sikerült elküldeni. Elküldjük, amint online leszel.';
 
   @override
-  String get retry => 'Try again';
+  String get retry => 'Újra';
 
   @override
   String dailyYourRank(int rank, int players) {
-    return 'Your place: $rank of $players';
+    return 'Helyezésed: $rank / $players';
   }
 
   @override
-  String get leaderboard => 'Leaderboard';
+  String get leaderboard => 'Ranglista';
 
   @override
-  String get leaderboardToday => 'Today';
+  String get leaderboardToday => 'Ma';
 
   @override
-  String get leaderboardYesterday => 'Yesterday';
+  String get leaderboardYesterday => 'Tegnap';
 
   @override
-  String get leaderboardNote => 'The day changes at 00:00 UTC';
+  String get leaderboardNote => 'A nap 00:00 UTC-kor vált';
 
   @override
-  String get leaderboardEmpty => 'Nobody has solved it yet.';
+  String get leaderboardEmpty => 'Még senki sem oldotta meg.';
 
   @override
-  String get leaderboardNotPlayed => 'You did not solve this day\'s puzzle.';
+  String get leaderboardNotPlayed =>
+      'Ennek a napnak a rejtvényét nem oldottad meg.';
 
   @override
   String leaderboardPrizes(int first, int second, int third) {
-    return 'Prizes for the top 3: $first / $second / $third star dust';
+    return 'Díjak az első 3 helyezettnek: $first / $second / $third csillagpor';
   }
 
   @override
-  String get streakTitle => 'Daily streak';
+  String get streakTitle => 'Napi sorozat';
 
   @override
   String streakDays(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n days',
-      one: '1 day',
+      other: '$n nap',
     );
     return '$_temp0';
   }
 
   @override
   String streakFreezes(int have, int max) {
-    return 'Freezes: $have / $max';
+    return 'Fagyasztások: $have / $max';
   }
 
   @override
   String streakRules(int week, int bonus) {
-    return 'Solve the daily puzzle every day to grow your streak. A freeze saves a missed day but does not add to the streak. Every $week days you earn +$bonus star dust.';
+    return 'Oldd meg minden nap a napi rejtvényt, hogy nőjön a sorozatod. A fagyasztás megment egy kihagyott napot, de nem növeli a sorozatot. Minden $week. nap után +$bonus csillagport kapsz.';
   }
 
   @override
   String streakFreezeRefill(int solves) {
-    return 'Solve $solves more daily puzzles to earn a freeze.';
+    return 'Oldj meg még $solves napi rejtvényt egy fagyasztásért.';
   }
 
   @override
   String get streakFreezeFull =>
-      'Your freezes are full. A new one starts building up once you use one.';
+      'A fagyasztásaid tele vannak. Ha felhasználsz egyet, elkezd gyűlni egy új.';
 
   @override
-  String get prizeTitle => 'Congratulations!';
+  String get prizeTitle => 'Gratulálunk!';
 
   @override
   String prizeBody(int rank, int dust) {
-    return 'You placed #$rank in yesterday\'s daily puzzle! +$dust star dust';
+    return '$rank. helyezést értél el a tegnapi napi rejtvényben! +$dust csillagpor';
   }
 
   @override
-  String get freezeName => 'Streak freeze';
+  String get freezeName => 'Sorozatfagyasztás';
 
   @override
   String freezeInfo(int max) {
-    return 'Keeps your daily streak when you miss a day. You can hold up to $max.';
+    return 'Megőrzi a napi sorozatodat, ha kihagysz egy napot. Legfeljebb $max lehet nálad.';
   }
 
   @override
-  String get freezeBuy => 'Buy';
+  String get freezeBuy => 'Vásárlás';
 
   @override
   String freezeConfirm(int price) {
-    return 'Buy 1 streak freeze for $price star dust?';
+    return 'Megveszel 1 sorozatfagyasztást $price csillagporért?';
   }
 
   @override
-  String get freezeBought => 'Streak freeze bought.';
+  String get freezeBought => 'Sorozatfagyasztás megvéve.';
 
   @override
-  String get profileName => 'Profile name';
+  String get profileName => 'Profilnév';
 
   @override
-  String get change => 'Change';
+  String get change => 'Módosítás';
 
   @override
   String freezeFull(int max) {
-    return 'You can hold at most $max freezes.';
+    return 'Legfeljebb $max fagyasztás lehet nálad.';
   }
 
   @override
   String get googlePlay => 'Google Play';
 
   @override
-  String get linkGooglePlay => 'Link';
+  String get linkGooglePlay => 'Összekapcsolás';
 
   @override
-  String get linkedGooglePlay => 'Linked';
+  String get linkedGooglePlay => 'Összekapcsolva';
 
   @override
   String get linkedGooglePlayDone =>
-      'Your profile is linked to Google Play. Link it on a new phone too and your name, streak and progress come along.';
+      'A profilod össze van kapcsolva a Google Play-jel. Új telefonon is kapcsold össze, és a neved, sorozatod és haladásod veled jön.';
 
   @override
   String get linkedGooglePlaySwitched =>
-      'Switched to the profile of this Google Play account.';
+      'Átváltottál ennek a Google Play-fióknak a profiljára.';
 
   @override
-  String get linkFailed => 'Could not link to Google Play. Try again.';
+  String get linkFailed =>
+      'Nem sikerült összekapcsolni a Google Play-jel. Próbáld újra.';
 
   @override
-  String get unlinkTitle => 'Unlink Google Play?';
+  String get unlinkTitle => 'Leválasztod a Google Play-t?';
 
   @override
   String get unlinkBody =>
-      'Your progress stays on this phone; your cloud save, name and streak stay with the Google Play account. To switch accounts, change the account in the Play Games app first, then tap Link here again.';
+      'A haladásod ezen a telefonon marad; a felhőmentés, a neved és a sorozatod a Google Play-fióknál marad. Fiókváltáshoz előbb a Play Games alkalmazásban válts fiókot, majd koppints itt újra az Összekapcsolásra.';
 
   @override
-  String get unlink => 'Unlink';
+  String get unlink => 'Leválasztás';
 
   @override
-  String get unlinkDone => 'Google Play is unlinked.';
+  String get unlinkDone => 'A Google Play leválasztva.';
 
   @override
-  String get adFreeActive => 'Ad-free';
+  String get adFreeActive => 'Reklámmentes';
 
   @override
-  String get redeemCode => 'Redeem a code';
+  String get redeemCode => 'Kód beváltása';
 
   @override
   String get redeemCodeBody =>
-      'Type the code you were given. Each code works once per account.';
+      'Írd be a kapott kódot. Minden kód fiókonként egyszer használható.';
 
   @override
-  String get redeem => 'Redeem';
+  String get redeem => 'Beváltás';
 
   @override
-  String get codeInvalid => 'This code is not valid. Check the letters.';
+  String get codeInvalid => 'Ez a kód érvénytelen. Ellenőrizd a betűket.';
 
   @override
-  String get codeAlreadyUsed => 'You already used this code.';
+  String get codeAlreadyUsed => 'Ezt a kódot már felhasználtad.';
 
   @override
-  String get codeUsedUp => 'This code has been used up.';
+  String get codeUsedUp => 'Ez a kód elfogyott.';
 
   @override
-  String get codeExpired => 'This code has expired.';
+  String get codeExpired => 'Ez a kód lejárt.';
 
   @override
-  String get codeOffline => 'Redeeming a code needs an internet connection.';
+  String get codeOffline => 'A kód beváltásához internetkapcsolat kell.';
 
   @override
-  String get codeRedeemed => 'Code redeemed';
+  String get codeRedeemed => 'Kód beváltva';
 
   @override
   String codeRewardDust(int dust) {
-    return '+$dust star dust';
+    return '+$dust csillagpor';
   }
 
   @override
@@ -1027,23 +1029,22 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get codeRewardAdFree => 'Ads removed';
+  String get codeRewardAdFree => 'Reklámok eltávolítva';
 
   @override
   String codeRewardItem(String name) {
-    return 'New: $name';
+    return 'Új: $name';
   }
 
   @override
-  String get codeRewardNothingNew =>
-      'You already have everything this code gives.';
+  String get codeRewardNothingNew => 'Már mindened megvan, amit ez a kód ad.';
 
   @override
   String get codeAdFreeLinkTip =>
-      'Link Google Play (Settings) and ad-free play comes along to a new phone.';
+      'Kapcsold össze a Google Play-t (Beállítások), és a reklámmentesség új telefonra is veled jön.';
 
   @override
-  String get shopDust => 'Dust';
+  String get shopDust => 'Por';
 
   @override
   String dustPack(int dust) {
@@ -1052,20 +1053,20 @@ class AppLocalizationsHu extends AppLocalizations {
     );
     final String dustString = dustNumberFormat.format(dust);
 
-    return '$dustString star dust';
+    return '$dustString csillagpor';
   }
 
   @override
   String dustBonus(int percent) {
-    return '$percent% more';
+    return '$percent%-kal több';
   }
 
   @override
-  String get removeAds => 'Remove ads';
+  String get removeAds => 'Reklámok eltávolítása';
 
   @override
   String get removeAdsBody =>
-      'No more ads between levels. Stays with your Google account, also on a new phone.';
+      'Nincs több reklám a pályák között. A Google-fiókodhoz kötődik, új telefonon is.';
 
   @override
   String dustBought(int dust) {
@@ -1074,97 +1075,97 @@ class AppLocalizationsHu extends AppLocalizations {
     );
     final String dustString = dustNumberFormat.format(dust);
 
-    return '$dustString star dust added.';
+    return '$dustString csillagpor hozzáadva.';
   }
 
   @override
   String get storePending =>
-      'Payment pending. It is added as soon as it goes through.';
+      'A fizetés folyamatban. Amint teljesül, jóváírjuk.';
 
   @override
-  String get storeFailed => 'The purchase did not go through. Try again.';
+  String get storeFailed => 'A vásárlás nem sikerült. Próbáld újra.';
 
   @override
   String get storeUnavailable =>
-      'Purchases are not available right now. Make sure Google Play Store is installed and up to date.';
+      'A vásárlás most nem érhető el. Ellenőrizd, hogy a Google Play Áruház telepítve és naprakész-e.';
 
   @override
-  String get dailyReminder => 'Daily reminder';
+  String get dailyReminder => 'Napi emlékeztető';
 
   @override
-  String get reminderTitle => 'A new daily puzzle is ready';
+  String get reminderTitle => 'Kész az új napi rejtvény';
 
   @override
-  String get reminderBody => 'Today\'s puzzle is waiting for you.';
+  String get reminderBody => 'A mai rejtvény vár rád.';
 
   @override
   String reminderBodyStreak(int count) {
-    return 'Keep your $count-day streak going!';
+    return 'Tartsd meg a $count napos sorozatodat!';
   }
 
   @override
-  String get reminderAskTitle => 'Remind you tomorrow?';
+  String get reminderAskTitle => 'Emlékeztesselek holnap?';
 
   @override
   String get reminderAskBody =>
-      'We can send a notification when the next daily puzzle is ready. You can turn it off in Settings any time.';
+      'Küldhetünk értesítést, amikor kész a következő napi rejtvény. A Beállításokban bármikor kikapcsolhatod.';
 
   @override
-  String get reminderAskYes => 'Yes, remind me';
+  String get reminderAskYes => 'Igen, emlékeztess';
 
   @override
-  String get reminderAskNo => 'Not now';
+  String get reminderAskNo => 'Most nem';
 
   @override
   String get reminderDenied =>
-      'Notifications are off for this app. You can allow them in the phone\'s settings.';
+      'Az értesítések ki vannak kapcsolva ennél az alkalmazásnál. A telefon beállításaiban engedélyezheted őket.';
 
   @override
-  String get cloudSaveTitle => 'Cloud save found';
+  String get cloudSaveTitle => 'Felhőmentés található';
 
   @override
   String get cloudSaveBody =>
-      'This Google Play account has other progress saved. Which one do you want to keep? The other one is replaced.';
+      'Ehhez a Google Play-fiókhoz másik haladás van mentve. Melyiket szeretnéd megtartani? A másikat felülírjuk.';
 
   @override
   String cloudSaveCloud(int level, int dust) {
-    return 'Cloud: Level $level · $dust star dust';
+    return 'Felhő: $level. pálya · $dust csillagpor';
   }
 
   @override
   String cloudSavePhone(int level, int dust) {
-    return 'This phone: Level $level · $dust star dust';
+    return 'Ez a telefon: $level. pálya · $dust csillagpor';
   }
 
   @override
-  String get cloudSaveUseCloud => 'Cloud';
+  String get cloudSaveUseCloud => 'Felhő';
 
   @override
-  String get cloudSaveUsePhone => 'This phone';
+  String get cloudSaveUsePhone => 'Ez a telefon';
 
   @override
   String cloudSaveRestored(int level) {
-    return 'Cloud save loaded: Level $level.';
+    return 'Felhőmentés betöltve: $level. pálya.';
   }
 
   @override
-  String get deleteAccount => 'Delete my account';
+  String get deleteAccount => 'Fiókom törlése';
 
   @override
-  String get deleteAccountTitle => 'Delete your account?';
+  String get deleteAccountTitle => 'Törlöd a fiókodat?';
 
   @override
   String get deleteAccountBody =>
-      'Your profile name, streak, cloud save and leaderboard rows are deleted. Your level progress and star dust stay on this phone. This cannot be undone.';
+      'A profilneved, sorozatod, felhőmentésed és ranglista-bejegyzéseid törlődnek. A pályahaladásod és a csillagpor ezen a telefonon marad. Ez nem vonható vissza.';
 
   @override
-  String get deleteAccountDone => 'Your account was deleted.';
+  String get deleteAccountDone => 'A fiókod törölve.';
 
   @override
-  String get delete => 'Delete';
+  String get delete => 'Törlés';
 
   @override
   String dailyServerError(String code) {
-    return 'Something went wrong on the server ($code). Try again a little later.';
+    return 'Hiba történt a szerveren ($code). Próbáld újra kicsit később.';
   }
 }

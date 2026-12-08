@@ -754,24 +754,24 @@ class AppLocalizationsZu extends AppLocalizations {
   }
 
   @override
-  String get daily => 'Daily puzzle';
+  String get daily => 'Iphazili yosuku';
 
   @override
   String dailyWithDifficulty(String difficulty) {
-    return 'Daily puzzle · $difficulty';
+    return 'Iphazili yosuku · $difficulty';
   }
 
   @override
-  String get continueDaily => 'Continue daily puzzle';
+  String get continueDaily => 'Qhubeka nephazili yosuku';
 
   @override
   String todaysRanking(int rank) {
-    return 'Today\'s ranking · #$rank';
+    return 'Ukulinganiswa kwanamuhla · #$rank';
   }
 
   @override
   String nextDailyIn(String time) {
-    return 'New puzzle in $time';
+    return 'Iphazili entsha ngemuva kuka-$time';
   }
 
   @override
@@ -780,243 +780,245 @@ class AppLocalizationsZu extends AppLocalizations {
   }
 
   @override
-  String get difficultyEasy => 'Easy';
+  String get difficultyEasy => 'Kulula';
 
   @override
-  String get difficultyMedium => 'Medium';
+  String get difficultyMedium => 'Maphakathi';
 
   @override
-  String get difficultyHard => 'Hard';
+  String get difficultyHard => 'Kunzima';
 
   @override
-  String get dailyLabel => 'Daily';
+  String get dailyLabel => 'Yosuku';
 
   @override
   String get dailyStartBody =>
-      'Only your first attempt counts. The clock stops while you are away from the puzzle.';
+      'Kubalwa umzamo wakho wokuqala kuphela. Iwashi liyama uma ungekho ephazilini.';
 
   @override
   String dailyHelpers(int hints, int undos) {
-    return 'Helpers in this puzzle: Hint ×$hints, Undo ×$undos. No Flawless.';
+    return 'Abasizi kule phazili: Ithiphu ×$hints, Hlehlisa ×$undos. Akukho Ngaphandle kwephutha.';
   }
 
   @override
-  String get dailyStart => 'Start';
+  String get dailyStart => 'Qala';
 
   @override
-  String get dailyOfflineTitle => 'No internet';
+  String get dailyOfflineTitle => 'Ayikho i-inthanethi';
 
   @override
   String get dailyOfflineBody =>
-      'The daily puzzle needs an internet connection. Try again once you are online.';
+      'Iphazili yosuku idinga ukuxhumana ne-inthanethi. Zama futhi uma usuxhumekile.';
 
   @override
   String get dailyNotReady =>
-      'Today\'s puzzle is not ready yet. Try again a little later.';
+      'Iphazili yanamuhla ayikakulungi. Zama futhi kamuva kancane.';
 
   @override
   String get dailyClosed =>
-      'This day\'s puzzle is closed. The next one starts at 00:00 UTC.';
+      'Iphazili yalolu suku ivaliwe. Elandelayo iqala ngo-00:00 UTC.';
 
   @override
-  String get dailyFailed => 'Something went wrong. Try again a little later.';
+  String get dailyFailed =>
+      'Kukhona okungahambanga kahle. Zama futhi kamuva kancane.';
 
   @override
-  String get dailyHelperUsedUp => 'This helper is used up for today\'s puzzle.';
+  String get dailyHelperUsedUp => 'Lo msizi usuphelile kuphazili yanamuhla.';
 
   @override
-  String get profileNameTitle => 'Profile name';
+  String get profileNameTitle => 'Igama lephrofayela';
 
   @override
   String profileNameBody(int min, int max) {
-    return 'Others see this name on the leaderboard. $min–$max letters or digits, with single spaces between words.';
+    return 'Abanye babona leli gama ebhodini labaholayo. Izinhlamvu noma izinombolo ezingu-$min–$max, nesikhala esisodwa phakathi kwamagama.';
   }
 
   @override
-  String get profileNameHint => 'Your name';
+  String get profileNameHint => 'Igama lakho';
 
   @override
-  String get profileNameInvalid => 'This name does not fit the rules.';
+  String get profileNameInvalid => 'Leli gama alihambisani nemithetho.';
 
   @override
-  String get save => 'Save';
+  String get save => 'Londoloza';
 
   @override
-  String get dailySending => 'Sending your result…';
+  String get dailySending => 'Kuthunyelwa umphumela wakho…';
 
   @override
   String get dailySendFailed =>
-      'Your result could not be sent. It will be sent once you are online.';
+      'Umphumela wakho awukwazanga ukuthunyelwa. Uzothunyelwa uma usuxhumekile.';
 
   @override
-  String get retry => 'Try again';
+  String get retry => 'Zama futhi';
 
   @override
   String dailyYourRank(int rank, int players) {
-    return 'Your place: $rank of $players';
+    return 'Indawo yakho: $rank kwabangu-$players';
   }
 
   @override
-  String get leaderboard => 'Leaderboard';
+  String get leaderboard => 'Ibhodi labaholayo';
 
   @override
-  String get leaderboardToday => 'Today';
+  String get leaderboardToday => 'Namuhla';
 
   @override
-  String get leaderboardYesterday => 'Yesterday';
+  String get leaderboardYesterday => 'Izolo';
 
   @override
-  String get leaderboardNote => 'The day changes at 00:00 UTC';
+  String get leaderboardNote => 'Usuku luyashintsha ngo-00:00 UTC';
 
   @override
-  String get leaderboardEmpty => 'Nobody has solved it yet.';
+  String get leaderboardEmpty => 'Akekho oseyixazulule.';
 
   @override
-  String get leaderboardNotPlayed => 'You did not solve this day\'s puzzle.';
+  String get leaderboardNotPlayed => 'Awuyixazululanga iphazili yalolu suku.';
 
   @override
   String leaderboardPrizes(int first, int second, int third) {
-    return 'Prizes for the top 3: $first / $second / $third star dust';
+    return 'Imiklomelo yaba-3 abaphezulu: $first / $second / $third uthuli lwezinkanyezi';
   }
 
   @override
-  String get streakTitle => 'Daily streak';
+  String get streakTitle => 'Uchungechunge lwansuku zonke';
 
   @override
   String streakDays(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n days',
-      one: '1 day',
+      other: 'izinsuku ezingu-$n',
+      one: 'usuku olu-1',
     );
     return '$_temp0';
   }
 
   @override
   String streakFreezes(int have, int max) {
-    return 'Freezes: $have / $max';
+    return 'Iziqandisi: $have / $max';
   }
 
   @override
   String streakRules(int week, int bonus) {
-    return 'Solve the daily puzzle every day to grow your streak. A freeze saves a missed day but does not add to the streak. Every $week days you earn +$bonus star dust.';
+    return 'Xazulula iphazili yosuku nsuku zonke ukuze uchungechunge lwakho lukhule. Isiqandisi sisindisa usuku olulahlekile kodwa asengezi ochungechungeni. Njalo ezinsukwini ezingu-$week uthola +$bonus uthuli lwezinkanyezi.';
   }
 
   @override
   String streakFreezeRefill(int solves) {
-    return 'Solve $solves more daily puzzles to earn a freeze.';
+    return 'Xazulula amaphazili osuku angu-$solves engeziwe ukuze uthole isiqandisi.';
   }
 
   @override
   String get streakFreezeFull =>
-      'Your freezes are full. A new one starts building up once you use one.';
+      'Iziqandisi zakho zigcwele. Esisha siqala ukwakheka uma usebenzisa esisodwa.';
 
   @override
-  String get prizeTitle => 'Congratulations!';
+  String get prizeTitle => 'Halala!';
 
   @override
   String prizeBody(int rank, int dust) {
-    return 'You placed #$rank in yesterday\'s daily puzzle! +$dust star dust';
+    return 'Ube #$rank kuphazili yosuku yayizolo! +$dust uthuli lwezinkanyezi';
   }
 
   @override
-  String get freezeName => 'Streak freeze';
+  String get freezeName => 'Isiqandisi sochungechunge';
 
   @override
   String freezeInfo(int max) {
-    return 'Keeps your daily streak when you miss a day. You can hold up to $max.';
+    return 'Sigcina uchungechunge lwakho lwansuku zonke uma uphuthelwa usuku. Ungaba nezingafika ku-$max.';
   }
 
   @override
-  String get freezeBuy => 'Buy';
+  String get freezeBuy => 'Thenga';
 
   @override
   String freezeConfirm(int price) {
-    return 'Buy 1 streak freeze for $price star dust?';
+    return 'Uthenge isiqandisi sochungechunge esi-1 ngo-$price uthuli lwezinkanyezi?';
   }
 
   @override
-  String get freezeBought => 'Streak freeze bought.';
+  String get freezeBought => 'Isiqandisi sochungechunge sithengiwe.';
 
   @override
-  String get profileName => 'Profile name';
+  String get profileName => 'Igama lephrofayela';
 
   @override
-  String get change => 'Change';
+  String get change => 'Shintsha';
 
   @override
   String freezeFull(int max) {
-    return 'You can hold at most $max freezes.';
+    return 'Ungaba neziqandisi ezingu-$max kuphela.';
   }
 
   @override
   String get googlePlay => 'Google Play';
 
   @override
-  String get linkGooglePlay => 'Link';
+  String get linkGooglePlay => 'Xhuma';
 
   @override
-  String get linkedGooglePlay => 'Linked';
+  String get linkedGooglePlay => 'Kuxhunyiwe';
 
   @override
   String get linkedGooglePlayDone =>
-      'Your profile is linked to Google Play. Link it on a new phone too and your name, streak and progress come along.';
+      'Iphrofayela yakho ixhunywe ku-Google Play. Yixhume nakufoni entsha futhi igama lakho, uchungechunge nenqubekelaphambili kuzohamba nawe.';
 
   @override
   String get linkedGooglePlaySwitched =>
-      'Switched to the profile of this Google Play account.';
+      'Ushintshele kuphrofayela yale akhawunti ye-Google Play.';
 
   @override
-  String get linkFailed => 'Could not link to Google Play. Try again.';
+  String get linkFailed => 'Akukwazekanga ukuxhuma ku-Google Play. Zama futhi.';
 
   @override
-  String get unlinkTitle => 'Unlink Google Play?';
+  String get unlinkTitle => 'Nqamula i-Google Play?';
 
   @override
   String get unlinkBody =>
-      'Your progress stays on this phone; your cloud save, name and streak stay with the Google Play account. To switch accounts, change the account in the Play Games app first, then tap Link here again.';
+      'Inqubekelaphambili yakho ihlala kule foni; ukulondoloza kwefu, igama nochungechunge kuhlala ne-akhawunti ye-Google Play. Ukuze ushintshe i-akhawunti, qala ushintshe i-akhawunti ku-app ye-Play Games, bese uthepha u-Xhuma lapha futhi.';
 
   @override
-  String get unlink => 'Unlink';
+  String get unlink => 'Nqamula';
 
   @override
-  String get unlinkDone => 'Google Play is unlinked.';
+  String get unlinkDone => 'I-Google Play inqanyuliwe.';
 
   @override
-  String get adFreeActive => 'Ad-free';
+  String get adFreeActive => 'Ngaphandle kwezikhangiso';
 
   @override
-  String get redeemCode => 'Redeem a code';
+  String get redeemCode => 'Sebenzisa ikhodi';
 
   @override
   String get redeemCodeBody =>
-      'Type the code you were given. Each code works once per account.';
+      'Thayipha ikhodi oyinikeziwe. Ikhodi ngayinye isebenza kanye nge-akhawunti ngayinye.';
 
   @override
-  String get redeem => 'Redeem';
+  String get redeem => 'Sebenzisa';
 
   @override
-  String get codeInvalid => 'This code is not valid. Check the letters.';
+  String get codeInvalid => 'Le khodi ayivumelekile. Hlola izinhlamvu.';
 
   @override
-  String get codeAlreadyUsed => 'You already used this code.';
+  String get codeAlreadyUsed => 'Usuyisebenzisile le khodi.';
 
   @override
-  String get codeUsedUp => 'This code has been used up.';
+  String get codeUsedUp => 'Le khodi isiphelile.';
 
   @override
-  String get codeExpired => 'This code has expired.';
+  String get codeExpired => 'Le khodi isiphelelwe yisikhathi.';
 
   @override
-  String get codeOffline => 'Redeeming a code needs an internet connection.';
+  String get codeOffline =>
+      'Ukusebenzisa ikhodi kudinga ukuxhumana ne-inthanethi.';
 
   @override
-  String get codeRedeemed => 'Code redeemed';
+  String get codeRedeemed => 'Ikhodi isetshenzisiwe';
 
   @override
   String codeRewardDust(int dust) {
-    return '+$dust star dust';
+    return '+$dust uthuli lwezinkanyezi';
   }
 
   @override
@@ -1025,23 +1027,22 @@ class AppLocalizationsZu extends AppLocalizations {
   }
 
   @override
-  String get codeRewardAdFree => 'Ads removed';
+  String get codeRewardAdFree => 'Izikhangiso zisusiwe';
 
   @override
   String codeRewardItem(String name) {
-    return 'New: $name';
+    return 'Okusha: $name';
   }
 
   @override
-  String get codeRewardNothingNew =>
-      'You already have everything this code gives.';
+  String get codeRewardNothingNew => 'Usunakho konke le khodi ekunikezayo.';
 
   @override
   String get codeAdFreeLinkTip =>
-      'Link Google Play (Settings) and ad-free play comes along to a new phone.';
+      'Xhuma i-Google Play (Izilungiselelo) futhi ukudlala ngaphandle kwezikhangiso kuzohamba nawe kufoni entsha.';
 
   @override
-  String get shopDust => 'Dust';
+  String get shopDust => 'Uthuli';
 
   @override
   String dustPack(int dust) {
@@ -1050,20 +1051,20 @@ class AppLocalizationsZu extends AppLocalizations {
     );
     final String dustString = dustNumberFormat.format(dust);
 
-    return '$dustString star dust';
+    return '$dustString uthuli lwezinkanyezi';
   }
 
   @override
   String dustBonus(int percent) {
-    return '$percent% more';
+    return '$percent% okwengeziwe';
   }
 
   @override
-  String get removeAds => 'Remove ads';
+  String get removeAds => 'Susa izikhangiso';
 
   @override
   String get removeAdsBody =>
-      'No more ads between levels. Stays with your Google account, also on a new phone.';
+      'Azisekho izikhangiso phakathi kwamazinga. Kuhlala ne-akhawunti yakho ye-Google, nakufoni entsha.';
 
   @override
   String dustBought(int dust) {
@@ -1072,97 +1073,97 @@ class AppLocalizationsZu extends AppLocalizations {
     );
     final String dustString = dustNumberFormat.format(dust);
 
-    return '$dustString star dust added.';
+    return 'Kungezwe $dustString uthuli lwezinkanyezi.';
   }
 
   @override
   String get storePending =>
-      'Payment pending. It is added as soon as it goes through.';
+      'Inkokhelo isalindile. Izongezwa ngokushesha uma isiphumelele.';
 
   @override
-  String get storeFailed => 'The purchase did not go through. Try again.';
+  String get storeFailed => 'Ukuthenga akuphumelelanga. Zama futhi.';
 
   @override
   String get storeUnavailable =>
-      'Purchases are not available right now. Make sure Google Play Store is installed and up to date.';
+      'Ukuthenga akutholakali manje. Qinisekisa ukuthi i-Google Play Store ifakiwe futhi ibuyekeziwe.';
 
   @override
-  String get dailyReminder => 'Daily reminder';
+  String get dailyReminder => 'Isikhumbuzi sansuku zonke';
 
   @override
-  String get reminderTitle => 'A new daily puzzle is ready';
+  String get reminderTitle => 'Iphazili entsha yosuku isilungile';
 
   @override
-  String get reminderBody => 'Today\'s puzzle is waiting for you.';
+  String get reminderBody => 'Iphazili yanamuhla ikulindile.';
 
   @override
   String reminderBodyStreak(int count) {
-    return 'Keep your $count-day streak going!';
+    return 'Qhubeka nochungechunge lwakho lwezinsuku ezingu-$count!';
   }
 
   @override
-  String get reminderAskTitle => 'Remind you tomorrow?';
+  String get reminderAskTitle => 'Sikukhumbuze kusasa?';
 
   @override
   String get reminderAskBody =>
-      'We can send a notification when the next daily puzzle is ready. You can turn it off in Settings any time.';
+      'Singathumela isaziso uma iphazili elandelayo yosuku isilungile. Ungasivala kuZilungiselelo noma nini.';
 
   @override
-  String get reminderAskYes => 'Yes, remind me';
+  String get reminderAskYes => 'Yebo, ngikhumbuze';
 
   @override
-  String get reminderAskNo => 'Not now';
+  String get reminderAskNo => 'Hhayi manje';
 
   @override
   String get reminderDenied =>
-      'Notifications are off for this app. You can allow them in the phone\'s settings.';
+      'Izaziso zivaliwe kule app. Ungazivumela kuzilungiselelo zefoni.';
 
   @override
-  String get cloudSaveTitle => 'Cloud save found';
+  String get cloudSaveTitle => 'Kutholwe ukulondoloza kwefu';
 
   @override
   String get cloudSaveBody =>
-      'This Google Play account has other progress saved. Which one do you want to keep? The other one is replaced.';
+      'Le akhawunti ye-Google Play inenye inqubekelaphambili elondoloziwe. Iyiphi ofuna ukuyigcina? Enye izoshintshwa.';
 
   @override
   String cloudSaveCloud(int level, int dust) {
-    return 'Cloud: Level $level · $dust star dust';
+    return 'Ifu: Izinga $level · $dust uthuli lwezinkanyezi';
   }
 
   @override
   String cloudSavePhone(int level, int dust) {
-    return 'This phone: Level $level · $dust star dust';
+    return 'Le foni: Izinga $level · $dust uthuli lwezinkanyezi';
   }
 
   @override
-  String get cloudSaveUseCloud => 'Cloud';
+  String get cloudSaveUseCloud => 'Ifu';
 
   @override
-  String get cloudSaveUsePhone => 'This phone';
+  String get cloudSaveUsePhone => 'Le foni';
 
   @override
   String cloudSaveRestored(int level) {
-    return 'Cloud save loaded: Level $level.';
+    return 'Ukulondoloza kwefu kulayishiwe: Izinga $level.';
   }
 
   @override
-  String get deleteAccount => 'Delete my account';
+  String get deleteAccount => 'Susa i-akhawunti yami';
 
   @override
-  String get deleteAccountTitle => 'Delete your account?';
+  String get deleteAccountTitle => 'Susa i-akhawunti yakho?';
 
   @override
   String get deleteAccountBody =>
-      'Your profile name, streak, cloud save and leaderboard rows are deleted. Your level progress and star dust stay on this phone. This cannot be undone.';
+      'Igama lakho lephrofayela, uchungechunge, ukulondoloza kwefu nemigqa yakho ebhodini labaholayo kuzosuswa. Inqubekelaphambili yamazinga nothuli lwezinkanyezi kuhlala kule foni. Lokhu akunakuhlehliswa.';
 
   @override
-  String get deleteAccountDone => 'Your account was deleted.';
+  String get deleteAccountDone => 'I-akhawunti yakho isusiwe.';
 
   @override
-  String get delete => 'Delete';
+  String get delete => 'Susa';
 
   @override
   String dailyServerError(String code) {
-    return 'Something went wrong on the server ($code). Try again a little later.';
+    return 'Kukhona okungahambanga kahle kuseva ($code). Zama futhi kamuva kancane.';
   }
 }

@@ -692,269 +692,256 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get daily => 'Daily puzzle';
+  String get daily => '일일 퍼즐';
 
   @override
   String dailyWithDifficulty(String difficulty) {
-    return 'Daily puzzle · $difficulty';
+    return '일일 퍼즐 · $difficulty';
   }
 
   @override
-  String get continueDaily => 'Continue daily puzzle';
+  String get continueDaily => '일일 퍼즐 계속하기';
 
   @override
   String todaysRanking(int rank) {
-    return 'Today\'s ranking · #$rank';
+    return '오늘의 순위 · $rank위';
   }
 
   @override
   String nextDailyIn(String time) {
-    return 'New puzzle in $time';
+    return '새 퍼즐까지 $time';
   }
 
   @override
   String hoursMinutes(int hours, int minutes) {
-    return '$hours h $minutes min';
+    return '$hours시간 $minutes분';
   }
 
   @override
-  String get difficultyEasy => 'Easy';
+  String get difficultyEasy => '쉬움';
 
   @override
-  String get difficultyMedium => 'Medium';
+  String get difficultyMedium => '보통';
 
   @override
-  String get difficultyHard => 'Hard';
+  String get difficultyHard => '어려움';
 
   @override
-  String get dailyLabel => 'Daily';
+  String get dailyLabel => '일일';
 
   @override
-  String get dailyStartBody =>
-      'Only your first attempt counts. The clock stops while you are away from the puzzle.';
+  String get dailyStartBody => '첫 번째 시도만 인정됩니다. 퍼즐을 떠나 있는 동안에는 시간이 멈춥니다.';
 
   @override
   String dailyHelpers(int hints, int undos) {
-    return 'Helpers in this puzzle: Hint ×$hints, Undo ×$undos. No Flawless.';
+    return '이 퍼즐의 도우미: 힌트 ×$hints, 되돌리기 ×$undos. 노미스는 없습니다.';
   }
 
   @override
-  String get dailyStart => 'Start';
+  String get dailyStart => '시작';
 
   @override
-  String get dailyOfflineTitle => 'No internet';
+  String get dailyOfflineTitle => '인터넷 연결 없음';
 
   @override
-  String get dailyOfflineBody =>
-      'The daily puzzle needs an internet connection. Try again once you are online.';
+  String get dailyOfflineBody => '일일 퍼즐은 인터넷 연결이 필요합니다. 온라인이 되면 다시 시도해 주세요.';
 
   @override
-  String get dailyNotReady =>
-      'Today\'s puzzle is not ready yet. Try again a little later.';
+  String get dailyNotReady => '오늘의 퍼즐이 아직 준비되지 않았습니다. 조금 뒤에 다시 시도해 주세요.';
 
   @override
-  String get dailyClosed =>
-      'This day\'s puzzle is closed. The next one starts at 00:00 UTC.';
+  String get dailyClosed => '이날의 퍼즐은 마감되었습니다. 다음 퍼즐은 00:00 UTC에 시작됩니다.';
 
   @override
-  String get dailyFailed => 'Something went wrong. Try again a little later.';
+  String get dailyFailed => '문제가 발생했습니다. 조금 뒤에 다시 시도해 주세요.';
 
   @override
-  String get dailyHelperUsedUp => 'This helper is used up for today\'s puzzle.';
+  String get dailyHelperUsedUp => '오늘의 퍼즐에서 이 도우미를 모두 사용했습니다.';
 
   @override
-  String get profileNameTitle => 'Profile name';
+  String get profileNameTitle => '프로필 이름';
 
   @override
   String profileNameBody(int min, int max) {
-    return 'Others see this name on the leaderboard. $min–$max letters or digits, with single spaces between words.';
+    return '다른 사람들이 순위표에서 이 이름을 봅니다. 글자 또는 숫자 $min–$max자이며, 단어 사이에는 공백 한 칸만 넣을 수 있습니다.';
   }
 
   @override
-  String get profileNameHint => 'Your name';
+  String get profileNameHint => '내 이름';
 
   @override
-  String get profileNameInvalid => 'This name does not fit the rules.';
+  String get profileNameInvalid => '이 이름은 규칙에 맞지 않습니다.';
 
   @override
-  String get save => 'Save';
+  String get save => '저장';
 
   @override
-  String get dailySending => 'Sending your result…';
+  String get dailySending => '결과를 보내는 중…';
 
   @override
-  String get dailySendFailed =>
-      'Your result could not be sent. It will be sent once you are online.';
+  String get dailySendFailed => '결과를 보내지 못했습니다. 온라인이 되면 전송됩니다.';
 
   @override
-  String get retry => 'Try again';
+  String get retry => '다시 시도';
 
   @override
   String dailyYourRank(int rank, int players) {
-    return 'Your place: $rank of $players';
+    return '내 순위: $players명 중 $rank위';
   }
 
   @override
-  String get leaderboard => 'Leaderboard';
+  String get leaderboard => '순위표';
 
   @override
-  String get leaderboardToday => 'Today';
+  String get leaderboardToday => '오늘';
 
   @override
-  String get leaderboardYesterday => 'Yesterday';
+  String get leaderboardYesterday => '어제';
 
   @override
-  String get leaderboardNote => 'The day changes at 00:00 UTC';
+  String get leaderboardNote => '날짜는 00:00 UTC에 바뀝니다';
 
   @override
-  String get leaderboardEmpty => 'Nobody has solved it yet.';
+  String get leaderboardEmpty => '아직 아무도 풀지 않았습니다.';
 
   @override
-  String get leaderboardNotPlayed => 'You did not solve this day\'s puzzle.';
+  String get leaderboardNotPlayed => '이날의 퍼즐을 풀지 않았습니다.';
 
   @override
   String leaderboardPrizes(int first, int second, int third) {
-    return 'Prizes for the top 3: $first / $second / $third star dust';
+    return '상위 3명 상품: 별가루 $first / $second / $third';
   }
 
   @override
-  String get streakTitle => 'Daily streak';
+  String get streakTitle => '일일 연속 기록';
 
   @override
   String streakDays(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n days',
-      one: '1 day',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n일');
     return '$_temp0';
   }
 
   @override
   String streakFreezes(int have, int max) {
-    return 'Freezes: $have / $max';
+    return '프리즈: $have / $max';
   }
 
   @override
   String streakRules(int week, int bonus) {
-    return 'Solve the daily puzzle every day to grow your streak. A freeze saves a missed day but does not add to the streak. Every $week days you earn +$bonus star dust.';
+    return '매일 일일 퍼즐을 풀면 연속 기록이 늘어납니다. 프리즈는 놓친 하루를 지켜 주지만 연속 기록에 더해지지는 않습니다. $week일마다 별가루 +$bonus를 받습니다.';
   }
 
   @override
   String streakFreezeRefill(int solves) {
-    return 'Solve $solves more daily puzzles to earn a freeze.';
+    return '일일 퍼즐을 $solves개 더 풀면 프리즈를 받습니다.';
   }
 
   @override
-  String get streakFreezeFull =>
-      'Your freezes are full. A new one starts building up once you use one.';
+  String get streakFreezeFull => '프리즈가 가득 찼습니다. 하나를 사용하면 새 프리즈가 다시 쌓이기 시작합니다.';
 
   @override
-  String get prizeTitle => 'Congratulations!';
+  String get prizeTitle => '축하합니다!';
 
   @override
   String prizeBody(int rank, int dust) {
-    return 'You placed #$rank in yesterday\'s daily puzzle! +$dust star dust';
+    return '어제의 일일 퍼즐에서 $rank위를 했습니다! 별가루 +$dust';
   }
 
   @override
-  String get freezeName => 'Streak freeze';
+  String get freezeName => '연속 기록 프리즈';
 
   @override
   String freezeInfo(int max) {
-    return 'Keeps your daily streak when you miss a day. You can hold up to $max.';
+    return '하루를 놓쳐도 일일 연속 기록을 지켜 줍니다. 최대 $max개까지 보유할 수 있습니다.';
   }
 
   @override
-  String get freezeBuy => 'Buy';
+  String get freezeBuy => '구매';
 
   @override
   String freezeConfirm(int price) {
-    return 'Buy 1 streak freeze for $price star dust?';
+    return '별가루 $price로 연속 기록 프리즈 1개를 구매할까요?';
   }
 
   @override
-  String get freezeBought => 'Streak freeze bought.';
+  String get freezeBought => '연속 기록 프리즈를 구매했습니다.';
 
   @override
-  String get profileName => 'Profile name';
+  String get profileName => '프로필 이름';
 
   @override
-  String get change => 'Change';
+  String get change => '변경';
 
   @override
   String freezeFull(int max) {
-    return 'You can hold at most $max freezes.';
+    return '프리즈는 최대 $max개까지 보유할 수 있습니다.';
   }
 
   @override
   String get googlePlay => 'Google Play';
 
   @override
-  String get linkGooglePlay => 'Link';
+  String get linkGooglePlay => '연결';
 
   @override
-  String get linkedGooglePlay => 'Linked';
+  String get linkedGooglePlay => '연결됨';
 
   @override
   String get linkedGooglePlayDone =>
-      'Your profile is linked to Google Play. Link it on a new phone too and your name, streak and progress come along.';
+      '프로필이 Google Play에 연결되었습니다. 새 휴대폰에서도 연결하면 이름, 연속 기록, 진행 상황을 그대로 가져옵니다.';
 
   @override
-  String get linkedGooglePlaySwitched =>
-      'Switched to the profile of this Google Play account.';
+  String get linkedGooglePlaySwitched => '이 Google Play 계정의 프로필로 전환했습니다.';
 
   @override
-  String get linkFailed => 'Could not link to Google Play. Try again.';
+  String get linkFailed => 'Google Play에 연결하지 못했습니다. 다시 시도해 주세요.';
 
   @override
-  String get unlinkTitle => 'Unlink Google Play?';
+  String get unlinkTitle => 'Google Play 연결을 해제할까요?';
 
   @override
   String get unlinkBody =>
-      'Your progress stays on this phone; your cloud save, name and streak stay with the Google Play account. To switch accounts, change the account in the Play Games app first, then tap Link here again.';
+      '진행 상황은 이 휴대폰에 남고, 클라우드 저장, 이름, 연속 기록은 Google Play 계정에 남습니다. 계정을 바꾸려면 먼저 Play Games 앱에서 계정을 변경한 뒤 여기서 다시 연결을 누르세요.';
 
   @override
-  String get unlink => 'Unlink';
+  String get unlink => '연결 해제';
 
   @override
-  String get unlinkDone => 'Google Play is unlinked.';
+  String get unlinkDone => 'Google Play 연결이 해제되었습니다.';
 
   @override
-  String get adFreeActive => 'Ad-free';
+  String get adFreeActive => '광고 없음';
 
   @override
-  String get redeemCode => 'Redeem a code';
+  String get redeemCode => '코드 사용';
 
   @override
-  String get redeemCodeBody =>
-      'Type the code you were given. Each code works once per account.';
+  String get redeemCodeBody => '받은 코드를 입력하세요. 각 코드는 계정당 한 번만 사용할 수 있습니다.';
 
   @override
-  String get redeem => 'Redeem';
+  String get redeem => '사용';
 
   @override
-  String get codeInvalid => 'This code is not valid. Check the letters.';
+  String get codeInvalid => '유효하지 않은 코드입니다. 글자를 확인하세요.';
 
   @override
-  String get codeAlreadyUsed => 'You already used this code.';
+  String get codeAlreadyUsed => '이미 사용한 코드입니다.';
 
   @override
-  String get codeUsedUp => 'This code has been used up.';
+  String get codeUsedUp => '이 코드는 사용 한도에 도달했습니다.';
 
   @override
-  String get codeExpired => 'This code has expired.';
+  String get codeExpired => '이 코드는 기간이 만료되었습니다.';
 
   @override
-  String get codeOffline => 'Redeeming a code needs an internet connection.';
+  String get codeOffline => '코드를 사용하려면 인터넷 연결이 필요합니다.';
 
   @override
-  String get codeRedeemed => 'Code redeemed';
+  String get codeRedeemed => '코드 사용 완료';
 
   @override
   String codeRewardDust(int dust) {
-    return '+$dust star dust';
+    return '별가루 +$dust';
   }
 
   @override
@@ -963,23 +950,22 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get codeRewardAdFree => 'Ads removed';
+  String get codeRewardAdFree => '광고 제거됨';
 
   @override
   String codeRewardItem(String name) {
-    return 'New: $name';
+    return '새 아이템: $name';
   }
 
   @override
-  String get codeRewardNothingNew =>
-      'You already have everything this code gives.';
+  String get codeRewardNothingNew => '이 코드로 받을 수 있는 것을 이미 모두 가지고 있습니다.';
 
   @override
   String get codeAdFreeLinkTip =>
-      'Link Google Play (Settings) and ad-free play comes along to a new phone.';
+      'Google Play에 연결하면(설정) 새 휴대폰에서도 광고 없이 플레이할 수 있습니다.';
 
   @override
-  String get shopDust => 'Dust';
+  String get shopDust => '별가루';
 
   @override
   String dustPack(int dust) {
@@ -988,20 +974,20 @@ class AppLocalizationsKo extends AppLocalizations {
     );
     final String dustString = dustNumberFormat.format(dust);
 
-    return '$dustString star dust';
+    return '별가루 $dustString';
   }
 
   @override
   String dustBonus(int percent) {
-    return '$percent% more';
+    return '$percent% 더';
   }
 
   @override
-  String get removeAds => 'Remove ads';
+  String get removeAds => '광고 제거';
 
   @override
   String get removeAdsBody =>
-      'No more ads between levels. Stays with your Google account, also on a new phone.';
+      '레벨 사이에 더 이상 광고가 나오지 않습니다. Google 계정에 유지되어 새 휴대폰에서도 적용됩니다.';
 
   @override
   String dustBought(int dust) {
@@ -1010,97 +996,95 @@ class AppLocalizationsKo extends AppLocalizations {
     );
     final String dustString = dustNumberFormat.format(dust);
 
-    return '$dustString star dust added.';
+    return '별가루 $dustString 추가됨.';
   }
 
   @override
-  String get storePending =>
-      'Payment pending. It is added as soon as it goes through.';
+  String get storePending => '결제 대기 중입니다. 완료되는 대로 추가됩니다.';
 
   @override
-  String get storeFailed => 'The purchase did not go through. Try again.';
+  String get storeFailed => '구매가 완료되지 않았습니다. 다시 시도해 주세요.';
 
   @override
   String get storeUnavailable =>
-      'Purchases are not available right now. Make sure Google Play Store is installed and up to date.';
+      '지금은 구매할 수 없습니다. Google Play 스토어가 설치되어 있고 최신 버전인지 확인하세요.';
 
   @override
-  String get dailyReminder => 'Daily reminder';
+  String get dailyReminder => '일일 알림';
 
   @override
-  String get reminderTitle => 'A new daily puzzle is ready';
+  String get reminderTitle => '새 일일 퍼즐이 준비되었어요';
 
   @override
-  String get reminderBody => 'Today\'s puzzle is waiting for you.';
+  String get reminderBody => '오늘의 퍼즐이 기다리고 있어요.';
 
   @override
   String reminderBodyStreak(int count) {
-    return 'Keep your $count-day streak going!';
+    return '$count일 연속 기록을 이어 가세요!';
   }
 
   @override
-  String get reminderAskTitle => 'Remind you tomorrow?';
+  String get reminderAskTitle => '내일 알려 드릴까요?';
 
   @override
   String get reminderAskBody =>
-      'We can send a notification when the next daily puzzle is ready. You can turn it off in Settings any time.';
+      '다음 일일 퍼즐이 준비되면 알림을 보낼 수 있습니다. 설정에서 언제든지 끌 수 있습니다.';
 
   @override
-  String get reminderAskYes => 'Yes, remind me';
+  String get reminderAskYes => '네, 알려 주세요';
 
   @override
-  String get reminderAskNo => 'Not now';
+  String get reminderAskNo => '나중에';
 
   @override
-  String get reminderDenied =>
-      'Notifications are off for this app. You can allow them in the phone\'s settings.';
+  String get reminderDenied => '이 앱의 알림이 꺼져 있습니다. 휴대폰 설정에서 허용할 수 있습니다.';
 
   @override
-  String get cloudSaveTitle => 'Cloud save found';
+  String get cloudSaveTitle => '클라우드 저장 발견';
 
   @override
   String get cloudSaveBody =>
-      'This Google Play account has other progress saved. Which one do you want to keep? The other one is replaced.';
+      '이 Google Play 계정에 다른 진행 상황이 저장되어 있습니다. 어느 쪽을 유지할까요? 다른 쪽은 대체됩니다.';
 
   @override
   String cloudSaveCloud(int level, int dust) {
-    return 'Cloud: Level $level · $dust star dust';
+    return '클라우드: 레벨 $level · 별가루 $dust';
   }
 
   @override
   String cloudSavePhone(int level, int dust) {
-    return 'This phone: Level $level · $dust star dust';
+    return '이 휴대폰: 레벨 $level · 별가루 $dust';
   }
 
   @override
-  String get cloudSaveUseCloud => 'Cloud';
+  String get cloudSaveUseCloud => '클라우드';
 
   @override
-  String get cloudSaveUsePhone => 'This phone';
+  String get cloudSaveUsePhone => '이 휴대폰';
 
   @override
   String cloudSaveRestored(int level) {
-    return 'Cloud save loaded: Level $level.';
+    return '클라우드 저장을 불러왔습니다: 레벨 $level.';
   }
 
   @override
-  String get deleteAccount => 'Delete my account';
+  String get deleteAccount => '내 계정 삭제';
 
   @override
-  String get deleteAccountTitle => 'Delete your account?';
+  String get deleteAccountTitle => '계정을 삭제할까요?';
 
   @override
   String get deleteAccountBody =>
-      'Your profile name, streak, cloud save and leaderboard rows are deleted. Your level progress and star dust stay on this phone. This cannot be undone.';
+      '프로필 이름, 연속 기록, 클라우드 저장, 순위표 기록이 삭제됩니다. 레벨 진행 상황과 별가루는 이 휴대폰에 남습니다. 이 작업은 되돌릴 수 없습니다.';
 
   @override
-  String get deleteAccountDone => 'Your account was deleted.';
+  String get deleteAccountDone => '계정이 삭제되었습니다.';
 
   @override
-  String get delete => 'Delete';
+  String get delete => '삭제';
 
   @override
   String dailyServerError(String code) {
-    return 'Something went wrong on the server ($code). Try again a little later.';
+    return '서버에 문제가 발생했습니다($code). 조금 뒤에 다시 시도해 주세요.';
   }
 }

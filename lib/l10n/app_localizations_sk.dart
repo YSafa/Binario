@@ -754,24 +754,24 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String get daily => 'Daily puzzle';
+  String get daily => 'Denný hlavolam';
 
   @override
   String dailyWithDifficulty(String difficulty) {
-    return 'Daily puzzle · $difficulty';
+    return 'Denný hlavolam · $difficulty';
   }
 
   @override
-  String get continueDaily => 'Continue daily puzzle';
+  String get continueDaily => 'Pokračovať v dennom hlavolame';
 
   @override
   String todaysRanking(int rank) {
-    return 'Today\'s ranking · #$rank';
+    return 'Dnešné poradie · #$rank';
   }
 
   @override
   String nextDailyIn(String time) {
-    return 'New puzzle in $time';
+    return 'Nový hlavolam o $time';
   }
 
   @override
@@ -780,243 +780,246 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String get difficultyEasy => 'Easy';
+  String get difficultyEasy => 'Ľahký';
 
   @override
-  String get difficultyMedium => 'Medium';
+  String get difficultyMedium => 'Stredný';
 
   @override
-  String get difficultyHard => 'Hard';
+  String get difficultyHard => 'Ťažký';
 
   @override
-  String get dailyLabel => 'Daily';
+  String get dailyLabel => 'Denný';
 
   @override
   String get dailyStartBody =>
-      'Only your first attempt counts. The clock stops while you are away from the puzzle.';
+      'Počíta sa len tvoj prvý pokus. Keď hlavolam opustíš, čas sa zastaví.';
 
   @override
   String dailyHelpers(int hints, int undos) {
-    return 'Helpers in this puzzle: Hint ×$hints, Undo ×$undos. No Flawless.';
+    return 'Pomocníci v tomto hlavolame: Nápoveda ×$hints, Späť ×$undos. Bez chýb nie je k dispozícii.';
   }
 
   @override
-  String get dailyStart => 'Start';
+  String get dailyStart => 'Začať';
 
   @override
-  String get dailyOfflineTitle => 'No internet';
+  String get dailyOfflineTitle => 'Žiadny internet';
 
   @override
   String get dailyOfflineBody =>
-      'The daily puzzle needs an internet connection. Try again once you are online.';
+      'Denný hlavolam potrebuje pripojenie na internet. Skús to znova, keď budeš online.';
 
   @override
   String get dailyNotReady =>
-      'Today\'s puzzle is not ready yet. Try again a little later.';
+      'Dnešný hlavolam ešte nie je pripravený. Skús to o chvíľu.';
 
   @override
   String get dailyClosed =>
-      'This day\'s puzzle is closed. The next one starts at 00:00 UTC.';
+      'Hlavolam tohto dňa je uzavretý. Ďalší začína o 00:00 UTC.';
 
   @override
-  String get dailyFailed => 'Something went wrong. Try again a little later.';
+  String get dailyFailed => 'Niečo sa pokazilo. Skús to o chvíľu.';
 
   @override
-  String get dailyHelperUsedUp => 'This helper is used up for today\'s puzzle.';
+  String get dailyHelperUsedUp =>
+      'Tohto pomocníka si už v dnešnom hlavolame minul.';
 
   @override
-  String get profileNameTitle => 'Profile name';
+  String get profileNameTitle => 'Meno profilu';
 
   @override
   String profileNameBody(int min, int max) {
-    return 'Others see this name on the leaderboard. $min–$max letters or digits, with single spaces between words.';
+    return 'Toto meno uvidia ostatní v rebríčku. $min–$max písmen alebo číslic, medzi slovami jedna medzera.';
   }
 
   @override
-  String get profileNameHint => 'Your name';
+  String get profileNameHint => 'Tvoje meno';
 
   @override
-  String get profileNameInvalid => 'This name does not fit the rules.';
+  String get profileNameInvalid => 'Toto meno nespĺňa pravidlá.';
 
   @override
-  String get save => 'Save';
+  String get save => 'Uložiť';
 
   @override
-  String get dailySending => 'Sending your result…';
+  String get dailySending => 'Odosielam tvoj výsledok…';
 
   @override
   String get dailySendFailed =>
-      'Your result could not be sent. It will be sent once you are online.';
+      'Výsledok sa nepodarilo odoslať. Odošle sa, keď budeš online.';
 
   @override
-  String get retry => 'Try again';
+  String get retry => 'Skúsiť znova';
 
   @override
   String dailyYourRank(int rank, int players) {
-    return 'Your place: $rank of $players';
+    return 'Tvoje miesto: $rank z $players';
   }
 
   @override
-  String get leaderboard => 'Leaderboard';
+  String get leaderboard => 'Rebríček';
 
   @override
-  String get leaderboardToday => 'Today';
+  String get leaderboardToday => 'Dnes';
 
   @override
-  String get leaderboardYesterday => 'Yesterday';
+  String get leaderboardYesterday => 'Včera';
 
   @override
-  String get leaderboardNote => 'The day changes at 00:00 UTC';
+  String get leaderboardNote => 'Deň sa mení o 00:00 UTC';
 
   @override
-  String get leaderboardEmpty => 'Nobody has solved it yet.';
+  String get leaderboardEmpty => 'Zatiaľ ho nikto nevyriešil.';
 
   @override
-  String get leaderboardNotPlayed => 'You did not solve this day\'s puzzle.';
+  String get leaderboardNotPlayed => 'Hlavolam tohto dňa si nevyriešil.';
 
   @override
   String leaderboardPrizes(int first, int second, int third) {
-    return 'Prizes for the top 3: $first / $second / $third star dust';
+    return 'Ceny pre prvých 3 (hviezdny prach): $first / $second / $third';
   }
 
   @override
-  String get streakTitle => 'Daily streak';
+  String get streakTitle => 'Denná séria';
 
   @override
   String streakDays(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n days',
-      one: '1 day',
+      other: '$n dní',
+      many: '$n dňa',
+      few: '$n dni',
+      one: '1 deň',
     );
     return '$_temp0';
   }
 
   @override
   String streakFreezes(int have, int max) {
-    return 'Freezes: $have / $max';
+    return 'Zmrazenia: $have / $max';
   }
 
   @override
   String streakRules(int week, int bonus) {
-    return 'Solve the daily puzzle every day to grow your streak. A freeze saves a missed day but does not add to the streak. Every $week days you earn +$bonus star dust.';
+    return 'Rieš denný hlavolam každý deň a tvoja séria porastie. Zmrazenie zachráni zmeškaný deň, ale do série sa nepočíta. Každých $week dní získaš +$bonus hviezdneho prachu.';
   }
 
   @override
   String streakFreezeRefill(int solves) {
-    return 'Solve $solves more daily puzzles to earn a freeze.';
+    return 'Vyrieš ešte $solves denných hlavolamov a získaš zmrazenie.';
   }
 
   @override
   String get streakFreezeFull =>
-      'Your freezes are full. A new one starts building up once you use one.';
+      'Máš plno zmrazení. Nové sa začne zbierať, keď jedno použiješ.';
 
   @override
-  String get prizeTitle => 'Congratulations!';
+  String get prizeTitle => 'Gratulujeme!';
 
   @override
   String prizeBody(int rank, int dust) {
-    return 'You placed #$rank in yesterday\'s daily puzzle! +$dust star dust';
+    return 'Vo včerajšom dennom hlavolame si skončil #$rank! +$dust hviezdneho prachu';
   }
 
   @override
-  String get freezeName => 'Streak freeze';
+  String get freezeName => 'Zmrazenie série';
 
   @override
   String freezeInfo(int max) {
-    return 'Keeps your daily streak when you miss a day. You can hold up to $max.';
+    return 'Udrží tvoju dennú sériu, keď jeden deň vynecháš. Môžeš mať najviac $max.';
   }
 
   @override
-  String get freezeBuy => 'Buy';
+  String get freezeBuy => 'Kúpiť';
 
   @override
   String freezeConfirm(int price) {
-    return 'Buy 1 streak freeze for $price star dust?';
+    return 'Kúpiť 1 zmrazenie série? Hviezdny prach: $price';
   }
 
   @override
-  String get freezeBought => 'Streak freeze bought.';
+  String get freezeBought => 'Zmrazenie série kúpené.';
 
   @override
-  String get profileName => 'Profile name';
+  String get profileName => 'Meno profilu';
 
   @override
-  String get change => 'Change';
+  String get change => 'Zmeniť';
 
   @override
   String freezeFull(int max) {
-    return 'You can hold at most $max freezes.';
+    return 'Môžeš mať najviac $max zmrazení.';
   }
 
   @override
   String get googlePlay => 'Google Play';
 
   @override
-  String get linkGooglePlay => 'Link';
+  String get linkGooglePlay => 'Prepojiť';
 
   @override
-  String get linkedGooglePlay => 'Linked';
+  String get linkedGooglePlay => 'Prepojené';
 
   @override
   String get linkedGooglePlayDone =>
-      'Your profile is linked to Google Play. Link it on a new phone too and your name, streak and progress come along.';
+      'Tvoj profil je prepojený s Google Play. Prepoj ho aj na novom telefóne a tvoje meno, séria aj postup pôjdu s tebou.';
 
   @override
   String get linkedGooglePlaySwitched =>
-      'Switched to the profile of this Google Play account.';
+      'Prepnuté na profil tohto účtu Google Play.';
 
   @override
-  String get linkFailed => 'Could not link to Google Play. Try again.';
+  String get linkFailed => 'Prepojenie s Google Play zlyhalo. Skús to znova.';
 
   @override
-  String get unlinkTitle => 'Unlink Google Play?';
+  String get unlinkTitle => 'Odpojiť Google Play?';
 
   @override
   String get unlinkBody =>
-      'Your progress stays on this phone; your cloud save, name and streak stay with the Google Play account. To switch accounts, change the account in the Play Games app first, then tap Link here again.';
+      'Postup zostane v tomto telefóne; uložená hra v cloude, meno a séria zostanú pri účte Google Play. Ak chceš zmeniť účet, najprv ho zmeň v aplikácii Play Games a potom tu znova ťukni na Prepojiť.';
 
   @override
-  String get unlink => 'Unlink';
+  String get unlink => 'Odpojiť';
 
   @override
-  String get unlinkDone => 'Google Play is unlinked.';
+  String get unlinkDone => 'Google Play je odpojené.';
 
   @override
-  String get adFreeActive => 'Ad-free';
+  String get adFreeActive => 'Bez reklám';
 
   @override
-  String get redeemCode => 'Redeem a code';
+  String get redeemCode => 'Uplatniť kód';
 
   @override
   String get redeemCodeBody =>
-      'Type the code you were given. Each code works once per account.';
+      'Zadaj kód, ktorý si dostal. Každý kód funguje raz na účet.';
 
   @override
-  String get redeem => 'Redeem';
+  String get redeem => 'Uplatniť';
 
   @override
-  String get codeInvalid => 'This code is not valid. Check the letters.';
+  String get codeInvalid => 'Tento kód nie je platný. Skontroluj písmená.';
 
   @override
-  String get codeAlreadyUsed => 'You already used this code.';
+  String get codeAlreadyUsed => 'Tento kód si už použil.';
 
   @override
-  String get codeUsedUp => 'This code has been used up.';
+  String get codeUsedUp => 'Tento kód je vyčerpaný.';
 
   @override
-  String get codeExpired => 'This code has expired.';
+  String get codeExpired => 'Platnosť tohto kódu vypršala.';
 
   @override
-  String get codeOffline => 'Redeeming a code needs an internet connection.';
+  String get codeOffline => 'Na uplatnenie kódu treba internet.';
 
   @override
-  String get codeRedeemed => 'Code redeemed';
+  String get codeRedeemed => 'Kód uplatnený';
 
   @override
   String codeRewardDust(int dust) {
-    return '+$dust star dust';
+    return 'Hviezdny prach +$dust';
   }
 
   @override
@@ -1025,23 +1028,22 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String get codeRewardAdFree => 'Ads removed';
+  String get codeRewardAdFree => 'Reklamy odstránené';
 
   @override
   String codeRewardItem(String name) {
-    return 'New: $name';
+    return 'Nové: $name';
   }
 
   @override
-  String get codeRewardNothingNew =>
-      'You already have everything this code gives.';
+  String get codeRewardNothingNew => 'Všetko, čo tento kód dáva, už máš.';
 
   @override
   String get codeAdFreeLinkTip =>
-      'Link Google Play (Settings) and ad-free play comes along to a new phone.';
+      'Prepoj Google Play (Nastavenia) a hra bez reklám prejde aj na nový telefón.';
 
   @override
-  String get shopDust => 'Dust';
+  String get shopDust => 'Prach';
 
   @override
   String dustPack(int dust) {
@@ -1050,20 +1052,20 @@ class AppLocalizationsSk extends AppLocalizations {
     );
     final String dustString = dustNumberFormat.format(dust);
 
-    return '$dustString star dust';
+    return 'Hviezdny prach: $dustString';
   }
 
   @override
   String dustBonus(int percent) {
-    return '$percent% more';
+    return 'o $percent % viac';
   }
 
   @override
-  String get removeAds => 'Remove ads';
+  String get removeAds => 'Odstrániť reklamy';
 
   @override
   String get removeAdsBody =>
-      'No more ads between levels. Stays with your Google account, also on a new phone.';
+      'Žiadne ďalšie reklamy medzi úrovňami. Zostane pri tvojom účte Google, aj na novom telefóne.';
 
   @override
   String dustBought(int dust) {
@@ -1072,97 +1074,97 @@ class AppLocalizationsSk extends AppLocalizations {
     );
     final String dustString = dustNumberFormat.format(dust);
 
-    return '$dustString star dust added.';
+    return 'Pridaný hviezdny prach: $dustString.';
   }
 
   @override
   String get storePending =>
-      'Payment pending. It is added as soon as it goes through.';
+      'Platba čaká na spracovanie. Pripíše sa, hneď ako prejde.';
 
   @override
-  String get storeFailed => 'The purchase did not go through. Try again.';
+  String get storeFailed => 'Nákup neprebehol. Skús to znova.';
 
   @override
   String get storeUnavailable =>
-      'Purchases are not available right now. Make sure Google Play Store is installed and up to date.';
+      'Nákupy teraz nie sú dostupné. Skontroluj, či máš nainštalovaný a aktuálny Obchod Google Play.';
 
   @override
-  String get dailyReminder => 'Daily reminder';
+  String get dailyReminder => 'Denná pripomienka';
 
   @override
-  String get reminderTitle => 'A new daily puzzle is ready';
+  String get reminderTitle => 'Nový denný hlavolam je pripravený';
 
   @override
-  String get reminderBody => 'Today\'s puzzle is waiting for you.';
+  String get reminderBody => 'Dnešný hlavolam na teba čaká.';
 
   @override
   String reminderBodyStreak(int count) {
-    return 'Keep your $count-day streak going!';
+    return 'Udrž svoju sériu (dní: $count)!';
   }
 
   @override
-  String get reminderAskTitle => 'Remind you tomorrow?';
+  String get reminderAskTitle => 'Pripomenúť ti to zajtra?';
 
   @override
   String get reminderAskBody =>
-      'We can send a notification when the next daily puzzle is ready. You can turn it off in Settings any time.';
+      'Môžeme poslať upozornenie, keď bude ďalší denný hlavolam pripravený. V Nastaveniach to kedykoľvek vypneš.';
 
   @override
-  String get reminderAskYes => 'Yes, remind me';
+  String get reminderAskYes => 'Áno, pripomeň mi';
 
   @override
-  String get reminderAskNo => 'Not now';
+  String get reminderAskNo => 'Teraz nie';
 
   @override
   String get reminderDenied =>
-      'Notifications are off for this app. You can allow them in the phone\'s settings.';
+      'Upozornenia sú pre túto aplikáciu vypnuté. Môžeš ich povoliť v nastaveniach telefónu.';
 
   @override
-  String get cloudSaveTitle => 'Cloud save found';
+  String get cloudSaveTitle => 'Našla sa uložená hra v cloude';
 
   @override
   String get cloudSaveBody =>
-      'This Google Play account has other progress saved. Which one do you want to keep? The other one is replaced.';
+      'Tento účet Google Play má uložený iný postup. Ktorý si chceš ponechať? Druhý bude nahradený.';
 
   @override
   String cloudSaveCloud(int level, int dust) {
-    return 'Cloud: Level $level · $dust star dust';
+    return 'Cloud: Úroveň $level · hviezdny prach: $dust';
   }
 
   @override
   String cloudSavePhone(int level, int dust) {
-    return 'This phone: Level $level · $dust star dust';
+    return 'Tento telefón: Úroveň $level · hviezdny prach: $dust';
   }
 
   @override
   String get cloudSaveUseCloud => 'Cloud';
 
   @override
-  String get cloudSaveUsePhone => 'This phone';
+  String get cloudSaveUsePhone => 'Tento telefón';
 
   @override
   String cloudSaveRestored(int level) {
-    return 'Cloud save loaded: Level $level.';
+    return 'Uložená hra z cloudu načítaná: Úroveň $level.';
   }
 
   @override
-  String get deleteAccount => 'Delete my account';
+  String get deleteAccount => 'Odstrániť môj účet';
 
   @override
-  String get deleteAccountTitle => 'Delete your account?';
+  String get deleteAccountTitle => 'Odstrániť účet?';
 
   @override
   String get deleteAccountBody =>
-      'Your profile name, streak, cloud save and leaderboard rows are deleted. Your level progress and star dust stay on this phone. This cannot be undone.';
+      'Odstráni sa meno profilu, séria, uložená hra v cloude a tvoje riadky v rebríčku. Postup v úrovniach a hviezdny prach zostanú v tomto telefóne. Nedá sa to vrátiť.';
 
   @override
-  String get deleteAccountDone => 'Your account was deleted.';
+  String get deleteAccountDone => 'Tvoj účet bol odstránený.';
 
   @override
-  String get delete => 'Delete';
+  String get delete => 'Odstrániť';
 
   @override
   String dailyServerError(String code) {
-    return 'Something went wrong on the server ($code). Try again a little later.';
+    return 'Na serveri sa niečo pokazilo ($code). Skús to o chvíľu.';
   }
 }

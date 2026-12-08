@@ -742,269 +742,267 @@ class AppLocalizationsLo extends AppLocalizations {
   }
 
   @override
-  String get daily => 'Daily puzzle';
+  String get daily => 'ປິດສະໜາປະຈຳວັນ';
 
   @override
   String dailyWithDifficulty(String difficulty) {
-    return 'Daily puzzle · $difficulty';
+    return 'ປິດສະໜາປະຈຳວັນ · $difficulty';
   }
 
   @override
-  String get continueDaily => 'Continue daily puzzle';
+  String get continueDaily => 'ຫຼິ້ນປິດສະໜາປະຈຳວັນຕໍ່';
 
   @override
   String todaysRanking(int rank) {
-    return 'Today\'s ranking · #$rank';
+    return 'ອັນດັບມື້ນີ້ · #$rank';
   }
 
   @override
   String nextDailyIn(String time) {
-    return 'New puzzle in $time';
+    return 'ປິດສະໜາໃໝ່ໃນ $time';
   }
 
   @override
   String hoursMinutes(int hours, int minutes) {
-    return '$hours h $minutes min';
+    return '$hours ຊມ $minutes ນທ';
   }
 
   @override
-  String get difficultyEasy => 'Easy';
+  String get difficultyEasy => 'ງ່າຍ';
 
   @override
-  String get difficultyMedium => 'Medium';
+  String get difficultyMedium => 'ປານກາງ';
 
   @override
-  String get difficultyHard => 'Hard';
+  String get difficultyHard => 'ຍາກ';
 
   @override
-  String get dailyLabel => 'Daily';
+  String get dailyLabel => 'ປະຈຳວັນ';
 
   @override
   String get dailyStartBody =>
-      'Only your first attempt counts. The clock stops while you are away from the puzzle.';
+      'ນັບສະເພາະຄວາມພະຍາຍາມຄັ້ງທຳອິດຂອງເຈົ້າ. ໂມງຈະຢຸດເມື່ອເຈົ້າອອກຈາກປິດສະໜາ.';
 
   @override
   String dailyHelpers(int hints, int undos) {
-    return 'Helpers in this puzzle: Hint ×$hints, Undo ×$undos. No Flawless.';
+    return 'ຕົວຊ່ວຍໃນປິດສະໜານີ້: ຄຳໃບ້ ×$hints, ຍ້ອນກັບ ×$undos. ບໍ່ມີ ບໍ່ມີຜິດ.';
   }
 
   @override
-  String get dailyStart => 'Start';
+  String get dailyStart => 'ເລີ່ມ';
 
   @override
-  String get dailyOfflineTitle => 'No internet';
+  String get dailyOfflineTitle => 'ບໍ່ມີອິນເຕີເນັດ';
 
   @override
   String get dailyOfflineBody =>
-      'The daily puzzle needs an internet connection. Try again once you are online.';
+      'ປິດສະໜາປະຈຳວັນຕ້ອງໃຊ້ອິນເຕີເນັດ. ລອງໃໝ່ເມື່ອເຈົ້າອອນລາຍແລ້ວ.';
 
   @override
-  String get dailyNotReady =>
-      'Today\'s puzzle is not ready yet. Try again a little later.';
+  String get dailyNotReady => 'ປິດສະໜາມື້ນີ້ຍັງບໍ່ພ້ອມ. ລອງໃໝ່ອີກຈັກໜ່ອຍ.';
 
   @override
   String get dailyClosed =>
-      'This day\'s puzzle is closed. The next one starts at 00:00 UTC.';
+      'ປິດສະໜາຂອງມື້ນີ້ປິດແລ້ວ. ອັນຕໍ່ໄປເລີ່ມເວລາ 00:00 UTC.';
 
   @override
-  String get dailyFailed => 'Something went wrong. Try again a little later.';
+  String get dailyFailed => 'ມີບາງຢ່າງຜິດພາດ. ລອງໃໝ່ອີກຈັກໜ່ອຍ.';
 
   @override
-  String get dailyHelperUsedUp => 'This helper is used up for today\'s puzzle.';
+  String get dailyHelperUsedUp => 'ຕົວຊ່ວຍນີ້ໝົດແລ້ວສຳລັບປິດສະໜາມື້ນີ້.';
 
   @override
-  String get profileNameTitle => 'Profile name';
+  String get profileNameTitle => 'ຊື່ໂປຣໄຟລ໌';
 
   @override
   String profileNameBody(int min, int max) {
-    return 'Others see this name on the leaderboard. $min–$max letters or digits, with single spaces between words.';
+    return 'ຄົນອື່ນເຫັນຊື່ນີ້ໃນກະດານຜູ້ນຳ. ຕົວອັກສອນ ຫຼື ຕົວເລກ $min–$max ຕົວ, ມີຍະຫວ່າງດຽວລະຫວ່າງຄຳ.';
   }
 
   @override
-  String get profileNameHint => 'Your name';
+  String get profileNameHint => 'ຊື່ຂອງເຈົ້າ';
 
   @override
-  String get profileNameInvalid => 'This name does not fit the rules.';
+  String get profileNameInvalid => 'ຊື່ນີ້ບໍ່ກົງກັບກົດ.';
 
   @override
-  String get save => 'Save';
+  String get save => 'ບັນທຶກ';
 
   @override
-  String get dailySending => 'Sending your result…';
+  String get dailySending => 'ກຳລັງສົ່ງຜົນຂອງເຈົ້າ…';
 
   @override
   String get dailySendFailed =>
-      'Your result could not be sent. It will be sent once you are online.';
+      'ສົ່ງຜົນຂອງເຈົ້າບໍ່ໄດ້. ຈະສົ່ງເມື່ອເຈົ້າອອນລາຍ.';
 
   @override
-  String get retry => 'Try again';
+  String get retry => 'ລອງໃໝ່';
 
   @override
   String dailyYourRank(int rank, int players) {
-    return 'Your place: $rank of $players';
+    return 'ອັນດັບຂອງເຈົ້າ: $rank ຈາກ $players';
   }
 
   @override
-  String get leaderboard => 'Leaderboard';
+  String get leaderboard => 'ກະດານຜູ້ນຳ';
 
   @override
-  String get leaderboardToday => 'Today';
+  String get leaderboardToday => 'ມື້ນີ້';
 
   @override
-  String get leaderboardYesterday => 'Yesterday';
+  String get leaderboardYesterday => 'ມື້ວານ';
 
   @override
-  String get leaderboardNote => 'The day changes at 00:00 UTC';
+  String get leaderboardNote => 'ມື້ປ່ຽນເວລາ 00:00 UTC';
 
   @override
-  String get leaderboardEmpty => 'Nobody has solved it yet.';
+  String get leaderboardEmpty => 'ຍັງບໍ່ມີໃຜແກ້ໄດ້ເທື່ອ.';
 
   @override
-  String get leaderboardNotPlayed => 'You did not solve this day\'s puzzle.';
+  String get leaderboardNotPlayed => 'ເຈົ້າບໍ່ໄດ້ແກ້ປິດສະໜາຂອງມື້ນີ້.';
 
   @override
   String leaderboardPrizes(int first, int second, int third) {
-    return 'Prizes for the top 3: $first / $second / $third star dust';
+    return 'ລາງວັນສຳລັບ 3 ອັນດັບທຳອິດ: ຝຸ່ນດາວ $first / $second / $third';
   }
 
   @override
-  String get streakTitle => 'Daily streak';
+  String get streakTitle => 'ສະຕຣີກປະຈຳວັນ';
 
   @override
   String streakDays(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n days',
-      one: '1 day',
+      other: '$n ມື້',
     );
     return '$_temp0';
   }
 
   @override
   String streakFreezes(int have, int max) {
-    return 'Freezes: $have / $max';
+    return 'ການແຊ່ແຂງ: $have / $max';
   }
 
   @override
   String streakRules(int week, int bonus) {
-    return 'Solve the daily puzzle every day to grow your streak. A freeze saves a missed day but does not add to the streak. Every $week days you earn +$bonus star dust.';
+    return 'ແກ້ປິດສະໜາປະຈຳວັນທຸກມື້ເພື່ອເພີ່ມສະຕຣີກ. ການແຊ່ແຂງຊ່ວຍມື້ທີ່ພາດ ແຕ່ບໍ່ເພີ່ມໃສ່ສະຕຣີກ. ທຸກໆ $week ມື້ ເຈົ້າໄດ້ຮັບຝຸ່ນດາວ +$bonus.';
   }
 
   @override
   String streakFreezeRefill(int solves) {
-    return 'Solve $solves more daily puzzles to earn a freeze.';
+    return 'ແກ້ປິດສະໜາປະຈຳວັນອີກ $solves ອັນ ເພື່ອຮັບການແຊ່ແຂງໜຶ່ງອັນ.';
   }
 
   @override
   String get streakFreezeFull =>
-      'Your freezes are full. A new one starts building up once you use one.';
+      'ການແຊ່ແຂງຂອງເຈົ້າເຕັມແລ້ວ. ອັນໃໝ່ຈະເລີ່ມສະສົມເມື່ອເຈົ້າໃຊ້ໜຶ່ງອັນ.';
 
   @override
-  String get prizeTitle => 'Congratulations!';
+  String get prizeTitle => 'ຂໍສະແດງຄວາມຍິນດີ!';
 
   @override
   String prizeBody(int rank, int dust) {
-    return 'You placed #$rank in yesterday\'s daily puzzle! +$dust star dust';
+    return 'ເຈົ້າໄດ້ອັນດັບ #$rank ໃນປິດສະໜາປະຈຳວັນມື້ວານ! ຝຸ່ນດາວ +$dust';
   }
 
   @override
-  String get freezeName => 'Streak freeze';
+  String get freezeName => 'ແຊ່ແຂງສະຕຣີກ';
 
   @override
   String freezeInfo(int max) {
-    return 'Keeps your daily streak when you miss a day. You can hold up to $max.';
+    return 'ຮັກສາສະຕຣີກປະຈຳວັນເມື່ອເຈົ້າພາດໜຶ່ງມື້. ມີໄດ້ສູງສຸດ $max ອັນ.';
   }
 
   @override
-  String get freezeBuy => 'Buy';
+  String get freezeBuy => 'ຊື້';
 
   @override
   String freezeConfirm(int price) {
-    return 'Buy 1 streak freeze for $price star dust?';
+    return 'ຊື້ແຊ່ແຂງສະຕຣີກ 1 ອັນ ດ້ວຍຝຸ່ນດາວ $price?';
   }
 
   @override
-  String get freezeBought => 'Streak freeze bought.';
+  String get freezeBought => 'ຊື້ແຊ່ແຂງສະຕຣີກແລ້ວ.';
 
   @override
-  String get profileName => 'Profile name';
+  String get profileName => 'ຊື່ໂປຣໄຟລ໌';
 
   @override
-  String get change => 'Change';
+  String get change => 'ປ່ຽນ';
 
   @override
   String freezeFull(int max) {
-    return 'You can hold at most $max freezes.';
+    return 'ເຈົ້າມີການແຊ່ແຂງໄດ້ສູງສຸດ $max ອັນ.';
   }
 
   @override
   String get googlePlay => 'Google Play';
 
   @override
-  String get linkGooglePlay => 'Link';
+  String get linkGooglePlay => 'ເຊື່ອມຕໍ່';
 
   @override
-  String get linkedGooglePlay => 'Linked';
+  String get linkedGooglePlay => 'ເຊື່ອມຕໍ່ແລ້ວ';
 
   @override
   String get linkedGooglePlayDone =>
-      'Your profile is linked to Google Play. Link it on a new phone too and your name, streak and progress come along.';
+      'ໂປຣໄຟລ໌ຂອງເຈົ້າເຊື່ອມຕໍ່ກັບ Google Play ແລ້ວ. ເຊື່ອມຕໍ່ໃນໂທລະສັບໃໝ່ນຳ ແລ້ວຊື່, ສະຕຣີກ ແລະ ຄວາມຄືບໜ້າຈະມານຳ.';
 
   @override
   String get linkedGooglePlaySwitched =>
-      'Switched to the profile of this Google Play account.';
+      'ປ່ຽນໄປໃຊ້ໂປຣໄຟລ໌ຂອງບັນຊີ Google Play ນີ້ແລ້ວ.';
 
   @override
-  String get linkFailed => 'Could not link to Google Play. Try again.';
+  String get linkFailed => 'ເຊື່ອມຕໍ່ກັບ Google Play ບໍ່ໄດ້. ລອງໃໝ່.';
 
   @override
-  String get unlinkTitle => 'Unlink Google Play?';
+  String get unlinkTitle => 'ຍົກເລີກການເຊື່ອມຕໍ່ Google Play?';
 
   @override
   String get unlinkBody =>
-      'Your progress stays on this phone; your cloud save, name and streak stay with the Google Play account. To switch accounts, change the account in the Play Games app first, then tap Link here again.';
+      'ຄວາມຄືບໜ້າຂອງເຈົ້າຢູ່ໃນໂທລະສັບນີ້; ການບັນທຶກຄລາວ, ຊື່ ແລະ ສະຕຣີກຢູ່ກັບບັນຊີ Google Play. ເພື່ອປ່ຽນບັນຊີ, ປ່ຽນບັນຊີໃນແອັບ Play Games ກ່ອນ ແລ້ວແຕະ ເຊື່ອມຕໍ່ ຢູ່ນີ້ອີກຄັ້ງ.';
 
   @override
-  String get unlink => 'Unlink';
+  String get unlink => 'ຍົກເລີກການເຊື່ອມຕໍ່';
 
   @override
-  String get unlinkDone => 'Google Play is unlinked.';
+  String get unlinkDone => 'ຍົກເລີກການເຊື່ອມຕໍ່ Google Play ແລ້ວ.';
 
   @override
-  String get adFreeActive => 'Ad-free';
+  String get adFreeActive => 'ບໍ່ມີໂຄສະນາ';
 
   @override
-  String get redeemCode => 'Redeem a code';
+  String get redeemCode => 'ໃຊ້ລະຫັດ';
 
   @override
   String get redeemCodeBody =>
-      'Type the code you were given. Each code works once per account.';
+      'ພິມລະຫັດທີ່ເຈົ້າໄດ້ຮັບ. ແຕ່ລະລະຫັດໃຊ້ໄດ້ເທື່ອດຽວຕໍ່ບັນຊີ.';
 
   @override
-  String get redeem => 'Redeem';
+  String get redeem => 'ໃຊ້';
 
   @override
-  String get codeInvalid => 'This code is not valid. Check the letters.';
+  String get codeInvalid => 'ລະຫັດນີ້ບໍ່ຖືກຕ້ອງ. ກວດເບິ່ງຕົວອັກສອນ.';
 
   @override
-  String get codeAlreadyUsed => 'You already used this code.';
+  String get codeAlreadyUsed => 'ເຈົ້າໃຊ້ລະຫັດນີ້ແລ້ວ.';
 
   @override
-  String get codeUsedUp => 'This code has been used up.';
+  String get codeUsedUp => 'ລະຫັດນີ້ຖືກໃຊ້ໝົດແລ້ວ.';
 
   @override
-  String get codeExpired => 'This code has expired.';
+  String get codeExpired => 'ລະຫັດນີ້ໝົດອາຍຸແລ້ວ.';
 
   @override
-  String get codeOffline => 'Redeeming a code needs an internet connection.';
+  String get codeOffline => 'ການໃຊ້ລະຫັດຕ້ອງໃຊ້ອິນເຕີເນັດ.';
 
   @override
-  String get codeRedeemed => 'Code redeemed';
+  String get codeRedeemed => 'ໃຊ້ລະຫັດແລ້ວ';
 
   @override
   String codeRewardDust(int dust) {
-    return '+$dust star dust';
+    return 'ຝຸ່ນດາວ +$dust';
   }
 
   @override
@@ -1013,23 +1011,22 @@ class AppLocalizationsLo extends AppLocalizations {
   }
 
   @override
-  String get codeRewardAdFree => 'Ads removed';
+  String get codeRewardAdFree => 'ລຶບໂຄສະນາແລ້ວ';
 
   @override
   String codeRewardItem(String name) {
-    return 'New: $name';
+    return 'ໃໝ່: $name';
   }
 
   @override
-  String get codeRewardNothingNew =>
-      'You already have everything this code gives.';
+  String get codeRewardNothingNew => 'ເຈົ້າມີທຸກຢ່າງທີ່ລະຫັດນີ້ໃຫ້ແລ້ວ.';
 
   @override
   String get codeAdFreeLinkTip =>
-      'Link Google Play (Settings) and ad-free play comes along to a new phone.';
+      'ເຊື່ອມຕໍ່ Google Play (ການຕັ້ງຄ່າ) ແລ້ວການຫຼິ້ນແບບບໍ່ມີໂຄສະນາຈະມານຳໂທລະສັບໃໝ່.';
 
   @override
-  String get shopDust => 'Dust';
+  String get shopDust => 'ຝຸ່ນ';
 
   @override
   String dustPack(int dust) {
@@ -1038,20 +1035,20 @@ class AppLocalizationsLo extends AppLocalizations {
     );
     final String dustString = dustNumberFormat.format(dust);
 
-    return '$dustString star dust';
+    return 'ຝຸ່ນດາວ $dustString';
   }
 
   @override
   String dustBonus(int percent) {
-    return '$percent% more';
+    return 'ເພີ່ມ $percent%';
   }
 
   @override
-  String get removeAds => 'Remove ads';
+  String get removeAds => 'ລຶບໂຄສະນາ';
 
   @override
   String get removeAdsBody =>
-      'No more ads between levels. Stays with your Google account, also on a new phone.';
+      'ບໍ່ມີໂຄສະນາລະຫວ່າງດ່ານອີກ. ຢູ່ກັບບັນຊີ Google ຂອງເຈົ້າ, ລວມທັງໃນໂທລະສັບໃໝ່.';
 
   @override
   String dustBought(int dust) {
@@ -1060,97 +1057,96 @@ class AppLocalizationsLo extends AppLocalizations {
     );
     final String dustString = dustNumberFormat.format(dust);
 
-    return '$dustString star dust added.';
+    return 'ເພີ່ມຝຸ່ນດາວ $dustString ແລ້ວ.';
   }
 
   @override
-  String get storePending =>
-      'Payment pending. It is added as soon as it goes through.';
+  String get storePending => 'ການຈ່າຍເງິນກຳລັງລໍຖ້າ. ຈະເພີ່ມໃຫ້ທັນທີທີ່ສຳເລັດ.';
 
   @override
-  String get storeFailed => 'The purchase did not go through. Try again.';
+  String get storeFailed => 'ການຊື້ບໍ່ສຳເລັດ. ລອງໃໝ່.';
 
   @override
   String get storeUnavailable =>
-      'Purchases are not available right now. Make sure Google Play Store is installed and up to date.';
+      'ຕອນນີ້ຊື້ບໍ່ໄດ້. ກວດໃຫ້ແນ່ໃຈວ່າ Google Play Store ຕິດຕັ້ງ ແລະ ອັບເດດແລ້ວ.';
 
   @override
-  String get dailyReminder => 'Daily reminder';
+  String get dailyReminder => 'ການແຈ້ງເຕືອນປະຈຳວັນ';
 
   @override
-  String get reminderTitle => 'A new daily puzzle is ready';
+  String get reminderTitle => 'ປິດສະໜາປະຈຳວັນໃໝ່ພ້ອມແລ້ວ';
 
   @override
-  String get reminderBody => 'Today\'s puzzle is waiting for you.';
+  String get reminderBody => 'ປິດສະໜາມື້ນີ້ກຳລັງລໍຖ້າເຈົ້າຢູ່.';
 
   @override
   String reminderBodyStreak(int count) {
-    return 'Keep your $count-day streak going!';
+    return 'ຮັກສາສະຕຣີກ $count ມື້ຂອງເຈົ້າໄວ້!';
   }
 
   @override
-  String get reminderAskTitle => 'Remind you tomorrow?';
+  String get reminderAskTitle => 'ເຕືອນເຈົ້າມື້ອື່ນບໍ?';
 
   @override
   String get reminderAskBody =>
-      'We can send a notification when the next daily puzzle is ready. You can turn it off in Settings any time.';
+      'ພວກເຮົາສົ່ງການແຈ້ງເຕືອນໄດ້ເມື່ອປິດສະໜາປະຈຳວັນຕໍ່ໄປພ້ອມ. ເຈົ້າປິດມັນໄດ້ໃນການຕັ້ງຄ່າທຸກເວລາ.';
 
   @override
-  String get reminderAskYes => 'Yes, remind me';
+  String get reminderAskYes => 'ແມ່ນ, ເຕືອນຂ້ອຍ';
 
   @override
-  String get reminderAskNo => 'Not now';
+  String get reminderAskNo => 'ບໍ່ແມ່ນຕອນນີ້';
 
   @override
   String get reminderDenied =>
-      'Notifications are off for this app. You can allow them in the phone\'s settings.';
+      'ການແຈ້ງເຕືອນຂອງແອັບນີ້ຖືກປິດ. ເຈົ້າອະນຸຍາດໄດ້ໃນການຕັ້ງຄ່າໂທລະສັບ.';
 
   @override
-  String get cloudSaveTitle => 'Cloud save found';
+  String get cloudSaveTitle => 'ພົບການບັນທຶກຄລາວ';
 
   @override
   String get cloudSaveBody =>
-      'This Google Play account has other progress saved. Which one do you want to keep? The other one is replaced.';
+      'ບັນຊີ Google Play ນີ້ມີຄວາມຄືບໜ້າອື່ນບັນທຶກໄວ້. ເຈົ້າຢາກເກັບອັນໃດ? ອີກອັນຈະຖືກແທນທີ່.';
 
   @override
   String cloudSaveCloud(int level, int dust) {
-    return 'Cloud: Level $level · $dust star dust';
+    return 'ຄລາວ: ດ່ານ $level · ຝຸ່ນດາວ $dust';
   }
 
   @override
   String cloudSavePhone(int level, int dust) {
-    return 'This phone: Level $level · $dust star dust';
+    return 'ໂທລະສັບນີ້: ດ່ານ $level · ຝຸ່ນດາວ $dust';
   }
 
   @override
-  String get cloudSaveUseCloud => 'Cloud';
+  String get cloudSaveUseCloud => 'ຄລາວ';
 
   @override
-  String get cloudSaveUsePhone => 'This phone';
+  String get cloudSaveUsePhone => 'ໂທລະສັບນີ້';
 
   @override
   String cloudSaveRestored(int level) {
-    return 'Cloud save loaded: Level $level.';
+    return 'ໂຫຼດການບັນທຶກຄລາວແລ້ວ: ດ່ານ $level.';
   }
 
   @override
-  String get deleteAccount => 'Delete my account';
+  String get deleteAccount => 'ລຶບບັນຊີຂອງຂ້ອຍ';
 
   @override
-  String get deleteAccountTitle => 'Delete your account?';
+  String get deleteAccountTitle => 'ລຶບບັນຊີຂອງເຈົ້າບໍ?';
 
   @override
   String get deleteAccountBody =>
-      'Your profile name, streak, cloud save and leaderboard rows are deleted. Your level progress and star dust stay on this phone. This cannot be undone.';
+      'ຊື່ໂປຣໄຟລ໌, ສະຕຣີກ, ການບັນທຶກຄລາວ ແລະ ແຖວໃນກະດານຜູ້ນຳຂອງເຈົ້າຈະຖືກລຶບ. ຄວາມຄືບໜ້າດ່ານ ແລະ ຝຸ່ນດາວຢູ່ໃນໂທລະສັບນີ້. ຍົກເລີກບໍ່ໄດ້.';
 
   @override
-  String get deleteAccountDone => 'Your account was deleted.';
+  String get deleteAccountDone => 'ລຶບບັນຊີຂອງເຈົ້າແລ້ວ.';
 
   @override
-  String get delete => 'Delete';
+  String get delete => 'ລຶບ';
 
   @override
   String dailyServerError(String code) {
-    return 'Something went wrong on the server ($code). Try again a little later.';
+    return 'ມີບາງຢ່າງຜິດພາດໃນເຊີບເວີ ($code). ລອງໃໝ່ອີກຈັກໜ່ອຍ.';
   }
 }

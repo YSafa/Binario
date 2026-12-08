@@ -756,269 +756,270 @@ class AppLocalizationsMn extends AppLocalizations {
   }
 
   @override
-  String get daily => 'Daily puzzle';
+  String get daily => 'Өдрийн оньсого';
 
   @override
   String dailyWithDifficulty(String difficulty) {
-    return 'Daily puzzle · $difficulty';
+    return 'Өдрийн оньсого · $difficulty';
   }
 
   @override
-  String get continueDaily => 'Continue daily puzzle';
+  String get continueDaily => 'Өдрийн оньсогыг үргэлжлүүлэх';
 
   @override
   String todaysRanking(int rank) {
-    return 'Today\'s ranking · #$rank';
+    return 'Өнөөдрийн байр · #$rank';
   }
 
   @override
   String nextDailyIn(String time) {
-    return 'New puzzle in $time';
+    return 'Шинэ оньсого $time-ийн дараа';
   }
 
   @override
   String hoursMinutes(int hours, int minutes) {
-    return '$hours h $minutes min';
+    return '$hours цаг $minutes мин';
   }
 
   @override
-  String get difficultyEasy => 'Easy';
+  String get difficultyEasy => 'Хялбар';
 
   @override
-  String get difficultyMedium => 'Medium';
+  String get difficultyMedium => 'Дунд';
 
   @override
-  String get difficultyHard => 'Hard';
+  String get difficultyHard => 'Хэцүү';
 
   @override
-  String get dailyLabel => 'Daily';
+  String get dailyLabel => 'Өдрийн';
 
   @override
   String get dailyStartBody =>
-      'Only your first attempt counts. The clock stops while you are away from the puzzle.';
+      'Зөвхөн эхний оролдлого тань тооцогдоно. Оньсогоноос холдсон үед цаг зогсоно.';
 
   @override
   String dailyHelpers(int hints, int undos) {
-    return 'Helpers in this puzzle: Hint ×$hints, Undo ×$undos. No Flawless.';
+    return 'Энэ оньсогын туслахууд: Зөвлөгөө ×$hints, Буцаах ×$undos. Алдаагүй байхгүй.';
   }
 
   @override
-  String get dailyStart => 'Start';
+  String get dailyStart => 'Эхлэх';
 
   @override
-  String get dailyOfflineTitle => 'No internet';
+  String get dailyOfflineTitle => 'Интернэт алга';
 
   @override
   String get dailyOfflineBody =>
-      'The daily puzzle needs an internet connection. Try again once you are online.';
+      'Өдрийн оньсогод интернэт холболт хэрэгтэй. Онлайн болсны дараа дахин оролдоорой.';
 
   @override
   String get dailyNotReady =>
-      'Today\'s puzzle is not ready yet. Try again a little later.';
+      'Өнөөдрийн оньсого хараахан бэлэн болоогүй. Жаахан хойно дахин оролдоорой.';
 
   @override
   String get dailyClosed =>
-      'This day\'s puzzle is closed. The next one starts at 00:00 UTC.';
+      'Энэ өдрийн оньсого хаагдсан. Дараагийнх нь 00:00 UTC-д эхэлнэ.';
 
   @override
-  String get dailyFailed => 'Something went wrong. Try again a little later.';
+  String get dailyFailed =>
+      'Ямар нэг зүйл буруу боллоо. Жаахан хойно дахин оролдоорой.';
 
   @override
-  String get dailyHelperUsedUp => 'This helper is used up for today\'s puzzle.';
+  String get dailyHelperUsedUp => 'Энэ туслах өнөөдрийн оньсогод дууссан.';
 
   @override
-  String get profileNameTitle => 'Profile name';
+  String get profileNameTitle => 'Профайлын нэр';
 
   @override
   String profileNameBody(int min, int max) {
-    return 'Others see this name on the leaderboard. $min–$max letters or digits, with single spaces between words.';
+    return 'Энэ нэрийг бусад нь тэргүүлэгчдийн жагсаалтад харна. $min–$max үсэг эсвэл тоо, үгсийн хооронд нэг зай.';
   }
 
   @override
-  String get profileNameHint => 'Your name';
+  String get profileNameHint => 'Таны нэр';
 
   @override
-  String get profileNameInvalid => 'This name does not fit the rules.';
+  String get profileNameInvalid => 'Энэ нэр дүрэмд нийцэхгүй байна.';
 
   @override
-  String get save => 'Save';
+  String get save => 'Хадгалах';
 
   @override
-  String get dailySending => 'Sending your result…';
+  String get dailySending => 'Таны үр дүнг илгээж байна…';
 
   @override
   String get dailySendFailed =>
-      'Your result could not be sent. It will be sent once you are online.';
+      'Таны үр дүнг илгээж чадсангүй. Онлайн болоход илгээгдэнэ.';
 
   @override
-  String get retry => 'Try again';
+  String get retry => 'Дахин оролдох';
 
   @override
   String dailyYourRank(int rank, int players) {
-    return 'Your place: $rank of $players';
+    return 'Таны байр: $players-аас $rank';
   }
 
   @override
-  String get leaderboard => 'Leaderboard';
+  String get leaderboard => 'Тэргүүлэгчид';
 
   @override
-  String get leaderboardToday => 'Today';
+  String get leaderboardToday => 'Өнөөдөр';
 
   @override
-  String get leaderboardYesterday => 'Yesterday';
+  String get leaderboardYesterday => 'Өчигдөр';
 
   @override
-  String get leaderboardNote => 'The day changes at 00:00 UTC';
+  String get leaderboardNote => 'Өдөр 00:00 UTC-д солигдоно';
 
   @override
-  String get leaderboardEmpty => 'Nobody has solved it yet.';
+  String get leaderboardEmpty => 'Одоогоор хэн ч шийдээгүй байна.';
 
   @override
-  String get leaderboardNotPlayed => 'You did not solve this day\'s puzzle.';
+  String get leaderboardNotPlayed => 'Та энэ өдрийн оньсогыг шийдээгүй.';
 
   @override
   String leaderboardPrizes(int first, int second, int third) {
-    return 'Prizes for the top 3: $first / $second / $third star dust';
+    return 'Эхний 3-т шагнал: $first / $second / $third одны тоос';
   }
 
   @override
-  String get streakTitle => 'Daily streak';
+  String get streakTitle => 'Өдөр тутмын цуваа';
 
   @override
   String streakDays(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n days',
-      one: '1 day',
+      other: '$n өдөр',
+      one: '1 өдөр',
     );
     return '$_temp0';
   }
 
   @override
   String streakFreezes(int have, int max) {
-    return 'Freezes: $have / $max';
+    return 'Хөлдөөлт: $have / $max';
   }
 
   @override
   String streakRules(int week, int bonus) {
-    return 'Solve the daily puzzle every day to grow your streak. A freeze saves a missed day but does not add to the streak. Every $week days you earn +$bonus star dust.';
+    return 'Цуваагаа уртасгахын тулд өдрийн оньсогыг өдөр бүр шийдээрэй. Хөлдөөлт алгассан өдрийг аварна, гэхдээ цуваанд нэмэгдэхгүй. $week өдөр тутам +$bonus одны тоос авна.';
   }
 
   @override
   String streakFreezeRefill(int solves) {
-    return 'Solve $solves more daily puzzles to earn a freeze.';
+    return 'Хөлдөөлт авахын тулд дахиад $solves өдрийн оньсого шийдээрэй.';
   }
 
   @override
   String get streakFreezeFull =>
-      'Your freezes are full. A new one starts building up once you use one.';
+      'Таны хөлдөөлт дүүрэн байна. Нэгийг ашиглахад шинэ нь хуримтлагдаж эхэлнэ.';
 
   @override
-  String get prizeTitle => 'Congratulations!';
+  String get prizeTitle => 'Баяр хүргэе!';
 
   @override
   String prizeBody(int rank, int dust) {
-    return 'You placed #$rank in yesterday\'s daily puzzle! +$dust star dust';
+    return 'Та өчигдрийн өдрийн оньсогод #$rank-р байр эзэллээ! +$dust одны тоос';
   }
 
   @override
-  String get freezeName => 'Streak freeze';
+  String get freezeName => 'Цуваа хөлдөөлт';
 
   @override
   String freezeInfo(int max) {
-    return 'Keeps your daily streak when you miss a day. You can hold up to $max.';
+    return 'Нэг өдөр алгасахад өдөр тутмын цувааг тань хадгална. Хамгийн ихдээ $max хадгалж болно.';
   }
 
   @override
-  String get freezeBuy => 'Buy';
+  String get freezeBuy => 'Худалдаж авах';
 
   @override
   String freezeConfirm(int price) {
-    return 'Buy 1 streak freeze for $price star dust?';
+    return '1 цуваа хөлдөөлтийг $price одны тоосоор авах уу?';
   }
 
   @override
-  String get freezeBought => 'Streak freeze bought.';
+  String get freezeBought => 'Цуваа хөлдөөлт худалдаж авлаа.';
 
   @override
-  String get profileName => 'Profile name';
+  String get profileName => 'Профайлын нэр';
 
   @override
-  String get change => 'Change';
+  String get change => 'Өөрчлөх';
 
   @override
   String freezeFull(int max) {
-    return 'You can hold at most $max freezes.';
+    return 'Хамгийн ихдээ $max хөлдөөлт хадгалж болно.';
   }
 
   @override
   String get googlePlay => 'Google Play';
 
   @override
-  String get linkGooglePlay => 'Link';
+  String get linkGooglePlay => 'Холбох';
 
   @override
-  String get linkedGooglePlay => 'Linked';
+  String get linkedGooglePlay => 'Холбогдсон';
 
   @override
   String get linkedGooglePlayDone =>
-      'Your profile is linked to Google Play. Link it on a new phone too and your name, streak and progress come along.';
+      'Таны профайл Google Play-д холбогдлоо. Шинэ утсан дээр ч холбовол нэр, цуваа, ахиц тань хамт ирнэ.';
 
   @override
   String get linkedGooglePlaySwitched =>
-      'Switched to the profile of this Google Play account.';
+      'Энэ Google Play бүртгэлийн профайл руу шилжлээ.';
 
   @override
-  String get linkFailed => 'Could not link to Google Play. Try again.';
+  String get linkFailed => 'Google Play-д холбож чадсангүй. Дахин оролдоорой.';
 
   @override
-  String get unlinkTitle => 'Unlink Google Play?';
+  String get unlinkTitle => 'Google Play-г салгах уу?';
 
   @override
   String get unlinkBody =>
-      'Your progress stays on this phone; your cloud save, name and streak stay with the Google Play account. To switch accounts, change the account in the Play Games app first, then tap Link here again.';
+      'Таны ахиц энэ утсанд үлдэнэ; үүлэн хадгалалт, нэр, цуваа тань Google Play бүртгэлд үлдэнэ. Бүртгэл солихын тулд эхлээд Play Games апп дээр бүртгэлээ сольж, дараа нь энд дахин Холбох дээр дарна уу.';
 
   @override
-  String get unlink => 'Unlink';
+  String get unlink => 'Салгах';
 
   @override
-  String get unlinkDone => 'Google Play is unlinked.';
+  String get unlinkDone => 'Google Play салгагдлаа.';
 
   @override
-  String get adFreeActive => 'Ad-free';
+  String get adFreeActive => 'Зар сурталчилгаагүй';
 
   @override
-  String get redeemCode => 'Redeem a code';
+  String get redeemCode => 'Код ашиглах';
 
   @override
   String get redeemCodeBody =>
-      'Type the code you were given. Each code works once per account.';
+      'Танд өгсөн кодыг бичнэ үү. Код бүр нэг бүртгэлд нэг удаа ажиллана.';
 
   @override
-  String get redeem => 'Redeem';
+  String get redeem => 'Ашиглах';
 
   @override
-  String get codeInvalid => 'This code is not valid. Check the letters.';
+  String get codeInvalid => 'Энэ код хүчингүй. Үсгүүдийг шалгана уу.';
 
   @override
-  String get codeAlreadyUsed => 'You already used this code.';
+  String get codeAlreadyUsed => 'Та энэ кодыг аль хэдийн ашигласан.';
 
   @override
-  String get codeUsedUp => 'This code has been used up.';
+  String get codeUsedUp => 'Энэ кодыг ашиглаж дууссан.';
 
   @override
-  String get codeExpired => 'This code has expired.';
+  String get codeExpired => 'Энэ кодын хугацаа дууссан.';
 
   @override
-  String get codeOffline => 'Redeeming a code needs an internet connection.';
+  String get codeOffline => 'Код ашиглахад интернэт холболт хэрэгтэй.';
 
   @override
-  String get codeRedeemed => 'Code redeemed';
+  String get codeRedeemed => 'Код ашиглагдлаа';
 
   @override
   String codeRewardDust(int dust) {
-    return '+$dust star dust';
+    return '+$dust одны тоос';
   }
 
   @override
@@ -1027,23 +1028,23 @@ class AppLocalizationsMn extends AppLocalizations {
   }
 
   @override
-  String get codeRewardAdFree => 'Ads removed';
+  String get codeRewardAdFree => 'Зар сурталчилгаа арилсан';
 
   @override
   String codeRewardItem(String name) {
-    return 'New: $name';
+    return 'Шинэ: $name';
   }
 
   @override
   String get codeRewardNothingNew =>
-      'You already have everything this code gives.';
+      'Энэ кодын өгөх бүх зүйл танд аль хэдийн байна.';
 
   @override
   String get codeAdFreeLinkTip =>
-      'Link Google Play (Settings) and ad-free play comes along to a new phone.';
+      'Google Play-г холбовол (Тохиргоо) зар сурталчилгаагүй тоглоом шинэ утсанд хамт ирнэ.';
 
   @override
-  String get shopDust => 'Dust';
+  String get shopDust => 'Тоос';
 
   @override
   String dustPack(int dust) {
@@ -1052,20 +1053,20 @@ class AppLocalizationsMn extends AppLocalizations {
     );
     final String dustString = dustNumberFormat.format(dust);
 
-    return '$dustString star dust';
+    return '$dustString одны тоос';
   }
 
   @override
   String dustBonus(int percent) {
-    return '$percent% more';
+    return '$percent% илүү';
   }
 
   @override
-  String get removeAds => 'Remove ads';
+  String get removeAds => 'Зар сурталчилгааг арилгах';
 
   @override
   String get removeAdsBody =>
-      'No more ads between levels. Stays with your Google account, also on a new phone.';
+      'Түвшин хооронд зар сурталчилгаа гарахгүй. Google бүртгэлд тань үлдэх тул шинэ утсанд ч хадгалагдана.';
 
   @override
   String dustBought(int dust) {
@@ -1074,97 +1075,97 @@ class AppLocalizationsMn extends AppLocalizations {
     );
     final String dustString = dustNumberFormat.format(dust);
 
-    return '$dustString star dust added.';
+    return '$dustString одны тоос нэмэгдлээ.';
   }
 
   @override
-  String get storePending =>
-      'Payment pending. It is added as soon as it goes through.';
+  String get storePending => 'Төлбөр хүлээгдэж байна. Төлөгдмөгц нэмэгдэнэ.';
 
   @override
-  String get storeFailed => 'The purchase did not go through. Try again.';
+  String get storeFailed =>
+      'Худалдан авалт амжилтгүй боллоо. Дахин оролдоорой.';
 
   @override
   String get storeUnavailable =>
-      'Purchases are not available right now. Make sure Google Play Store is installed and up to date.';
+      'Одоогоор худалдан авалт боломжгүй. Google Play Store суусан, шинэчлэгдсэн эсэхийг шалгаарай.';
 
   @override
-  String get dailyReminder => 'Daily reminder';
+  String get dailyReminder => 'Өдрийн сануулга';
 
   @override
-  String get reminderTitle => 'A new daily puzzle is ready';
+  String get reminderTitle => 'Шинэ өдрийн оньсого бэлэн боллоо';
 
   @override
-  String get reminderBody => 'Today\'s puzzle is waiting for you.';
+  String get reminderBody => 'Өнөөдрийн оньсого таныг хүлээж байна.';
 
   @override
   String reminderBodyStreak(int count) {
-    return 'Keep your $count-day streak going!';
+    return '$count өдрийн цуваагаа үргэлжлүүлээрэй!';
   }
 
   @override
-  String get reminderAskTitle => 'Remind you tomorrow?';
+  String get reminderAskTitle => 'Маргааш сануулах уу?';
 
   @override
   String get reminderAskBody =>
-      'We can send a notification when the next daily puzzle is ready. You can turn it off in Settings any time.';
+      'Дараагийн өдрийн оньсого бэлэн болоход мэдэгдэл илгээж болно. Тохиргооноос хүссэн үедээ унтрааж болно.';
 
   @override
-  String get reminderAskYes => 'Yes, remind me';
+  String get reminderAskYes => 'Тийм, сануулаарай';
 
   @override
-  String get reminderAskNo => 'Not now';
+  String get reminderAskNo => 'Одоо биш';
 
   @override
   String get reminderDenied =>
-      'Notifications are off for this app. You can allow them in the phone\'s settings.';
+      'Энэ аппын мэдэгдэл унтраатай байна. Утасныхаа тохиргооноос зөвшөөрч болно.';
 
   @override
-  String get cloudSaveTitle => 'Cloud save found';
+  String get cloudSaveTitle => 'Үүлэн хадгалалт олдлоо';
 
   @override
   String get cloudSaveBody =>
-      'This Google Play account has other progress saved. Which one do you want to keep? The other one is replaced.';
+      'Энэ Google Play бүртгэлд өөр ахиц хадгалагдсан байна. Алийг нь үлдээх вэ? Нөгөө нь солигдоно.';
 
   @override
   String cloudSaveCloud(int level, int dust) {
-    return 'Cloud: Level $level · $dust star dust';
+    return 'Үүл: $level-р түвшин · $dust одны тоос';
   }
 
   @override
   String cloudSavePhone(int level, int dust) {
-    return 'This phone: Level $level · $dust star dust';
+    return 'Энэ утас: $level-р түвшин · $dust одны тоос';
   }
 
   @override
-  String get cloudSaveUseCloud => 'Cloud';
+  String get cloudSaveUseCloud => 'Үүл';
 
   @override
-  String get cloudSaveUsePhone => 'This phone';
+  String get cloudSaveUsePhone => 'Энэ утас';
 
   @override
   String cloudSaveRestored(int level) {
-    return 'Cloud save loaded: Level $level.';
+    return 'Үүлэн хадгалалт ачааллаа: $level-р түвшин.';
   }
 
   @override
-  String get deleteAccount => 'Delete my account';
+  String get deleteAccount => 'Бүртгэлээ устгах';
 
   @override
-  String get deleteAccountTitle => 'Delete your account?';
+  String get deleteAccountTitle => 'Бүртгэлээ устгах уу?';
 
   @override
   String get deleteAccountBody =>
-      'Your profile name, streak, cloud save and leaderboard rows are deleted. Your level progress and star dust stay on this phone. This cannot be undone.';
+      'Профайлын нэр, цуваа, үүлэн хадгалалт болон тэргүүлэгчдийн жагсаалт дахь мөрүүд тань устгагдана. Түвшний ахиц, одны тоос тань энэ утсанд үлдэнэ. Үүнийг буцаах боломжгүй.';
 
   @override
-  String get deleteAccountDone => 'Your account was deleted.';
+  String get deleteAccountDone => 'Таны бүртгэл устгагдлаа.';
 
   @override
-  String get delete => 'Delete';
+  String get delete => 'Устгах';
 
   @override
   String dailyServerError(String code) {
-    return 'Something went wrong on the server ($code). Try again a little later.';
+    return 'Сервер дээр ямар нэг зүйл буруу боллоо ($code). Жаахан хойно дахин оролдоорой.';
   }
 }

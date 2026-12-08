@@ -753,269 +753,273 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String get daily => 'Daily puzzle';
+  String get daily => 'Dienos galvosūkis';
 
   @override
   String dailyWithDifficulty(String difficulty) {
-    return 'Daily puzzle · $difficulty';
+    return 'Dienos galvosūkis · $difficulty';
   }
 
   @override
-  String get continueDaily => 'Continue daily puzzle';
+  String get continueDaily => 'Tęsti dienos galvosūkį';
 
   @override
   String todaysRanking(int rank) {
-    return 'Today\'s ranking · #$rank';
+    return 'Šiandienos reitingas · #$rank';
   }
 
   @override
   String nextDailyIn(String time) {
-    return 'New puzzle in $time';
+    return 'Naujas galvosūkis po $time';
   }
 
   @override
   String hoursMinutes(int hours, int minutes) {
-    return '$hours h $minutes min';
+    return '$hours val. $minutes min.';
   }
 
   @override
-  String get difficultyEasy => 'Easy';
+  String get difficultyEasy => 'Lengvas';
 
   @override
-  String get difficultyMedium => 'Medium';
+  String get difficultyMedium => 'Vidutinis';
 
   @override
-  String get difficultyHard => 'Hard';
+  String get difficultyHard => 'Sunkus';
 
   @override
-  String get dailyLabel => 'Daily';
+  String get dailyLabel => 'Dienos';
 
   @override
   String get dailyStartBody =>
-      'Only your first attempt counts. The clock stops while you are away from the puzzle.';
+      'Skaičiuojamas tik pirmas bandymas. Kol esate ne galvosūkyje, laikas stovi.';
 
   @override
   String dailyHelpers(int hints, int undos) {
-    return 'Helpers in this puzzle: Hint ×$hints, Undo ×$undos. No Flawless.';
+    return 'Pagalbininkai šiame galvosūkyje: Užuomina ×$hints, Atšaukti ×$undos. Be klaidų nėra.';
   }
 
   @override
-  String get dailyStart => 'Start';
+  String get dailyStart => 'Pradėti';
 
   @override
-  String get dailyOfflineTitle => 'No internet';
+  String get dailyOfflineTitle => 'Nėra interneto';
 
   @override
   String get dailyOfflineBody =>
-      'The daily puzzle needs an internet connection. Try again once you are online.';
+      'Dienos galvosūkiui reikia interneto ryšio. Bandykite dar kartą, kai būsite prisijungę.';
 
   @override
   String get dailyNotReady =>
-      'Today\'s puzzle is not ready yet. Try again a little later.';
+      'Šiandienos galvosūkis dar neparuoštas. Bandykite šiek tiek vėliau.';
 
   @override
   String get dailyClosed =>
-      'This day\'s puzzle is closed. The next one starts at 00:00 UTC.';
+      'Šios dienos galvosūkis uždarytas. Kitas prasideda 00:00 UTC.';
 
   @override
-  String get dailyFailed => 'Something went wrong. Try again a little later.';
+  String get dailyFailed => 'Kažkas nepavyko. Bandykite šiek tiek vėliau.';
 
   @override
-  String get dailyHelperUsedUp => 'This helper is used up for today\'s puzzle.';
+  String get dailyHelperUsedUp =>
+      'Šis pagalbininkas šiandienos galvosūkyje jau išnaudotas.';
 
   @override
-  String get profileNameTitle => 'Profile name';
+  String get profileNameTitle => 'Profilio vardas';
 
   @override
   String profileNameBody(int min, int max) {
-    return 'Others see this name on the leaderboard. $min–$max letters or digits, with single spaces between words.';
+    return 'Šį vardą kiti matys reitinge. $min–$max raidės ar skaitmenys, tarp žodžių po vieną tarpą.';
   }
 
   @override
-  String get profileNameHint => 'Your name';
+  String get profileNameHint => 'Jūsų vardas';
 
   @override
-  String get profileNameInvalid => 'This name does not fit the rules.';
+  String get profileNameInvalid => 'Šis vardas neatitinka taisyklių.';
 
   @override
-  String get save => 'Save';
+  String get save => 'Išsaugoti';
 
   @override
-  String get dailySending => 'Sending your result…';
+  String get dailySending => 'Siunčiamas jūsų rezultatas…';
 
   @override
   String get dailySendFailed =>
-      'Your result could not be sent. It will be sent once you are online.';
+      'Rezultato išsiųsti nepavyko. Jis bus išsiųstas, kai būsite prisijungę.';
 
   @override
-  String get retry => 'Try again';
+  String get retry => 'Bandyti dar kartą';
 
   @override
   String dailyYourRank(int rank, int players) {
-    return 'Your place: $rank of $players';
+    return 'Jūsų vieta: $rank iš $players';
   }
 
   @override
-  String get leaderboard => 'Leaderboard';
+  String get leaderboard => 'Reitingas';
 
   @override
-  String get leaderboardToday => 'Today';
+  String get leaderboardToday => 'Šiandien';
 
   @override
-  String get leaderboardYesterday => 'Yesterday';
+  String get leaderboardYesterday => 'Vakar';
 
   @override
-  String get leaderboardNote => 'The day changes at 00:00 UTC';
+  String get leaderboardNote => 'Diena keičiasi 00:00 UTC';
 
   @override
-  String get leaderboardEmpty => 'Nobody has solved it yet.';
+  String get leaderboardEmpty => 'Dar niekas jo neišsprendė.';
 
   @override
-  String get leaderboardNotPlayed => 'You did not solve this day\'s puzzle.';
+  String get leaderboardNotPlayed => 'Šios dienos galvosūkio neišsprendėte.';
 
   @override
   String leaderboardPrizes(int first, int second, int third) {
-    return 'Prizes for the top 3: $first / $second / $third star dust';
+    return 'Prizai pirmiems 3 (žvaigždžių dulkių): $first / $second / $third';
   }
 
   @override
-  String get streakTitle => 'Daily streak';
+  String get streakTitle => 'Dienų serija';
 
   @override
   String streakDays(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n days',
-      one: '1 day',
+      other: '$n dienų',
+      many: '$n dienos',
+      few: '$n dienos',
+      one: '$n diena',
     );
     return '$_temp0';
   }
 
   @override
   String streakFreezes(int have, int max) {
-    return 'Freezes: $have / $max';
+    return 'Užšaldymai: $have / $max';
   }
 
   @override
   String streakRules(int week, int bonus) {
-    return 'Solve the daily puzzle every day to grow your streak. A freeze saves a missed day but does not add to the streak. Every $week days you earn +$bonus star dust.';
+    return 'Spręskite dienos galvosūkį kasdien, kad serija augtų. Užšaldymas išgelbsti praleistą dieną, bet serijos nepailgina. Kas $week dienas gaunate +$bonus žvaigždžių dulkių.';
   }
 
   @override
   String streakFreezeRefill(int solves) {
-    return 'Solve $solves more daily puzzles to earn a freeze.';
+    return 'Iki naujo užšaldymo liko išspręsti dienos galvosūkių: $solves.';
   }
 
   @override
   String get streakFreezeFull =>
-      'Your freezes are full. A new one starts building up once you use one.';
+      'Užšaldymų turite daugiausia. Naujas pradės kauptis, kai panaudosite vieną.';
 
   @override
-  String get prizeTitle => 'Congratulations!';
+  String get prizeTitle => 'Sveikiname!';
 
   @override
   String prizeBody(int rank, int dust) {
-    return 'You placed #$rank in yesterday\'s daily puzzle! +$dust star dust';
+    return 'Vakarykščiame dienos galvosūkyje užėmėte #$rank vietą! +$dust žvaigždžių dulkių';
   }
 
   @override
-  String get freezeName => 'Streak freeze';
+  String get freezeName => 'Serijos užšaldymas';
 
   @override
   String freezeInfo(int max) {
-    return 'Keeps your daily streak when you miss a day. You can hold up to $max.';
+    return 'Išsaugo dienų seriją, kai praleidžiate dieną. Galite turėti daugiausia $max.';
   }
 
   @override
-  String get freezeBuy => 'Buy';
+  String get freezeBuy => 'Pirkti';
 
   @override
   String freezeConfirm(int price) {
-    return 'Buy 1 streak freeze for $price star dust?';
+    return 'Pirkti 1 serijos užšaldymą? Žvaigždžių dulkių: $price';
   }
 
   @override
-  String get freezeBought => 'Streak freeze bought.';
+  String get freezeBought => 'Serijos užšaldymas nupirktas.';
 
   @override
-  String get profileName => 'Profile name';
+  String get profileName => 'Profilio vardas';
 
   @override
-  String get change => 'Change';
+  String get change => 'Keisti';
 
   @override
   String freezeFull(int max) {
-    return 'You can hold at most $max freezes.';
+    return 'Užšaldymų galite turėti daugiausia: $max.';
   }
 
   @override
   String get googlePlay => 'Google Play';
 
   @override
-  String get linkGooglePlay => 'Link';
+  String get linkGooglePlay => 'Susieti';
 
   @override
-  String get linkedGooglePlay => 'Linked';
+  String get linkedGooglePlay => 'Susieta';
 
   @override
   String get linkedGooglePlayDone =>
-      'Your profile is linked to Google Play. Link it on a new phone too and your name, streak and progress come along.';
+      'Jūsų profilis susietas su Google Play. Susiekite jį ir naujame telefone, ir jūsų vardas, serija bei pažanga keliaus kartu.';
 
   @override
   String get linkedGooglePlaySwitched =>
-      'Switched to the profile of this Google Play account.';
+      'Perjungta į šios Google Play paskyros profilį.';
 
   @override
-  String get linkFailed => 'Could not link to Google Play. Try again.';
+  String get linkFailed =>
+      'Nepavyko susieti su Google Play. Bandykite dar kartą.';
 
   @override
-  String get unlinkTitle => 'Unlink Google Play?';
+  String get unlinkTitle => 'Atsieti Google Play?';
 
   @override
   String get unlinkBody =>
-      'Your progress stays on this phone; your cloud save, name and streak stay with the Google Play account. To switch accounts, change the account in the Play Games app first, then tap Link here again.';
+      'Pažanga lieka šiame telefone; debesies išsaugojimas, vardas ir serija lieka Google Play paskyroje. Norėdami pakeisti paskyrą, pirmiausia pakeiskite ją programėlėje Play Games, tada čia vėl palieskite Susieti.';
 
   @override
-  String get unlink => 'Unlink';
+  String get unlink => 'Atsieti';
 
   @override
-  String get unlinkDone => 'Google Play is unlinked.';
+  String get unlinkDone => 'Google Play atsieta.';
 
   @override
-  String get adFreeActive => 'Ad-free';
+  String get adFreeActive => 'Be reklamų';
 
   @override
-  String get redeemCode => 'Redeem a code';
+  String get redeemCode => 'Panaudoti kodą';
 
   @override
   String get redeemCodeBody =>
-      'Type the code you were given. Each code works once per account.';
+      'Įveskite gautą kodą. Kiekvienas kodas veikia vieną kartą paskyrai.';
 
   @override
-  String get redeem => 'Redeem';
+  String get redeem => 'Panaudoti';
 
   @override
-  String get codeInvalid => 'This code is not valid. Check the letters.';
+  String get codeInvalid => 'Šis kodas negalioja. Patikrinkite raides.';
 
   @override
-  String get codeAlreadyUsed => 'You already used this code.';
+  String get codeAlreadyUsed => 'Šį kodą jau panaudojote.';
 
   @override
-  String get codeUsedUp => 'This code has been used up.';
+  String get codeUsedUp => 'Šio kodo panaudojimai baigėsi.';
 
   @override
-  String get codeExpired => 'This code has expired.';
+  String get codeExpired => 'Šio kodo galiojimas baigėsi.';
 
   @override
-  String get codeOffline => 'Redeeming a code needs an internet connection.';
+  String get codeOffline => 'Kodui panaudoti reikia interneto.';
 
   @override
-  String get codeRedeemed => 'Code redeemed';
+  String get codeRedeemed => 'Kodas panaudotas';
 
   @override
   String codeRewardDust(int dust) {
-    return '+$dust star dust';
+    return 'Žvaigždžių dulkių +$dust';
   }
 
   @override
@@ -1024,23 +1028,22 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String get codeRewardAdFree => 'Ads removed';
+  String get codeRewardAdFree => 'Reklamos pašalintos';
 
   @override
   String codeRewardItem(String name) {
-    return 'New: $name';
+    return 'Nauja: $name';
   }
 
   @override
-  String get codeRewardNothingNew =>
-      'You already have everything this code gives.';
+  String get codeRewardNothingNew => 'Jau turite viską, ką duoda šis kodas.';
 
   @override
   String get codeAdFreeLinkTip =>
-      'Link Google Play (Settings) and ad-free play comes along to a new phone.';
+      'Susiekite Google Play (Nustatymai), ir žaidimas be reklamų persikels į naują telefoną.';
 
   @override
-  String get shopDust => 'Dust';
+  String get shopDust => 'Dulkės';
 
   @override
   String dustPack(int dust) {
@@ -1049,20 +1052,20 @@ class AppLocalizationsLt extends AppLocalizations {
     );
     final String dustString = dustNumberFormat.format(dust);
 
-    return '$dustString star dust';
+    return 'Žvaigždžių dulkių: $dustString';
   }
 
   @override
   String dustBonus(int percent) {
-    return '$percent% more';
+    return '$percent % daugiau';
   }
 
   @override
-  String get removeAds => 'Remove ads';
+  String get removeAds => 'Pašalinti reklamas';
 
   @override
   String get removeAdsBody =>
-      'No more ads between levels. Stays with your Google account, also on a new phone.';
+      'Jokių reklamų tarp lygių. Lieka jūsų Google paskyroje, ir naujame telefone.';
 
   @override
   String dustBought(int dust) {
@@ -1071,97 +1074,97 @@ class AppLocalizationsLt extends AppLocalizations {
     );
     final String dustString = dustNumberFormat.format(dust);
 
-    return '$dustString star dust added.';
+    return 'Pridėta žvaigždžių dulkių: $dustString.';
   }
 
   @override
   String get storePending =>
-      'Payment pending. It is added as soon as it goes through.';
+      'Mokėjimas laukia patvirtinimo. Bus pridėta, kai tik jis praeis.';
 
   @override
-  String get storeFailed => 'The purchase did not go through. Try again.';
+  String get storeFailed => 'Pirkimas nepavyko. Bandykite dar kartą.';
 
   @override
   String get storeUnavailable =>
-      'Purchases are not available right now. Make sure Google Play Store is installed and up to date.';
+      'Pirkimai šiuo metu negalimi. Įsitikinkite, kad Google Play parduotuvė įdiegta ir atnaujinta.';
 
   @override
-  String get dailyReminder => 'Daily reminder';
+  String get dailyReminder => 'Dienos priminimas';
 
   @override
-  String get reminderTitle => 'A new daily puzzle is ready';
+  String get reminderTitle => 'Naujas dienos galvosūkis paruoštas';
 
   @override
-  String get reminderBody => 'Today\'s puzzle is waiting for you.';
+  String get reminderBody => 'Šiandienos galvosūkis jūsų laukia.';
 
   @override
   String reminderBodyStreak(int count) {
-    return 'Keep your $count-day streak going!';
+    return 'Tęskite savo seriją (dienų: $count)!';
   }
 
   @override
-  String get reminderAskTitle => 'Remind you tomorrow?';
+  String get reminderAskTitle => 'Priminti jums rytoj?';
 
   @override
   String get reminderAskBody =>
-      'We can send a notification when the next daily puzzle is ready. You can turn it off in Settings any time.';
+      'Galime atsiųsti pranešimą, kai kitas dienos galvosūkis bus paruoštas. Bet kada galite tai išjungti Nustatymuose.';
 
   @override
-  String get reminderAskYes => 'Yes, remind me';
+  String get reminderAskYes => 'Taip, priminti';
 
   @override
-  String get reminderAskNo => 'Not now';
+  String get reminderAskNo => 'Ne dabar';
 
   @override
   String get reminderDenied =>
-      'Notifications are off for this app. You can allow them in the phone\'s settings.';
+      'Šios programėlės pranešimai išjungti. Juos galite leisti telefono nustatymuose.';
 
   @override
-  String get cloudSaveTitle => 'Cloud save found';
+  String get cloudSaveTitle => 'Rastas išsaugojimas debesyje';
 
   @override
   String get cloudSaveBody =>
-      'This Google Play account has other progress saved. Which one do you want to keep? The other one is replaced.';
+      'Šioje Google Play paskyroje išsaugota kita pažanga. Kurią norite palikti? Kita bus pakeista.';
 
   @override
   String cloudSaveCloud(int level, int dust) {
-    return 'Cloud: Level $level · $dust star dust';
+    return 'Debesis: Lygis $level · žvaigždžių dulkių: $dust';
   }
 
   @override
   String cloudSavePhone(int level, int dust) {
-    return 'This phone: Level $level · $dust star dust';
+    return 'Šis telefonas: Lygis $level · žvaigždžių dulkių: $dust';
   }
 
   @override
-  String get cloudSaveUseCloud => 'Cloud';
+  String get cloudSaveUseCloud => 'Debesis';
 
   @override
-  String get cloudSaveUsePhone => 'This phone';
+  String get cloudSaveUsePhone => 'Šis telefonas';
 
   @override
   String cloudSaveRestored(int level) {
-    return 'Cloud save loaded: Level $level.';
+    return 'Išsaugojimas iš debesies įkeltas: Lygis $level.';
   }
 
   @override
-  String get deleteAccount => 'Delete my account';
+  String get deleteAccount => 'Ištrinti mano paskyrą';
 
   @override
-  String get deleteAccountTitle => 'Delete your account?';
+  String get deleteAccountTitle => 'Ištrinti paskyrą?';
 
   @override
   String get deleteAccountBody =>
-      'Your profile name, streak, cloud save and leaderboard rows are deleted. Your level progress and star dust stay on this phone. This cannot be undone.';
+      'Bus ištrinti profilio vardas, serija, išsaugojimas debesyje ir jūsų eilutės reitinge. Lygių pažanga ir žvaigždžių dulkės liks šiame telefone. To atšaukti negalima.';
 
   @override
-  String get deleteAccountDone => 'Your account was deleted.';
+  String get deleteAccountDone => 'Jūsų paskyra ištrinta.';
 
   @override
-  String get delete => 'Delete';
+  String get delete => 'Ištrinti';
 
   @override
   String dailyServerError(String code) {
-    return 'Something went wrong on the server ($code). Try again a little later.';
+    return 'Serveryje kažkas nepavyko ($code). Bandykite šiek tiek vėliau.';
   }
 }

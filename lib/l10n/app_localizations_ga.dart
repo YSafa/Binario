@@ -752,269 +752,273 @@ class AppLocalizationsGa extends AppLocalizations {
   }
 
   @override
-  String get daily => 'Daily puzzle';
+  String get daily => 'Puzal an lae';
 
   @override
   String dailyWithDifficulty(String difficulty) {
-    return 'Daily puzzle · $difficulty';
+    return 'Puzal an lae · $difficulty';
   }
 
   @override
-  String get continueDaily => 'Continue daily puzzle';
+  String get continueDaily => 'Lean le puzal an lae';
 
   @override
   String todaysRanking(int rank) {
-    return 'Today\'s ranking · #$rank';
+    return 'Rangú an lae inniu · #$rank';
   }
 
   @override
   String nextDailyIn(String time) {
-    return 'New puzzle in $time';
+    return 'Puzal nua i gceann $time';
   }
 
   @override
   String hoursMinutes(int hours, int minutes) {
-    return '$hours h $minutes min';
+    return '$hours u $minutes nóim';
   }
 
   @override
-  String get difficultyEasy => 'Easy';
+  String get difficultyEasy => 'Éasca';
 
   @override
-  String get difficultyMedium => 'Medium';
+  String get difficultyMedium => 'Measartha';
 
   @override
-  String get difficultyHard => 'Hard';
+  String get difficultyHard => 'Deacair';
 
   @override
-  String get dailyLabel => 'Daily';
+  String get dailyLabel => 'Laethúil';
 
   @override
   String get dailyStartBody =>
-      'Only your first attempt counts. The clock stops while you are away from the puzzle.';
+      'Ní áirítear ach an chéad iarracht. Stopann an clog nuair nach bhfuil tú ag an bpuzal.';
 
   @override
   String dailyHelpers(int hints, int undos) {
-    return 'Helpers in this puzzle: Hint ×$hints, Undo ×$undos. No Flawless.';
+    return 'Áiseanna sa phuzal seo: Leid ×$hints, Cealaigh beart ×$undos. Níl Gan locht ar fáil.';
   }
 
   @override
-  String get dailyStart => 'Start';
+  String get dailyStart => 'Tosaigh';
 
   @override
-  String get dailyOfflineTitle => 'No internet';
+  String get dailyOfflineTitle => 'Gan idirlíon';
 
   @override
   String get dailyOfflineBody =>
-      'The daily puzzle needs an internet connection. Try again once you are online.';
+      'Teastaíonn ceangal idirlín don phuzal laethúil. Bain triail eile as nuair a bheidh tú ar líne.';
 
   @override
   String get dailyNotReady =>
-      'Today\'s puzzle is not ready yet. Try again a little later.';
+      'Níl puzal an lae inniu réidh fós. Bain triail eile as ar ball.';
 
   @override
   String get dailyClosed =>
-      'This day\'s puzzle is closed. The next one starts at 00:00 UTC.';
+      'Tá puzal an lae seo dúnta. Tosaíonn an chéad cheann eile ag 00:00 UTC.';
 
   @override
-  String get dailyFailed => 'Something went wrong. Try again a little later.';
+  String get dailyFailed =>
+      'Chuaigh rud éigin amú. Bain triail eile as ar ball.';
 
   @override
-  String get dailyHelperUsedUp => 'This helper is used up for today\'s puzzle.';
+  String get dailyHelperUsedUp =>
+      'Tá an áis seo ídithe do phuzal an lae inniu.';
 
   @override
-  String get profileNameTitle => 'Profile name';
+  String get profileNameTitle => 'Ainm próifíle';
 
   @override
   String profileNameBody(int min, int max) {
-    return 'Others see this name on the leaderboard. $min–$max letters or digits, with single spaces between words.';
+    return 'Feiceann daoine eile an t-ainm seo ar an gclár ceannairí. $min–$max litir nó digit, le spás amháin idir focail.';
   }
 
   @override
-  String get profileNameHint => 'Your name';
+  String get profileNameHint => 'D\'ainm';
 
   @override
-  String get profileNameInvalid => 'This name does not fit the rules.';
+  String get profileNameInvalid =>
+      'Ní réitíonn an t-ainm seo leis na rialacha.';
 
   @override
-  String get save => 'Save';
+  String get save => 'Sábháil';
 
   @override
-  String get dailySending => 'Sending your result…';
+  String get dailySending => 'Do thoradh á sheoladh…';
 
   @override
   String get dailySendFailed =>
-      'Your result could not be sent. It will be sent once you are online.';
+      'Níorbh fhéidir do thoradh a sheoladh. Seolfar é nuair a bheidh tú ar líne.';
 
   @override
-  String get retry => 'Try again';
+  String get retry => 'Bain triail eile as';
 
   @override
   String dailyYourRank(int rank, int players) {
-    return 'Your place: $rank of $players';
+    return 'D\'áit: $rank as $players';
   }
 
   @override
-  String get leaderboard => 'Leaderboard';
+  String get leaderboard => 'Clár ceannairí';
 
   @override
-  String get leaderboardToday => 'Today';
+  String get leaderboardToday => 'Inniu';
 
   @override
-  String get leaderboardYesterday => 'Yesterday';
+  String get leaderboardYesterday => 'Inné';
 
   @override
-  String get leaderboardNote => 'The day changes at 00:00 UTC';
+  String get leaderboardNote => 'Athraíonn an lá ag 00:00 UTC';
 
   @override
-  String get leaderboardEmpty => 'Nobody has solved it yet.';
+  String get leaderboardEmpty => 'Níor réitigh aon duine é fós.';
 
   @override
-  String get leaderboardNotPlayed => 'You did not solve this day\'s puzzle.';
+  String get leaderboardNotPlayed => 'Níor réitigh tú puzal an lae seo.';
 
   @override
   String leaderboardPrizes(int first, int second, int third) {
-    return 'Prizes for the top 3: $first / $second / $third star dust';
+    return 'Duaiseanna don 3 is fearr: $first / $second / $third deannach réaltaí';
   }
 
   @override
-  String get streakTitle => 'Daily streak';
+  String get streakTitle => 'Sraith laethúil';
 
   @override
   String streakDays(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n days',
-      one: '1 day',
+      other: '$n lá',
+      one: '1 lá',
     );
     return '$_temp0';
   }
 
   @override
   String streakFreezes(int have, int max) {
-    return 'Freezes: $have / $max';
+    return 'Reoiteoirí: $have / $max';
   }
 
   @override
   String streakRules(int week, int bonus) {
-    return 'Solve the daily puzzle every day to grow your streak. A freeze saves a missed day but does not add to the streak. Every $week days you earn +$bonus star dust.';
+    return 'Réitigh puzal an lae gach lá chun do shraith a mhéadú. Sábhálann reoiteoir lá a chailltear ach ní chuireann sé leis an tsraith. Gach $week lá gheobhaidh tú +$bonus deannach réaltaí.';
   }
 
   @override
   String streakFreezeRefill(int solves) {
-    return 'Solve $solves more daily puzzles to earn a freeze.';
+    return 'Réitigh $solves phuzal laethúla eile chun reoiteoir a thuilleamh.';
   }
 
   @override
   String get streakFreezeFull =>
-      'Your freezes are full. A new one starts building up once you use one.';
+      'Tá do reoiteoirí lán. Tosaíonn ceann nua ag carnadh nuair a úsáideann tú ceann.';
 
   @override
-  String get prizeTitle => 'Congratulations!';
+  String get prizeTitle => 'Comhghairdeas!';
 
   @override
   String prizeBody(int rank, int dust) {
-    return 'You placed #$rank in yesterday\'s daily puzzle! +$dust star dust';
+    return 'Bhí tú #$rank i bpuzal an lae inné! +$dust deannach réaltaí';
   }
 
   @override
-  String get freezeName => 'Streak freeze';
+  String get freezeName => 'Reoiteoir sraithe';
 
   @override
   String freezeInfo(int max) {
-    return 'Keeps your daily streak when you miss a day. You can hold up to $max.';
+    return 'Coinníonn sé do shraith laethúil nuair a chailleann tú lá. Is féidir leat suas le $max a bheith agat.';
   }
 
   @override
-  String get freezeBuy => 'Buy';
+  String get freezeBuy => 'Ceannaigh';
 
   @override
   String freezeConfirm(int price) {
-    return 'Buy 1 streak freeze for $price star dust?';
+    return '1 reoiteoir sraithe a cheannach ar $price deannach réaltaí?';
   }
 
   @override
-  String get freezeBought => 'Streak freeze bought.';
+  String get freezeBought => 'Reoiteoir sraithe ceannaithe.';
 
   @override
-  String get profileName => 'Profile name';
+  String get profileName => 'Ainm próifíle';
 
   @override
-  String get change => 'Change';
+  String get change => 'Athraigh';
 
   @override
   String freezeFull(int max) {
-    return 'You can hold at most $max freezes.';
+    return 'Ní féidir leat níos mó ná $max reoiteoir a bheith agat.';
   }
 
   @override
   String get googlePlay => 'Google Play';
 
   @override
-  String get linkGooglePlay => 'Link';
+  String get linkGooglePlay => 'Nasc';
 
   @override
-  String get linkedGooglePlay => 'Linked';
+  String get linkedGooglePlay => 'Nasctha';
 
   @override
   String get linkedGooglePlayDone =>
-      'Your profile is linked to Google Play. Link it on a new phone too and your name, streak and progress come along.';
+      'Tá do phróifíl nasctha le Google Play. Nasc é ar fhón nua freisin agus tiocfaidh d\'ainm, do shraith agus do dhul chun cinn leat.';
 
   @override
   String get linkedGooglePlaySwitched =>
-      'Switched to the profile of this Google Play account.';
+      'Aistrithe go próifíl an chuntais Google Play seo.';
 
   @override
-  String get linkFailed => 'Could not link to Google Play. Try again.';
+  String get linkFailed =>
+      'Níorbh fhéidir nascadh le Google Play. Bain triail eile as.';
 
   @override
-  String get unlinkTitle => 'Unlink Google Play?';
+  String get unlinkTitle => 'Google Play a dhínascadh?';
 
   @override
   String get unlinkBody =>
-      'Your progress stays on this phone; your cloud save, name and streak stay with the Google Play account. To switch accounts, change the account in the Play Games app first, then tap Link here again.';
+      'Fanann do dhul chun cinn ar an bhfón seo; fanann do shábháil scamaill, d\'ainm agus do shraith leis an gcuntas Google Play. Chun cuntas a athrú, athraigh an cuntas san aip Play Games ar dtús, ansin tapáil Nasc anseo arís.';
 
   @override
-  String get unlink => 'Unlink';
+  String get unlink => 'Dínasc';
 
   @override
-  String get unlinkDone => 'Google Play is unlinked.';
+  String get unlinkDone => 'Tá Google Play dínasctha.';
 
   @override
-  String get adFreeActive => 'Ad-free';
+  String get adFreeActive => 'Gan fógraí';
 
   @override
-  String get redeemCode => 'Redeem a code';
+  String get redeemCode => 'Fuascail cód';
 
   @override
   String get redeemCodeBody =>
-      'Type the code you were given. Each code works once per account.';
+      'Clóscríobh an cód a tugadh duit. Oibríonn gach cód uair amháin in aghaidh an chuntais.';
 
   @override
-  String get redeem => 'Redeem';
+  String get redeem => 'Fuascail';
 
   @override
-  String get codeInvalid => 'This code is not valid. Check the letters.';
+  String get codeInvalid => 'Níl an cód seo bailí. Seiceáil na litreacha.';
 
   @override
-  String get codeAlreadyUsed => 'You already used this code.';
+  String get codeAlreadyUsed => 'D\'úsáid tú an cód seo cheana.';
 
   @override
-  String get codeUsedUp => 'This code has been used up.';
+  String get codeUsedUp => 'Tá an cód seo ídithe.';
 
   @override
-  String get codeExpired => 'This code has expired.';
+  String get codeExpired => 'Tá an cód seo imithe in éag.';
 
   @override
-  String get codeOffline => 'Redeeming a code needs an internet connection.';
+  String get codeOffline => 'Teastaíonn ceangal idirlín chun cód a fhuascailt.';
 
   @override
-  String get codeRedeemed => 'Code redeemed';
+  String get codeRedeemed => 'Cód fuascailte';
 
   @override
   String codeRewardDust(int dust) {
-    return '+$dust star dust';
+    return '+$dust deannach réaltaí';
   }
 
   @override
@@ -1023,23 +1027,23 @@ class AppLocalizationsGa extends AppLocalizations {
   }
 
   @override
-  String get codeRewardAdFree => 'Ads removed';
+  String get codeRewardAdFree => 'Fógraí bainte';
 
   @override
   String codeRewardItem(String name) {
-    return 'New: $name';
+    return 'Nua: $name';
   }
 
   @override
   String get codeRewardNothingNew =>
-      'You already have everything this code gives.';
+      'Tá gach rud a thugann an cód seo agat cheana.';
 
   @override
   String get codeAdFreeLinkTip =>
-      'Link Google Play (Settings) and ad-free play comes along to a new phone.';
+      'Nasc Google Play (Socruithe) agus tiocfaidh an imirt gan fógraí leat chuig fón nua.';
 
   @override
-  String get shopDust => 'Dust';
+  String get shopDust => 'Deannach';
 
   @override
   String dustPack(int dust) {
@@ -1048,20 +1052,20 @@ class AppLocalizationsGa extends AppLocalizations {
     );
     final String dustString = dustNumberFormat.format(dust);
 
-    return '$dustString star dust';
+    return '$dustString deannach réaltaí';
   }
 
   @override
   String dustBonus(int percent) {
-    return '$percent% more';
+    return '$percent% níos mó';
   }
 
   @override
-  String get removeAds => 'Remove ads';
+  String get removeAds => 'Bain na fógraí';
 
   @override
   String get removeAdsBody =>
-      'No more ads between levels. Stays with your Google account, also on a new phone.';
+      'Gan fógraí idir leibhéil níos mó. Fanann sé le do chuntas Google, ar fhón nua freisin.';
 
   @override
   String dustBought(int dust) {
@@ -1070,97 +1074,98 @@ class AppLocalizationsGa extends AppLocalizations {
     );
     final String dustString = dustNumberFormat.format(dust);
 
-    return '$dustString star dust added.';
+    return '$dustString deannach réaltaí curtha leis.';
   }
 
   @override
   String get storePending =>
-      'Payment pending. It is added as soon as it goes through.';
+      'Íocaíocht ar feitheamh. Cuirfear leis é a luaithe a théann sé tríd.';
 
   @override
-  String get storeFailed => 'The purchase did not go through. Try again.';
+  String get storeFailed =>
+      'Níor éirigh leis an gceannach. Bain triail eile as.';
 
   @override
   String get storeUnavailable =>
-      'Purchases are not available right now. Make sure Google Play Store is installed and up to date.';
+      'Níl ceannacháin ar fáil faoi láthair. Bí cinnte go bhfuil Google Play Store suiteáilte agus cothrom le dáta.';
 
   @override
-  String get dailyReminder => 'Daily reminder';
+  String get dailyReminder => 'Meabhrúchán laethúil';
 
   @override
-  String get reminderTitle => 'A new daily puzzle is ready';
+  String get reminderTitle => 'Tá puzal nua an lae réidh';
 
   @override
-  String get reminderBody => 'Today\'s puzzle is waiting for you.';
+  String get reminderBody => 'Tá puzal an lae inniu ag fanacht leat.';
 
   @override
   String reminderBodyStreak(int count) {
-    return 'Keep your $count-day streak going!';
+    return 'Coinnigh do shraith $count lá ag dul!';
   }
 
   @override
-  String get reminderAskTitle => 'Remind you tomorrow?';
+  String get reminderAskTitle => 'An gcuirfimid i gcuimhne duit amárach?';
 
   @override
   String get reminderAskBody =>
-      'We can send a notification when the next daily puzzle is ready. You can turn it off in Settings any time.';
+      'Is féidir linn fógra a sheoladh nuair a bheidh an chéad phuzal laethúil eile réidh. Is féidir leat é a mhúchadh i Socruithe am ar bith.';
 
   @override
-  String get reminderAskYes => 'Yes, remind me';
+  String get reminderAskYes => 'Cuir, le do thoil';
 
   @override
-  String get reminderAskNo => 'Not now';
+  String get reminderAskNo => 'Ní anois';
 
   @override
   String get reminderDenied =>
-      'Notifications are off for this app. You can allow them in the phone\'s settings.';
+      'Tá fógraí múchta don aip seo. Is féidir leat iad a cheadú i socruithe an fhóin.';
 
   @override
-  String get cloudSaveTitle => 'Cloud save found';
+  String get cloudSaveTitle => 'Sábháil scamaill aimsithe';
 
   @override
   String get cloudSaveBody =>
-      'This Google Play account has other progress saved. Which one do you want to keep? The other one is replaced.';
+      'Tá dul chun cinn eile sábháilte ag an gcuntas Google Play seo. Cé acu ar mhaith leat a choinneáil? Cuirfear an ceann eile ina áit.';
 
   @override
   String cloudSaveCloud(int level, int dust) {
-    return 'Cloud: Level $level · $dust star dust';
+    return 'Scamall: Leibhéal $level · $dust deannach réaltaí';
   }
 
   @override
   String cloudSavePhone(int level, int dust) {
-    return 'This phone: Level $level · $dust star dust';
+    return 'An fón seo: Leibhéal $level · $dust deannach réaltaí';
   }
 
   @override
-  String get cloudSaveUseCloud => 'Cloud';
+  String get cloudSaveUseCloud => 'Scamall';
 
   @override
-  String get cloudSaveUsePhone => 'This phone';
+  String get cloudSaveUsePhone => 'An fón seo';
 
   @override
   String cloudSaveRestored(int level) {
-    return 'Cloud save loaded: Level $level.';
+    return 'Sábháil scamaill lódáilte: Leibhéal $level.';
   }
 
   @override
-  String get deleteAccount => 'Delete my account';
+  String get deleteAccount => 'Scrios mo chuntas';
 
   @override
-  String get deleteAccountTitle => 'Delete your account?';
+  String get deleteAccountTitle => 'Do chuntas a scriosadh?';
 
   @override
   String get deleteAccountBody =>
-      'Your profile name, streak, cloud save and leaderboard rows are deleted. Your level progress and star dust stay on this phone. This cannot be undone.';
+      'Scriosfar d\'ainm próifíle, do shraith, do shábháil scamaill agus do línte ar an gclár ceannairí. Fanfaidh do dhul chun cinn sna leibhéil agus do dheannach réaltaí ar an bhfón seo. Ní féidir é seo a chealú.';
 
   @override
-  String get deleteAccountDone => 'Your account was deleted.';
+  String get deleteAccountDone => 'Scriosadh do chuntas.';
 
   @override
-  String get delete => 'Delete';
+  String get delete => 'Scrios';
 
   @override
   String dailyServerError(String code) {
-    return 'Something went wrong on the server ($code). Try again a little later.';
+    return 'Chuaigh rud éigin amú ar an bhfreastalaí ($code). Bain triail eile as ar ball.';
   }
 }

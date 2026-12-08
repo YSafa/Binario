@@ -756,170 +756,172 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get daily => 'Daily puzzle';
+  String get daily => 'Pang-araw-araw na puzzle';
 
   @override
   String dailyWithDifficulty(String difficulty) {
-    return 'Daily puzzle · $difficulty';
+    return 'Pang-araw-araw na puzzle · $difficulty';
   }
 
   @override
-  String get continueDaily => 'Continue daily puzzle';
+  String get continueDaily => 'Ituloy ang pang-araw-araw na puzzle';
 
   @override
   String todaysRanking(int rank) {
-    return 'Today\'s ranking · #$rank';
+    return 'Ranggo ngayon · #$rank';
   }
 
   @override
   String nextDailyIn(String time) {
-    return 'New puzzle in $time';
+    return 'Bagong puzzle sa loob ng $time';
   }
 
   @override
   String hoursMinutes(int hours, int minutes) {
-    return '$hours h $minutes min';
+    return '$hours oras $minutes min';
   }
 
   @override
-  String get difficultyEasy => 'Easy';
+  String get difficultyEasy => 'Madali';
 
   @override
-  String get difficultyMedium => 'Medium';
+  String get difficultyMedium => 'Katamtaman';
 
   @override
-  String get difficultyHard => 'Hard';
+  String get difficultyHard => 'Mahirap';
 
   @override
-  String get dailyLabel => 'Daily';
+  String get dailyLabel => 'Araw-araw';
 
   @override
   String get dailyStartBody =>
-      'Only your first attempt counts. The clock stops while you are away from the puzzle.';
+      'Ang unang subok mo lang ang bibilangin. Hihinto ang orasan habang wala ka sa puzzle.';
 
   @override
   String dailyHelpers(int hints, int undos) {
-    return 'Helpers in this puzzle: Hint ×$hints, Undo ×$undos. No Flawless.';
+    return 'Mga tulong sa puzzle na ito: Pahiwatig ×$hints, Bawiin ×$undos. Walang Walang mali.';
   }
 
   @override
-  String get dailyStart => 'Start';
+  String get dailyStart => 'Simulan';
 
   @override
-  String get dailyOfflineTitle => 'No internet';
+  String get dailyOfflineTitle => 'Walang internet';
 
   @override
   String get dailyOfflineBody =>
-      'The daily puzzle needs an internet connection. Try again once you are online.';
+      'Kailangan ng internet ang pang-araw-araw na puzzle. Subukan ulit kapag online ka na.';
 
   @override
   String get dailyNotReady =>
-      'Today\'s puzzle is not ready yet. Try again a little later.';
+      'Hindi pa handa ang puzzle ngayong araw. Subukan ulit mamaya.';
 
   @override
   String get dailyClosed =>
-      'This day\'s puzzle is closed. The next one starts at 00:00 UTC.';
+      'Sarado na ang puzzle ng araw na ito. Magsisimula ang susunod sa 00:00 UTC.';
 
   @override
-  String get dailyFailed => 'Something went wrong. Try again a little later.';
+  String get dailyFailed => 'May nangyaring mali. Subukan ulit mamaya.';
 
   @override
-  String get dailyHelperUsedUp => 'This helper is used up for today\'s puzzle.';
+  String get dailyHelperUsedUp =>
+      'Ubos na ang tulong na ito para sa puzzle ngayong araw.';
 
   @override
-  String get profileNameTitle => 'Profile name';
+  String get profileNameTitle => 'Pangalan sa profile';
 
   @override
   String profileNameBody(int min, int max) {
-    return 'Others see this name on the leaderboard. $min–$max letters or digits, with single spaces between words.';
+    return 'Makikita ng iba ang pangalang ito sa leaderboard. $min–$max letra o numero, may iisang espasyo sa pagitan ng mga salita.';
   }
 
   @override
-  String get profileNameHint => 'Your name';
+  String get profileNameHint => 'Pangalan mo';
 
   @override
-  String get profileNameInvalid => 'This name does not fit the rules.';
+  String get profileNameInvalid =>
+      'Hindi tugma sa mga patakaran ang pangalang ito.';
 
   @override
-  String get save => 'Save';
+  String get save => 'I-save';
 
   @override
-  String get dailySending => 'Sending your result…';
+  String get dailySending => 'Ipinapadala ang resulta mo…';
 
   @override
   String get dailySendFailed =>
-      'Your result could not be sent. It will be sent once you are online.';
+      'Hindi maipadala ang resulta mo. Ipapadala ito kapag online ka na.';
 
   @override
-  String get retry => 'Try again';
+  String get retry => 'Subukan ulit';
 
   @override
   String dailyYourRank(int rank, int players) {
-    return 'Your place: $rank of $players';
+    return 'Puwesto mo: $rank sa $players';
   }
 
   @override
   String get leaderboard => 'Leaderboard';
 
   @override
-  String get leaderboardToday => 'Today';
+  String get leaderboardToday => 'Ngayon';
 
   @override
-  String get leaderboardYesterday => 'Yesterday';
+  String get leaderboardYesterday => 'Kahapon';
 
   @override
-  String get leaderboardNote => 'The day changes at 00:00 UTC';
+  String get leaderboardNote => 'Nagpapalit ang araw sa 00:00 UTC';
 
   @override
-  String get leaderboardEmpty => 'Nobody has solved it yet.';
+  String get leaderboardEmpty => 'Wala pang nakalutas nito.';
 
   @override
-  String get leaderboardNotPlayed => 'You did not solve this day\'s puzzle.';
+  String get leaderboardNotPlayed =>
+      'Hindi mo nalutas ang puzzle ng araw na ito.';
 
   @override
   String leaderboardPrizes(int first, int second, int third) {
-    return 'Prizes for the top 3: $first / $second / $third star dust';
+    return 'Premyo sa top 3: $first / $second / $third alikabok ng bituin';
   }
 
   @override
-  String get streakTitle => 'Daily streak';
+  String get streakTitle => 'Araw-araw na streak';
 
   @override
   String streakDays(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n days',
-      one: '1 day',
+      other: '$n araw',
     );
     return '$_temp0';
   }
 
   @override
   String streakFreezes(int have, int max) {
-    return 'Freezes: $have / $max';
+    return 'Freeze: $have / $max';
   }
 
   @override
   String streakRules(int week, int bonus) {
-    return 'Solve the daily puzzle every day to grow your streak. A freeze saves a missed day but does not add to the streak. Every $week days you earn +$bonus star dust.';
+    return 'Lutasin ang pang-araw-araw na puzzle araw-araw para humaba ang streak mo. Sinasalba ng freeze ang araw na nalampasan pero hindi ito dagdag sa streak. Tuwing $week araw, makakakuha ka ng +$bonus alikabok ng bituin.';
   }
 
   @override
   String streakFreezeRefill(int solves) {
-    return 'Solve $solves more daily puzzles to earn a freeze.';
+    return 'Lumutas ng $solves pang pang-araw-araw na puzzle para makakuha ng freeze.';
   }
 
   @override
   String get streakFreezeFull =>
-      'Your freezes are full. A new one starts building up once you use one.';
+      'Puno na ang mga freeze mo. Magsisimulang mag-ipon ng bago kapag gumamit ka ng isa.';
 
   @override
-  String get prizeTitle => 'Congratulations!';
+  String get prizeTitle => 'Binabati kita!';
 
   @override
   String prizeBody(int rank, int dust) {
-    return 'You placed #$rank in yesterday\'s daily puzzle! +$dust star dust';
+    return 'Pang-#$rank ka sa pang-araw-araw na puzzle kahapon! +$dust alikabok ng bituin';
   }
 
   @override
@@ -927,98 +929,99 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String freezeInfo(int max) {
-    return 'Keeps your daily streak when you miss a day. You can hold up to $max.';
+    return 'Pinapanatili ang araw-araw na streak mo kapag may nalampasan kang araw. Hanggang $max ang puwede mong hawakan.';
   }
 
   @override
-  String get freezeBuy => 'Buy';
+  String get freezeBuy => 'Bilhin';
 
   @override
   String freezeConfirm(int price) {
-    return 'Buy 1 streak freeze for $price star dust?';
+    return 'Bumili ng 1 streak freeze sa halagang $price alikabok ng bituin?';
   }
 
   @override
-  String get freezeBought => 'Streak freeze bought.';
+  String get freezeBought => 'Nabili ang streak freeze.';
 
   @override
-  String get profileName => 'Profile name';
+  String get profileName => 'Pangalan sa profile';
 
   @override
-  String get change => 'Change';
+  String get change => 'Palitan';
 
   @override
   String freezeFull(int max) {
-    return 'You can hold at most $max freezes.';
+    return 'Hanggang $max freeze lang ang puwede mong hawakan.';
   }
 
   @override
   String get googlePlay => 'Google Play';
 
   @override
-  String get linkGooglePlay => 'Link';
+  String get linkGooglePlay => 'I-link';
 
   @override
-  String get linkedGooglePlay => 'Linked';
+  String get linkedGooglePlay => 'Naka-link';
 
   @override
   String get linkedGooglePlayDone =>
-      'Your profile is linked to Google Play. Link it on a new phone too and your name, streak and progress come along.';
+      'Naka-link na sa Google Play ang profile mo. I-link din sa bagong phone at sasama ang pangalan, streak at progreso mo.';
 
   @override
   String get linkedGooglePlaySwitched =>
-      'Switched to the profile of this Google Play account.';
+      'Lumipat sa profile ng Google Play account na ito.';
 
   @override
-  String get linkFailed => 'Could not link to Google Play. Try again.';
+  String get linkFailed => 'Hindi ma-link sa Google Play. Subukan ulit.';
 
   @override
-  String get unlinkTitle => 'Unlink Google Play?';
+  String get unlinkTitle => 'I-unlink ang Google Play?';
 
   @override
   String get unlinkBody =>
-      'Your progress stays on this phone; your cloud save, name and streak stay with the Google Play account. To switch accounts, change the account in the Play Games app first, then tap Link here again.';
+      'Mananatili sa phone na ito ang progreso mo; ang cloud save, pangalan at streak mo ay mananatili sa Google Play account. Para magpalit ng account, palitan muna ang account sa Play Games app, saka i-tap ulit ang I-link dito.';
 
   @override
-  String get unlink => 'Unlink';
+  String get unlink => 'I-unlink';
 
   @override
-  String get unlinkDone => 'Google Play is unlinked.';
+  String get unlinkDone => 'Na-unlink na ang Google Play.';
 
   @override
-  String get adFreeActive => 'Ad-free';
+  String get adFreeActive => 'Walang ads';
 
   @override
-  String get redeemCode => 'Redeem a code';
+  String get redeemCode => 'Mag-redeem ng code';
 
   @override
   String get redeemCodeBody =>
-      'Type the code you were given. Each code works once per account.';
+      'I-type ang code na ibinigay sa iyo. Isang beses lang gumagana ang bawat code sa bawat account.';
 
   @override
-  String get redeem => 'Redeem';
+  String get redeem => 'I-redeem';
 
   @override
-  String get codeInvalid => 'This code is not valid. Check the letters.';
+  String get codeInvalid =>
+      'Hindi valid ang code na ito. Suriin ang mga letra.';
 
   @override
-  String get codeAlreadyUsed => 'You already used this code.';
+  String get codeAlreadyUsed => 'Nagamit mo na ang code na ito.';
 
   @override
-  String get codeUsedUp => 'This code has been used up.';
+  String get codeUsedUp => 'Ubos na ang code na ito.';
 
   @override
-  String get codeExpired => 'This code has expired.';
+  String get codeExpired => 'Expired na ang code na ito.';
 
   @override
-  String get codeOffline => 'Redeeming a code needs an internet connection.';
+  String get codeOffline => 'Kailangan ng internet para mag-redeem ng code.';
 
   @override
-  String get codeRedeemed => 'Code redeemed';
+  String get codeRedeemed => 'Na-redeem ang code';
 
   @override
   String codeRewardDust(int dust) {
-    return '+$dust star dust';
+    return '+$dust alikabok ng bituin';
   }
 
   @override
@@ -1027,23 +1030,23 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get codeRewardAdFree => 'Ads removed';
+  String get codeRewardAdFree => 'Inalis ang ads';
 
   @override
   String codeRewardItem(String name) {
-    return 'New: $name';
+    return 'Bago: $name';
   }
 
   @override
   String get codeRewardNothingNew =>
-      'You already have everything this code gives.';
+      'Nasa iyo na ang lahat ng ibinibigay ng code na ito.';
 
   @override
   String get codeAdFreeLinkTip =>
-      'Link Google Play (Settings) and ad-free play comes along to a new phone.';
+      'I-link ang Google Play (Mga setting) at sasama sa bagong phone ang paglalaro nang walang ads.';
 
   @override
-  String get shopDust => 'Dust';
+  String get shopDust => 'Alikabok';
 
   @override
   String dustPack(int dust) {
@@ -1052,20 +1055,20 @@ class AppLocalizationsFil extends AppLocalizations {
     );
     final String dustString = dustNumberFormat.format(dust);
 
-    return '$dustString star dust';
+    return '$dustString alikabok ng bituin';
   }
 
   @override
   String dustBonus(int percent) {
-    return '$percent% more';
+    return '$percent% dagdag';
   }
 
   @override
-  String get removeAds => 'Remove ads';
+  String get removeAds => 'Alisin ang ads';
 
   @override
   String get removeAdsBody =>
-      'No more ads between levels. Stays with your Google account, also on a new phone.';
+      'Wala nang ads sa pagitan ng mga level. Nananatili sa Google account mo, pati sa bagong phone.';
 
   @override
   String dustBought(int dust) {
@@ -1074,97 +1077,97 @@ class AppLocalizationsFil extends AppLocalizations {
     );
     final String dustString = dustNumberFormat.format(dust);
 
-    return '$dustString star dust added.';
+    return 'Naidagdag ang $dustString alikabok ng bituin.';
   }
 
   @override
   String get storePending =>
-      'Payment pending. It is added as soon as it goes through.';
+      'Nakabinbin ang bayad. Idadagdag ito kapag natuloy na.';
 
   @override
-  String get storeFailed => 'The purchase did not go through. Try again.';
+  String get storeFailed => 'Hindi natuloy ang pagbili. Subukan ulit.';
 
   @override
   String get storeUnavailable =>
-      'Purchases are not available right now. Make sure Google Play Store is installed and up to date.';
+      'Hindi puwedeng bumili ngayon. Tiyaking naka-install at updated ang Google Play Store.';
 
   @override
-  String get dailyReminder => 'Daily reminder';
+  String get dailyReminder => 'Araw-araw na paalala';
 
   @override
-  String get reminderTitle => 'A new daily puzzle is ready';
+  String get reminderTitle => 'Handa na ang bagong pang-araw-araw na puzzle';
 
   @override
-  String get reminderBody => 'Today\'s puzzle is waiting for you.';
+  String get reminderBody => 'Naghihintay sa iyo ang puzzle ngayong araw.';
 
   @override
   String reminderBodyStreak(int count) {
-    return 'Keep your $count-day streak going!';
+    return 'Ituloy ang $count-araw na streak mo!';
   }
 
   @override
-  String get reminderAskTitle => 'Remind you tomorrow?';
+  String get reminderAskTitle => 'Paalalahanan ka bukas?';
 
   @override
   String get reminderAskBody =>
-      'We can send a notification when the next daily puzzle is ready. You can turn it off in Settings any time.';
+      'Puwede kaming magpadala ng notification kapag handa na ang susunod na pang-araw-araw na puzzle. Puwede mo itong i-off sa Mga setting anumang oras.';
 
   @override
-  String get reminderAskYes => 'Yes, remind me';
+  String get reminderAskYes => 'Oo, paalalahanan ako';
 
   @override
-  String get reminderAskNo => 'Not now';
+  String get reminderAskNo => 'Hindi muna';
 
   @override
   String get reminderDenied =>
-      'Notifications are off for this app. You can allow them in the phone\'s settings.';
+      'Naka-off ang notifications ng app na ito. Puwede mo itong payagan sa settings ng phone.';
 
   @override
-  String get cloudSaveTitle => 'Cloud save found';
+  String get cloudSaveTitle => 'May nakitang cloud save';
 
   @override
   String get cloudSaveBody =>
-      'This Google Play account has other progress saved. Which one do you want to keep? The other one is replaced.';
+      'May ibang progresong naka-save sa Google Play account na ito. Alin ang gusto mong panatilihin? Papalitan ang isa.';
 
   @override
   String cloudSaveCloud(int level, int dust) {
-    return 'Cloud: Level $level · $dust star dust';
+    return 'Cloud: Level $level · $dust alikabok ng bituin';
   }
 
   @override
   String cloudSavePhone(int level, int dust) {
-    return 'This phone: Level $level · $dust star dust';
+    return 'Phone na ito: Level $level · $dust alikabok ng bituin';
   }
 
   @override
   String get cloudSaveUseCloud => 'Cloud';
 
   @override
-  String get cloudSaveUsePhone => 'This phone';
+  String get cloudSaveUsePhone => 'Phone na ito';
 
   @override
   String cloudSaveRestored(int level) {
-    return 'Cloud save loaded: Level $level.';
+    return 'Na-load ang cloud save: Level $level.';
   }
 
   @override
-  String get deleteAccount => 'Delete my account';
+  String get deleteAccount => 'Burahin ang account ko';
 
   @override
-  String get deleteAccountTitle => 'Delete your account?';
+  String get deleteAccountTitle => 'Burahin ang account mo?';
 
   @override
   String get deleteAccountBody =>
-      'Your profile name, streak, cloud save and leaderboard rows are deleted. Your level progress and star dust stay on this phone. This cannot be undone.';
+      'Mabubura ang pangalan sa profile, streak, cloud save at mga row mo sa leaderboard. Mananatili sa phone na ito ang progreso mo sa level at ang alikabok ng bituin. Hindi na ito maibabalik.';
 
   @override
-  String get deleteAccountDone => 'Your account was deleted.';
+  String get deleteAccountDone => 'Nabura na ang account mo.';
 
   @override
-  String get delete => 'Delete';
+  String get delete => 'Burahin';
 
   @override
   String dailyServerError(String code) {
-    return 'Something went wrong on the server ($code). Try again a little later.';
+    return 'May problema sa server ($code). Subukan ulit mamaya.';
   }
 }
