@@ -17,11 +17,13 @@ abstract final class AdIds {
 ///
 /// At start-up it asks Google's consent SDK (UMP) whether a consent form is
 /// needed (EEA / UK players) and shows it, and only starts the ad SDK when
-/// ads may be requested. One rewarded and one full-screen ad are kept
-/// loaded, so they open without a wait.
+/// ads may be requested. Ads are requested only when they are about to be
+/// shown: a rewarded ad when the player taps "watch", a full-screen ad when
+/// the win screen opens and one is due. Nothing is kept loaded in advance.
 class AdMobService implements AdService {
   RewardedAd? _rewarded;
   InterstitialAd? _interstitial;
+  bool _loadingInterstitial = false;
   bool _started = false;
   bool _privacyOptionsRequired = false;
 
@@ -53,8 +55,6 @@ class AdMobService implements AdService {
     if (!await consent.canRequestAds()) return;
     await MobileAds.instance.initialize();
     _started = true;
-    _loadRewarded();
-    _loadInterstitial();
   }
 
   void _loadRewarded({Completer<RewardedAd?>? waiting}) {
@@ -80,12 +80,19 @@ class AdMobService implements AdService {
 
   void _loadInterstitial() {
     if (!_started) return;
+    _loadingInterstitial = true;
     InterstitialAd.load(
       adUnitId: AdIds.interstitial,
       request: const AdRequest(),
       adLoadCallback: InterstitialAdLoadCallback(
-        onAdLoaded: (ad) => _interstitial = ad,
-        onAdFailedToLoad: (_) => _interstitial = null,
+        onAdLoaded: (ad) {
+          _loadingInterstitial = false;
+          _interstitial = ad;
+        },
+        onAdFailedToLoad: (_) {
+          _loadingInterstitial = false;
+          _interstitial = null;
+        },
       ),
     );
   }
@@ -107,12 +114,10 @@ class AdMobService implements AdService {
       onAdDismissedFullScreenContent: (ad) {
         ad.dispose();
         closed.complete(earned);
-        _loadRewarded();
       },
       onAdFailedToShowFullScreenContent: (ad, _) {
         ad.dispose();
         closed.complete(false);
-        _loadRewarded();
       },
     );
     await ad.show(onUserEarnedReward: (_, _) => earned = true);
@@ -120,24 +125,26 @@ class AdMobService implements AdService {
   }
 
   @override
+  void prepareInterstitial() {
+    if (_interstitial == null && !_loadingInterstitial) _loadInterstitial();
+  }
+
+  @override
   Future<void> showInterstitial() async {
     final ad = _interstitial;
-    if (ad == null) {
-      _loadInterstitial();
-      return;
-    }
+    // Not loaded in time: no ad this time (the next due one is requested
+    // when its win screen opens).
+    if (ad == null) return;
     _interstitial = null;
     final closed = Completer<void>();
     ad.fullScreenContentCallback = FullScreenContentCallback(
       onAdDismissedFullScreenContent: (ad) {
         ad.dispose();
         closed.complete();
-        _loadInterstitial();
       },
       onAdFailedToShowFullScreenContent: (ad, _) {
         ad.dispose();
         closed.complete();
-        _loadInterstitial();
       },
     );
     await ad.show();

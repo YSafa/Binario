@@ -8,6 +8,7 @@ import '../../game/cloud_save.dart';
 import '../../game/cosmetics.dart';
 import '../../game/daily_controller.dart';
 import '../../game/daily_service.dart';
+import '../../game/reminders.dart';
 import '../../game/settings.dart';
 import '../../version.dart';
 import '../daily_ui.dart';
@@ -244,6 +245,7 @@ class _SettingsDialog extends ConsumerWidget {
                       ),
                     ],
                   ),
+                  const _ReminderRow(),
                   Row(
                     // The picker sits at the right edge, like the switches above.
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -728,4 +730,51 @@ Future<bool> showCloudSaveDialog(
     },
   );
   return useCloud ?? false;
+}
+
+/// "GÜNLÜK BİLDİRİM" on/off: the daily puzzle reminder (only where the
+/// device can show one). Turning it on asks for Android's permission; off
+/// removes the reminder already set.
+class _ReminderRow extends ConsumerWidget {
+  const _ReminderRow();
+
+  Future<void> _set(BuildContext context, WidgetRef ref, bool on) async {
+    playSfx(ref, Sfx.click);
+    final service = ref.read(reminderServiceProvider);
+    final settings = ref.read(settingsProvider.notifier);
+    if (!on) {
+      settings.setDailyReminder(false);
+      await service.cancel();
+      return;
+    }
+    final allowed = await service.requestPermission();
+    settings.setDailyReminder(allowed);
+    if (!allowed && context.mounted) _say(context, context.s.reminderDenied);
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (!ref.watch(reminderServiceProvider).available) {
+      return const SizedBox.shrink();
+    }
+    final c = context.colors;
+    final on = ref.watch(settingsProvider.select((s) => s.dailyReminder));
+    return Row(
+      children: [
+        Expanded(
+          child: Text(
+            context.s.upper(context.s.dailyReminder),
+            style: AppTheme.label(color: c.textMuted),
+          ),
+        ),
+        Switch(
+          key: const ValueKey('reminder-switch'),
+          value: on ?? false,
+          activeThumbColor: const Color(0xFFCFFAFE),
+          activeTrackColor: const Color(0x6606B6D4),
+          onChanged: (v) => _set(context, ref, v),
+        ),
+      ],
+    );
+  }
 }

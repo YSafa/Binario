@@ -6,6 +6,8 @@ import 'package:binario/game/daily_service.dart';
 import 'package:binario/game/economy.dart';
 import 'package:binario/game/game_controller.dart';
 import 'package:binario/game/progress.dart';
+import 'package:binario/game/reminders.dart';
+import 'package:binario/game/settings.dart';
 import 'package:binario/game/wallet.dart';
 import 'package:binario/storage/game_storage.dart';
 import 'package:binario/ui/app.dart';
@@ -23,6 +25,8 @@ void main() {
   Future<ProviderContainer> pumpApp(
     WidgetTester tester, {
     Progress progress = const Progress(),
+    ReminderService? reminders,
+    AppSettings settings = const AppSettings(tutorialDone: true),
   }) async {
     // A tall phone, so the game screen's buttons and win box are on screen.
     tester.view.physicalSize = const Size(1000, 3000);
@@ -32,12 +36,11 @@ void main() {
       overrides: [
         clockProvider.overrideWithValue(() => now),
         storageProvider.overrideWithValue(
-          MemoryStorage(
-            progress: progress,
-            settings: const AppSettings(tutorialDone: true),
-          ),
+          MemoryStorage(progress: progress, settings: settings),
         ),
         dailyServiceProvider.overrideWithValue(service),
+        if (reminders != null)
+          reminderServiceProvider.overrideWithValue(reminders),
       ],
     );
     addTearDown(container.dispose);
@@ -416,6 +419,104 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('profile-name-save')));
     await tester.pumpAndSettle();
     expect(await service.profileName(), 'Yeni Ad');
+  });
+
+  group('daily reminder', () {
+    /// Starts today's daily and solves it at [now].
+    Future<ProviderContainer> winDaily(
+      WidgetTester tester,
+      FakeReminderService reminders, {
+      AppSettings settings = const AppSettings(tutorialDone: true),
+    }) async {
+      await service.setProfileName('Tester');
+      final container = await pumpApp(
+        tester,
+        reminders: reminders,
+        settings: settings,
+      );
+      await tester.tap(daily());
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('daily-start')));
+      await tester.pumpAndSettle();
+      solveDaily(container);
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pumpAndSettle();
+      return container;
+    }
+
+    testWidgets('the first win asks, then sets it one day later', (
+      tester,
+    ) async {
+      final reminders = FakeReminderService();
+      final container = await winDaily(tester, reminders);
+      expect(find.byKey(const ValueKey('reminder-ask')), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('reminder-yes')));
+      await tester.pumpAndSettle();
+      expect(reminders.permissionRequests, 1);
+      expect(container.read(settingsProvider).dailyReminder, isTrue);
+      // Solved at 09:00 UTC; the reminder is 24 hours later, local time.
+      expect(
+        reminders.scheduled!.at,
+        now.toLocal().add(const Duration(days: 1)),
+      );
+      expect(reminders.scheduled!.title, 'Yeni günlük bulmaca hazır');
+    });
+
+    testWidgets('"not now" turns it off and sets nothing', (tester) async {
+      final reminders = FakeReminderService();
+      final container = await winDaily(tester, reminders);
+      await tester.tap(find.byKey(const ValueKey('reminder-no')));
+      await tester.pumpAndSettle();
+      expect(reminders.permissionRequests, 0);
+      expect(reminders.scheduled, isNull);
+      expect(container.read(settingsProvider).dailyReminder, isFalse);
+    });
+
+    testWidgets('once allowed, later wins set it without asking', (
+      tester,
+    ) async {
+      final reminders = FakeReminderService();
+      await winDaily(
+        tester,
+        reminders,
+        settings: const AppSettings(tutorialDone: true, dailyReminder: true),
+      );
+      expect(find.byKey(const ValueKey('reminder-ask')), findsNothing);
+      expect(reminders.scheduled, isNotNull);
+    });
+
+    testWidgets('the settings switch turns it on and off', (tester) async {
+      final reminders = FakeReminderService(allowed: false);
+      final container = await pumpApp(tester, reminders: reminders);
+      await tester.tap(find.byKey(const ValueKey('home-settings')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('reminder-switch')));
+      await tester.pumpAndSettle();
+      expect(
+        container.read(settingsProvider).dailyReminder,
+        isFalse,
+        reason: 'the phone refused the permission',
+      );
+      expect(find.textContaining('Bildirim izni kapalı'), findsOneWidget);
+
+      reminders.allowed = true;
+      await tester.tap(find.byKey(const ValueKey('reminder-switch')));
+      await tester.pumpAndSettle();
+      expect(container.read(settingsProvider).dailyReminder, isTrue);
+      reminders.scheduled = (at: now, title: 't', body: 'b');
+      await tester.tap(find.byKey(const ValueKey('reminder-switch')));
+      await tester.pumpAndSettle();
+      expect(container.read(settingsProvider).dailyReminder, isFalse);
+      expect(reminders.scheduled, isNull, reason: 'cancelled');
+    });
+
+    testWidgets('no switch where reminders do not work', (tester) async {
+      await pumpApp(tester);
+      await tester.tap(find.byKey(const ValueKey('home-settings')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('reminder-switch')), findsNothing);
+    });
   });
 
   testWidgets('a daily win shows the place, the top and the leaderboard', (

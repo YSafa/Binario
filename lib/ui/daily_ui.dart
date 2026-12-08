@@ -2,10 +2,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/daily.dart';
+import '../core/daily_reminder.dart';
 import '../game/daily_controller.dart';
 import '../game/daily_service.dart';
 import '../game/economy.dart';
 import '../game/game_controller.dart';
+import '../game/reminders.dart';
+import '../game/settings.dart';
 import 'app.dart';
 import 'game_screen.dart';
 import 'l10n.dart';
@@ -492,4 +495,87 @@ class DailyWinBox extends ConsumerWidget {
       ],
     );
   }
+}
+
+/// After a daily is won: sets the reminder for the next one
+/// ([DailyReminder.after]), replacing the previous one. The first time, it
+/// asks the player (then Android's permission dialog); when they say no,
+/// the reminder stays off until they turn it on in Settings.
+Future<void> remindAfterDaily(BuildContext context, WidgetRef ref) async {
+  final service = ref.read(reminderServiceProvider);
+  if (!service.available) return;
+  final settings = ref.read(settingsProvider.notifier);
+  var on = ref.read(settingsProvider).dailyReminder;
+  if (on == null) {
+    // Let the win sound and box settle before asking.
+    await Future<void>.delayed(const Duration(milliseconds: 1200));
+    if (!context.mounted) return;
+    final yes = await showReminderAskDialog(context);
+    on = yes && await service.requestPermission();
+    settings.setDailyReminder(on);
+  }
+  if (!on || !context.mounted) return;
+  await scheduleDailyReminder(context, ref);
+}
+
+/// Sets the reminder for one day after now (see [DailyReminder.after]),
+/// with the streak in its text when there is one.
+Future<void> scheduleDailyReminder(BuildContext context, WidgetRef ref) {
+  final s = context.s;
+  final streak = ref.read(dailyProvider.notifier).streak.count;
+  final now = ref.read(clockProvider)();
+  return ref
+      .read(reminderServiceProvider)
+      .schedule(
+        DailyReminder.after(now.toLocal()),
+        title: s.reminderTitle,
+        body: streak > 1 ? s.reminderBodyStreak(streak) : s.reminderBody,
+      );
+}
+
+/// "Remind you tomorrow?": returns whether the player said yes.
+Future<bool> showReminderAskDialog(BuildContext context) async {
+  final yes = await showDialog<bool>(
+    context: context,
+    builder: (context) {
+      final c = context.colors;
+      return AlertDialog(
+        key: const ValueKey('reminder-ask'),
+        icon: Icon(
+          Icons.notifications_active_outlined,
+          color: c.cyan,
+          size: 36,
+        ),
+        title: Text(
+          context.s.reminderAskTitle,
+          textAlign: TextAlign.center,
+          style: AppTheme.text(size: 18, weight: 500, color: c.textStrong),
+        ),
+        content: Text(
+          context.s.reminderAskBody,
+          textAlign: TextAlign.center,
+          style: AppTheme.text(size: 14, color: c.text),
+        ),
+        actions: [
+          TextButton(
+            key: const ValueKey('reminder-no'),
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(
+              context.s.reminderAskNo,
+              style: AppTheme.text(color: c.textMuted),
+            ),
+          ),
+          TextButton(
+            key: const ValueKey('reminder-yes'),
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(
+              context.s.reminderAskYes,
+              style: AppTheme.text(color: c.cyan),
+            ),
+          ),
+        ],
+      );
+    },
+  );
+  return yes ?? false;
 }

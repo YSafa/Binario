@@ -11,3 +11,4 @@ Pure Dart puzzle engine. **Must not import Flutter.** Every change here ships wi
 - daily: UTC day, daily difficulty mix, streak + freezes, result ranking
 - daily_puzzles: day + secret -> daily puzzle; compact JSON for upload (tool/make_daily.dart)
 - codes: redeem code shape (normalize/format) and what a code gives (CodeReward)
+- daily_reminder: when the daily puzzle reminder goes off (24 h after a solve, never at night)

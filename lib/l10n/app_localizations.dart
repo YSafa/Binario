@@ -1593,6 +1593,60 @@ abstract class AppLocalizations {
   /// **'Satın alma şu an kullanılamıyor. Google Play Store\'un yüklü ve güncel olduğundan emin ol.'**
   String get storeUnavailable;
 
+  /// No description provided for @dailyReminder.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günlük bildirim'**
+  String get dailyReminder;
+
+  /// No description provided for @reminderTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni günlük bulmaca hazır'**
+  String get reminderTitle;
+
+  /// No description provided for @reminderBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünün bulmacası seni bekliyor.'**
+  String get reminderBody;
+
+  /// No description provided for @reminderBodyStreak.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} günlük serini sürdür!'**
+  String reminderBodyStreak(int count);
+
+  /// No description provided for @reminderAskTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yarın haber verelim mi?'**
+  String get reminderAskTitle;
+
+  /// No description provided for @reminderAskBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni günlük bulmaca hazır olunca bir bildirim gönderelim. Ayarlardan istediğin zaman kapatabilirsin.'**
+  String get reminderAskBody;
+
+  /// No description provided for @reminderAskYes.
+  ///
+  /// In tr, this message translates to:
+  /// **'Evet, haber ver'**
+  String get reminderAskYes;
+
+  /// No description provided for @reminderAskNo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdi değil'**
+  String get reminderAskNo;
+
+  /// No description provided for @reminderDenied.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bildirim izni kapalı. Telefonun ayarlarından açabilirsin.'**
+  String get reminderDenied;
+
   /// No description provided for @cloudSaveTitle.
   ///
   /// In tr, this message translates to:

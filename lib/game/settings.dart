@@ -27,6 +27,9 @@ class SettingsController extends Notifier<AppSettings> {
   /// Picks the game's language by code, or `null` for the phone's language.
   void setLanguage(String? code) => _save(state.withLanguage(code));
 
+  /// Turns the daily puzzle reminder on or off (see `game/reminders.dart`).
+  void setDailyReminder(bool on) => _save(state.withDailyReminder(on));
+
   /// Remembers that the tutorial was finished or skipped.
   void markTutorialDone() {
     if (!state.tutorialDone) _save(state.copyWith(tutorialDone: true));

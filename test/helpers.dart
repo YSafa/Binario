@@ -47,6 +47,7 @@ class FakeAdService implements AdService {
   bool rewardEarned;
   int rewardedShown = 0;
   int interstitialsShown = 0;
+  int interstitialsPrepared = 0;
 
   @override
   bool get available => true;
@@ -59,6 +60,9 @@ class FakeAdService implements AdService {
     rewardedShown++;
     return rewardEarned;
   }
+
+  @override
+  void prepareInterstitial() => interstitialsPrepared++;
 
   @override
   Future<void> showInterstitial() async => interstitialsShown++;

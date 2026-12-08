@@ -326,6 +326,7 @@ class AppSettings {
     this.tutorialDone = false,
     this.vibration = true,
     this.language,
+    this.dailyReminder,
   });
 
   /// Dark theme (the design's default) or light theme.
@@ -344,6 +345,10 @@ class AppSettings {
   /// the phone's language.
   final String? language;
 
+  /// Whether the daily puzzle reminder is on; `null` until the player was
+  /// asked (after their first daily).
+  final bool? dailyReminder;
+
   AppSettings copyWith({
     bool? darkMode,
     int? sfxVolume,
@@ -355,6 +360,7 @@ class AppSettings {
     tutorialDone: tutorialDone ?? this.tutorialDone,
     vibration: vibration ?? this.vibration,
     language: language,
+    dailyReminder: dailyReminder,
   );
 
   /// The same settings with [language] (`null`: the phone's language).
@@ -364,6 +370,17 @@ class AppSettings {
     tutorialDone: tutorialDone,
     vibration: vibration,
     language: language,
+    dailyReminder: dailyReminder,
+  );
+
+  /// The same settings with the daily reminder turned [on] (or off).
+  AppSettings withDailyReminder(bool on) => AppSettings(
+    darkMode: darkMode,
+    sfxVolume: sfxVolume,
+    tutorialDone: tutorialDone,
+    vibration: vibration,
+    language: language,
+    dailyReminder: on,
   );
 
   Map<String, Object?> toJson() => {
@@ -372,6 +389,7 @@ class AppSettings {
     'tutorialDone': tutorialDone,
     'vibration': vibration,
     if (language != null) 'language': language,
+    if (dailyReminder != null) 'dailyReminder': dailyReminder,
   };
 
   factory AppSettings.fromJson(Map<String, Object?> json) => AppSettings(
@@ -380,6 +398,7 @@ class AppSettings {
     tutorialDone: json['tutorialDone'] as bool? ?? false,
     vibration: json['vibration'] as bool? ?? true,
     language: json['language'] as String?,
+    dailyReminder: json['dailyReminder'] as bool?,
   );
 }
 

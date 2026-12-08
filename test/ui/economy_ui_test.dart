@@ -127,8 +127,10 @@ void main() {
       level: 12,
       adState: const AdState(solvesSinceInterstitial: 2),
     );
+    expect(ads.interstitialsPrepared, 0, reason: 'nothing requested early');
     await solve(tester, container);
     expect(ads.interstitialsShown, 0, reason: 'never during a level');
+    expect(ads.interstitialsPrepared, 1, reason: 'requested on the win');
     await tester.ensureVisible(find.byKey(const ValueKey('win-menu')));
     await tester.tap(find.byKey(const ValueKey('win-menu')));
     await tester.pumpAndSettle();
@@ -148,6 +150,25 @@ void main() {
     await tester.ensureVisible(find.byKey(const ValueKey('win-menu')));
     await tester.tap(find.byKey(const ValueKey('win-menu')));
     await tester.pumpAndSettle();
+    expect(ads.interstitialsShown, 0);
+    expect(ads.interstitialsPrepared, 0, reason: 'not requested either');
+  });
+
+  testWidgets('an ad-free player gets no full-screen ad requested', (
+    tester,
+  ) async {
+    final ads = FakeAdService();
+    final container = await pumpGame(
+      tester,
+      ads: ads,
+      level: 12,
+      adState: const AdState(solvesSinceInterstitial: 2, adFree: true),
+    );
+    await solve(tester, container);
+    await tester.ensureVisible(find.byKey(const ValueKey('win-menu')));
+    await tester.tap(find.byKey(const ValueKey('win-menu')));
+    await tester.pumpAndSettle();
+    expect(ads.interstitialsPrepared, 0);
     expect(ads.interstitialsShown, 0);
   });
 

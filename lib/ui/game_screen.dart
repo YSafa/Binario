@@ -109,6 +109,13 @@ class _GameScreenState extends ConsumerState<GameScreen> {
         after.isWon) {
       playSfx(ref, Sfx.win);
       buzz(ref, Buzz.win);
+      if (after.isDaily) unawaited(remindAfterDaily(context, ref));
+      // A full-screen ad is shown when leaving this win screen: request it
+      // now, only when one is due (never earlier, so none goes unshown).
+      if (!after.isDaily &&
+          ref.read(adsProvider.notifier).interstitialDue(after.level)) {
+        ref.read(adServiceProvider).prepareInterstitial();
+      }
     }
   }
 

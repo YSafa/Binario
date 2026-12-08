@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Status bar icon of the daily puzzle reminder: a plain white five-point
+     star (Android tints it; only the shape counts). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M12,2.5 L14.6,8.9 L21.5,9.4 L16.2,13.8 L17.9,20.5 L12,16.8 L6.1,20.5 L7.8,13.8 L2.5,9.4 L9.4,8.9 Z" />
+</vector>

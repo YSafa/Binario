@@ -6,6 +6,21 @@ Player-facing changes of Celestial Grid, newest first. Versions follow
 `+` in `pubspec.yaml` goes up by one for every APK/AAB that leaves the
 computer. Work that is not in a shared build yet goes under *Unreleased*.
 
+## 1.13.0 — 2026-12-08
+
+Test build.
+
+### Added
+- Daily puzzle reminder: one day after you solve the daily puzzle, a
+  notification says the next one is ready (with your streak). At night it
+  waits until 9:00. Asked after your first daily; on/off in Settings.
+
+### Changed
+- The shop's tabs keep their size and scroll sideways instead of shrinking.
+- Ads are requested only when they are about to be shown (a full-screen ad
+  when its win screen opens, a rewarded ad when you tap "watch"), never in
+  advance; none at all for ad-free players.
+
 ## 1.12.0 — 2026-12-07
 
 Test build (Google Play testing).

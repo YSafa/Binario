@@ -1073,6 +1073,37 @@ class AppLocalizationsEu extends AppLocalizations {
       'Purchases are not available right now. Make sure Google Play Store is installed and up to date.';
 
   @override
+  String get dailyReminder => 'Daily reminder';
+
+  @override
+  String get reminderTitle => 'A new daily puzzle is ready';
+
+  @override
+  String get reminderBody => 'Today\'s puzzle is waiting for you.';
+
+  @override
+  String reminderBodyStreak(int count) {
+    return 'Keep your $count-day streak going!';
+  }
+
+  @override
+  String get reminderAskTitle => 'Remind you tomorrow?';
+
+  @override
+  String get reminderAskBody =>
+      'We can send a notification when the next daily puzzle is ready. You can turn it off in Settings any time.';
+
+  @override
+  String get reminderAskYes => 'Yes, remind me';
+
+  @override
+  String get reminderAskNo => 'Not now';
+
+  @override
+  String get reminderDenied =>
+      'Notifications are off for this app. You can allow them in the phone\'s settings.';
+
+  @override
   String get cloudSaveTitle => 'Cloud save found';
 
   @override

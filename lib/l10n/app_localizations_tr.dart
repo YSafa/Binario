@@ -1078,6 +1078,37 @@ class AppLocalizationsTr extends AppLocalizations {
       'Satın alma şu an kullanılamıyor. Google Play Store\'un yüklü ve güncel olduğundan emin ol.';
 
   @override
+  String get dailyReminder => 'Günlük bildirim';
+
+  @override
+  String get reminderTitle => 'Yeni günlük bulmaca hazır';
+
+  @override
+  String get reminderBody => 'Bugünün bulmacası seni bekliyor.';
+
+  @override
+  String reminderBodyStreak(int count) {
+    return '$count günlük serini sürdür!';
+  }
+
+  @override
+  String get reminderAskTitle => 'Yarın haber verelim mi?';
+
+  @override
+  String get reminderAskBody =>
+      'Yeni günlük bulmaca hazır olunca bir bildirim gönderelim. Ayarlardan istediğin zaman kapatabilirsin.';
+
+  @override
+  String get reminderAskYes => 'Evet, haber ver';
+
+  @override
+  String get reminderAskNo => 'Şimdi değil';
+
+  @override
+  String get reminderDenied =>
+      'Bildirim izni kapalı. Telefonun ayarlarından açabilirsin.';
+
+  @override
   String get cloudSaveTitle => 'Bulut kaydı bulundu';
 
   @override

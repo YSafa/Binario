@@ -1,6 +1,6 @@
 # Celestial Grid — Privacy Policy / Gizlilik Politikası
 
-_Last updated / Son güncelleme: 2026-12-07_
+_Last updated / Son güncelleme: 2026-12-08_
 
 ## English
 
@@ -46,6 +46,12 @@ You switch Play Games accounts in the Play Games app.
 ### App Check
 To keep the leaderboard fair, Firebase App Check uses Google Play Integrity
 to confirm that requests come from the real app on a genuine device.
+
+### Daily puzzle reminder
+If you allow it, the phone shows a notification one day after you solve a
+daily puzzle (moved to 9:00 if that falls at night). The phone schedules
+it itself: nothing is sent to a server. Turn it off in Settings → Daily
+reminder or in the phone's notification settings.
 
 ### Ads (Android)
 The game shows ads from Google AdMob: an optional ad on the win screen that
@@ -136,6 +142,12 @@ hesabını Play Oyunlar uygulamasından değiştirirsin.
 Sıralama adil kalsın diye Firebase App Check, isteklerin gerçek
 uygulamadan ve gerçek bir cihazdan geldiğini Google Play Integrity ile
 doğrular.
+
+### Günlük bulmaca bildirimi
+İzin verirsen, telefon bir günlük bulmacayı çözdükten bir gün sonra bir
+bildirim gösterir (geceye denk gelirse 09:00'a kayar). Bildirimi telefonun
+kendisi kurar; hiçbir sunucuya bir şey gönderilmez. Ayarlar → Günlük
+bildirim'den ya da telefonun bildirim ayarlarından kapatabilirsin.
 
 ### Reklamlar (Android)
 Oyun Google AdMob reklamları gösterir: kazanma ekranında bölümün yıldız
