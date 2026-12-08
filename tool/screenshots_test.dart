@@ -1,6 +1,6 @@
 // Renders phone-sized screenshots (1080x2160: Play accepts at most 2:1) of
-// the real app with the real fonts into docs/screenshots/, for the README
-// and the store listing.
+// the real app with the real fonts, for the README and the store listing:
+// Turkish into docs/screenshots/, English into docs/screenshots/en/.
 // Run with: flutter test tool/screenshots_test.dart
 // ignore_for_file: avoid_print
 import 'dart:io';
@@ -8,6 +8,8 @@ import 'dart:ui' as ui;
 
 import 'package:binario/core/levels.dart';
 import 'package:binario/core/model.dart';
+import 'package:binario/game/daily_controller.dart';
+import 'package:binario/game/daily_service.dart';
 import 'package:binario/game/game_controller.dart';
 import 'package:binario/storage/game_storage.dart';
 import 'package:binario/ui/app.dart';
@@ -31,7 +33,12 @@ Future<void> _loadFont(String family, List<String> paths) async {
 
 /// Lets animations settle (some repeat forever, so no pumpAndSettle), then
 /// writes the frame to [name].png.
-Future<void> _shot(WidgetTester tester, GlobalKey key, String name) async {
+Future<void> _shot(
+  WidgetTester tester,
+  GlobalKey key,
+  String name, {
+  String lang = 'tr',
+}) async {
   await tester.pump();
   for (var i = 0; i < 15; i++) {
     await tester.pump(const Duration(milliseconds: 100));
@@ -41,26 +48,37 @@ Future<void> _shot(WidgetTester tester, GlobalKey key, String name) async {
   await tester.runAsync(() async {
     final image = await boundary.toImage(pixelRatio: 3);
     final data = await image.toByteData(format: ui.ImageByteFormat.png);
-    File('$_out/$name.png').writeAsBytesSync(data!.buffer.asUint8List());
+    final dir = lang == 'tr' ? _out : '$_out/$lang';
+    Directory(dir).createSync(recursive: true);
+    File('$dir/$name.png').writeAsBytesSync(data!.buffer.asUint8List());
   });
-  print('wrote $_out/$name.png');
+  print('wrote $lang/$name.png');
 }
 
-Future<void> _capture(WidgetTester tester, {required bool dark}) async {
-  tester.view.physicalSize = const Size(1080, 2160);
-  tester.view.devicePixelRatio = 3;
-  addTearDown(tester.view.reset);
-
-  var now = DateTime(2026, 1, 1, 12);
-  final container = ProviderContainer(
+/// A container with a mid-game player: level 14, some dust and a profile
+/// name for the daily puzzle. [now] is read through [clock].
+ProviderContainer _container({
+  required bool dark,
+  required String lang,
+  required DateTime Function() clock,
+}) {
+  return ProviderContainer(
     overrides: [
       // Generate in the test zone: a background isolate does not finish
       // under the test's fake clock.
       levelGeneratorProvider.overrideWithValue((n) => generateLevel(n)),
-      clockProvider.overrideWithValue(() => now),
+      clockProvider.overrideWithValue(clock),
+      dailyServiceProvider.overrideWithValue(
+        FakeDailyService(clock: clock, name: 'Stargazer'),
+      ),
       storageProvider.overrideWithValue(
         MemoryStorage(
-          settings: AppSettings(darkMode: dark, tutorialDone: true),
+          settings: AppSettings(
+            darkMode: dark,
+            tutorialDone: true,
+            language: lang,
+            dailyReminder: true,
+          ),
           // A realistic balance (new players start with a test amount).
           wallet: const Wallet(dust: 135),
           progress: const Progress(
@@ -79,15 +97,37 @@ Future<void> _capture(WidgetTester tester, {required bool dark}) async {
       ),
     ],
   );
-  final key = GlobalKey();
-  final theme = dark ? 'dark' : 'light';
+}
+
+Future<void> _pumpApp(
+  WidgetTester tester,
+  ProviderContainer container,
+  GlobalKey key,
+) async {
+  tester.view.physicalSize = const Size(1080, 2160);
+  tester.view.devicePixelRatio = 3;
+  addTearDown(tester.view.reset);
   await tester.pumpWidget(
     UncontrolledProviderScope(
       container: container,
       child: RepaintBoundary(key: key, child: const BinarioApp()),
     ),
   );
-  await _shot(tester, key, 'home_$theme');
+}
+
+/// Menu, a level with a hint and its win screen.
+Future<void> _capture(
+  WidgetTester tester, {
+  required bool dark,
+  String lang = 'tr',
+}) async {
+  // Midday UTC: the daily button shows the sun.
+  var now = DateTime.utc(2026, 12, 10, 12);
+  final container = _container(dark: dark, lang: lang, clock: () => now);
+  final key = GlobalKey();
+  final theme = dark ? 'dark' : 'light';
+  await _pumpApp(tester, container, key);
+  await _shot(tester, key, 'home_$theme', lang: lang);
 
   await tester.tap(find.byKey(const ValueKey('play-button')));
   await tester.pump(const Duration(seconds: 1));
@@ -105,7 +145,7 @@ Future<void> _capture(WidgetTester tester, {required bool dark}) async {
   }
   now = now.add(const Duration(minutes: 1, seconds: 12));
   controller.showHint();
-  await _shot(tester, key, 'game_$theme');
+  await _shot(tester, key, 'game_$theme', lang: lang);
 
   // Finish the level for the win screen.
   controller.dismissHint();
@@ -117,7 +157,47 @@ Future<void> _capture(WidgetTester tester, {required bool dark}) async {
       controller.tapCell(p);
     }
   }
-  await _shot(tester, key, 'win_$theme');
+  await _shot(tester, key, 'win_$theme', lang: lang);
+
+  await tester.pumpWidget(const SizedBox());
+  container.dispose();
+}
+
+/// The daily puzzle's win screen and its leaderboard, then the shop.
+Future<void> _captureDaily(WidgetTester tester, {String lang = 'tr'}) async {
+  var now = DateTime.utc(2026, 12, 10, 12);
+  final container = _container(dark: true, lang: lang, clock: () => now);
+  final key = GlobalKey();
+  await _pumpApp(tester, container, key);
+  await _shot(tester, key, 'home_daily', lang: lang);
+
+  await tester.tap(find.byKey(const ValueKey('daily-button')));
+  await tester.pump(const Duration(seconds: 1));
+  await tester.tap(find.byKey(const ValueKey('daily-start')));
+  await tester.pump(const Duration(seconds: 1));
+  await tester.pump(const Duration(seconds: 1));
+
+  // Solve it in about two minutes.
+  now = now.add(const Duration(minutes: 2, seconds: 4));
+  final controller = container.read(dailyGameControllerProvider.notifier);
+  final game = container.read(dailyGameControllerProvider)!;
+  for (final p in game.board.positions) {
+    if (game.board[p] != CellSymbol.empty) continue;
+    controller.tapCell(p);
+    if (game.generated.solution[p] == CellSymbol.moon) controller.tapCell(p);
+  }
+  await _shot(tester, key, 'daily_win', lang: lang);
+
+  // The win panel's button is below the fold: open the board from the menu.
+  await tester.tap(find.byKey(const ValueKey('game-back')));
+  await tester.pump(const Duration(seconds: 1));
+  await tester.tap(find.byKey(const ValueKey('home-leaderboard')));
+  await _shot(tester, key, 'leaderboard', lang: lang);
+
+  await tester.tap(find.byKey(const ValueKey('leaderboard-back')));
+  await tester.pump(const Duration(seconds: 1));
+  await tester.tap(find.byKey(const ValueKey('shop-button')));
+  await _shot(tester, key, 'shop', lang: lang);
 
   await tester.pumpWidget(const SizedBox());
   container.dispose();
@@ -131,7 +211,8 @@ void main() {
       'assets/fonts/SpaceMono-Regular.ttf',
       'assets/fonts/SpaceMono-Bold.ttf',
     ]);
-    final flutterRoot = Platform.environment['FLUTTER_ROOT'] ?? r'C:\src\flutter';
+    final flutterRoot =
+        Platform.environment['FLUTTER_ROOT'] ?? r'C:\src\flutter';
     await _loadFont('MaterialIcons', [
       '$flutterRoot/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
     ]);
@@ -161,6 +242,18 @@ void main() {
     container.dispose();
   });
 
-  testWidgets('dark theme', (tester) => _capture(tester, dark: true));
-  testWidgets('light theme', (tester) => _capture(tester, dark: false));
+  for (final lang in ['tr', 'en']) {
+    testWidgets(
+      '$lang dark theme',
+      (tester) => _capture(tester, dark: true, lang: lang),
+    );
+    testWidgets(
+      '$lang light theme',
+      (tester) => _capture(tester, dark: false, lang: lang),
+    );
+    testWidgets(
+      '$lang daily and shop',
+      (tester) => _captureDaily(tester, lang: lang),
+    );
+  }
 }

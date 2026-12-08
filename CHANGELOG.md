@@ -6,6 +6,22 @@ Player-facing changes of Celestial Grid, newest first. Versions follow
 `+` in `pubspec.yaml` goes up by one for every APK/AAB that leaves the
 computer. Work that is not in a shared build yet goes under *Unreleased*.
 
+## 2.0.0 — 2026-12-08
+
+Celestial Grid 2.0: everything from the 1.10–1.13 test builds, now for
+everyone.
+
+### Added
+- Daily puzzle with a leaderboard, streak, freezes and prizes.
+- Profile name with an optional Google Play link, cloud save and account
+  deletion.
+- Star dust packs and "Remove ads" through Google Play; redeem codes.
+- Daily puzzle reminder.
+- Settings: unlink Google Play.
+
+### Changed
+- All new texts are translated into every language.
+
 ## 1.13.0 — 2026-12-08
 
 Test build.

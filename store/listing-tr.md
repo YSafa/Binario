@@ -2,7 +2,7 @@
 
 **Uygulama adı (30):** Celestial Grid: Yıldız ve Ay
 
-**Kısa açıklama (80):** Sonsuz mantık bulmacası: yıldız ve ayları yerleştir, tahmin yok, akıllı ipucu var.
+**Kısa açıklama (80):** Yıldız ve aylarla mantık bulmacası: sonsuz bölüm, günlük bulmaca, tahmin yok.
 
 **Tam açıklama:**
 
@@ -16,21 +16,38 @@ bulmaca oyunudur.
 
 Neden Celestial Grid?
 • Sonsuz bölüm: her bölüm numarası her zaman aynı bulmacayı üretir.
-• Tahmin yok: her bulmaca yalnızca mantıkla çözülebilir; bilgisayar bunu her
+• Tahmin yok: her bulmaca yalnızca mantıkla çözülebilir; oyun bunu her
   bölüm için kontrol eder.
+• Günlük bulmaca: her gün herkese aynı yeni bulmaca, tek deneme ve sıralama.
+  Serini sürdür, ilk 3'e girip ödül kazan.
 • Öğreten ipuçları: ipucu önce hatanı gösterir, sonra bir sonraki adımı ve
   NEDEN doğru olduğunu açıklar.
-• Artan zorluk ve "Zor bölüm!" meydan okumaları.
-• Canlı kural kontrolü, geri al, baştan başla, süre, hamle ve istatistikler.
-• Karanlık ve açık tema, ses efektleri.
-• Hesapsız; oyun verilerin yalnızca cihazında kalır. Reklamlar sakin: bölüm
-  sırasında asla çıkmaz, ödüllü reklamlar isteğe bağlıdır.
+• Gerektiğinde yardımcılar: İpucu, Geri al ve "Hatasız" kontrolü.
+• Bulmaca çözerek yıldız tozu kazan, mağazada harca: arka plan temaları,
+  64 yıldız ve ay şekli, 37 renk.
+• Google Play'e bağlan, ilerlemen yeni telefonda da seninle olsun.
+• Artan zorluk ve "Zor bölüm!" meydan okumaları, başta kısa bir öğretici.
+• Canlı kural kontrolü, süre, hamle sayacı, rekorlar ve istatistikler.
+• Sakin reklamlar: bulmaca sırasında asla çıkmaz, ödüllü reklamlar hep
+  isteğe bağlıdır. Tam ekran reklamları tek bir satın almayla kaldırabilirsin.
+
+84 dilde: Türkçe, İngilizce, İspanyolca, Japonca, Hintçe, Arapça, Rusça, Tayca, Svahili ve daha fazlası.
+
+**Sürüm notları 2.0.0 (500):**
+
+Celestial Grid 2.0
+• Günlük bulmaca: her gün herkese yeni bir bulmaca, sıralama, seri ve ödüller
+• Google Play ile bulut kaydı
+• Mağazada yıldız tozu paketleri ve "Reklamları kaldır", kod kullanma
+• Yeni günlük bulmaca hazır olunca bildirim
 
 **Kategori:** Oyunlar › Bulmaca
-**İçerik derecelendirmesi:** Herkes (şiddet, kullanıcı etkileşimi, veri paylaşımı yok)
-**Veri güvenliği formu:** Veri toplanmıyor, veri paylaşılmıyor.
+**Gizlilik politikası:** https://ysafa.github.io/Binario/privacy-policy
+**Hesap silme:** https://ysafa.github.io/Binario/delete-account
 
-**Görseller (yapılacak):**
-- Uygulama ikonu 512x512: `store/icon-512.png` (hazır)
-- Öne çıkan görsel 1024x500: yapılacak
-- En az 2 telefon ekran görüntüsü (ana menü, oyun, ipucu): emülatör/telefondan alınacak
+**Görseller:**
+- Uygulama ikonu 512x512: `store/icon-512.png`
+- Öne çıkan görsel 1024x500: `store/feature-graphic.png`
+- Telefon ekran görüntüleri 1080x2160: `docs/screenshots/*.png`
+  (önerilen sıra: home_dark, game_dark, daily_win, leaderboard, shop,
+  win_dark, game_light)
