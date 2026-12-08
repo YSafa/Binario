@@ -23,9 +23,14 @@ _Son güncelleme: 2026-12-08_
 4. ≈ 2026-12-20: Kontrol paneli → Üretime başvur (12 tester × 14 gün; 08.12'de 2. gündü). Yayından önce AdMob
    gerçek kimlikler (test cihazı ekleyerek), Play ürün adlarının Türkçesi (ürün → Çevirileri yönet)
 5. Kullanıcı: IBAN deneme ödemesi gelince Ödeme profili'nde tutarı gir
+6. Sonraki sürüm (açık hata): günlüğü anonim hesapla çözüp Google Play'e bağlayınca, Play hesabının eski profiline
+   geçiliyor (`linkGooglePlay` → credential-already-in-use → signIn) ve aynı günün bulmacası tekrar oynanabiliyor;
+   sıralamada aynı kişi iki satır olabilir. Öneri: cihazda o günün denemesi başladıysa (daily.v1) hesap değişse de
+   yeni deneme açma, eski sonucu göster. Bağlarken soru çıkmaması normal (sadece kayıtlar farklıysa sorar)
 
 ## Denenen ve işe yaramayanlar
-- Play Games `DEVELOPER_ERROR`: logda "Cert SHA1" satırı imzayı yazar; o SHA-1 kimlik bilgisinde olmalı
+- Play Games `DEVELOPER_ERROR`: logda "Cert SHA1" satırı imzayı yazar; o SHA-1 kimlik bilgisinde olmalı. Play
+  imza anahtarını döndürdü: 2.0.0 `94:62…` ile imzalı (Console'da görünmüyor) → ayrı OAuth istemcisi + kimlik bilgisi
 - Play'den kurulan sürüm (Play imzası) ile USB'li sürüm (yükleme anahtarı) üst üste kurulmaz → önce kaldır
 - `flutter build` "insufficient memory" → ağır programları kapat. androidx.core 1.19 → `compileSdk = 37`
 - in_app_purchase `autoConsume` teslimattan ÖNCE tüketir → `autoConsume: false`, teslimattan sonra consumePurchase
