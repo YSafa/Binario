@@ -1,4 +1,4 @@
-/// Core data model of a Binario (Tango-style) puzzle.
+/// Core data model of a Binario puzzle (a binary puzzle with = and × clues).
 ///
 /// Pure Dart: this file must never import Flutter.
 library;

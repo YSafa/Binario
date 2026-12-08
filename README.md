@@ -1,7 +1,8 @@
 # Celestial Grid
 
 An endless, mobile-first logic puzzle built with Flutter. Fill a 6×6 grid
-with stars and moons following Tango-style rules — and never guess: every
+with stars and moons — the classic binary puzzle (Takuzu / Binairo) with = and
+× clues between cells — and never guess: every
 level is generated so that pure logic solves it, and the hint button explains
 *why* the next cell must be what it is.
 

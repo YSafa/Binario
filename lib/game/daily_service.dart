@@ -157,6 +157,12 @@ abstract interface class DailyService {
   /// leaderboard.
   Future<void> deleteAccount();
 
+  /// Unlinks this phone from the Google Play account: signs out, so the
+  /// next request starts a new anonymous profile. Everything stays on the
+  /// server with the Google Play account and comes back when it is linked
+  /// again (possibly after switching accounts in the Play Games app).
+  Future<void> unlinkGooglePlay();
+
   /// Keeps a copy of [streak] with the profile, for a new phone.
   Future<void> saveStreak(DailyStreak streak);
 
@@ -348,6 +354,14 @@ class FakeDailyService implements DailyService {
     _starts.clear();
     _results.clear();
     return true;
+  }
+
+  @override
+  Future<void> unlinkGooglePlay() async {
+    _checkOnline();
+    // A fresh anonymous profile: no name, not linked.
+    linked = false;
+    _name = null;
   }
 
   @override

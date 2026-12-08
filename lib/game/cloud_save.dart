@@ -201,6 +201,14 @@ class CloudSync {
     }
   }
 
+  /// The phone was unlinked from Google Play: stop uploading (the cloud
+  /// save stays with the Google Play account).
+  void forget() {
+    _timer?.cancel();
+    _pending = false;
+    _linked = false;
+  }
+
   void dispose() {
     _timer?.cancel();
     _lifecycle?.dispose();

@@ -313,6 +313,13 @@ class FirebaseDailyService implements DailyService {
   });
 
   @override
+  Future<void> unlinkGooglePlay() => _call(() async {
+    // Signing out drops this phone's link; the next request signs in
+    // anonymously again (see _uid). Nothing is deleted on the server.
+    await _auth.signOut();
+  });
+
+  @override
   Future<void> deleteAccount() => _call(() async {
     final uid = await _uid();
     final rows = await _db

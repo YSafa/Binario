@@ -534,8 +534,9 @@ void _say(BuildContext context, String message) =>
         ),
       );
 
-/// "GOOGLE PLAY  [Bağla]" or "GOOGLE PLAY  Bağlı": links the daily profile
-/// to the player's Google Play account, so it moves to a new phone.
+/// "GOOGLE PLAY  [Bağla]" or "GOOGLE PLAY  ✓ Bağlı": links the daily profile
+/// to the player's Google Play account, so it moves to a new phone; tapping
+/// "Bağlı" offers to unlink it (to switch accounts).
 class _GooglePlayRow extends ConsumerStatefulWidget {
   const _GooglePlayRow();
 
@@ -570,6 +571,63 @@ class _GooglePlayRowState extends ConsumerState<_GooglePlayRow> {
             ? context.s.linkedGooglePlaySwitched
             : context.s.linkedGooglePlayDone,
       );
+    } on DailyException catch (e) {
+      if (mounted) await showDailyProblem(context, e.problem, e.detail);
+    } finally {
+      if (mounted) {
+        setState(() {
+          _linking = false;
+          _linked = _check();
+        });
+      }
+    }
+  }
+
+  /// Asks first, then unlinks this phone from Google Play: the profile,
+  /// cloud save and streak stay with the account; the phone starts a new
+  /// anonymous profile and keeps its progress.
+  Future<void> _unlink() async {
+    playSfx(ref, Sfx.click);
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (context) {
+        final c = context.colors;
+        return AlertDialog(
+          key: const ValueKey('unlink-dialog'),
+          title: Text(
+            context.s.unlinkTitle,
+            style: AppTheme.text(size: 18, weight: 500, color: c.textStrong),
+          ),
+          content: Text(
+            context.s.unlinkBody,
+            style: AppTheme.text(size: 14, color: c.text),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(false),
+              child: Text(
+                context.s.cancel,
+                style: AppTheme.text(color: c.textMuted),
+              ),
+            ),
+            TextButton(
+              key: const ValueKey('unlink-yes'),
+              onPressed: () => Navigator.of(context).pop(true),
+              child: Text(
+                context.s.unlink,
+                style: AppTheme.text(color: c.rose),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+    if (ok != true || !mounted) return;
+    setState(() => _linking = true);
+    try {
+      await ref.read(dailyProvider.notifier).unlinkGooglePlay();
+      ref.read(cloudSyncProvider).forget();
+      if (mounted) _say(context, context.s.unlinkDone);
     } on DailyException catch (e) {
       if (mounted) await showDailyProblem(context, e.problem, e.detail);
     } finally {
@@ -626,11 +684,10 @@ class _GooglePlayRowState extends ConsumerState<_GooglePlayRow> {
           future: _linked,
           builder: (context, snapshot) {
             if (snapshot.data ?? false) {
-              return Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 8,
-                ),
+              // Tapping "Linked" offers to unlink (e.g. to switch accounts).
+              return TextButton(
+                key: const ValueKey('google-play-linked-button'),
+                onPressed: _linking ? null : _unlink,
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [

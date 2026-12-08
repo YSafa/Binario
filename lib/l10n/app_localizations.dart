@@ -1443,6 +1443,30 @@ abstract class AppLocalizations {
   /// **'Google Play\'e bağlanılamadı. Tekrar dene.'**
   String get linkFailed;
 
+  /// No description provided for @unlinkTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Google Play bağlantısı kesilsin mi?'**
+  String get unlinkTitle;
+
+  /// No description provided for @unlinkBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlerlemen bu telefonda kalır; bulut kaydın, adın ve serin Google Play hesabında durur. Başka bir hesaba geçmek için önce Play Oyunlar uygulamasından hesabını değiştir, sonra burada yeniden Bağla\'ya bas.'**
+  String get unlinkBody;
+
+  /// No description provided for @unlink.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlantıyı kes'**
+  String get unlink;
+
+  /// No description provided for @unlinkDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Google Play bağlantısı kesildi.'**
+  String get unlinkDone;
+
   /// No description provided for @adFreeActive.
   ///
   /// In tr, this message translates to:

@@ -971,6 +971,19 @@ class AppLocalizationsSo extends AppLocalizations {
   String get linkFailed => 'Could not link to Google Play. Try again.';
 
   @override
+  String get unlinkTitle => 'Unlink Google Play?';
+
+  @override
+  String get unlinkBody =>
+      'Your progress stays on this phone; your cloud save, name and streak stay with the Google Play account. To switch accounts, change the account in the Play Games app first, then tap Link here again.';
+
+  @override
+  String get unlink => 'Unlink';
+
+  @override
+  String get unlinkDone => 'Google Play is unlinked.';
+
+  @override
   String get adFreeActive => 'Ad-free';
 
   @override

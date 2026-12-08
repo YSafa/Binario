@@ -212,6 +212,10 @@ class DailyController extends Notifier<DailyStatus> {
     return switched;
   }
 
+  /// Unlinks the phone from Google Play (see [DailyService.unlinkGooglePlay]).
+  /// The daily data on the phone stays. Throws [DailyException] (offline).
+  Future<void> unlinkGooglePlay() => _service.unlinkGooglePlay();
+
   /// Deletes the account on the server and the daily data on the phone
   /// (streak, freezes, unfinished daily). Level progress and star dust stay.
   /// Throws [DailyException].

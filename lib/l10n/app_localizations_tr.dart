@@ -976,6 +976,19 @@ class AppLocalizationsTr extends AppLocalizations {
   String get linkFailed => 'Google Play\'e bağlanılamadı. Tekrar dene.';
 
   @override
+  String get unlinkTitle => 'Google Play bağlantısı kesilsin mi?';
+
+  @override
+  String get unlinkBody =>
+      'İlerlemen bu telefonda kalır; bulut kaydın, adın ve serin Google Play hesabında durur. Başka bir hesaba geçmek için önce Play Oyunlar uygulamasından hesabını değiştir, sonra burada yeniden Bağla\'ya bas.';
+
+  @override
+  String get unlink => 'Bağlantıyı kes';
+
+  @override
+  String get unlinkDone => 'Google Play bağlantısı kesildi.';
+
+  @override
   String get adFreeActive => 'Reklamsız';
 
   @override

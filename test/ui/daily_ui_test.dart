@@ -365,6 +365,38 @@ void main() {
     });
   });
 
+  testWidgets('tapping Linked offers to unlink, after confirming', (
+    tester,
+  ) async {
+    await service.setProfileName('Tester');
+    service.linked = true;
+    final container = await pumpApp(
+      tester,
+      progress: const Progress(currentLevel: 9, solvedCount: 8),
+    );
+    await tester.tap(find.byKey(const ValueKey('home-settings')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('google-play-linked-button')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('unlink-dialog')), findsOneWidget);
+    await tester.tap(find.text('Vazgeç'));
+    await tester.pumpAndSettle();
+    expect(service.linked, isTrue, reason: 'cancelled');
+
+    await tester.tap(find.byKey(const ValueKey('google-play-linked-button')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('unlink-yes')));
+    await tester.pumpAndSettle();
+    expect(service.linked, isFalse);
+    expect(find.text('Google Play bağlantısı kesildi.'), findsOneWidget);
+    expect(find.byKey(const ValueKey('google-play-link')), findsOneWidget);
+    expect(
+      container.read(progressProvider).currentLevel,
+      9,
+      reason: 'progress stays on the phone',
+    );
+  });
+
   testWidgets('a failed link is explained', (tester) async {
     service.linkFails = true;
     await pumpApp(tester);

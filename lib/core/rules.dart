@@ -1,7 +1,7 @@
 /// Rule checking for Binario boards: which rules are broken, by which cells,
 /// and whether a board is solved.
 ///
-/// The rules (same as LinkedIn Tango):
+/// The rules (a binary puzzle, like Takuzu, with = and × clues):
 /// 1. No three equal symbols next to each other in a row or column.
 /// 2. Each row and column holds the same number of stars and moons, so a line
 ///    may never contain more than `size / 2` of one symbol.
