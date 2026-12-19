@@ -1,34 +1,39 @@
 # HANDOFF
-_Son güncelleme: 2026-12-08_
+_Son güncelleme: 2026-12-19_
 
 ## Şu anki hedef
-2.0.0 onaylandı, kapalı testte (Alpha) yayında. Telefonda dene; 14 gün dolunca (≈ 2026-12-20) üretime başvur.
+2.0.0 ile üretime başvuruldu (19.12), Google'ın onayı bekleniyor. Onay gelince üretime 2.1.0'ı çıkar.
 
 ## Son oturumda yapılanlar
-- 1.13.0: günlük bulmaca bildirimi (çözümden 24 sa sonra, gece → 09:00), telefonda `dumpsys alarm` ile doğrulandı
-- Reklamlar sadece gösterilecekken isteniyor; Ayarlar'da Google Play bağlantısını kesme; README markasız
-- remove_ads ₺69,90 (Play'de de). 2.0 metinleri 82 dile çevrildi (paralel ajanlar), 605 test geçiyor
-- Play signing SHA-1 Play Games + Firebase'de zaten vardı (eski "üretimden önce şart" maddesi kapandı)
-- Veri güvenliği formu 2.0'a göre (ad, kullanıcı kimliği, işlem geçmişi, diğer işlemler; anonim hesap + silme URL'si)
-- 2.0.0+21: CHANGELOG, `store/listing-*.md`, yeni ekran görüntüleri (TR + `docs/screenshots/en/`, günlük/sıralama/
-  mağaza dahil), AAB `dist/CelestialGrid-2.0.0.aab`. Play: kapalı test (Alpha) sürümü + sürüm notları + İngilizce
-  mağaza metni + 7 EN görüntü + veri güvenliği → 8 Aralık'ta onaylandı ve yayınlandı
-- Türkçe (tr-TR) mağaza girişi (görselsiz, EN görüntüler kullanılır) 2.0.0 onayından sonra incelemeye gönderildi
-- Günlük bulmaca stoku: son gün 2027-12-05 (362 gün)
+- 2.1.0+22 (`dist/CelestialGrid-2.1.0.aab`, Play'e yüklenmedi): günlük butonu sunucu cevabını bekliyor; bir
+  telefonda bir gün bir deneme (profil değişince kilit); günlük sıralama ilk 100 + "Yardımcısız" rozeti; zor bölüm
+  banner'ı yerine ilk seferde pencere, sonra ikon; Firebase'de bölüm sıralaması (`levelBoard`, ilk 25, sadece
+  adlılar; kurallar + 2 dizin yüklendi, 40/40 emülatör testi); 84 dil; 616 test
+- AdMob: uygulama (mağazada listelenmiyor olarak) + "Rewarded - star dust" + "Interstitial - after win" birimleri.
+  Gerçek kimlikler sadece release'te, git dışı `lib/ad_ids.dart` + `android/admob.properties`; kimlikler git
+  geçmişinden de silindi (force push). Kullanıcıya `dist/celestial-grid-ids.txt` verildi (Drive'a)
+- Ödeme bilgileri girildi; AdMob hesabı doğrulanıyor (~24 sa). GDPR mesajı taslağında "Yayınla" pasif
+- Play imza anahtarı döndürülmüştü (`94:62…`): yeni OAuth istemcisi + Play Oyunlar kimlik bilgisi, yayınlandı
+- Türkçe mağaza girişi incelemeye gönderildi
 
 ## Sıradaki adım
-1. Türkçe giriş onayını bekle (istersen sonra `docs/screenshots/*.png` TR görüntülerini ekle)
-2. Telefonda Play'den 2.0.0'a güncelle, günlük + satın alma + bulut kaydını dene
-3. Testerlar sürümü aldıktan sonra Firebase'de App Check isteklerine bak → Enforce
-4. ≈ 2026-12-20: Kontrol paneli → Üretime başvur (12 tester × 14 gün; 08.12'de 2. gündü). Yayından önce AdMob
-   gerçek kimlikler (test cihazı ekleyerek), Play ürün adlarının Türkçesi (ürün → Çevirileri yönet)
+1. Üretim onayı gelince: üretim sürümü oluştur, 2.1.0 AAB'yi yükle (sürüm notları `store/listing-*.md`'deki gibi
+   2.1 için yazılmalı), `v2.1.0` etiketi
+2. Yayından sonra AdMob: uygulamayı Play mağazasına bağla (Uygulamalar → mağazaya bağla), doğrulama bitince GDPR
+   mesajını yayınla, telefonu test cihazı yap (logcat'teki kimlik → `lib/ad_ids.dart` `admobTestDevices`),
+   app-ads.txt (`YSafa.github.io` deposu + Play'de web sitesi `https://ysafa.github.io`)
+3. Testerlar 2.x'i aldıktan sonra Firebase'de App Check isteklerine bak → Enforce
+4. Play ürün adlarının Türkçesi (ürün → Çevirileri yönet); istersen TR ekran görüntüleri
 5. Kullanıcı: IBAN deneme ödemesi gelince Ödeme profili'nde tutarı gir
-6. Sonraki sürüm (açık hata): günlüğü anonim hesapla çözüp Google Play'e bağlayınca, Play hesabının eski profiline
-   geçiliyor (`linkGooglePlay` → credential-already-in-use → signIn) ve aynı günün bulmacası tekrar oynanabiliyor;
-   sıralamada aynı kişi iki satır olabilir. Öneri: cihazda o günün denemesi başladıysa (daily.v1) hesap değişse de
-   yeni deneme açma, eski sonucu göster. Bağlarken soru çıkmaması normal (sadece kayıtlar farklıysa sorar)
+6. Fikirler: daha fazla tema, arka planda süs; bölüm sıralaması 25'ten fazla; rozet sadece ipucuna baksın
+   (sunucuda hints ayrı alan gerekir)
 
 ## Denenen ve işe yaramayanlar
+- AdMob'da mağazada olmayan (kapalı test) uygulama aranınca bulunmaz → "listelenmiyor" ekle, sonra bağla
+- AdMob GDPR mesajı: hesap doğrulanmadan Yayınla/Taslağı kaydet pasif kalıyor
+- Play Oyunlar skor tablosu sadece giriş yapanlara ve sayfa başı 25 kişi → bölüm sıralaması Firestore'da
+- İkinci servis kendi `signInAnonymously` yaparsa günlük servisle yarışıp ikinci anonim hesap açar
+- FutureBuilder'a verilen Future, dinlenmeden hata verirse test "unhandled" der → `..ignore()`
 - Play Games `DEVELOPER_ERROR`: logda "Cert SHA1" satırı imzayı yazar; o SHA-1 kimlik bilgisinde olmalı. Play
   imza anahtarını döndürdü: 2.0.0 `94:62…` ile imzalı (Console'da görünmüyor) → ayrı OAuth istemcisi + kimlik bilgisi
 - Play'den kurulan sürüm (Play imzası) ile USB'li sürüm (yükleme anahtarı) üst üste kurulmaz → önce kaldır
