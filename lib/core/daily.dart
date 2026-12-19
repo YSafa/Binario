@@ -108,8 +108,12 @@ abstract final class DailyRules {
   /// How many players of a day win a prize.
   static const prizePlaces = 3;
 
-  /// How many players the leaderboard lists above the player's own row.
-  static const leaderboardTop = 5;
+  /// How many players the leaderboard screen lists above the player's own
+  /// row.
+  static const leaderboardTop = 100;
+
+  /// How many players the daily win screen lists (a short preview).
+  static const winBoxTop = 5;
 
   /// Shortest and longest profile name.
   static const nameMinLength = 3;

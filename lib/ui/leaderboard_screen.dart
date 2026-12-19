@@ -5,14 +5,18 @@ import '../core/daily.dart';
 import '../game/daily_controller.dart';
 import '../game/daily_service.dart';
 import '../game/economy.dart';
+import '../game/level_board.dart';
 import 'daily_ui.dart';
 import 'l10n.dart';
 import 'theme/app_colors.dart';
 import 'theme/app_theme.dart';
 import 'widgets/glass.dart';
+import 'widgets/settings_dialog.dart';
 
-/// The daily leaderboard: a note that days change at 00:00 UTC, "today" and
-/// "yesterday" tabs, the top five and the player's own row under them.
+/// The leaderboards: the daily one ("today" and "yesterday" tabs, with a
+/// note that days change at 00:00 UTC, the top [DailyRules.leaderboardTop]
+/// and the player's own row under them) and the global "highest level"
+/// one from Google Play Games ("levels" tab).
 class LeaderboardScreen extends ConsumerStatefulWidget {
   const LeaderboardScreen({super.key, this.yesterday = false});
 
@@ -23,21 +27,34 @@ class LeaderboardScreen extends ConsumerStatefulWidget {
   ConsumerState<LeaderboardScreen> createState() => _LeaderboardScreenState();
 }
 
+/// The tabs of [LeaderboardScreen].
+enum _Tab { today, yesterday, levels }
+
 class _LeaderboardScreenState extends ConsumerState<LeaderboardScreen> {
-  late bool _yesterday = widget.yesterday;
+  late _Tab _tab = widget.yesterday ? _Tab.yesterday : _Tab.today;
   late Future<DailyLeaderboard> _board = _load();
+  Future<LevelBoard>? _levels;
 
   Future<DailyLeaderboard> _load() {
     final daily = ref.read(dailyProvider.notifier);
     final today = daily.today;
-    return daily.leaderboard(_yesterday ? today.previous : today);
+    return daily.leaderboard(_tab == _Tab.yesterday ? today.previous : today);
   }
 
-  void _show({required bool yesterday}) {
-    if (yesterday == _yesterday) return;
+  /// The level leaderboard. A sign-in problem can fail it before the
+  /// [FutureBuilder] listens: that error is shown there, not reported.
+  Future<LevelBoard> _loadLevels() =>
+      ref.read(levelBoardServiceProvider).load()..ignore();
+
+  void _show(_Tab tab) {
+    if (tab == _tab) return;
     setState(() {
-      _yesterday = yesterday;
-      _board = _load();
+      _tab = tab;
+      if (tab == _Tab.levels) {
+        _levels = _loadLevels();
+      } else {
+        _board = _load();
+      }
     });
   }
 
@@ -77,64 +94,84 @@ class _LeaderboardScreenState extends ConsumerState<LeaderboardScreen> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  context.s.leaderboardNote,
-                  key: const ValueKey('leaderboard-note'),
+                  _tab == _Tab.levels
+                      ? context.s.levelBoardNote
+                      : context.s.leaderboardNote,
+                  key: ValueKey(
+                    _tab == _Tab.levels
+                        ? 'level-board-note'
+                        : 'leaderboard-note',
+                  ),
                   textAlign: TextAlign.center,
                   style: AppTheme.text(size: 12, color: c.textMuted),
                 ),
                 const SizedBox(height: 16),
-                SegmentedButton<bool>(
+                SegmentedButton<_Tab>(
                   key: const ValueKey('leaderboard-tabs'),
                   showSelectedIcon: false,
                   segments: [
                     ButtonSegment(
-                      value: false,
+                      value: _Tab.today,
                       label: Text(context.s.leaderboardToday),
                     ),
                     ButtonSegment(
-                      value: true,
+                      value: _Tab.yesterday,
                       label: Text(context.s.leaderboardYesterday),
                     ),
+                    ButtonSegment(
+                      value: _Tab.levels,
+                      label: Text(
+                        context.s.leaderboardLevels,
+                        key: const ValueKey('leaderboard-levels-tab'),
+                      ),
+                    ),
                   ],
-                  selected: {_yesterday},
-                  onSelectionChanged: (s) => _show(yesterday: s.first),
+                  selected: {_tab},
+                  onSelectionChanged: (s) => _show(s.first),
                 ),
                 const SizedBox(height: 16),
-                FutureBuilder<DailyLeaderboard>(
-                  future: _board,
-                  builder: (context, snapshot) {
-                    if (snapshot.hasError) {
-                      final error = snapshot.error;
-                      return _Message(
-                        error is DailyException
-                            ? dailyProblemText(
-                                context,
-                                error.problem,
-                                error.detail,
-                              )
-                            : context.s.dailyFailed,
-                      );
-                    }
-                    final board = snapshot.data;
-                    if (board == null) {
-                      return const Padding(
-                        padding: EdgeInsets.all(32),
-                        child: Center(child: CircularProgressIndicator()),
-                      );
-                    }
-                    return LeaderboardList(board: board);
-                  },
-                ),
-                const SizedBox(height: 16),
-                Text(
-                  context.s.leaderboardPrizes(
-                    Economy.dailyPrizes[0],
-                    Economy.dailyPrizes[1],
-                    Economy.dailyPrizes[2],
+                if (_tab == _Tab.levels)
+                  _LevelBoardView(
+                    board: _levels!,
+                    onSignedIn: () => setState(() => _levels = _loadLevels()),
+                  )
+                else ...[
+                  FutureBuilder<DailyLeaderboard>(
+                    future: _board,
+                    builder: (context, snapshot) {
+                      if (snapshot.hasError) {
+                        final error = snapshot.error;
+                        return _Message(
+                          error is DailyException
+                              ? dailyProblemText(
+                                  context,
+                                  error.problem,
+                                  error.detail,
+                                )
+                              : context.s.dailyFailed,
+                        );
+                      }
+                      final board = snapshot.data;
+                      if (board == null) {
+                        return const Padding(
+                          padding: EdgeInsets.all(32),
+                          child: Center(child: CircularProgressIndicator()),
+                        );
+                      }
+                      return LeaderboardList(board: board);
+                    },
                   ),
-                  textAlign: TextAlign.center,
-                  style: AppTheme.text(size: 12, color: c.amber),
-                ),
+                  const SizedBox(height: 16),
+                  Text(
+                    context.s.leaderboardPrizes(
+                      Economy.dailyPrizes[0],
+                      Economy.dailyPrizes[1],
+                      Economy.dailyPrizes[2],
+                    ),
+                    textAlign: TextAlign.center,
+                    style: AppTheme.text(size: 12, color: c.amber),
+                  ),
+                ],
               ],
             ),
           ),
@@ -177,7 +214,8 @@ class LeaderboardList extends StatelessWidget {
   }
 }
 
-/// One leaderboard row: place, name, time; the player's own row stands out.
+/// One leaderboard row: place, name, a "no helpers" badge for a solve
+/// without hints or undos, time; the player's own row stands out.
 class _Row extends StatelessWidget {
   const _Row({required this.entry});
 
@@ -213,6 +251,138 @@ class _Row extends StatelessWidget {
             ),
           ),
           Expanded(
+            child: Row(
+              children: [
+                Flexible(
+                  child: Text(
+                    entry.name,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTheme.text(
+                      size: 15,
+                      weight: mine ? 500 : 400,
+                      color: mine ? c.textStrong : c.text,
+                    ),
+                  ),
+                ),
+                if (entry.result.helpers == 0) ...[
+                  const SizedBox(width: 6),
+                  _NoHelpersBadge(key: ValueKey('no-helpers-${entry.rank}')),
+                ],
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          Text(
+            formatDuration(Duration(seconds: entry.result.seconds)),
+            style: AppTheme.monoText(size: 15, color: c.cyan),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The "levels" tab: the best players by highest solved level and the
+/// player's own row; without a Google Play Games sign-in, a note and a
+/// button to the settings (where the profile is linked).
+class _LevelBoardView extends StatelessWidget {
+  const _LevelBoardView({required this.board, required this.onSignedIn});
+
+  final Future<LevelBoard> board;
+
+  /// Reloads after the settings were closed (the player may have linked).
+  final VoidCallback onSignedIn;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return FutureBuilder<LevelBoard>(
+      future: board,
+      builder: (context, snapshot) {
+        if (snapshot.error is LevelBoardSignedOut) {
+          return GlassCard(
+            key: const ValueKey('level-board-signed-out'),
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              children: [
+                _Message(context.s.levelBoardSignIn),
+                TextButton(
+                  key: const ValueKey('level-board-settings'),
+                  onPressed: () async {
+                    await showSettingsDialog(context);
+                    onSignedIn();
+                  },
+                  child: Text(
+                    context.s.settings,
+                    style: AppTheme.text(color: c.cyan),
+                  ),
+                ),
+              ],
+            ),
+          );
+        }
+        if (snapshot.hasError) return _Message(context.s.dailyFailed);
+        final data = snapshot.data;
+        if (data == null) {
+          return const Padding(
+            padding: EdgeInsets.all(32),
+            child: Center(child: CircularProgressIndicator()),
+          );
+        }
+        final me = data.me;
+        final meShown = me != null && data.top.any((e) => e.isMe);
+        return GlassCard(
+          key: const ValueKey('level-board-list'),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (data.top.isEmpty)
+                _Message(context.s.leaderboardEmpty)
+              else
+                for (final e in data.top) _LevelRow(entry: e),
+              if (me != null && !meShown) ...[
+                const _Gap(),
+                _LevelRow(entry: me),
+              ],
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// One level leaderboard row: place, Play Games name, highest solved level.
+class _LevelRow extends StatelessWidget {
+  const _LevelRow({required this.entry});
+
+  final LevelBoardEntry entry;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final mine = entry.isMe;
+    return Container(
+      key: ValueKey(mine ? 'level-board-me' : 'level-board-${entry.rank}'),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+      decoration: mine
+          ? BoxDecoration(
+              color: c.cyan.withValues(alpha: 0.10),
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: c.cyanBorder),
+            )
+          : null,
+      child: Row(
+        children: [
+          SizedBox(
+            width: 40,
+            child: Text(
+              '${entry.rank}.',
+              style: AppTheme.monoText(size: 15, color: c.textMuted),
+            ),
+          ),
+          Expanded(
             child: Text(
               entry.name,
               overflow: TextOverflow.ellipsis,
@@ -225,10 +395,32 @@ class _Row extends StatelessWidget {
           ),
           const SizedBox(width: 8),
           Text(
-            formatDuration(Duration(seconds: entry.result.seconds)),
-            style: AppTheme.monoText(size: 15, color: c.cyan),
+            '${entry.level}',
+            style: AppTheme.monoText(size: 15, color: c.amber),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// A small amber chip: solved without a hint or an undo.
+class _NoHelpersBadge extends StatelessWidget {
+  const _NoHelpersBadge({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      decoration: BoxDecoration(
+        color: c.amber.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Text(
+        context.s.noHelpersBadge,
+        maxLines: 1,
+        style: AppTheme.text(size: 10, weight: 500, color: c.amber),
       ),
     );
   }
@@ -288,7 +480,7 @@ class _DailyDayLeaderboardState extends ConsumerState<DailyDayLeaderboard> {
 
   void _load() => _board = ref
       .read(dailyProvider.notifier)
-      .leaderboard(widget.day)
+      .leaderboard(widget.day, top: DailyRules.winBoxTop)
       // Shown as nothing when it fails; the player's row is above anyway.
       .catchError(
         (Object _) => DailyLeaderboard(day: widget.day, top: [], players: 0),

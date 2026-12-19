@@ -30,6 +30,11 @@ class SettingsController extends Notifier<AppSettings> {
   /// Turns the daily puzzle reminder on or off (see `game/reminders.dart`).
   void setDailyReminder(bool on) => _save(state.withDailyReminder(on));
 
+  /// Remembers that the challenge level was explained once.
+  void markChallengeSeen() {
+    if (!state.challengeSeen) _save(state.copyWith(challengeSeen: true));
+  }
+
   /// Remembers that the tutorial was finished or skipped.
   void markTutorialDone() {
     if (!state.tutorialDone) _save(state.copyWith(tutorialDone: true));

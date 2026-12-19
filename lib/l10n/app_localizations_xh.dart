@@ -974,6 +974,24 @@ class AppLocalizationsXh extends AppLocalizations {
       'Ayikwazanga ukuqhagamshela kwi-Google Play. Zama kwakhona.';
 
   @override
+  String get levelBoardSignIn =>
+      'The level leaderboard works with your Google Play account. Link your profile to Google Play in the settings.';
+
+  @override
+  String get levelBoardNote =>
+      'The highest levels solved, on Google Play Games';
+
+  @override
+  String get leaderboardLevels => 'Levels';
+
+  @override
+  String get noHelpersBadge => 'No helpers';
+
+  @override
+  String get dailyPlayedOnDevice =>
+      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+
+  @override
   String get unlinkTitle => 'Qhawula i-Google Play?';
 
   @override

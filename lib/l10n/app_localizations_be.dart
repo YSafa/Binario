@@ -973,6 +973,24 @@ class AppLocalizationsBe extends AppLocalizations {
       'Не ўдалося прывязаць Google Play. Паспрабуйце зноў.';
 
   @override
+  String get levelBoardSignIn =>
+      'The level leaderboard works with your Google Play account. Link your profile to Google Play in the settings.';
+
+  @override
+  String get levelBoardNote =>
+      'The highest levels solved, on Google Play Games';
+
+  @override
+  String get leaderboardLevels => 'Levels';
+
+  @override
+  String get noHelpersBadge => 'No helpers';
+
+  @override
+  String get dailyPlayedOnDevice =>
+      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+
+  @override
   String get unlinkTitle => 'Адвязаць Google Play?';
 
   @override

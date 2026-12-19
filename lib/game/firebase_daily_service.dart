@@ -185,25 +185,39 @@ class FirebaseDailyService implements DailyService {
   });
 
   @override
-  Future<DailyLeaderboard> leaderboard(DailyDay day) => _call(() async {
+  Future<DailyLeaderboard> leaderboard(
+    DailyDay day, {
+    int top = DailyRules.leaderboardTop,
+  }) => _call(() async {
     final uid = await _uid();
     final entries = _entries(day);
-    final top = await entries
+    final rows = await entries
         .orderBy('key')
         .orderBy('submittedAt')
-        .limit(DailyRules.leaderboardTop)
+        .limit(top)
         .get(_server);
     final players = (await entries.count().get()).count ?? 0;
     final mine = await entries.doc(uid).get(_server);
     return DailyLeaderboard(
       day: day,
       top: [
-        for (var i = 0; i < top.docs.length; i++)
-          _entry(top.docs[i].data(), rank: i + 1, isMe: top.docs[i].id == uid),
+        for (var i = 0; i < rows.docs.length; i++)
+          _entry(
+            rows.docs[i].data(),
+            rank: i + 1,
+            isMe: rows.docs[i].id == uid,
+          ),
       ],
       players: players,
       me: mine.exists ? await _entryOf(day, mine, uid) : null,
     );
+  });
+
+  @override
+  Future<DailyEntry?> myEntry(DailyDay day) => _call(() async {
+    final uid = await _uid();
+    final mine = await _entries(day).doc(uid).get(_server);
+    return mine.exists ? await _entryOf(day, mine, uid) : null;
   });
 
   /// The player's row with its place: one plus the number of better

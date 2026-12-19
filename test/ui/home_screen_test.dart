@@ -9,11 +9,15 @@ import 'package:material_ui/material_ui.dart';
 import '../helpers.dart';
 
 void main() {
-  Future<ProviderContainer> pumpApp(WidgetTester tester) async {
+  Future<ProviderContainer> pumpApp(
+    WidgetTester tester, {
+    MemoryStorage? storage,
+  }) async {
     final container = ProviderContainer(
       overrides: [
         storageProvider.overrideWithValue(
-          MemoryStorage(settings: const AppSettings(tutorialDone: true)),
+          storage ??
+              MemoryStorage(settings: const AppSettings(tutorialDone: true)),
         ),
         levelGeneratorProvider.overrideWithValue(
           (_) => testLevel(empty: {CellPosition(0, 0), CellPosition(0, 1)}),
@@ -37,13 +41,47 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('play-button')));
     await tester.pumpAndSettle();
     expect(tester.widget<Text>(find.byKey(const ValueKey('level'))).data, '1');
-    expect(find.byKey(const ValueKey('challenge-banner')), findsNothing);
+    expect(find.byKey(const ValueKey('challenge-icon')), findsNothing);
+    expect(find.byKey(const ValueKey('challenge-info')), findsNothing);
 
     await tester.tap(find.byKey(ValueKey(CellPosition(0, 0))));
     await tester.pump();
     await tester.tap(find.byKey(const ValueKey('game-back')));
     await tester.pumpAndSettle();
     expect(find.text('DEVAM ET · BÖLÜM 1'), findsOneWidget);
+  });
+
+  testWidgets('a challenge is explained once, then only marked by an icon', (
+    tester,
+  ) async {
+    final storage = MemoryStorage(
+      settings: const AppSettings(tutorialDone: true),
+      progress: const Progress(currentLevel: 25, solvedCount: 24),
+    );
+    await pumpApp(tester, storage: storage);
+    await tester.tap(find.byKey(const ValueKey('play-button')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('challenge-info')), findsOneWidget);
+    expect(storage.loadSettings().challengeSeen, isTrue);
+    await tester.tapAt(const Offset(5, 5));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('challenge-info')), findsNothing);
+
+    // The icon by the level number explains it again.
+    await tester.tap(find.byKey(const ValueKey('challenge-icon')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('challenge-info')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('challenge-info')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('challenge-info')), findsNothing);
+
+    // Back and in again: no dialog of its own any more.
+    await tester.tap(find.byKey(const ValueKey('game-back')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('play-button')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('challenge-info')), findsNothing);
+    expect(find.byKey(const ValueKey('challenge-icon')), findsOneWidget);
   });
 
   testWidgets('winning moves the menu to the next level', (tester) async {

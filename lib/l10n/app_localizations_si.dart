@@ -974,6 +974,24 @@ class AppLocalizationsSi extends AppLocalizations {
       'Google Play වෙත සම්බන්ධ කළ නොහැකි විය. නැවත උත්සාහ කරන්න.';
 
   @override
+  String get levelBoardSignIn =>
+      'The level leaderboard works with your Google Play account. Link your profile to Google Play in the settings.';
+
+  @override
+  String get levelBoardNote =>
+      'The highest levels solved, on Google Play Games';
+
+  @override
+  String get leaderboardLevels => 'Levels';
+
+  @override
+  String get noHelpersBadge => 'No helpers';
+
+  @override
+  String get dailyPlayedOnDevice =>
+      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+
+  @override
   String get unlinkTitle => 'Google Play විසන්ධි කරන්නද?';
 
   @override

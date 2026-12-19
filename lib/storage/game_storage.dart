@@ -327,6 +327,7 @@ class AppSettings {
     this.vibration = true,
     this.language,
     this.dailyReminder,
+    this.challengeSeen = false,
   });
 
   /// Dark theme (the design's default) or light theme.
@@ -349,11 +350,16 @@ class AppSettings {
   /// asked (after their first daily).
   final bool? dailyReminder;
 
+  /// Whether the challenge level ("Meydan okuma") was explained once; later
+  /// challenges only show an icon by the level number.
+  final bool challengeSeen;
+
   AppSettings copyWith({
     bool? darkMode,
     int? sfxVolume,
     bool? tutorialDone,
     bool? vibration,
+    bool? challengeSeen,
   }) => AppSettings(
     darkMode: darkMode ?? this.darkMode,
     sfxVolume: sfxVolume ?? this.sfxVolume,
@@ -361,6 +367,7 @@ class AppSettings {
     vibration: vibration ?? this.vibration,
     language: language,
     dailyReminder: dailyReminder,
+    challengeSeen: challengeSeen ?? this.challengeSeen,
   );
 
   /// The same settings with [language] (`null`: the phone's language).
@@ -371,6 +378,7 @@ class AppSettings {
     vibration: vibration,
     language: language,
     dailyReminder: dailyReminder,
+    challengeSeen: challengeSeen,
   );
 
   /// The same settings with the daily reminder turned [on] (or off).
@@ -381,6 +389,7 @@ class AppSettings {
     vibration: vibration,
     language: language,
     dailyReminder: on,
+    challengeSeen: challengeSeen,
   );
 
   Map<String, Object?> toJson() => {
@@ -390,6 +399,7 @@ class AppSettings {
     'vibration': vibration,
     if (language != null) 'language': language,
     if (dailyReminder != null) 'dailyReminder': dailyReminder,
+    if (challengeSeen) 'challengeSeen': true,
   };
 
   factory AppSettings.fromJson(Map<String, Object?> json) => AppSettings(
@@ -399,6 +409,7 @@ class AppSettings {
     vibration: json['vibration'] as bool? ?? true,
     language: json['language'] as String?,
     dailyReminder: json['dailyReminder'] as bool?,
+    challengeSeen: json['challengeSeen'] as bool? ?? false,
   );
 }
 
@@ -526,6 +537,8 @@ class DailyData {
     this.streak = DailyStreak.initial,
     this.game,
     this.prizesCheckedDay,
+    this.playedDay,
+    this.lockedDay,
   });
 
   final DailyStreak streak;
@@ -538,21 +551,37 @@ class DailyData {
   /// prize, so a prize is never given twice.
   final String? prizesCheckedDay;
 
+  /// The last day (`DailyDay.key`) whose daily was opened on this phone,
+  /// with whichever profile.
+  final String? playedDay;
+
+  /// A day (`DailyDay.key`) on which this phone switched profiles after
+  /// opening that day's daily (linking to Google Play, unlinking, deleting
+  /// the account): no new attempt of that day may start on this phone, so a
+  /// day cannot be played twice by switching accounts.
+  final String? lockedDay;
+
   DailyData copyWith({
     DailyStreak? streak,
     SavedDaily? game,
     bool clearGame = false,
     String? prizesCheckedDay,
+    String? playedDay,
+    String? lockedDay,
   }) => DailyData(
     streak: streak ?? this.streak,
     game: clearGame ? null : (game ?? this.game),
     prizesCheckedDay: prizesCheckedDay ?? this.prizesCheckedDay,
+    playedDay: playedDay ?? this.playedDay,
+    lockedDay: lockedDay ?? this.lockedDay,
   );
 
   Map<String, Object?> toJson() => {
     'streak': streak.toJson(),
     if (game != null) 'game': game!.toJson(),
     if (prizesCheckedDay != null) 'prizesCheckedDay': prizesCheckedDay,
+    if (playedDay != null) 'playedDay': playedDay,
+    if (lockedDay != null) 'lockedDay': lockedDay,
   };
 
   factory DailyData.fromJson(Map<String, Object?> json) {
@@ -564,6 +593,8 @@ class DailyData {
           : DailyStreak.fromJson(streak.cast<String, Object?>()),
       game: game == null ? null : SavedDaily.fromJson(game.cast()),
       prizesCheckedDay: json['prizesCheckedDay'] as String?,
+      playedDay: json['playedDay'] as String?,
+      lockedDay: json['lockedDay'] as String?,
     );
   }
 }

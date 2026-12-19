@@ -133,7 +133,13 @@ class DailyController extends Notifier<DailyStatus> {
   /// the first open) and, unless it was already solved, starts or resumes it
   /// in [dailyGameControllerProvider]. Throws [DailyException].
   Future<DailyAttempt> open() async {
+    if (lockedToday) {
+      throw const DailyException(DailyProblem.playedOnDevice);
+    }
     final attempt = await _service.start(today);
+    if (state.data.playedDay != today.key) {
+      _saveData(state.data.copyWith(playedDay: today.key));
+    }
     if (attempt.result != null) {
       state = state.copyWith(
         lastResult: attempt.result,
@@ -166,12 +172,31 @@ class DailyController extends Notifier<DailyStatus> {
       // Offline, or not released yet.
     }
     try {
-      final me = (await _service.leaderboard(day)).me;
-      if (me != null) state = state.copyWith(lastResult: me, resultDay: day);
+      await checkToday();
     } on Object {
       // Offline.
     }
   }
+
+  /// Asks the server for the player's row of today (before deciding what
+  /// the daily button opens). Throws [DailyException] (offline).
+  Future<DailyEntry?> checkToday() async {
+    final day = today;
+    final me = await _service.myEntry(day);
+    if (me != null) state = state.copyWith(lastResult: me, resultDay: day);
+    return me;
+  }
+
+  /// Whether today's daily is closed to this phone's current profile
+  /// because the phone already played it with another one.
+  bool get lockedToday => state.data.lockedDay == today.key;
+
+  /// Called whenever the phone switches to another profile: if today's
+  /// daily was already opened here, the new profile may not play it.
+  DailyData _lockedIfPlayed(DailyData data) =>
+      state.data.playedDay == today.key
+      ? data.copyWith(lockedDay: today.key)
+      : data;
 
   /// The player's profile name, or `null` before one was chosen. Throws
   /// [DailyException] (offline).
@@ -199,9 +224,13 @@ class DailyController extends Notifier<DailyStatus> {
     if (switched) {
       final saved = await _service.loadStreak().catchError((Object _) => null);
       _saveData(
-        DailyData(
-          streak: saved ?? state.data.streak,
-          prizesCheckedDay: state.data.prizesCheckedDay,
+        _lockedIfPlayed(
+          DailyData(
+            streak: saved ?? state.data.streak,
+            prizesCheckedDay: state.data.prizesCheckedDay,
+            playedDay: state.data.playedDay,
+            lockedDay: state.data.lockedDay,
+          ),
         ),
       );
       state = DailyStatus(data: state.data);
@@ -214,14 +243,26 @@ class DailyController extends Notifier<DailyStatus> {
 
   /// Unlinks the phone from Google Play (see [DailyService.unlinkGooglePlay]).
   /// The daily data on the phone stays. Throws [DailyException] (offline).
-  Future<void> unlinkGooglePlay() => _service.unlinkGooglePlay();
+  Future<void> unlinkGooglePlay() async {
+    await _service.unlinkGooglePlay();
+    _saveData(_lockedIfPlayed(state.data));
+    // The old profile's row and result no longer apply.
+    state = DailyStatus(data: state.data);
+  }
 
   /// Deletes the account on the server and the daily data on the phone
   /// (streak, freezes, unfinished daily). Level progress and star dust stay.
   /// Throws [DailyException].
   Future<void> deleteAccount() async {
     await _service.deleteAccount();
-    _saveData(const DailyData());
+    _saveData(
+      _lockedIfPlayed(
+        DailyData(
+          playedDay: state.data.playedDay,
+          lockedDay: state.data.lockedDay,
+        ),
+      ),
+    );
     state = DailyStatus(data: state.data);
     ref.invalidate(dailyGameControllerProvider);
   }
@@ -300,19 +341,19 @@ class DailyController extends Notifier<DailyStatus> {
     final yesterday = today.previous;
     if (state.data.prizesCheckedDay == yesterday.key) return null;
     if (yesterday.acceptsResultAt(_now())) return null;
-    final DailyLeaderboard board;
+    final DailyEntry? mine;
     try {
       // The phone's clock could be set ahead to claim a day that is still
       // open: only once the server hands out today's puzzle has "yesterday"
       // really ended there.
       await _service.puzzle(today);
-      board = await _service.leaderboard(yesterday);
+      mine = await _service.myEntry(yesterday);
     } on Object {
       return null;
     }
     if (state.data.prizesCheckedDay == yesterday.key) return null;
     _saveData(state.data.copyWith(prizesCheckedDay: yesterday.key));
-    final rank = board.me?.rank;
+    final rank = mine?.rank;
     if (rank == null || rank > Economy.dailyPrizes.length) return null;
     final dust = Economy.dailyPrizes[rank - 1];
     ref.read(walletProvider.notifier).add(Reward(dust: dust));
@@ -334,9 +375,12 @@ class DailyController extends Notifier<DailyStatus> {
     return true;
   }
 
-  /// The leaderboard of [day]. Throws [DailyException].
-  Future<DailyLeaderboard> leaderboard(DailyDay day) =>
-      _service.leaderboard(day);
+  /// The leaderboard of [day] with its best [top] rows. Throws
+  /// [DailyException].
+  Future<DailyLeaderboard> leaderboard(
+    DailyDay day, {
+    int top = DailyRules.leaderboardTop,
+  }) => _service.leaderboard(day, top: top);
 
   /// The day of a saved daily, or `null` if it is corrupt.
   static DailyDay? _dayOf(SavedDaily saved) {

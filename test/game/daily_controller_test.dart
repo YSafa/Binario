@@ -318,10 +318,63 @@ void main() {
     solveBoard(); // an hour: last place
     await Future<void>.delayed(Duration.zero);
     final board = await daily().leaderboard(daily().today);
-    expect(board.top, hasLength(DailyRules.leaderboardTop));
-    expect(board.top.map((e) => e.rank), [1, 2, 3, 4, 5]);
+    // Fewer players than the leaderboard's length: all of them are listed.
+    expect(board.players, lessThan(DailyRules.leaderboardTop));
+    expect(board.top, hasLength(board.players));
+    expect(board.top.last.isMe, isTrue);
     expect(board.me?.rank, board.players);
     expect(board.me?.name, 'Tester');
+    final short = await daily().leaderboard(
+      daily().today,
+      top: DailyRules.winBoxTop,
+    );
+    expect(short.top.map((e) => e.rank), [1, 2, 3, 4, 5]);
+    expect((await service.myEntry(daily().today))?.rank, board.players);
+  });
+
+  group('one daily per phone and day', () {
+    Matcher playedOnDevice() => throwsA(
+      isA<DailyException>().having(
+        (e) => e.problem,
+        'problem',
+        DailyProblem.playedOnDevice,
+      ),
+    );
+
+    test('switching to an older profile after playing locks today', () async {
+      await daily().open();
+      solveBoard();
+      await Future<void>.delayed(Duration.zero);
+      service.linkSwitchesTo = (name: 'Eski', streak: DailyStreak.initial);
+      expect(await daily().linkGooglePlay(), isTrue);
+      expect(daily().lockedToday, isTrue);
+      await expectLater(daily().open(), playedOnDevice());
+      // The lock is saved and ends with the day.
+      expect(storage.loadDaily().lockedDay, daily().today.key);
+      now = now.add(const Duration(days: 1));
+      expect(daily().lockedToday, isFalse);
+      await daily().open();
+    });
+
+    test('unlinking or deleting after playing locks today too', () async {
+      await daily().open();
+      await daily().unlinkGooglePlay();
+      expect(daily().lockedToday, isTrue);
+      await expectLater(daily().open(), playedOnDevice());
+    });
+
+    test('switching before playing today locks nothing', () async {
+      service.linkSwitchesTo = (name: 'Eski', streak: DailyStreak.initial);
+      expect(await daily().linkGooglePlay(), isTrue);
+      expect(daily().lockedToday, isFalse);
+      await daily().open();
+    });
+
+    test('deleting the account after playing locks today', () async {
+      await daily().open();
+      await daily().deleteAccount();
+      expect(daily().lockedToday, isTrue);
+    });
   });
 
   test('the streak is copied to the profile after a solve', () async {

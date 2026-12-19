@@ -8,6 +8,8 @@ import '../../game/cloud_save.dart';
 import '../../game/cosmetics.dart';
 import '../../game/daily_controller.dart';
 import '../../game/daily_service.dart';
+import '../../game/level_board.dart';
+import '../../game/progress.dart';
 import '../../game/reminders.dart';
 import '../../game/settings.dart';
 import '../../version.dart';
@@ -558,6 +560,10 @@ class _GooglePlayRowState extends ConsumerState<_GooglePlayRow> {
     setState(() => _linking = true);
     try {
       final switched = await ref.read(dailyProvider.notifier).linkGooglePlay();
+      submitBestLevel(
+        ref.read(levelBoardServiceProvider),
+        ref.read(progressProvider),
+      );
       final sync = ref.read(cloudSyncProvider);
       final cloud = await sync.afterLink();
       if (!mounted) return;

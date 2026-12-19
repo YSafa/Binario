@@ -11,6 +11,9 @@ import '../game/economy.dart';
 import '../game/game_controller.dart';
 import '../game/game_state.dart';
 import '../game/hints.dart';
+import '../game/level_board.dart';
+import '../game/progress.dart';
+import '../game/settings.dart';
 import '../ads/ad_service.dart';
 import '../game/ads.dart';
 import '../game/wallet.dart';
@@ -75,6 +78,22 @@ class _GameScreenState extends ConsumerState<GameScreen> {
   final _scroll = ScrollController();
   Timer? _errorTimer;
 
+  /// Whether the first challenge's explanation was already queued.
+  bool _challengeIntroQueued = false;
+
+  /// On the player's first challenge level, explains it once in a dialog
+  /// (later challenges only show the icon by the level number).
+  void _maybeExplainChallenge(GameState game) {
+    if (!game.isChallenge || _challengeIntroQueued) return;
+    if (ref.read(settingsProvider).challengeSeen) return;
+    _challengeIntroQueued = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+      ref.read(settingsProvider.notifier).markChallengeSeen();
+      await showChallengeInfo(context);
+    });
+  }
+
   @override
   void initState() {
     super.initState();
@@ -110,6 +129,17 @@ class _GameScreenState extends ConsumerState<GameScreen> {
       playSfx(ref, Sfx.win);
       buzz(ref, Buzz.win);
       if (after.isDaily) unawaited(remindAfterDaily(context, ref));
+      // The level leaderboard keeps the best solved level (progress moves
+      // on with this win first).
+      if (!after.isDaily) {
+        Future.microtask(() {
+          if (!mounted) return;
+          submitBestLevel(
+            ref.read(levelBoardServiceProvider),
+            ref.read(progressProvider),
+          );
+        });
+      }
       // A full-screen ad is shown when leaving this win screen: request it
       // now, only when one is due (never earlier, so none goes unshown).
       if (!after.isDaily &&
@@ -208,6 +238,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     }
     final controller = _controller;
     final hint = game.hint;
+    _maybeExplainChallenge(game);
 
     void click(VoidCallback action) {
       playSfx(ref, Sfx.click);
@@ -260,6 +291,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                               .formatShortMonthDay(game.day!.start)
                         : '${game.level}',
                     showDust: !game.isDaily,
+                    challenge: game.isChallenge,
                     tag: switch (_dailyDifficulty) {
                       final d? => difficultyName(context, d),
                       null => null,
@@ -270,10 +302,6 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                   ),
                   const SizedBox(height: 20),
                   _StatusBar(game: game),
-                  if (game.isChallenge) ...[
-                    const SizedBox(height: 12),
-                    const _ChallengeBanner(),
-                  ],
                   const SizedBox(height: 24),
                   BoardView(
                     puzzle: game.puzzle,
@@ -466,9 +494,13 @@ class _Header extends StatelessWidget {
     required this.value,
     this.tag,
     this.showDust = true,
+    this.challenge = false,
     required this.onBack,
     required this.onSettings,
   });
+
+  /// Shows the challenge icon by [value] (tap: what a challenge is).
+  final bool challenge;
 
   /// "Bölüm" or "Günlük".
   final String label;
@@ -514,6 +546,23 @@ class _Header extends StatelessWidget {
                   key: const ValueKey('level'),
                   style: AppTheme.monoText(size: 20, color: c.amber),
                 ),
+                if (challenge) ...[
+                  const SizedBox(width: 4),
+                  InkWell(
+                    key: const ValueKey('challenge-icon'),
+                    customBorder: const CircleBorder(),
+                    onTap: () => showChallengeInfo(context),
+                    child: Padding(
+                      padding: const EdgeInsets.all(6),
+                      child: Icon(
+                        Icons.auto_awesome,
+                        size: 18,
+                        color: c.purple,
+                        semanticLabel: context.s.challenge,
+                      ),
+                    ),
+                  ),
+                ],
                 if (tag case final tag?) ...[
                   const SizedBox(width: 10),
                   Text(
@@ -574,14 +623,28 @@ class _StatusBar extends ConsumerWidget {
   }
 }
 
-class _ChallengeBanner extends StatelessWidget {
-  const _ChallengeBanner();
+/// What a challenge level ("Meydan okuma") is, in a small dialog: shown on
+/// the first challenge and when its icon by the level number is tapped. A
+/// dialog, so the board never moves down for it.
+Future<void> showChallengeInfo(BuildContext context) => showDialog<void>(
+  context: context,
+  builder: (context) => Dialog(
+    key: const ValueKey('challenge-info'),
+    backgroundColor: Colors.transparent,
+    child: GestureDetector(
+      onTap: () => Navigator.of(context).pop(),
+      child: const _ChallengeCard(),
+    ),
+  ),
+);
+
+class _ChallengeCard extends StatelessWidget {
+  const _ChallengeCard();
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     return GlassCard(
-      key: const ValueKey('challenge-banner'),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       child: Row(
         children: [

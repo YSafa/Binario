@@ -551,6 +551,59 @@ void main() {
     });
   });
 
+  testWidgets('tapping daily before the menu heard from the server', (
+    tester,
+  ) async {
+    // Today is already solved, but the menu's first look-up failed (slow or
+    // no internet when it opened): the button must not show the rules.
+    await service.setProfileName('Tester');
+    final day = DailyDay.of(now);
+    await service.start(day);
+    final solution = generateDaily(day, service.secret).solution;
+    now = now.add(const Duration(minutes: 1));
+    await service.submit(
+      day,
+      board: solution,
+      seconds: 40,
+      moves: 30,
+      helpers: 0,
+    );
+    service.offline = true;
+    await pumpApp(tester);
+    expect(find.text('GÜNLÜK BULMACA'), findsOneWidget);
+    service.offline = false;
+    await tester.tap(daily());
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('daily-start-dialog')), findsNothing);
+    expect(find.byKey(const ValueKey('leaderboard-note')), findsOneWidget);
+    expect(find.byKey(const ValueKey('leaderboard-me')), findsOneWidget);
+    // Solved without a hint or an undo.
+    expect(find.text('Yardımcısız'), findsWidgets);
+  });
+
+  testWidgets('a profile switched to after playing cannot play today', (
+    tester,
+  ) async {
+    await service.setProfileName('Tester');
+    final container = await pumpApp(tester);
+    await tester.tap(daily());
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('daily-start')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('game-back')));
+    await tester.pumpAndSettle();
+    service.linkSwitchesTo = (name: 'Eski', streak: DailyStreak.initial);
+    await container.read(dailyProvider.notifier).linkGooglePlay();
+    await tester.pumpAndSettle();
+    await tester.tap(daily());
+    await tester.pumpAndSettle();
+    expect(
+      find.byKey(const ValueKey('daily-problem-playedOnDevice')),
+      findsOneWidget,
+    );
+    expect(find.byKey(const ValueKey('daily-start-dialog')), findsNothing);
+  });
+
   testWidgets('a daily win shows the place, the top and the leaderboard', (
     tester,
   ) async {

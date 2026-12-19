@@ -26,6 +26,10 @@ enum DailyProblem {
   /// missing or failed).
   linkFailed,
 
+  /// Today's daily was already played on this phone with another profile
+  /// (see `DailyData.lockedDay`).
+  playedOnDevice,
+
   /// The server (Firebase) answered with an error other than the ones
   /// above; [DailyException.detail] holds its code.
   server,
@@ -98,7 +102,7 @@ class DailyLeaderboard {
 
   final DailyDay day;
 
-  /// The best [DailyRules.leaderboardTop] results, best first.
+  /// The best results (as many as asked for), best first.
   final List<DailyEntry> top;
 
   /// The player's row, or `null` if they did not solve that day.
@@ -133,7 +137,14 @@ abstract interface class DailyService {
   });
 
   /// The leaderboard of [day].
-  Future<DailyLeaderboard> leaderboard(DailyDay day);
+  Future<DailyLeaderboard> leaderboard(
+    DailyDay day, {
+    int top = DailyRules.leaderboardTop,
+  });
+
+  /// The player's own row of [day], or `null` if they did not solve it.
+  /// Cheaper than [leaderboard] (no top rows): for the menu and prizes.
+  Future<DailyEntry?> myEntry(DailyDay day);
 
   /// The player's profile name, or `null` before one was chosen.
   Future<String?> profileName();
@@ -296,15 +307,24 @@ class FakeDailyService implements DailyService {
   }
 
   @override
-  Future<DailyLeaderboard> leaderboard(DailyDay day) async {
+  Future<DailyLeaderboard> leaderboard(
+    DailyDay day, {
+    int top = DailyRules.leaderboardTop,
+  }) async {
     _checkOnline();
     final rows = _ranked(day);
     return DailyLeaderboard(
       day: day,
-      top: rows.take(DailyRules.leaderboardTop).toList(),
+      top: rows.take(top).toList(),
       players: rows.length,
       me: rows.where((r) => r.isMe).firstOrNull,
     );
+  }
+
+  @override
+  Future<DailyEntry?> myEntry(DailyDay day) async {
+    _checkOnline();
+    return _ranked(day).where((r) => r.isMe).firstOrNull;
   }
 
   @override

@@ -1443,6 +1443,36 @@ abstract class AppLocalizations {
   /// **'Google Play\'e bağlanılamadı. Tekrar dene.'**
   String get linkFailed;
 
+  /// No description provided for @levelBoardSignIn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bölüm sıralaması Google Play hesabınla çalışır. Ayarlar\'dan profilini Google Play\'e bağla.'**
+  String get levelBoardSignIn;
+
+  /// No description provided for @levelBoardNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Google Play Oyunlar\'da en yüksek bölümü çözenler'**
+  String get levelBoardNote;
+
+  /// No description provided for @leaderboardLevels.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bölüm'**
+  String get leaderboardLevels;
+
+  /// No description provided for @noHelpersBadge.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yardımcısız'**
+  String get noHelpersBadge;
+
+  /// No description provided for @dailyPlayedOnDevice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünün günlük bulmacası bu telefonda başka bir profille oynandı. Yarın yeni bulmaca seni bekliyor.'**
+  String get dailyPlayedOnDevice;
+
   /// No description provided for @unlinkTitle.
   ///
   /// In tr, this message translates to:

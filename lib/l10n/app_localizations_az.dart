@@ -981,6 +981,24 @@ class AppLocalizationsAz extends AppLocalizations {
   String get linkFailed => 'Google Play-ə bağlanmaq alınmadı. Yenidən cəhd et.';
 
   @override
+  String get levelBoardSignIn =>
+      'The level leaderboard works with your Google Play account. Link your profile to Google Play in the settings.';
+
+  @override
+  String get levelBoardNote =>
+      'The highest levels solved, on Google Play Games';
+
+  @override
+  String get leaderboardLevels => 'Levels';
+
+  @override
+  String get noHelpersBadge => 'No helpers';
+
+  @override
+  String get dailyPlayedOnDevice =>
+      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+
+  @override
   String get unlinkTitle => 'Google Play əlaqəsi kəsilsin?';
 
   @override

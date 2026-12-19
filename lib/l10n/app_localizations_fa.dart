@@ -974,6 +974,24 @@ class AppLocalizationsFa extends AppLocalizations {
       'اتصال به Google Play انجام نشد. دوباره امتحان کنید.';
 
   @override
+  String get levelBoardSignIn =>
+      'The level leaderboard works with your Google Play account. Link your profile to Google Play in the settings.';
+
+  @override
+  String get levelBoardNote =>
+      'The highest levels solved, on Google Play Games';
+
+  @override
+  String get leaderboardLevels => 'Levels';
+
+  @override
+  String get noHelpersBadge => 'No helpers';
+
+  @override
+  String get dailyPlayedOnDevice =>
+      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+
+  @override
   String get unlinkTitle => 'اتصال Google Play قطع شود؟';
 
   @override

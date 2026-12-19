@@ -976,6 +976,24 @@ class AppLocalizationsTr extends AppLocalizations {
   String get linkFailed => 'Google Play\'e bağlanılamadı. Tekrar dene.';
 
   @override
+  String get levelBoardSignIn =>
+      'Bölüm sıralaması Google Play hesabınla çalışır. Ayarlar\'dan profilini Google Play\'e bağla.';
+
+  @override
+  String get levelBoardNote =>
+      'Google Play Oyunlar\'da en yüksek bölümü çözenler';
+
+  @override
+  String get leaderboardLevels => 'Bölüm';
+
+  @override
+  String get noHelpersBadge => 'Yardımcısız';
+
+  @override
+  String get dailyPlayedOnDevice =>
+      'Bugünün günlük bulmacası bu telefonda başka bir profille oynandı. Yarın yeni bulmaca seni bekliyor.';
+
+  @override
   String get unlinkTitle => 'Google Play bağlantısı kesilsin mi?';
 
   @override

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -7,6 +9,8 @@ import '../game/daily_controller.dart';
 import '../game/daily_service.dart';
 import '../game/economy.dart';
 import '../game/game_controller.dart';
+import '../game/level_board.dart';
+import '../game/progress.dart';
 import '../game/reminders.dart';
 import '../game/settings.dart';
 import 'app.dart';
@@ -50,6 +54,7 @@ String dailyProblemText(
   DailyProblem.closed => context.s.dailyClosed,
   DailyProblem.rejected || DailyProblem.noName => context.s.dailyFailed,
   DailyProblem.linkFailed => context.s.linkFailed,
+  DailyProblem.playedOnDevice => context.s.dailyPlayedOnDevice,
   DailyProblem.server => context.s.dailyServerError(detail ?? '?'),
 };
 
@@ -317,8 +322,21 @@ Future<void> openDaily(BuildContext context, WidgetRef ref) async {
     return;
   }
   try {
-    final name = await daily.profileName();
+    // The menu may not have heard back from the server yet (just opened,
+    // slow internet): ask whether today is solved before showing the rules.
+    final (solved, name) = await _withProgress(
+      context,
+      () async => (await daily.checkToday(), await daily.profileName()),
+    );
     if (!context.mounted) return;
+    if (solved != null) {
+      navigator.push(fadeRoute<void>(const LeaderboardScreen()));
+      return;
+    }
+    if (daily.lockedToday) {
+      await showDailyProblem(context, DailyProblem.playedOnDevice);
+      return;
+    }
     if (name == null && !await showProfileNameDialog(context, ref)) return;
     if (!context.mounted) return;
     if (!await showDailyStartDialog(context)) return;
@@ -330,6 +348,36 @@ Future<void> openDaily(BuildContext context, WidgetRef ref) async {
     }
   } on DailyException catch (e) {
     if (context.mounted) await showDailyProblem(context, e.problem, e.detail);
+  }
+}
+
+/// Runs [work], covering the screen with a spinner if it takes longer than a
+/// moment (so a quick answer shows nothing).
+Future<T> _withProgress<T>(
+  BuildContext context,
+  Future<T> Function() work,
+) async {
+  final navigator = Navigator.of(context, rootNavigator: true);
+  var shown = false;
+  final timer = Timer(const Duration(milliseconds: 250), () {
+    if (!context.mounted) return;
+    shown = true;
+    showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => const PopScope(
+        canPop: false,
+        child: Center(
+          child: CircularProgressIndicator(key: ValueKey('daily-checking')),
+        ),
+      ),
+    );
+  });
+  try {
+    return await work();
+  } finally {
+    timer.cancel();
+    if (shown) navigator.pop();
   }
 }
 
@@ -355,8 +403,14 @@ class _DailyMenuButtonState extends ConsumerState<DailyMenuButton> {
   }
 
   /// Pays and announces yesterday's prize, if any, and refreshes today.
+  /// Also sends the best solved level to the level leaderboard (levels
+  /// solved before it existed, or offline).
   Future<void> _checkServer() async {
     if (!mounted) return;
+    submitBestLevel(
+      ref.read(levelBoardServiceProvider),
+      ref.read(progressProvider),
+    );
     final daily = ref.read(dailyProvider.notifier);
     final prize = await daily.checkPrizes();
     if (prize != null && mounted) {

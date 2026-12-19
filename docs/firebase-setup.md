@@ -138,7 +138,12 @@ Hepsi git dışında; yoksa Android derlemesi hata verir.
    "Web - Play Games server" istemcisinin kimliği; gizli anahtar değil):
    ```dart
    const playGamesWebClientId = 'XXXX.apps.googleusercontent.com';
+
+   // Play Console → Play Oyun Hizmetleri → Skor tabloları → "En yüksek bölüm"
+   const levelLeaderboardId = 'CgkI...';
    ```
+   Play imza anahtarı döndürülürse (telefonda `DEVELOPER_ERROR`, logdaki "Cert SHA1" kayıtlı değil):
+   o SHA-1 ile yeni bir Android OAuth istemcisi oluştur, Play Oyunlar'a kimlik bilgisi olarak ekle, yayınla.
 
 ## 10. App Check debug token (telefonda `flutter run` için)
 Debug sürüm Play Integrity yerine debug token kullanır. Uygulama telefonda ilk açılınca logda
