@@ -139,6 +139,13 @@ Hepsi git dışında; yoksa Android derlemesi hata verir.
    ```dart
    const playGamesWebClientId = 'XXXX.apps.googleusercontent.com';
    ```
+4. AdMob kimlikleri (AdMob → Uygulamalar → Celestial Grid → Uygulama ayarları / Reklam birimleri):
+   `android/admob.properties` içinde `admobAppId=ca-app-pub-...~...`, ve `lib/ad_ids.dart`:
+   ```dart
+   const admobRewardedId = 'ca-app-pub-.../...';
+   const admobInterstitialId = 'ca-app-pub-.../...';
+   const admobTestDevices = <String>[];
+   ```
    Play imza anahtarı döndürülürse (telefonda `DEVELOPER_ERROR`, logdaki "Cert SHA1" kayıtlı değil):
    o SHA-1 ile yeni bir Android OAuth istemcisi oluştur, Play Oyunlar'a kimlik bilgisi olarak ekle, yayınla.
 

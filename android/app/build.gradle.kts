@@ -17,6 +17,14 @@ val keystoreProperties = Properties().apply {
 }
 val hasReleaseKey = keystoreProperties.getProperty("storeFile") != null
 
+// The app's own AdMob app id: android/admob.properties (never committed, see
+// docs/firebase-setup.md). Without it, release builds keep Google's test id.
+val admobTestAppId = "ca-app-pub-3940256099942544~3347511713"
+val admobProperties = Properties().apply {
+    val file = rootProject.file("admob.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
+}
+
 android {
     namespace = "com.ysafa.binario"
     // 37: androidx.core 1.19 (from flutter_local_notifications) needs it to
@@ -44,7 +52,7 @@ android {
         versionCode = flutter.versionCode
         versionName = flutter.versionName
         // Google's public TEST AdMob app id; release builds use the real one.
-        manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
+        manifestPlaceholders["admobAppId"] = admobTestAppId
     }
 
     signingConfigs {
@@ -62,7 +70,8 @@ android {
         release {
             signingConfig = signingConfigs.getByName(if (hasReleaseKey) "release" else "debug")
             // The app's own AdMob app id (AdMob console).
-            manifestPlaceholders["admobAppId"] = "ca-app-pub-XXXXXXXXXXXXXXXX"
+            manifestPlaceholders["admobAppId"] =
+                admobProperties.getProperty("admobAppId") ?: admobTestAppId
             // Keeps classes the ads SDK creates by reflection at start-up
             // (see proguard-rules.pro).
             proguardFiles(

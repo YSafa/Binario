@@ -76,5 +76,9 @@ ui-debug.log
 /android/app/src/main/res/values/game_services.xml
 /lib/game_services_ids.dart
 
+# AdMob ids (app id, ad unit ids, test devices): kept off GitHub.
+/lib/ad_ids.dart
+/android/admob.properties
+
 # Redeem codes made by server/make_codes.mjs (anyone with a code can use it)
 server/codes/
