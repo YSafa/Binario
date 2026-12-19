@@ -12,8 +12,8 @@ import 'ads/admob_service.dart';
 import 'firebase_options.dart';
 import 'game/daily_controller.dart';
 import 'game/firebase_daily_service.dart';
+import 'game/firebase_level_board_service.dart';
 import 'game/level_board.dart';
-import 'game/play_level_board_service.dart';
 import 'game/local_reminder_service.dart';
 import 'game/play_purchase_service.dart';
 import 'game/purchases.dart';
@@ -55,7 +55,9 @@ Future<void> main() async {
           dailyServiceProvider.overrideWithValue(FirebaseDailyService()),
           purchaseServiceProvider.overrideWithValue(PlayPurchaseService()),
           reminderServiceProvider.overrideWithValue(reminders!),
-          levelBoardServiceProvider.overrideWithValue(PlayLevelBoardService()),
+          levelBoardServiceProvider.overrideWithValue(
+            FirebaseLevelBoardService(),
+          ),
         ],
       ],
       child: const BinarioApp(),

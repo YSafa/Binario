@@ -14,7 +14,7 @@ class LevelBoardEntry {
   /// 1-based place.
   final int rank;
 
-  /// The player's Google Play Games name.
+  /// The player's profile name (the same as on the daily leaderboard).
   final String name;
 
   /// The highest level the player solved.
@@ -30,54 +30,54 @@ class LevelBoard {
 
   final List<LevelBoardEntry> top;
 
-  /// The player's row; `null` before their first score reached the board.
+  /// The player's row; `null` before their first level reached the board.
   final LevelBoardEntry? me;
 }
 
-/// Thrown by [LevelBoardService.load] when the player is not signed in to
-/// Google Play Games (the board needs it).
-class LevelBoardSignedOut implements Exception {
-  const LevelBoardSignedOut();
+/// Thrown by [LevelBoardService.load] when the player has no profile name
+/// yet: only named players are on the board, and only they see it.
+class LevelBoardNeedsName implements Exception {
+  const LevelBoardNeedsName();
 }
 
-/// The global "highest level solved" leaderboard: a Google Play Games
-/// leaderboard on Android ([PlayLevelBoardService]), [FakeLevelBoardService]
-/// on Windows and in tests. Levels are solved on the phone, so the board
-/// cannot be checked by a server; Play's own score limits keep impossible
-/// values off it.
+/// The global "highest level solved" leaderboard, next to the daily one on
+/// Firebase (`levelBoard/{uid}`, see server/firestore.rules):
+/// `FirebaseLevelBoardService` on Android, [FakeLevelBoardService] on
+/// Windows and in tests. Levels are solved on the phone, so the server
+/// cannot check them; an absurd row is fixed by hand.
 abstract interface class LevelBoardService {
-  /// Sends the highest solved [level] (the board keeps each player's best).
-  /// Best effort: without a Play Games sign-in or offline it does nothing.
+  /// Sends the highest solved [level] under the player's profile name.
+  /// Best effort: without a name or offline it does nothing.
   Future<void> submit(int level);
 
   /// The best [top] players and the player's own row. Throws
-  /// [LevelBoardSignedOut], or anything else when offline.
-  Future<LevelBoard> load({int top = maxTop});
+  /// [LevelBoardNeedsName], or anything else when offline.
+  Future<LevelBoard> load({int top = defaultTop});
 
-  /// Most rows Play Games hands out in one page.
-  static const maxTop = 25;
+  /// How many players the board lists above the player's own row.
+  static const defaultTop = 25;
 }
 
-/// The level leaderboard service; [FakeLevelBoardService] until the Play
-/// Games one is plugged in on Android.
+/// The level leaderboard service; [FakeLevelBoardService] until the
+/// Firebase one is plugged in on Android.
 final levelBoardServiceProvider = Provider<LevelBoardService>(
   (ref) => FakeLevelBoardService(),
 );
 
 /// Sends the player's highest solved level (one below [progress]'s current
-/// level) to the level leaderboard. Call after a win, at start and after
-/// linking.
-void submitBestLevel(LevelBoardService service, Progress progress) {
+/// level) to the level leaderboard. Call after a win, at start, after
+/// choosing a profile name and after linking.
+Future<void> submitBestLevel(LevelBoardService service, Progress progress) {
   final best = progress.currentLevel - 1;
-  if (best >= 1) service.submit(best);
+  return best >= 1 ? service.submit(best) : Future.value();
 }
 
 /// A made-up level leaderboard for Windows and tests.
 class FakeLevelBoardService implements LevelBoardService {
-  FakeLevelBoardService({this.signedIn = true});
+  FakeLevelBoardService({this.name = 'Me'});
 
-  /// Whether the "player" is signed in to Play Games.
-  bool signedIn;
+  /// The player's profile name; `null` before one was chosen.
+  String? name;
 
   /// Set to make [load] fail as if offline.
   bool offline = false;
@@ -92,18 +92,21 @@ class FakeLevelBoardService implements LevelBoardService {
 
   @override
   Future<void> submit(int level) async {
-    if (signedIn) submitted.add(level);
+    if (name != null) submitted.add(level);
   }
 
   @override
-  Future<LevelBoard> load({int top = LevelBoardService.maxTop}) async {
-    if (!signedIn) throw const LevelBoardSignedOut();
+  Future<LevelBoard> load({int top = LevelBoardService.defaultTop}) async {
+    // Yield first, like a real request.
+    await Future<void>.delayed(Duration.zero);
+    final me = name;
+    if (me == null) throw const LevelBoardNeedsName();
     if (offline) throw Exception('offline');
     final best = submitted.isEmpty ? null : submitted.reduce(_max);
     final rows = [
       for (final (name, level) in _others)
         (name: name, level: level, me: false),
-      if (best != null) (name: 'Me', level: best, me: true),
+      if (best != null) (name: me, level: best, me: true),
     ]..sort((a, b) => b.level.compareTo(a.level));
     final entries = [
       for (var i = 0; i < rows.length; i++)

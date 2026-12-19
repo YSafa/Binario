@@ -1443,16 +1443,16 @@ abstract class AppLocalizations {
   /// **'Google Play\'e bağlanılamadı. Tekrar dene.'**
   String get linkFailed;
 
-  /// No description provided for @levelBoardSignIn.
+  /// No description provided for @levelBoardNeedsName.
   ///
   /// In tr, this message translates to:
-  /// **'Bölüm sıralaması Google Play hesabınla çalışır. Ayarlar\'dan profilini Google Play\'e bağla.'**
-  String get levelBoardSignIn;
+  /// **'Bu tabloyu görmek ve tabloda yer almak için bir profil adı seç.'**
+  String get levelBoardNeedsName;
 
   /// No description provided for @levelBoardNote.
   ///
   /// In tr, this message translates to:
-  /// **'Google Play Oyunlar\'da en yüksek bölümü çözenler'**
+  /// **'En yüksek çözülen bölüm'**
   String get levelBoardNote;
 
   /// No description provided for @leaderboardLevels.

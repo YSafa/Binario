@@ -512,3 +512,62 @@ describe('account deletion', () => {
     await assertSucceeds(deleteDoc(doc(alice(), 'profiles', 'alice')));
   });
 });
+
+describe('level leaderboard', () => {
+  const row = (overrides = {}) => ({
+    name: 'Alice',
+    level: 12,
+    reachedAt: serverTimestamp(),
+    ...overrides,
+  });
+
+  test('a named player sends their level; everyone signed in reads it', async () => {
+    const db = alice();
+    await makeProfile(db);
+    await assertSucceeds(setDoc(doc(db, 'levelBoard', 'alice'), row()));
+    await assertSucceeds(getDoc(doc(bob(), 'levelBoard', 'alice')));
+    await assertSucceeds(getDocs(collection(bob(), 'levelBoard')));
+    await assertFails(getDoc(doc(nobody(), 'levelBoard', 'alice')));
+  });
+
+  test('no name, another name or someone else\'s row is refused', async () => {
+    const db = alice();
+    await assertFails(setDoc(doc(db, 'levelBoard', 'alice'), row()));
+    await makeProfile(db);
+    await assertFails(setDoc(doc(db, 'levelBoard', 'alice'), row({ name: 'Bob' })));
+    await assertFails(setDoc(doc(db, 'levelBoard', 'bob'), row({ name: 'Bob' })));
+  });
+
+  test('bad shapes and phone times are refused', async () => {
+    const db = alice();
+    await makeProfile(db);
+    const ref = doc(db, 'levelBoard', 'alice');
+    await assertFails(setDoc(ref, row({ level: 0 })));
+    await assertFails(setDoc(ref, row({ level: '12' })));
+    await assertFails(setDoc(ref, row({ extra: 1 })));
+    await assertFails(setDoc(ref, row({ reachedAt: Timestamp.now() })));
+  });
+
+  test('the level only goes up; a rename keeps the time', async () => {
+    const db = alice();
+    await makeProfile(db);
+    const ref = doc(db, 'levelBoard', 'alice');
+    await assertSucceeds(setDoc(ref, row({ level: 12 })));
+    await assertFails(setDoc(ref, row({ level: 11 })));
+    await assertSucceeds(setDoc(ref, row({ level: 40 })));
+    const reachedAt = (await getDoc(ref)).data().reachedAt;
+    await makeProfile(db, 'Alice Yeni');
+    await assertFails(setDoc(ref, row({ name: 'Alice Yeni', level: 40 })));
+    await assertSucceeds(
+      setDoc(ref, { name: 'Alice Yeni', level: 40, reachedAt }),
+    );
+  });
+
+  test('the own row can be deleted, others\' cannot', async () => {
+    const db = alice();
+    await makeProfile(db);
+    await setDoc(doc(db, 'levelBoard', 'alice'), row());
+    await assertFails(deleteDoc(doc(bob(), 'levelBoard', 'alice')));
+    await assertSucceeds(deleteDoc(doc(db, 'levelBoard', 'alice')));
+  });
+});

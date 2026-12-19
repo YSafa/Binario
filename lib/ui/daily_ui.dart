@@ -407,10 +407,6 @@ class _DailyMenuButtonState extends ConsumerState<DailyMenuButton> {
   /// solved before it existed, or offline).
   Future<void> _checkServer() async {
     if (!mounted) return;
-    submitBestLevel(
-      ref.read(levelBoardServiceProvider),
-      ref.read(progressProvider),
-    );
     final daily = ref.read(dailyProvider.notifier);
     final prize = await daily.checkPrizes();
     if (prize != null && mounted) {
@@ -418,6 +414,13 @@ class _DailyMenuButtonState extends ConsumerState<DailyMenuButton> {
       await showPrizeDialog(context, prize);
     }
     if (mounted) await daily.refresh();
+    // After the daily calls, which sign in to the server first.
+    if (mounted) {
+      submitBestLevel(
+        ref.read(levelBoardServiceProvider),
+        ref.read(progressProvider),
+      );
+    }
   }
 
   @override

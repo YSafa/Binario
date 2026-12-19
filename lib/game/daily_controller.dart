@@ -14,6 +14,8 @@ import 'daily_service.dart';
 import 'economy.dart';
 import 'game_controller.dart';
 import 'game_state.dart';
+import 'level_board.dart';
+import 'progress.dart';
 import 'wallet.dart';
 
 /// The server behind the daily puzzle. [FakeDailyService] until the
@@ -193,8 +195,7 @@ class DailyController extends Notifier<DailyStatus> {
 
   /// Called whenever the phone switches to another profile: if today's
   /// daily was already opened here, the new profile may not play it.
-  DailyData _lockedIfPlayed(DailyData data) =>
-      state.data.playedDay == today.key
+  DailyData _lockedIfPlayed(DailyData data) => state.data.playedDay == today.key
       ? data.copyWith(lockedDay: today.key)
       : data;
 
@@ -204,7 +205,15 @@ class DailyController extends Notifier<DailyStatus> {
 
   /// Sets the profile name. Throws [DailyException] (offline) or
   /// [ArgumentError] (a name that breaks [DailyRules.isValidName]).
-  Future<void> setProfileName(String name) => _service.setProfileName(name);
+  Future<void> setProfileName(String name) async {
+    await _service.setProfileName(name);
+    // The level leaderboard shows the new name (or the player for the
+    // first time, now that they have one).
+    await submitBestLevel(
+      ref.read(levelBoardServiceProvider),
+      ref.read(progressProvider),
+    );
+  }
 
   /// Keeps a copy of the streak with the profile (for a new phone). Best
   /// effort: offline or without a profile it is simply skipped.

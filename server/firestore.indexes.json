@@ -1,6 +1,22 @@
 {
   "indexes": [
     {
+      "collectionGroup": "levelBoard",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "level", "order": "DESCENDING" },
+        { "fieldPath": "reachedAt", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "levelBoard",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "level", "order": "ASCENDING" },
+        { "fieldPath": "reachedAt", "order": "ASCENDING" }
+      ]
+    },
+    {
       "collectionGroup": "entries",
       "queryScope": "COLLECTION",
       "fields": [

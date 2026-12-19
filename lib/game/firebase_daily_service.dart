@@ -347,6 +347,7 @@ class FirebaseDailyService implements DailyService {
         // A day still open: the rules keep its row until it closes.
       }
     }
+    await _db.collection('levelBoard').doc(uid).delete();
     await _profileDoc(uid).delete();
     final user = _auth.currentUser!;
     try {

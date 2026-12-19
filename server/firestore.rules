@@ -12,6 +12,7 @@ rules_version = '2';
 //   dailyResults/{day}/entries/{uid}   leaderboard row (public)
 //   profiles/{uid}                     profile name, streak and cloud save
 //                                      (private)
+//   levelBoard/{uid}                   highest solved level (public)
 //   codes/{code}                       redeem code: rewards, maxUses, uses,
 //                                      optional expiresAt (server/make_codes.mjs)
 //   codes/{code}/uses/{uid}            who used a code (once per account)
@@ -87,6 +88,30 @@ service cloud.firestore {
           && s.levelRecords is map
           && s.wallet is map
           && s.cosmetics is map;
+      }
+    }
+
+    // The level leaderboard: a named player's highest solved level. Levels
+    // are solved on the phone, so the level itself cannot be checked (an
+    // absurd row is removed by hand); the name must be the profile's, the
+    // level never goes down, and reachedAt is the server's time of the last
+    // new level (it breaks ties: who got there first).
+    match /levelBoard/{uid} {
+      allow read: if signedIn();
+      allow create: if isMe(uid) && validLevelRow(request.resource.data, uid)
+        && request.resource.data.reachedAt == request.time;
+      allow update: if isMe(uid) && validLevelRow(request.resource.data, uid)
+        && ((request.resource.data.level == resource.data.level
+             && request.resource.data.reachedAt == resource.data.reachedAt)
+            || (request.resource.data.level > resource.data.level
+                && request.resource.data.reachedAt == request.time));
+      allow delete: if isMe(uid);
+
+      function validLevelRow(r, uid) {
+        return r.keys().hasOnly(['name', 'level', 'reachedAt'])
+          && r.keys().hasAll(['name', 'level', 'reachedAt'])
+          && r.level is int && r.level >= 1
+          && r.name == get(/databases/$(database)/documents/profiles/$(uid)).data.name;
       }
     }
 

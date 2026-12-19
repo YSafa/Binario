@@ -76,19 +76,27 @@ void main() {
     expect(find.textContaining('75'), findsNothing);
   });
 
-  testWidgets('without a Play Games sign-in it points to the settings', (
-    tester,
-  ) async {
-    board.signedIn = false;
+  testWidgets('without a profile name it asks for one', (tester) async {
+    board.name = null;
     await pumpApp(tester, currentLevel: 10);
     expect(board.submitted, isEmpty);
     await openLevelsTab(tester);
     expect(
-      find.byKey(const ValueKey('level-board-signed-out')),
+      find.byKey(const ValueKey('level-board-needs-name')),
       findsOneWidget,
     );
-    await tester.tap(find.byKey(const ValueKey('level-board-settings')));
+    await tester.tap(find.byKey(const ValueKey('level-board-choose-name')));
     await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('settings-dialog')), findsOneWidget);
+    expect(find.byKey(const ValueKey('profile-name-dialog')), findsOneWidget);
+    board.name = 'Yeni Ad';
+    await tester.enterText(
+      find.byKey(const ValueKey('profile-name-field')),
+      'Yeni Ad',
+    );
+    await tester.tap(find.byKey(const ValueKey('profile-name-save')));
+    await tester.pumpAndSettle();
+    // Saving the name sent the best level and the board shows the player.
+    expect(board.submitted, [9]);
+    expect(find.byKey(const ValueKey('level-board-me')), findsOneWidget);
   });
 }

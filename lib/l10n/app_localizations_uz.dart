@@ -975,12 +975,11 @@ class AppLocalizationsUz extends AppLocalizations {
       'Google Play ga bog\'lab bo\'lmadi. Qayta urinib ko\'ring.';
 
   @override
-  String get levelBoardSignIn =>
-      'The level leaderboard works with your Google Play account. Link your profile to Google Play in the settings.';
+  String get levelBoardNeedsName =>
+      'Choose a profile name to see this leaderboard and appear on it.';
 
   @override
-  String get levelBoardNote =>
-      'The highest levels solved, on Google Play Games';
+  String get levelBoardNote => 'Highest level solved';
 
   @override
   String get leaderboardLevels => 'Levels';

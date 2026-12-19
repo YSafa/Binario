@@ -11,7 +11,6 @@ import 'l10n.dart';
 import 'theme/app_colors.dart';
 import 'theme/app_theme.dart';
 import 'widgets/glass.dart';
-import 'widgets/settings_dialog.dart';
 
 /// The leaderboards: the daily one ("today" and "yesterday" tabs, with a
 /// note that days change at 00:00 UTC, the top [DailyRules.leaderboardTop]
@@ -133,7 +132,16 @@ class _LeaderboardScreenState extends ConsumerState<LeaderboardScreen> {
                 if (_tab == _Tab.levels)
                   _LevelBoardView(
                     board: _levels!,
-                    onSignedIn: () => setState(() => _levels = _loadLevels()),
+                    onChooseName: () async {
+                      // Saving the name also sends the best level
+                      // (DailyController.setProfileName).
+                      if (await showProfileNameDialog(context, ref) &&
+                          mounted) {
+                        setState(() {
+                          _levels = _loadLevels();
+                        });
+                      }
+                    },
                   )
                 else ...[
                   FutureBuilder<DailyLeaderboard>(
@@ -283,15 +291,15 @@ class _Row extends StatelessWidget {
 }
 
 /// The "levels" tab: the best players by highest solved level and the
-/// player's own row; without a Google Play Games sign-in, a note and a
-/// button to the settings (where the profile is linked).
+/// player's own row; without a profile name, a note and a button to
+/// choose one (only named players are on the board).
 class _LevelBoardView extends StatelessWidget {
-  const _LevelBoardView({required this.board, required this.onSignedIn});
+  const _LevelBoardView({required this.board, required this.onChooseName});
 
   final Future<LevelBoard> board;
 
-  /// Reloads after the settings were closed (the player may have linked).
-  final VoidCallback onSignedIn;
+  /// Asks for a profile name, then reloads the board.
+  final VoidCallback onChooseName;
 
   @override
   Widget build(BuildContext context) {
@@ -299,21 +307,18 @@ class _LevelBoardView extends StatelessWidget {
     return FutureBuilder<LevelBoard>(
       future: board,
       builder: (context, snapshot) {
-        if (snapshot.error is LevelBoardSignedOut) {
+        if (snapshot.error is LevelBoardNeedsName) {
           return GlassCard(
-            key: const ValueKey('level-board-signed-out'),
+            key: const ValueKey('level-board-needs-name'),
             padding: const EdgeInsets.all(16),
             child: Column(
               children: [
-                _Message(context.s.levelBoardSignIn),
+                _Message(context.s.levelBoardNeedsName),
                 TextButton(
-                  key: const ValueKey('level-board-settings'),
-                  onPressed: () async {
-                    await showSettingsDialog(context);
-                    onSignedIn();
-                  },
+                  key: const ValueKey('level-board-choose-name'),
+                  onPressed: onChooseName,
                   child: Text(
-                    context.s.settings,
+                    context.s.profileNameTitle,
                     style: AppTheme.text(color: c.cyan),
                   ),
                 ),
