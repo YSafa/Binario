@@ -973,20 +973,20 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get levelBoardNeedsName =>
-      'Choose a profile name to see this leaderboard and appear on it.';
+      'ဤဇယားကိုကြည့်ပြီး ပါဝင်ရန် ပရိုဖိုင်အမည်တစ်ခု ရွေးပါ။';
 
   @override
-  String get levelBoardNote => 'Highest level solved';
+  String get levelBoardNote => 'ဖြေရှင်းပြီး အမြင့်ဆုံးအဆင့်';
 
   @override
-  String get leaderboardLevels => 'Levels';
+  String get leaderboardLevels => 'အဆင့်များ';
 
   @override
-  String get noHelpersBadge => 'No helpers';
+  String get noHelpersBadge => 'အကူအညီမပါ';
 
   @override
   String get dailyPlayedOnDevice =>
-      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+      'ယနေ့ နေ့စဉ် ပဟေဠိကို ဤဖုန်းတွင် ကစားပြီးပါပြီ။ မနက်ဖြန် အသစ်ရောက်မည်။';
 
   @override
   String get unlinkTitle => 'Google Play ချိတ်ဆက်မှု ဖြုတ်မလား?';

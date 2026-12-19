@@ -976,20 +976,20 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get levelBoardNeedsName =>
-      'Choose a profile name to see this leaderboard and appear on it.';
+      'Бұл кестені көру және оған шығу үшін профиль атын таңдаңыз.';
 
   @override
-  String get levelBoardNote => 'Highest level solved';
+  String get levelBoardNote => 'Шешілген ең жоғары деңгей';
 
   @override
-  String get leaderboardLevels => 'Levels';
+  String get leaderboardLevels => 'Деңгейлер';
 
   @override
-  String get noHelpersBadge => 'No helpers';
+  String get noHelpersBadge => 'Көмекшісіз';
 
   @override
   String get dailyPlayedOnDevice =>
-      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+      'Бүгінгі күнделікті жұмбақ бұл телефонда ойналып қойған. Ертең жаңасы келеді.';
 
   @override
   String get unlinkTitle => 'Google Play байланысын үзу керек пе?';

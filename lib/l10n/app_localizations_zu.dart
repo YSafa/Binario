@@ -973,20 +973,20 @@ class AppLocalizationsZu extends AppLocalizations {
 
   @override
   String get levelBoardNeedsName =>
-      'Choose a profile name to see this leaderboard and appear on it.';
+      'Khetha igama lephrofayela ukuze ubone le bhodi futhi uvele kuyo.';
 
   @override
-  String get levelBoardNote => 'Highest level solved';
+  String get levelBoardNote => 'Izinga eliphezulu elixazululiwe';
 
   @override
-  String get leaderboardLevels => 'Levels';
+  String get leaderboardLevels => 'Amazinga';
 
   @override
-  String get noHelpersBadge => 'No helpers';
+  String get noHelpersBadge => 'Ngaphandle kwabasizi';
 
   @override
   String get dailyPlayedOnDevice =>
-      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+      'Iphazili yosuku yanamuhla isivele idlaliwe kule foni. Entsha izofika kusasa.';
 
   @override
   String get unlinkTitle => 'Nqamula i-Google Play?';

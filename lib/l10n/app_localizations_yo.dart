@@ -974,20 +974,20 @@ class AppLocalizationsYo extends AppLocalizations {
 
   @override
   String get levelBoardNeedsName =>
-      'Choose a profile name to see this leaderboard and appear on it.';
+      'Yan orúkọ profaili kí o lè rí tábìlì yìí kí o sì farahàn níbẹ̀.';
 
   @override
-  String get levelBoardNote => 'Highest level solved';
+  String get levelBoardNote => 'Ìpele tó ga jù tí a yanjú';
 
   @override
-  String get leaderboardLevels => 'Levels';
+  String get leaderboardLevels => 'Àwọn ìpele';
 
   @override
-  String get noHelpersBadge => 'No helpers';
+  String get noHelpersBadge => 'Láìsí olùrànlọ́wọ́';
 
   @override
   String get dailyPlayedOnDevice =>
-      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+      'Wọ́n ti ṣe àdìtú ojoojúmọ́ ti òní lórí fóònù yìí. Tuntun yóò dé lọ́la.';
 
   @override
   String get unlinkTitle => 'Ya Google Play kúrò?';

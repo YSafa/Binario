@@ -975,20 +975,20 @@ class AppLocalizationsTk extends AppLocalizations {
 
   @override
   String get levelBoardNeedsName =>
-      'Choose a profile name to see this leaderboard and appear on it.';
+      'Bu tablisany görmek we onda çykmak üçin profil adyny saýlaň.';
 
   @override
-  String get levelBoardNote => 'Highest level solved';
+  String get levelBoardNote => 'Çözülen iň ýokary tapgyr';
 
   @override
-  String get leaderboardLevels => 'Levels';
+  String get leaderboardLevels => 'Tapgyrlar';
 
   @override
-  String get noHelpersBadge => 'No helpers';
+  String get noHelpersBadge => 'Kömekçisiz';
 
   @override
   String get dailyPlayedOnDevice =>
-      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+      'Şu günki tapmaça bu telefonda eýýäm oýnaldy. Ertir täzesi geler.';
 
   @override
   String get unlinkTitle => 'Google Play baglanyşygy aýrylsynmy?';

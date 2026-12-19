@@ -971,20 +971,20 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get levelBoardNeedsName =>
-      'Choose a profile name to see this leaderboard and appear on it.';
+      'Chagua jina la wasifu ili kuona ubao huu na kuonekana juu yake.';
 
   @override
-  String get levelBoardNote => 'Highest level solved';
+  String get levelBoardNote => 'Kiwango cha juu zaidi kilichotatuliwa';
 
   @override
-  String get leaderboardLevels => 'Levels';
+  String get leaderboardLevels => 'Viwango';
 
   @override
-  String get noHelpersBadge => 'No helpers';
+  String get noHelpersBadge => 'Bila misaada';
 
   @override
   String get dailyPlayedOnDevice =>
-      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+      'Fumbo la leo tayari limechezwa kwenye simu hii. Jipya litakuja kesho.';
 
   @override
   String get unlinkTitle => 'Ondoa muunganisho wa Google Play?';

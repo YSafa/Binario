@@ -975,20 +975,20 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get levelBoardNeedsName =>
-      'Choose a profile name to see this leaderboard and appear on it.';
+      'Оберіть ім\'я профілю, щоб бачити цей рейтинг і потрапити в нього.';
 
   @override
-  String get levelBoardNote => 'Highest level solved';
+  String get levelBoardNote => 'Найвищий пройдений рівень';
 
   @override
-  String get leaderboardLevels => 'Levels';
+  String get leaderboardLevels => 'Рівні';
 
   @override
-  String get noHelpersBadge => 'No helpers';
+  String get noHelpersBadge => 'Без помічників';
 
   @override
   String get dailyPlayedOnDevice =>
-      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+      'Сьогоднішню головоломку дня вже зіграно на цьому телефоні. Завтра буде нова.';
 
   @override
   String get unlinkTitle => 'Відв\'язати Google Play?';

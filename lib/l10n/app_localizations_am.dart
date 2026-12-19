@@ -952,21 +952,20 @@ class AppLocalizationsAm extends AppLocalizations {
   String get linkFailed => 'ከGoogle Play ጋር ማገናኘት አልተቻለም። እንደገና ይሞክሩ።';
 
   @override
-  String get levelBoardNeedsName =>
-      'Choose a profile name to see this leaderboard and appear on it.';
+  String get levelBoardNeedsName => 'ይህን ሰሌዳ ለማየትና በእሱ ላይ ለመታየት የመገለጫ ስም ይምረጡ።';
 
   @override
-  String get levelBoardNote => 'Highest level solved';
+  String get levelBoardNote => 'የተፈታው ከፍተኛ ደረጃ';
 
   @override
-  String get leaderboardLevels => 'Levels';
+  String get leaderboardLevels => 'ደረጃዎች';
 
   @override
-  String get noHelpersBadge => 'No helpers';
+  String get noHelpersBadge => 'ያለ እርዳታ';
 
   @override
   String get dailyPlayedOnDevice =>
-      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+      'የዛሬው የዕለቱ እንቆቅልሽ በዚህ ስልክ ላይ ቀድሞ ተጫውቷል። ነገ አዲስ ይመጣል።';
 
   @override
   String get unlinkTitle => 'Google Playን ይለያዩ?';

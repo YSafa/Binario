@@ -958,20 +958,20 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get levelBoardNeedsName =>
-      'Choose a profile name to see this leaderboard and appear on it.';
+      'ເລືອກຊື່ໂປຣໄຟລ໌ເພື່ອເບິ່ງກະດານນີ້ ແລະ ຂຶ້ນໃນກະດານ.';
 
   @override
-  String get levelBoardNote => 'Highest level solved';
+  String get levelBoardNote => 'ດ່ານສູງສຸດທີ່ແກ້ໄດ້';
 
   @override
-  String get leaderboardLevels => 'Levels';
+  String get leaderboardLevels => 'ດ່ານທັງໝົດ';
 
   @override
-  String get noHelpersBadge => 'No helpers';
+  String get noHelpersBadge => 'ບໍ່ມີຕົວຊ່ວຍ';
 
   @override
   String get dailyPlayedOnDevice =>
-      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+      'ປິດສະໜາປະຈຳວັນຂອງມື້ນີ້ຖືກຫຼິ້ນໃນໂທລະສັບນີ້ແລ້ວ. ມື້ອື່ນຈະມີອັນໃໝ່.';
 
   @override
   String get unlinkTitle => 'ຍົກເລີກການເຊື່ອມຕໍ່ Google Play?';

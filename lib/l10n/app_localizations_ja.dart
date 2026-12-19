@@ -894,21 +894,20 @@ class AppLocalizationsJa extends AppLocalizations {
   String get linkFailed => 'Google Playに連携できませんでした。もう一度お試しください。';
 
   @override
-  String get levelBoardNeedsName =>
-      'Choose a profile name to see this leaderboard and appear on it.';
+  String get levelBoardNeedsName => 'このランキングを見て載るには、プロフィール名を決めてください。';
 
   @override
-  String get levelBoardNote => 'Highest level solved';
+  String get levelBoardNote => 'クリアした最高レベル';
 
   @override
-  String get leaderboardLevels => 'Levels';
+  String get leaderboardLevels => 'レベル一覧';
 
   @override
-  String get noHelpersBadge => 'No helpers';
+  String get noHelpersBadge => 'お助けなし';
 
   @override
   String get dailyPlayedOnDevice =>
-      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+      '今日のデイリーパズルはこのスマホですでにプレイされました。明日新しいパズルが届きます。';
 
   @override
   String get unlinkTitle => 'Google Playの連携を解除しますか？';

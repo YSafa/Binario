@@ -971,20 +971,20 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get levelBoardNeedsName =>
-      'Choose a profile name to see this leaderboard and appear on it.';
+      'აირჩიეთ პროფილის სახელი, რომ ნახოთ ეს ცხრილი და მასში მოხვდეთ.';
 
   @override
-  String get levelBoardNote => 'Highest level solved';
+  String get levelBoardNote => 'ამოხსნილი უმაღლესი დონე';
 
   @override
-  String get leaderboardLevels => 'Levels';
+  String get leaderboardLevels => 'დონეები';
 
   @override
-  String get noHelpersBadge => 'No helpers';
+  String get noHelpersBadge => 'დამხმარეების გარეშე';
 
   @override
   String get dailyPlayedOnDevice =>
-      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+      'დღევანდელი თავსატეხი ამ ტელეფონზე უკვე ითამაშეს. ხვალ ახალი მოვა.';
 
   @override
   String get unlinkTitle => 'გავთიშოთ Google Play?';

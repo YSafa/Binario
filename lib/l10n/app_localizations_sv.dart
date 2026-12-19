@@ -983,20 +983,20 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get levelBoardNeedsName =>
-      'Choose a profile name to see this leaderboard and appear on it.';
+      'Välj ett profilnamn för att se den här topplistan och synas på den.';
 
   @override
-  String get levelBoardNote => 'Highest level solved';
+  String get levelBoardNote => 'Högsta lösta nivå';
 
   @override
-  String get leaderboardLevels => 'Levels';
+  String get leaderboardLevels => 'Nivåer';
 
   @override
-  String get noHelpersBadge => 'No helpers';
+  String get noHelpersBadge => 'Utan hjälpmedel';
 
   @override
   String get dailyPlayedOnDevice =>
-      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+      'Dagens pussel har redan spelats på den här telefonen. I morgon kommer ett nytt.';
 
   @override
   String get unlinkTitle => 'Koppla från Google Play?';

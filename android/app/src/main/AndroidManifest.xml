@@ -30,12 +30,12 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
-        <!-- AdMob app id. This is Google's public TEST app id; replace it with
-             the app's own id from the AdMob console before a store release
-             (together with the ad unit ids in lib/ads/admob_service.dart). -->
+        <!-- AdMob app id: the app's own in release builds, Google's TEST id in
+             debug builds (manifestPlaceholders in build.gradle.kts; the ad
+             unit ids follow in lib/ads/admob_service.dart). -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-3940256099942544~3347511713" />
+            android:value="${admobAppId}" />
         <!-- Play Games Services project (linking the profile to Google Play).
              The number lives in res/values/game_services.xml, which is
              git-ignored; see docs/firebase-setup.md. -->

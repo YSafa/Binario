@@ -978,20 +978,20 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get levelBoardNeedsName =>
-      'Choose a profile name to see this leaderboard and appear on it.';
+      'Chọn tên hồ sơ để xem bảng xếp hạng này và có tên trên đó.';
 
   @override
-  String get levelBoardNote => 'Highest level solved';
+  String get levelBoardNote => 'Màn cao nhất đã giải';
 
   @override
-  String get leaderboardLevels => 'Levels';
+  String get leaderboardLevels => 'Các màn';
 
   @override
-  String get noHelpersBadge => 'No helpers';
+  String get noHelpersBadge => 'Không trợ giúp';
 
   @override
   String get dailyPlayedOnDevice =>
-      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+      'Câu đố hằng ngày hôm nay đã được chơi trên điện thoại này. Ngày mai sẽ có câu mới.';
 
   @override
   String get unlinkTitle => 'Hủy liên kết Google Play?';

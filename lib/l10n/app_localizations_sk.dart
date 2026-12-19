@@ -975,20 +975,20 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get levelBoardNeedsName =>
-      'Choose a profile name to see this leaderboard and appear on it.';
+      'Vyberte si meno profilu, aby ste videli tento rebríček a objavili sa v ňom.';
 
   @override
-  String get levelBoardNote => 'Highest level solved';
+  String get levelBoardNote => 'Najvyššia vyriešená úroveň';
 
   @override
-  String get leaderboardLevels => 'Levels';
+  String get leaderboardLevels => 'Úrovne';
 
   @override
-  String get noHelpersBadge => 'No helpers';
+  String get noHelpersBadge => 'Bez pomocníkov';
 
   @override
   String get dailyPlayedOnDevice =>
-      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+      'Dnešný denný hlavolam sa už na tomto telefóne hral. Zajtra príde nový.';
 
   @override
   String get unlinkTitle => 'Odpojiť Google Play?';

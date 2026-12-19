@@ -976,20 +976,20 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get levelBoardNeedsName =>
-      'Choose a profile name to see this leaderboard and appear on it.';
+      'ਇਹ ਲੀਡਰਬੋਰਡ ਦੇਖਣ ਅਤੇ ਇਸ ਵਿੱਚ ਆਉਣ ਲਈ ਪ੍ਰੋਫ਼ਾਈਲ ਨਾਮ ਚੁਣੋ।';
 
   @override
-  String get levelBoardNote => 'Highest level solved';
+  String get levelBoardNote => 'ਹੱਲ ਕੀਤਾ ਸਭ ਤੋਂ ਉੱਚਾ ਪੱਧਰ';
 
   @override
-  String get leaderboardLevels => 'Levels';
+  String get leaderboardLevels => 'ਪੱਧਰ';
 
   @override
-  String get noHelpersBadge => 'No helpers';
+  String get noHelpersBadge => 'ਸਹਾਇਕਾਂ ਤੋਂ ਬਿਨਾਂ';
 
   @override
   String get dailyPlayedOnDevice =>
-      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+      'ਅੱਜ ਦੀ ਰੋਜ਼ਾਨਾ ਬੁਝਾਰਤ ਇਸ ਫ਼ੋਨ \'ਤੇ ਪਹਿਲਾਂ ਹੀ ਖੇਡੀ ਜਾ ਚੁੱਕੀ ਹੈ। ਕੱਲ੍ਹ ਨਵੀਂ ਆਵੇਗੀ।';
 
   @override
   String get unlinkTitle => 'Google Play ਵੱਖ ਕਰਨਾ ਹੈ?';

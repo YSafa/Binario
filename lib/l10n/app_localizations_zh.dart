@@ -920,21 +920,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get linkFailed => '无法关联 Google Play。请重试。';
 
   @override
-  String get levelBoardNeedsName =>
-      'Choose a profile name to see this leaderboard and appear on it.';
+  String get levelBoardNeedsName => '选择一个个人资料名称，即可查看此排行榜并上榜。';
 
   @override
-  String get levelBoardNote => 'Highest level solved';
+  String get levelBoardNote => '通过的最高关卡';
 
   @override
-  String get leaderboardLevels => 'Levels';
+  String get leaderboardLevels => '关卡';
 
   @override
-  String get noHelpersBadge => 'No helpers';
+  String get noHelpersBadge => '无助手';
 
   @override
-  String get dailyPlayedOnDevice =>
-      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+  String get dailyPlayedOnDevice => '今天的每日谜题已在这部手机上玩过。明天会有新的。';
 
   @override
   String get unlinkTitle => '取消关联 Google Play？';
@@ -2039,21 +2037,19 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get linkFailed => '無法連結 Google Play。請重試。';
 
   @override
-  String get levelBoardNeedsName =>
-      'Choose a profile name to see this leaderboard and appear on it.';
+  String get levelBoardNeedsName => '選擇一個個人資料名稱，即可查看此排行榜並上榜。';
 
   @override
-  String get levelBoardNote => 'Highest level solved';
+  String get levelBoardNote => '通過的最高關卡';
 
   @override
-  String get leaderboardLevels => 'Levels';
+  String get leaderboardLevels => '關卡';
 
   @override
-  String get noHelpersBadge => 'No helpers';
+  String get noHelpersBadge => '無幫手';
 
   @override
-  String get dailyPlayedOnDevice =>
-      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+  String get dailyPlayedOnDevice => '今天的每日謎題已在這支手機上玩過。明天會有新的。';
 
   @override
   String get unlinkTitle => '取消連結 Google Play？';

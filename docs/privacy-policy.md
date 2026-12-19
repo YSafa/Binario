@@ -1,6 +1,6 @@
 # Celestial Grid — Privacy Policy / Gizlilik Politikası
 
-_Last updated / Son güncelleme: 2026-12-08_
+_Last updated / Son güncelleme: 2026-12-19_
 
 ## English
 
@@ -31,6 +31,9 @@ stores:
   shown to others). Your name and result appear on that day's
   leaderboard.
 - **Daily streak**, its freezes and prizes.
+- **Highest level solved**, with your profile name and when you reached it.
+  Your name and level appear on the level leaderboard (only once you have
+  chosen a profile name).
 - **Redeem codes** you used and when (so a code works once per account).
 - **Cloud save** (only if you link Google Play): your level progress,
   statistics, per-level records, star dust, helper tokens, shop items,
@@ -124,6 +127,8 @@ bağlı olarak oyun şunları saklar:
   (tahta başkalarına gösterilmez). Adın ve sonucun o günün sıralamasında
   görünür.
 - **Günlük seri**, seri dondurmaları ve ödüller.
+- **Çözdüğün en yüksek bölüm**, profil adınla ve ona ne zaman ulaştığınla.
+  Adın ve bölümün bölüm sıralamasında görünür (sadece profil adı seçtiysen).
 - Kullandığın **kodlar** ve ne zaman kullandığın (bir kod her hesapta bir
   kez çalışsın diye).
 - **Bulut kaydı** (sadece Google Play'e bağlarsan): bölüm ilerlemen,

@@ -897,21 +897,20 @@ class AppLocalizationsKo extends AppLocalizations {
   String get linkFailed => 'Google Play에 연결하지 못했습니다. 다시 시도해 주세요.';
 
   @override
-  String get levelBoardNeedsName =>
-      'Choose a profile name to see this leaderboard and appear on it.';
+  String get levelBoardNeedsName => '이 순위표를 보고 순위에 오르려면 프로필 이름을 정하세요.';
 
   @override
-  String get levelBoardNote => 'Highest level solved';
+  String get levelBoardNote => '클리어한 최고 레벨';
 
   @override
-  String get leaderboardLevels => 'Levels';
+  String get leaderboardLevels => '레벨';
 
   @override
-  String get noHelpersBadge => 'No helpers';
+  String get noHelpersBadge => '도우미 없이';
 
   @override
   String get dailyPlayedOnDevice =>
-      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+      '오늘의 일일 퍼즐은 이 휴대폰에서 이미 플레이했어요. 내일 새 퍼즐이 나와요.';
 
   @override
   String get unlinkTitle => 'Google Play 연결을 해제할까요?';

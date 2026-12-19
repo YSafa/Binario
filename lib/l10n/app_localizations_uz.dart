@@ -976,20 +976,20 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get levelBoardNeedsName =>
-      'Choose a profile name to see this leaderboard and appear on it.';
+      'Bu reytingni ko\'rish va unda chiqish uchun profil nomini tanlang.';
 
   @override
-  String get levelBoardNote => 'Highest level solved';
+  String get levelBoardNote => 'Yechilgan eng yuqori bosqich';
 
   @override
-  String get leaderboardLevels => 'Levels';
+  String get leaderboardLevels => 'Bosqichlar';
 
   @override
-  String get noHelpersBadge => 'No helpers';
+  String get noHelpersBadge => 'Yordamchisiz';
 
   @override
   String get dailyPlayedOnDevice =>
-      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+      'Bugungi kunlik jumboq bu telefonda allaqachon o\'ynalgan. Ertaga yangisi keladi.';
 
   @override
   String get unlinkTitle => 'Google Play uzilsinmi?';

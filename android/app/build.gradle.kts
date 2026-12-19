@@ -43,6 +43,8 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        // Google's public TEST AdMob app id; release builds use the real one.
+        manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
     }
 
     signingConfigs {
@@ -59,6 +61,8 @@ android {
     buildTypes {
         release {
             signingConfig = signingConfigs.getByName(if (hasReleaseKey) "release" else "debug")
+            // The app's own AdMob app id (AdMob console).
+            manifestPlaceholders["admobAppId"] = "ca-app-pub-XXXXXXXXXXXXXXXX"
             // Keeps classes the ads SDK creates by reflection at start-up
             // (see proguard-rules.pro).
             proguardFiles(

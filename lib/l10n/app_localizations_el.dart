@@ -976,20 +976,20 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get levelBoardNeedsName =>
-      'Choose a profile name to see this leaderboard and appear on it.';
+      'Επιλέξτε όνομα προφίλ για να δείτε αυτή την κατάταξη και να εμφανιστείτε σε αυτή.';
 
   @override
-  String get levelBoardNote => 'Highest level solved';
+  String get levelBoardNote => 'Υψηλότερο λυμένο επίπεδο';
 
   @override
-  String get leaderboardLevels => 'Levels';
+  String get leaderboardLevels => 'Επίπεδα';
 
   @override
-  String get noHelpersBadge => 'No helpers';
+  String get noHelpersBadge => 'Χωρίς βοηθήματα';
 
   @override
   String get dailyPlayedOnDevice =>
-      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+      'Ο σημερινός ημερήσιος γρίφος έχει ήδη παιχτεί σε αυτό το τηλέφωνο. Αύριο έρχεται νέος.';
 
   @override
   String get unlinkTitle => 'Αποσύνδεση από το Google Play;';

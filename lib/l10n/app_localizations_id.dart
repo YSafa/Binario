@@ -980,20 +980,20 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get levelBoardNeedsName =>
-      'Choose a profile name to see this leaderboard and appear on it.';
+      'Pilih nama profil untuk melihat papan peringkat ini dan masuk ke dalamnya.';
 
   @override
-  String get levelBoardNote => 'Highest level solved';
+  String get levelBoardNote => 'Level tertinggi yang diselesaikan';
 
   @override
-  String get leaderboardLevels => 'Levels';
+  String get leaderboardLevels => 'Level';
 
   @override
-  String get noHelpersBadge => 'No helpers';
+  String get noHelpersBadge => 'Tanpa bantuan';
 
   @override
   String get dailyPlayedOnDevice =>
-      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+      'Teka-teki harian hari ini sudah dimainkan di ponsel ini. Besok ada yang baru.';
 
   @override
   String get unlinkTitle => 'Putuskan tautan Google Play?';

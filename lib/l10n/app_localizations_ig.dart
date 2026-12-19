@@ -971,20 +971,20 @@ class AppLocalizationsIg extends AppLocalizations {
 
   @override
   String get levelBoardNeedsName =>
-      'Choose a profile name to see this leaderboard and appear on it.';
+      'Họrọ aha profaịlụ iji hụ bọọdụ a ma pụta na ya.';
 
   @override
-  String get levelBoardNote => 'Highest level solved';
+  String get levelBoardNote => 'Ọkwa kachasị elu edoziri';
 
   @override
-  String get leaderboardLevels => 'Levels';
+  String get leaderboardLevels => 'Ọkwa niile';
 
   @override
-  String get noHelpersBadge => 'No helpers';
+  String get noHelpersBadge => 'Na-enweghị enyemaka';
 
   @override
   String get dailyPlayedOnDevice =>
-      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+      'Egwuregwu ụbọchị taa egwuruola na ekwentị a. Nke ọhụrụ ga-abịa echi.';
 
   @override
   String get unlinkTitle => 'Kwụpụ Google Play?';

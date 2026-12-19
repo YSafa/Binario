@@ -982,20 +982,20 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get levelBoardNeedsName =>
-      'Choose a profile name to see this leaderboard and appear on it.';
+      'Bu cədvəli görmək və orada görünmək üçün profil adı seç.';
 
   @override
-  String get levelBoardNote => 'Highest level solved';
+  String get levelBoardNote => 'Həll edilmiş ən yüksək mərhələ';
 
   @override
-  String get leaderboardLevels => 'Levels';
+  String get leaderboardLevels => 'Mərhələlər';
 
   @override
-  String get noHelpersBadge => 'No helpers';
+  String get noHelpersBadge => 'Köməkçisiz';
 
   @override
   String get dailyPlayedOnDevice =>
-      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+      'Bugünkü günlük tapmaca bu telefonda artıq oynanıb. Sabah yenisi gələcək.';
 
   @override
   String get unlinkTitle => 'Google Play əlaqəsi kəsilsin?';

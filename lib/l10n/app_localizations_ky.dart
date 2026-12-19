@@ -976,20 +976,20 @@ class AppLocalizationsKy extends AppLocalizations {
 
   @override
   String get levelBoardNeedsName =>
-      'Choose a profile name to see this leaderboard and appear on it.';
+      'Бул тизмени көрүү жана ага чыгуу үчүн профиль атын тандаңыз.';
 
   @override
-  String get levelBoardNote => 'Highest level solved';
+  String get levelBoardNote => 'Чечилген эң жогорку деңгээл';
 
   @override
-  String get leaderboardLevels => 'Levels';
+  String get leaderboardLevels => 'Деңгээлдер';
 
   @override
-  String get noHelpersBadge => 'No helpers';
+  String get noHelpersBadge => 'Жардамчысыз';
 
   @override
   String get dailyPlayedOnDevice =>
-      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+      'Бүгүнкү күнүмдүк табышмак бул телефондо ойнолуп калган. Эртең жаңысы келет.';
 
   @override
   String get unlinkTitle => 'Google Play байланышын үзөбүзбү?';

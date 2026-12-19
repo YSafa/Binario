@@ -980,20 +980,20 @@ class AppLocalizationsAf extends AppLocalizations {
 
   @override
   String get levelBoardNeedsName =>
-      'Choose a profile name to see this leaderboard and appear on it.';
+      'Kies \'n profielnaam om hierdie ranglys te sien en daarop te verskyn.';
 
   @override
-  String get levelBoardNote => 'Highest level solved';
+  String get levelBoardNote => 'Hoogste vlak opgelos';
 
   @override
-  String get leaderboardLevels => 'Levels';
+  String get leaderboardLevels => 'Vlakke';
 
   @override
-  String get noHelpersBadge => 'No helpers';
+  String get noHelpersBadge => 'Sonder hulp';
 
   @override
   String get dailyPlayedOnDevice =>
-      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+      'Vandag se daaglikse raaisel is reeds op hierdie foon gespeel. Môre kom \'n nuwe een.';
 
   @override
   String get unlinkTitle => 'Ontkoppel Google Play?';

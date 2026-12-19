@@ -972,20 +972,20 @@ class AppLocalizationsIs extends AppLocalizations {
 
   @override
   String get levelBoardNeedsName =>
-      'Choose a profile name to see this leaderboard and appear on it.';
+      'Veldu prófílnafn til að sjá þessa stigatöflu og birtast á henni.';
 
   @override
-  String get levelBoardNote => 'Highest level solved';
+  String get levelBoardNote => 'Hæsta leysta borð';
 
   @override
-  String get leaderboardLevels => 'Levels';
+  String get leaderboardLevels => 'Borð';
 
   @override
-  String get noHelpersBadge => 'No helpers';
+  String get noHelpersBadge => 'Án hjálpartækja';
 
   @override
   String get dailyPlayedOnDevice =>
-      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+      'Þraut dagsins hefur þegar verið spiluð í þessum síma. Ný kemur á morgun.';
 
   @override
   String get unlinkTitle => 'Aftengja Google Play?';

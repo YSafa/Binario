@@ -973,20 +973,20 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get levelBoardNeedsName =>
-      'Choose a profile name to see this leaderboard and appear on it.';
+      'Vali profiilinimi, et seda edetabelit näha ja sinna jõuda.';
 
   @override
-  String get levelBoardNote => 'Highest level solved';
+  String get levelBoardNote => 'Kõrgeim lahendatud tase';
 
   @override
-  String get leaderboardLevels => 'Levels';
+  String get leaderboardLevels => 'Tasemed';
 
   @override
-  String get noHelpersBadge => 'No helpers';
+  String get noHelpersBadge => 'Abilisteta';
 
   @override
   String get dailyPlayedOnDevice =>
-      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+      'Tänane päeva mõistatus on selles telefonis juba mängitud. Homme tuleb uus.';
 
   @override
   String get unlinkTitle => 'Kas eemaldada Google Play sidumine?';

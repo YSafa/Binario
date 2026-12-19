@@ -974,20 +974,20 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get levelBoardNeedsName =>
-      'Choose a profile name to see this leaderboard and appear on it.';
+      'Выберыце імя профілю, каб бачыць гэты рэйтынг і трапіць у яго.';
 
   @override
-  String get levelBoardNote => 'Highest level solved';
+  String get levelBoardNote => 'Найвышэйшы пройдзены ўзровень';
 
   @override
-  String get leaderboardLevels => 'Levels';
+  String get leaderboardLevels => 'Узроўні';
 
   @override
-  String get noHelpersBadge => 'No helpers';
+  String get noHelpersBadge => 'Без памочнікаў';
 
   @override
   String get dailyPlayedOnDevice =>
-      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+      'Сённяшняя галаваломка дня ўжо згуляна на гэтым тэлефоне. Заўтра будзе новая.';
 
   @override
   String get unlinkTitle => 'Адвязаць Google Play?';

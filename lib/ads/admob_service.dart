@@ -1,16 +1,26 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import 'ad_service.dart';
 
-/// AdMob ad unit ids. These are Google's public **test** ids, which always
-/// serve test ads and are safe to click. Before a store release they are
-/// replaced with the app's own ids from the AdMob console (and the app id in
-/// `android/app/src/main/AndroidManifest.xml` with the real one).
+/// AdMob ad unit ids: the app's own ones (AdMob console, app
+/// "Celestial Grid: Stars & Moons") in release builds, Google's public
+/// **test** ids (always test ads, safe to click) in debug builds. The app id
+/// follows the same split in android/app/build.gradle.kts.
 abstract final class AdIds {
-  static const rewarded = 'ca-app-pub-3940256099942544/5224354917';
-  static const interstitial = 'ca-app-pub-3940256099942544/1033173712';
+  static const rewarded = kReleaseMode
+      ? 'ca-app-pub-XXXXXXXXXXXXXXXX'
+      : 'ca-app-pub-3940256099942544/5224354917';
+  static const interstitial = kReleaseMode
+      ? 'ca-app-pub-XXXXXXXXXXXXXXXX'
+      : 'ca-app-pub-3940256099942544/1033173712';
+
+  /// Phones that get test ads even from the real ids, so the developer can
+  /// try the release build without clicking real ads. The id is printed by
+  /// the ads SDK in logcat ("Use RequestConfiguration...setTestDeviceIds").
+  static const testDevices = <String>[];
 }
 
 /// [AdService] backed by Google AdMob (Android).
@@ -53,6 +63,9 @@ class AdMobService implements AdService {
         await consent.getPrivacyOptionsRequirementStatus() ==
         PrivacyOptionsRequirementStatus.required;
     if (!await consent.canRequestAds()) return;
+    await MobileAds.instance.updateRequestConfiguration(
+      RequestConfiguration(testDeviceIds: AdIds.testDevices),
+    );
     await MobileAds.instance.initialize();
     _started = true;
   }

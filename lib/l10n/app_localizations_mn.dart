@@ -975,20 +975,20 @@ class AppLocalizationsMn extends AppLocalizations {
 
   @override
   String get levelBoardNeedsName =>
-      'Choose a profile name to see this leaderboard and appear on it.';
+      'Энэ самбарыг харж, түүнд гарахын тулд профайлын нэр сонгоорой.';
 
   @override
-  String get levelBoardNote => 'Highest level solved';
+  String get levelBoardNote => 'Шийдсэн хамгийн өндөр түвшин';
 
   @override
-  String get leaderboardLevels => 'Levels';
+  String get leaderboardLevels => 'Түвшингүүд';
 
   @override
-  String get noHelpersBadge => 'No helpers';
+  String get noHelpersBadge => 'Туслахгүй';
 
   @override
   String get dailyPlayedOnDevice =>
-      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+      'Өнөөдрийн оньсогыг энэ утсан дээр аль хэдийн тоглосон. Маргааш шинэ нь ирнэ.';
 
   @override
   String get unlinkTitle => 'Google Play-г салгах уу?';

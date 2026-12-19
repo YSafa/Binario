@@ -975,20 +975,20 @@ class AppLocalizationsHa extends AppLocalizations {
 
   @override
   String get levelBoardNeedsName =>
-      'Choose a profile name to see this leaderboard and appear on it.';
+      'Zaɓi sunan bayanin martaba don ganin wannan allo kuma ka bayyana a kansa.';
 
   @override
-  String get levelBoardNote => 'Highest level solved';
+  String get levelBoardNote => 'Mataki mafi girma da aka warware';
 
   @override
-  String get leaderboardLevels => 'Levels';
+  String get leaderboardLevels => 'Matakai';
 
   @override
-  String get noHelpersBadge => 'No helpers';
+  String get noHelpersBadge => 'Ba tare da mataimaka ba';
 
   @override
   String get dailyPlayedOnDevice =>
-      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+      'An riga an buga wasan yau da kullum na yau a wannan wayar. Sabo zai zo gobe.';
 
   @override
   String get unlinkTitle => 'Cire haɗin Google Play?';

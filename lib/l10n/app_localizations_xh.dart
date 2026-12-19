@@ -975,20 +975,20 @@ class AppLocalizationsXh extends AppLocalizations {
 
   @override
   String get levelBoardNeedsName =>
-      'Choose a profile name to see this leaderboard and appear on it.';
+      'Khetha igama leprofayile ukuze ubone le bhodi kwaye uvele kuyo.';
 
   @override
-  String get levelBoardNote => 'Highest level solved';
+  String get levelBoardNote => 'Inqanaba eliphezulu elisonjululwe';
 
   @override
-  String get leaderboardLevels => 'Levels';
+  String get leaderboardLevels => 'Amanqanaba';
 
   @override
-  String get noHelpersBadge => 'No helpers';
+  String get noHelpersBadge => 'Ngaphandle kwabancedisi';
 
   @override
   String get dailyPlayedOnDevice =>
-      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+      'Iphazili yanamhlanje sele idlalwe kule fowuni. Entsha iza ngomso.';
 
   @override
   String get unlinkTitle => 'Qhawula i-Google Play?';

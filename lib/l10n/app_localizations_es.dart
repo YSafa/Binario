@@ -985,20 +985,20 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get levelBoardNeedsName =>
-      'Choose a profile name to see this leaderboard and appear on it.';
+      'Elige un nombre de perfil para ver esta clasificación y aparecer en ella.';
 
   @override
-  String get levelBoardNote => 'Highest level solved';
+  String get levelBoardNote => 'Nivel más alto resuelto';
 
   @override
-  String get leaderboardLevels => 'Levels';
+  String get leaderboardLevels => 'Niveles';
 
   @override
-  String get noHelpersBadge => 'No helpers';
+  String get noHelpersBadge => 'Sin ayudas';
 
   @override
   String get dailyPlayedOnDevice =>
-      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+      'El reto diario de hoy ya se jugó en este teléfono. Mañana llega uno nuevo.';
 
   @override
   String get unlinkTitle => '¿Desvincular Google Play?';

@@ -6,6 +6,27 @@ Player-facing changes of Celestial Grid, newest first. Versions follow
 `+` in `pubspec.yaml` goes up by one for every APK/AAB that leaves the
 computer. Work that is not in a shared build yet goes under *Unreleased*.
 
+## 2.1.0 — 2026-12-19
+
+### Added
+- Level leaderboard: a "Levels" tab next to today and yesterday lists the
+  players with the highest solved level (top 25). It needs a profile name.
+- Real ads (AdMob) instead of test ads.
+
+### Changed
+- The daily leaderboard shows the top 100, with a "No helpers" badge for
+  solves without a hint or an undo.
+- Challenge levels no longer push the board down: the first one explains
+  itself once, later ones show an icon by the level number (tap it to read
+  what a challenge is).
+
+### Fixed
+- Tapping the daily button right after opening the game (before it heard
+  from the server) showed the rules even when today was already solved.
+- Today's daily could be played again by switching to another profile
+  (linking to Google Play, unlinking or deleting the account); now one
+  phone plays a day's daily once.
+
 ## 2.0.0 — 2026-12-08
 
 Celestial Grid 2.0: everything from the 1.10–1.13 test builds, now for

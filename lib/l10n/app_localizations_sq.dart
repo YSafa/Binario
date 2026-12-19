@@ -971,20 +971,20 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get levelBoardNeedsName =>
-      'Choose a profile name to see this leaderboard and appear on it.';
+      'Zgjidh një emër profili për ta parë këtë renditje dhe për t\'u shfaqur në të.';
 
   @override
-  String get levelBoardNote => 'Highest level solved';
+  String get levelBoardNote => 'Niveli më i lartë i zgjidhur';
 
   @override
-  String get leaderboardLevels => 'Levels';
+  String get leaderboardLevels => 'Nivelet';
 
   @override
-  String get noHelpersBadge => 'No helpers';
+  String get noHelpersBadge => 'Pa ndihmës';
 
   @override
   String get dailyPlayedOnDevice =>
-      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+      'Enigma e ditës së sotme është luajtur tashmë në këtë telefon. Nesër vjen një e re.';
 
   @override
   String get unlinkTitle => 'Të shkëputet Google Play?';

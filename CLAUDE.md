@@ -43,7 +43,10 @@ liderlik tablosu + seri. Bilerek yok: zorluk seçimi, farklı tahta boyutları.
   der). Sıra: süre→hamle→yardımcı→önce gönderen. Ödül 20, hafta +25, ilk 3 75/50/25 (ertesi gün). Dondurma: başta
   1, en fazla 2, 14 çözümde +1, 150 toz. Profil adı 3-16 harf/rakam, Google Play'e bağlanır. Bölüm istatistiğini
   etkilemez. Simge 06-18 UTC güneş, diğer saatler ay. Bildirim (`core/daily_reminder.dart`): çözümden 24 sa
-  sonra, 22-09 arası 09:00'a kayar; ilk günlükten sonra sorulur, Ayarlar'dan kapanır
+  sonra, 22-09 arası 09:00'a kayar; ilk günlükten sonra sorulur, Ayarlar'dan kapanır. Bir telefonda bir gün bir kez
+  (`DailyData.playedDay/lockedDay`: profil değişirse o gün kilitli). Sıralama ilk 100 (kazanma ekranı 5)
+- Bölüm sıralaması `game/level_board.dart`: Firestore `levelBoard/{uid}` (ad, en yüksek çözülen bölüm, reachedAt), ilk 25,
+  sadece profil adı olanlar; sınır yok (saçma satır elle silinir). Servis kendisi giriş yapmaz (çift anonim hesap olur)
 - Sunucu: Firebase Spark (Functions yok); kontroller `server/firestore.rules` (değişince `npm.cmd test` +
   `npm.cmd run deploy`). Bulmacalar önceden yüklenir (`tool/make_daily.dart` gizli seed → `server/upload_daily.mjs`,
   30 gün kala uyarır). Windows'ta `FakeDailyService`. Kimlik dosyaları git dışında (`docs/firebase-setup.md`)
@@ -53,8 +56,9 @@ liderlik tablosu + seri. Bilerek yok: zorluk seçimi, farklı tahta boyutları.
   aynı renk olamaz. Envanter ana menüde ayrı (`ShopScreen(inventory: true)`)
 - Reklam: kurallar `game/ads.dart` (ilk 10 bölüm yok, 3 çözümde bir geçiş reklamı sadece kazanma ekranından
   çıkarken, toz reklamı +10 günde 5). `AdMobService` (UMP izin), Windows/test `NoAdService`/`FakeAdService`.
-  Reklam sadece gösterilecekken istenir (`prepareInterstitial`, ödüllü dokununca). Şu an Google TEST kimlikleri;
-  gerçekleri üretimde. Reklamsız (`AdState.adFree`): geçiş reklamı yok, toz reklamı kalır
+  Reklam sadece gösterilecekken istenir (`prepareInterstitial`, ödüllü dokununca). Gerçek kimlikler sadece release'te
+  (`AdIds` kReleaseMode, uygulama kimliği build.gradle manifestPlaceholders), debug'da TEST; telefonu `AdIds.testDevices`'a
+  ekle. Reklamsız (`AdState.adFree`): geçiş reklamı yok, toz reklamı kalır
 - Satın alma `game/purchases.dart` (Play: `play_purchase_service.dart`, Windows/test `FakePurchaseService`): ürün
   id'leri kalıcı (dust_500/1500/4000/10000, remove_ads). Önce teslim, sonra tüket (`autoConsume: false`); doğrulama
   sadece cihazda (Spark). Fiyatlar Play Console'da (dünya $, Türkiye TL ayrı)

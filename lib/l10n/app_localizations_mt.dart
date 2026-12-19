@@ -974,20 +974,20 @@ class AppLocalizationsMt extends AppLocalizations {
 
   @override
   String get levelBoardNeedsName =>
-      'Choose a profile name to see this leaderboard and appear on it.';
+      'Agħżel isem tal-profil biex tara din il-klassifika u tidher fiha.';
 
   @override
-  String get levelBoardNote => 'Highest level solved';
+  String get levelBoardNote => 'L-ogħla livell solvut';
 
   @override
-  String get leaderboardLevels => 'Levels';
+  String get leaderboardLevels => 'Livelli';
 
   @override
-  String get noHelpersBadge => 'No helpers';
+  String get noHelpersBadge => 'Mingħajr għajnuniet';
 
   @override
   String get dailyPlayedOnDevice =>
-      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+      'Il-puzzle tal-ġurnata tal-lum diġà ntlagħab fuq dan it-telefon. Għada jasal ġdid.';
 
   @override
   String get unlinkTitle => 'Tħoll Google Play?';

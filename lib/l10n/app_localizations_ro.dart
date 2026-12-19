@@ -986,20 +986,20 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get levelBoardNeedsName =>
-      'Choose a profile name to see this leaderboard and appear on it.';
+      'Alege un nume de profil ca să vezi acest clasament și să apari în el.';
 
   @override
-  String get levelBoardNote => 'Highest level solved';
+  String get levelBoardNote => 'Cel mai înalt nivel rezolvat';
 
   @override
-  String get leaderboardLevels => 'Levels';
+  String get leaderboardLevels => 'Niveluri';
 
   @override
-  String get noHelpersBadge => 'No helpers';
+  String get noHelpersBadge => 'Fără ajutoare';
 
   @override
   String get dailyPlayedOnDevice =>
-      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+      'Puzzle-ul zilei de azi a fost deja jucat pe acest telefon. Mâine vine unul nou.';
 
   @override
   String get unlinkTitle => 'Deconectezi Google Play?';

@@ -971,20 +971,20 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get levelBoardNeedsName =>
-      'Choose a profile name to see this leaderboard and appear on it.';
+      'Izvēlies profila vārdu, lai redzētu šo reitingu un tajā parādītos.';
 
   @override
-  String get levelBoardNote => 'Highest level solved';
+  String get levelBoardNote => 'Augstākais atrisinātais līmenis';
 
   @override
-  String get leaderboardLevels => 'Levels';
+  String get leaderboardLevels => 'Līmeņi';
 
   @override
-  String get noHelpersBadge => 'No helpers';
+  String get noHelpersBadge => 'Bez palīgiem';
 
   @override
   String get dailyPlayedOnDevice =>
-      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+      'Šodienas dienas mīkla šajā tālrunī jau ir spēlēta. Rīt būs jauna.';
 
   @override
   String get unlinkTitle => 'Atsaistīt Google Play?';

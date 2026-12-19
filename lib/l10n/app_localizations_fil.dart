@@ -976,20 +976,20 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get levelBoardNeedsName =>
-      'Choose a profile name to see this leaderboard and appear on it.';
+      'Pumili ng pangalan ng profile para makita ang leaderboard na ito at mapasama rito.';
 
   @override
-  String get levelBoardNote => 'Highest level solved';
+  String get levelBoardNote => 'Pinakamataas na level na nalutas';
 
   @override
-  String get leaderboardLevels => 'Levels';
+  String get leaderboardLevels => 'Mga level';
 
   @override
-  String get noHelpersBadge => 'No helpers';
+  String get noHelpersBadge => 'Walang tulong';
 
   @override
   String get dailyPlayedOnDevice =>
-      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+      'Nalaro na sa teleponong ito ang pang-araw-araw na puzzle ngayon. May bago bukas.';
 
   @override
   String get unlinkTitle => 'I-unlink ang Google Play?';

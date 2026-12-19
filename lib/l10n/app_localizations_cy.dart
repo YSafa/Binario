@@ -975,20 +975,20 @@ class AppLocalizationsCy extends AppLocalizations {
 
   @override
   String get levelBoardNeedsName =>
-      'Choose a profile name to see this leaderboard and appear on it.';
+      'Dewiswch enw proffil i weld y tabl hwn ac ymddangos arno.';
 
   @override
-  String get levelBoardNote => 'Highest level solved';
+  String get levelBoardNote => 'Y lefel uchaf a ddatryswyd';
 
   @override
-  String get leaderboardLevels => 'Levels';
+  String get leaderboardLevels => 'Lefelau';
 
   @override
-  String get noHelpersBadge => 'No helpers';
+  String get noHelpersBadge => 'Heb gymhorthion';
 
   @override
   String get dailyPlayedOnDevice =>
-      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+      'Mae pos y dydd heddiw eisoes wedi\'i chwarae ar y ffôn hwn. Daw un newydd yfory.';
 
   @override
   String get unlinkTitle => 'Datgysylltu Google Play?';

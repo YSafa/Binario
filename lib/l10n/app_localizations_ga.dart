@@ -974,20 +974,20 @@ class AppLocalizationsGa extends AppLocalizations {
 
   @override
   String get levelBoardNeedsName =>
-      'Choose a profile name to see this leaderboard and appear on it.';
+      'Roghnaigh ainm próifíle chun an clár seo a fheiceáil agus a bheith air.';
 
   @override
-  String get levelBoardNote => 'Highest level solved';
+  String get levelBoardNote => 'An leibhéal is airde réitithe';
 
   @override
-  String get leaderboardLevels => 'Levels';
+  String get leaderboardLevels => 'Leibhéil';
 
   @override
-  String get noHelpersBadge => 'No helpers';
+  String get noHelpersBadge => 'Gan áiseanna';
 
   @override
   String get dailyPlayedOnDevice =>
-      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+      'Imríodh puzal an lae inniu ar an bhfón seo cheana. Tiocfaidh ceann nua amárach.';
 
   @override
   String get unlinkTitle => 'Google Play a dhínascadh?';

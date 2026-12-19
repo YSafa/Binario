@@ -975,20 +975,20 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get levelBoardNeedsName =>
-      'Choose a profile name to see this leaderboard and appear on it.';
+      'මෙම පුවරුව බැලීමට සහ එහි පෙනී සිටීමට පැතිකඩ නමක් තෝරන්න.';
 
   @override
-  String get levelBoardNote => 'Highest level solved';
+  String get levelBoardNote => 'විසඳූ ඉහළම මට්ටම';
 
   @override
-  String get leaderboardLevels => 'Levels';
+  String get leaderboardLevels => 'මට්ටම්';
 
   @override
-  String get noHelpersBadge => 'No helpers';
+  String get noHelpersBadge => 'උපකාරක නැතිව';
 
   @override
   String get dailyPlayedOnDevice =>
-      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+      'අද දෛනික ප්‍රහේලිකාව මෙම දුරකථනයේ දැනටමත් ක්‍රීඩා කර ඇත. හෙට අලුත් එකක් එයි.';
 
   @override
   String get unlinkTitle => 'Google Play විසන්ධි කරන්නද?';

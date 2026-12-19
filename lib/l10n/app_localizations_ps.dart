@@ -974,20 +974,20 @@ class AppLocalizationsPs extends AppLocalizations {
 
   @override
   String get levelBoardNeedsName =>
-      'Choose a profile name to see this leaderboard and appear on it.';
+      'د دې جدول لیدو او پکې د راتلو لپاره د پروفایل نوم وټاکئ.';
 
   @override
-  String get levelBoardNote => 'Highest level solved';
+  String get levelBoardNote => 'تر ټولو لوړ حل شوی پړاو';
 
   @override
-  String get leaderboardLevels => 'Levels';
+  String get leaderboardLevels => 'پړاوونه';
 
   @override
-  String get noHelpersBadge => 'No helpers';
+  String get noHelpersBadge => 'له مرستې پرته';
 
   @override
   String get dailyPlayedOnDevice =>
-      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+      'د نن ورځې معما په دې تلیفون کې مخکې لوبول شوې ده. سبا نوې راځي.';
 
   @override
   String get unlinkTitle => 'Google Play بېل کړو؟';

@@ -973,20 +973,20 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get levelBoardNeedsName =>
-      'Choose a profile name to see this leaderboard and appear on it.';
+      'Aukeratu profil-izen bat sailkapen hau ikusteko eta bertan agertzeko.';
 
   @override
-  String get levelBoardNote => 'Highest level solved';
+  String get levelBoardNote => 'Ebatzitako maila altuena';
 
   @override
-  String get leaderboardLevels => 'Levels';
+  String get leaderboardLevels => 'Mailak';
 
   @override
-  String get noHelpersBadge => 'No helpers';
+  String get noHelpersBadge => 'Laguntzarik gabe';
 
   @override
   String get dailyPlayedOnDevice =>
-      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+      'Gaurko eguneko erronka telefono honetan jokatu da jada. Bihar berri bat dator.';
 
   @override
   String get unlinkTitle => 'Google Play deslotu?';

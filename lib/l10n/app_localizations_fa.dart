@@ -975,20 +975,20 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get levelBoardNeedsName =>
-      'Choose a profile name to see this leaderboard and appear on it.';
+      'برای دیدن این جدول و قرار گرفتن در آن، یک نام نمایه انتخاب کنید.';
 
   @override
-  String get levelBoardNote => 'Highest level solved';
+  String get levelBoardNote => 'بالاترین مرحلهٔ حل‌شده';
 
   @override
-  String get leaderboardLevels => 'Levels';
+  String get leaderboardLevels => 'مرحله‌ها';
 
   @override
-  String get noHelpersBadge => 'No helpers';
+  String get noHelpersBadge => 'بدون کمک';
 
   @override
   String get dailyPlayedOnDevice =>
-      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+      'معمای روز امروز قبلاً روی این گوشی بازی شده است. فردا معمای تازه می‌آید.';
 
   @override
   String get unlinkTitle => 'اتصال Google Play قطع شود؟';

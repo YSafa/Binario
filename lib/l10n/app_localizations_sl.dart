@@ -972,20 +972,20 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get levelBoardNeedsName =>
-      'Choose a profile name to see this leaderboard and appear on it.';
+      'Izberi ime profila, da vidiš to lestvico in se pojaviš na njej.';
 
   @override
-  String get levelBoardNote => 'Highest level solved';
+  String get levelBoardNote => 'Najvišja rešena stopnja';
 
   @override
-  String get leaderboardLevels => 'Levels';
+  String get leaderboardLevels => 'Stopnje';
 
   @override
-  String get noHelpersBadge => 'No helpers';
+  String get noHelpersBadge => 'Brez pomočnikov';
 
   @override
   String get dailyPlayedOnDevice =>
-      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+      'Današnja dnevna uganka je bila na tem telefonu že igrana. Jutri pride nova.';
 
   @override
   String get unlinkTitle => 'Prekinem povezavo z Google Play?';

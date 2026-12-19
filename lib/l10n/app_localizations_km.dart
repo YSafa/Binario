@@ -974,20 +974,20 @@ class AppLocalizationsKm extends AppLocalizations {
 
   @override
   String get levelBoardNeedsName =>
-      'Choose a profile name to see this leaderboard and appear on it.';
+      'ជ្រើសឈ្មោះប្រវត្តិរូប ដើម្បីមើលតារាងនេះ និងបង្ហាញនៅលើវា។';
 
   @override
-  String get levelBoardNote => 'Highest level solved';
+  String get levelBoardNote => 'កម្រិតខ្ពស់បំផុតដែលបានដោះស្រាយ';
 
   @override
-  String get leaderboardLevels => 'Levels';
+  String get leaderboardLevels => 'កម្រិត';
 
   @override
-  String get noHelpersBadge => 'No helpers';
+  String get noHelpersBadge => 'គ្មានជំនួយ';
 
   @override
   String get dailyPlayedOnDevice =>
-      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+      'ល្បែងប្រចាំថ្ងៃនៃថ្ងៃនេះត្រូវបានលេងលើទូរសព្ទនេះរួចហើយ។ ថ្ងៃស្អែកនឹងមានថ្មី។';
 
   @override
   String get unlinkTitle => 'ផ្ដាច់ Google Play?';

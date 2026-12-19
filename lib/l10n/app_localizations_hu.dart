@@ -976,20 +976,20 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get levelBoardNeedsName =>
-      'Choose a profile name to see this leaderboard and appear on it.';
+      'Válassz profilnevet, hogy lásd ezt a ranglistát, és rákerülj.';
 
   @override
-  String get levelBoardNote => 'Highest level solved';
+  String get levelBoardNote => 'Legmagasabb megoldott pálya';
 
   @override
-  String get leaderboardLevels => 'Levels';
+  String get leaderboardLevels => 'Pályák';
 
   @override
-  String get noHelpersBadge => 'No helpers';
+  String get noHelpersBadge => 'Segítség nélkül';
 
   @override
   String get dailyPlayedOnDevice =>
-      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+      'A mai napi rejtvényt már játszották ezen a telefonon. Holnap jön egy új.';
 
   @override
   String get unlinkTitle => 'Leválasztod a Google Play-t?';

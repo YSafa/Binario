@@ -975,20 +975,20 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get levelBoardNeedsName =>
-      'Choose a profile name to see this leaderboard and appear on it.';
+      'Pasirinkite profilio vardą, kad matytumėte šį reitingą ir jame būtumėte.';
 
   @override
-  String get levelBoardNote => 'Highest level solved';
+  String get levelBoardNote => 'Aukščiausias išspręstas lygis';
 
   @override
-  String get leaderboardLevels => 'Levels';
+  String get leaderboardLevels => 'Lygiai';
 
   @override
-  String get noHelpersBadge => 'No helpers';
+  String get noHelpersBadge => 'Be pagalbininkų';
 
   @override
   String get dailyPlayedOnDevice =>
-      'Today\'s daily puzzle was already played on this phone with another profile. A new one comes tomorrow.';
+      'Šiandienos dienos galvosūkis šiame telefone jau žaistas. Rytoj bus naujas.';
 
   @override
   String get unlinkTitle => 'Atsieti Google Play?';
