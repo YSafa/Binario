@@ -9,7 +9,7 @@ _Son güncelleme: 2026-12-20_
 - AdMob: uygulama Play'e bağlandı (URL ile aranınca bulundu, paket adıyla bulunmadı). Doğrulama app-ads.txt
   bekliyor: `YSafa/YSafa.github.io` deposu açıldı (`app-ads.txt` + kısa sayfa, https://ysafa.github.io/app-ads.txt
   yayında), Play'de web sitesi https://ysafa.github.io yapıldı
-- 2.1.0+22 (`dist/CelestialGrid-2.1.0.aab`, Play'e yüklenmedi): günlük butonu sunucu cevabını bekliyor; bir
+- 2.1.0+22 (`dist/CelestialGrid-2.1.0.aab`): günlük butonu sunucu cevabını bekliyor; bir
   telefonda bir gün bir deneme (profil değişince kilit); günlük sıralama ilk 100 + "Yardımcısız" rozeti; zor bölüm
   banner'ı yerine ilk seferde pencere, sonra ikon; Firebase'de bölüm sıralaması (`levelBoard`, ilk 25, sadece
   adlılar; kurallar + 2 dizin yüklendi, 40/40 emülatör testi); 84 dil; 616 test
