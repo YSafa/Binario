@@ -9,6 +9,11 @@ _Son güncelleme: 2026-12-20_
 - AdMob: uygulama Play'e bağlandı (URL ile aranınca bulundu, paket adıyla bulunmadı). Doğrulama app-ads.txt
   bekliyor: `YSafa/YSafa.github.io` deposu açıldı (`app-ads.txt` + kısa sayfa, https://ysafa.github.io/app-ads.txt
   yayında), Play'de web sitesi https://ysafa.github.io yapıldı
+- Telefon AdMob test cihazı (reklam kimliği ekrandan okundu). Telefondaki imza SHA-1 94:62…, SHA-256 24:7B:EA:26…
+  Play Oyunlar + Firebase'de kayıtlı, Google Play bağlantısı 2.1.0'da çalışıyor. App Check: son 7 günde %98 doğrulanmış,
+  %2 "invalid" → henüz Enforce edilmedi. Binario Pages derlemesi GitHub 503 yüzünden düştü, yeniden çalıştırıldı
+- AdMob "Verify app": app-ads.txt yerinde ama "eşleşmiyor" diyor; büyük ihtimalle Play'deki yeni site adresi henüz
+  okunmadı (24 saate kadar). Uygulama "Sınırlı reklam sunumu"nda, hesap doğrulanıyor
 - 2.1.0+22 (`dist/CelestialGrid-2.1.0.aab`): günlük butonu sunucu cevabını bekliyor; bir
   telefonda bir gün bir deneme (profil değişince kilit); günlük sıralama ilk 100 + "Yardımcısız" rozeti; zor bölüm
   banner'ı yerine ilk seferde pencere, sonra ikon; Firebase'de bölüm sıralaması (`levelBoard`, ilk 25, sadece
