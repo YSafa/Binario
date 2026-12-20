@@ -1,8 +1,9 @@
 # HANDOFF
-_Son güncelleme: 2026-12-19_
+_Son güncelleme: 2026-12-20_
 
 ## Şu anki hedef
-2.0.0 ile üretime başvuruldu (19.12), Google'ın onayı bekleniyor. Onay gelince üretime 2.1.0'ı çıkar.
+Üretim erişimi onaylandı (20.12). Üretim sürümü 22 (2.1.0), 177 ülke + dünyanın geri kalanı, tam sunum:
+incelemede. Onaylanınca oyun kendiliğinden yayına girer (yönetilen yayınlama kapalı).
 
 ## Son oturumda yapılanlar
 - 2.1.0+22 (`dist/CelestialGrid-2.1.0.aab`, Play'e yüklenmedi): günlük butonu sunucu cevabını bekliyor; bir
@@ -17,12 +18,13 @@ _Son güncelleme: 2026-12-19_
 - Türkçe mağaza girişi incelemeye gönderildi
 
 ## Sıradaki adım
-1. Üretim onayı gelince: üretim sürümü oluştur, 2.1.0 AAB'yi yükle (sürüm notları `store/listing-*.md`'deki gibi
-   2.1 için yazılmalı), `v2.1.0` etiketi
+1. Yayına girince telefonda 22'ye güncelle, Google Play Bağla'yı dene: imza sertifikası değişmiş olabilir
+   (logcat "Cert SHA1" → yeni OAuth istemcisi + Play Oyunlar kimlik bilgisi + yayınla, bkz. firebase-setup.md)
 2. Yayından sonra AdMob: uygulamayı Play mağazasına bağla (Uygulamalar → mağazaya bağla), doğrulama bitince GDPR
    mesajını yayınla, telefonu test cihazı yap (logcat'teki kimlik → `lib/ad_ids.dart` `admobTestDevices`),
    app-ads.txt (`YSafa.github.io` deposu + Play'de web sitesi `https://ysafa.github.io`)
-3. Testerlar 2.x'i aldıktan sonra Firebase'de App Check isteklerine bak → Enforce
+3. App Check → Enforce'tan ÖNCE: Firebase proje ayarlarına telefondaki imzanın SHA-256'sını ekle (Play Integrity
+   bunu ister; şu an sadece izlemede, bir şey bozulmuyor), sonra istek grafiğine bak
 4. Play ürün adlarının Türkçesi (ürün → Çevirileri yönet); istersen TR ekran görüntüleri
 5. Kullanıcı: IBAN deneme ödemesi gelince Ödeme profili'nde tutarı gir
 6. Fikirler: daha fazla tema, arka planda süs; bölüm sıralaması 25'ten fazla; rozet sadece ipucuna baksın
