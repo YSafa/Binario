@@ -2,10 +2,13 @@
 _Son güncelleme: 2026-12-20_
 
 ## Şu anki hedef
-Üretim erişimi onaylandı (20.12). Üretim sürümü 22 (2.1.0), 177 ülke + dünyanın geri kalanı, tam sunum:
-incelemede. Onaylanınca oyun kendiliğinden yayına girer (yönetilen yayınlama kapalı).
+2.1.0 (22) 20.12'de üretimde yayınlandı, 177 ülke. Sırada reklamların açılması (AdMob doğrulaması) ve telefon kontrolü.
 
 ## Son oturumda yapılanlar
+- Üretim: 22 (2.1.0) onaylandı ve yayında (Play Store'da TR sayfa, 10+ indirme). Etiket `v2.1.0`
+- AdMob: uygulama Play'e bağlandı (URL ile aranınca bulundu, paket adıyla bulunmadı). Doğrulama app-ads.txt
+  bekliyor: `YSafa/YSafa.github.io` deposu açıldı (`app-ads.txt` + kısa sayfa, https://ysafa.github.io/app-ads.txt
+  yayında), Play'de web sitesi https://ysafa.github.io yapıldı
 - 2.1.0+22 (`dist/CelestialGrid-2.1.0.aab`, Play'e yüklenmedi): günlük butonu sunucu cevabını bekliyor; bir
   telefonda bir gün bir deneme (profil değişince kilit); günlük sıralama ilk 100 + "Yardımcısız" rozeti; zor bölüm
   banner'ı yerine ilk seferde pencere, sonra ikon; Firebase'de bölüm sıralaması (`levelBoard`, ilk 25, sadece
@@ -18,11 +21,10 @@ incelemede. Onaylanınca oyun kendiliğinden yayına girer (yönetilen yayınlam
 - Türkçe mağaza girişi incelemeye gönderildi
 
 ## Sıradaki adım
-1. Yayına girince telefonda 22'ye güncelle, Google Play Bağla'yı dene: imza sertifikası değişmiş olabilir
+1. Telefonda 22'de Google Play Bağla'yı dene: imza sertifikası değişmiş olabilir
    (logcat "Cert SHA1" → yeni OAuth istemcisi + Play Oyunlar kimlik bilgisi + yayınla, bkz. firebase-setup.md)
-2. Yayından sonra AdMob: uygulamayı Play mağazasına bağla (Uygulamalar → mağazaya bağla), doğrulama bitince GDPR
-   mesajını yayınla, telefonu test cihazı yap (logcat'teki kimlik → `lib/ad_ids.dart` `admobTestDevices`),
-   app-ads.txt (`YSafa.github.io` deposu + Play'de web sitesi `https://ysafa.github.io`)
+2. AdMob: Uygulama ayarları → "Güncellemeleri kontrol edin" (app-ads.txt, ~24 sa); hesap doğrulanınca GDPR mesajını
+   yayınla; telefonu test cihazı yap (logcat'teki kimlik → `lib/ad_ids.dart` `admobTestDevices`, sonraki sürümde)
 3. App Check → Enforce'tan ÖNCE: Firebase proje ayarlarına telefondaki imzanın SHA-256'sını ekle (Play Integrity
    bunu ister; şu an sadece izlemede, bir şey bozulmuyor), sonra istek grafiğine bak
 4. Play ürün adlarının Türkçesi (ürün → Çevirileri yönet); istersen TR ekran görüntüleri
