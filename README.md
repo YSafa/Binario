@@ -7,6 +7,13 @@ level is generated so that pure logic solves it, and the hint button explains
 *why* the next cell must be what it is.
 
 <p align="center">
+  <a href="https://play.google.com/store/apps/details?id=com.ysafa.binario">
+    <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" width="220" alt="Get it on Google Play">
+  </a>
+</p>
+<p align="center">Free on Google Play for Android.</p>
+
+<p align="center">
   <img src="docs/screenshots/en/home_dark.png" width="180" alt="Main menu">
   <img src="docs/screenshots/en/game_dark.png" width="180" alt="Playing with a hint">
   <img src="docs/screenshots/en/daily_win.png" width="180" alt="Daily puzzle solved">
@@ -17,8 +24,6 @@ level is generated so that pure logic solves it, and the hint button explains
   <img src="docs/screenshots/en/win_dark.png" width="180" alt="Win screen">
   <img src="docs/screenshots/en/game_light.png" width="180" alt="Light theme">
 </p>
-
-Version 2.0 is in closed testing on Google Play (Android).
 
 ## Rules
 
