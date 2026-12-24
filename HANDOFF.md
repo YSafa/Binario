@@ -31,11 +31,13 @@ _Son güncelleme: 2026-12-25_
 2. AdMob: inceleme bitince ödüllü reklamı yeniden dene (kazanma ekranı). 24.12'de telefonda denendi: UMP geçti, SDK
    başladı, istek gidiyor, cevap hata 3 (no fill). Onaydan sonra da sürerse incele. 3 Ocak'ta hesap hâlâ doğrulanmadıysa
    AdMob desteğine yaz. Telefon `admobTestDevices`'a eklendi (git dışı), sonraki sürümde geçerli
-3. App Check → Enforce'tan ÖNCE: Firebase proje ayarlarına telefondaki imzanın SHA-256'sını ekle (Play Integrity
+3. AdMob incelemesi bitince: gizlilik ve hesap silme adreslerini `ysafa.github.io/celestial-grid/...` yap (Play Console
+   mağaza/uygulama içeriği + veri güvenliği, AdMob, `docs/`, `store/`). Eski `/Binario/` sayfaları yine de kalsın
+4. App Check → Enforce'tan ÖNCE: Firebase proje ayarlarına telefondaki imzanın SHA-256'sını ekle (Play Integrity
    bunu ister; şu an sadece izlemede, bir şey bozulmuyor), sonra istek grafiğine bak
-4. Play ürün adlarının Türkçesi (ürün → Çevirileri yönet); istersen TR ekran görüntüleri
-5. Kullanıcı: IBAN deneme ödemesi gelince Ödeme profili'nde tutarı gir
-6. Fikirler: daha fazla tema, arka planda süs; bölüm sıralaması 25'ten fazla; rozet sadece ipucuna baksın
+5. Play ürün adlarının Türkçesi (ürün → Çevirileri yönet); istersen TR ekran görüntüleri
+6. Kullanıcı: IBAN deneme ödemesi gelince Ödeme profili'nde tutarı gir
+7. Fikirler: daha fazla tema, arka planda süs; bölüm sıralaması 25'ten fazla; rozet sadece ipucuna baksın
    (sunucuda hints ayrı alan gerekir)
 
 ## Denenen ve işe yaramayanlar
