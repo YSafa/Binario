@@ -42,7 +42,7 @@ Celestial Grid 2.0
 • A reminder when the next daily puzzle is ready
 
 **Category:** Games › Puzzle
-**Contact website:** https://github.com/YSafa/Binario
+**Contact website:** https://github.com/YSafa/celestial-grid
 **Privacy policy:** https://ysafa.github.io/Binario/privacy-policy
 **Account deletion:** https://ysafa.github.io/Binario/delete-account
 

@@ -1,5 +1,5 @@
 # HANDOFF
-_Son güncelleme: 2026-12-24_
+_Son güncelleme: 2026-12-25_
 
 ## Şu anki hedef
 2.1.0 (22) 20.12'de üretimde yayınlandı, 177 ülke. Sırada reklamların açılması (AdMob doğrulaması) ve telefon kontrolü.
