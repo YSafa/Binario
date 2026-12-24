@@ -13,7 +13,7 @@ _Son güncelleme: 2026-12-24_
   Play Oyunlar + Firebase'de kayıtlı, Google Play bağlantısı 2.1.0'da çalışıyor. App Check: son 7 günde %98 doğrulanmış,
   %2 "invalid" → henüz Enforce edilmedi. Binario Pages derlemesi GitHub 503 yüzünden düştü, yeniden çalıştırıldı
 - AdMob (24.12): app-ads.txt doğrulaması GEÇTİ, uygulama incelemesi ve hesap doğrulaması sürüyor (hesap üst sınırı
-  ≈ 3 Ocak). Avrupa izin mesajı yayınlandı ("İzin vermeyin" bütün ülkelerde açık). Raporda 0 istek: nedeni belirsiz
+  ≈ 3 Ocak). Avrupa izin mesajı yayınlandı ("İzin vermeyin" bütün ülkelerde açık). Raporda 0 istek (telefondan istek gidiyor)
 - 2.1.0+22 (`dist/CelestialGrid-2.1.0.aab`): günlük butonu sunucu cevabını bekliyor; bir
   telefonda bir gün bir deneme (profil değişince kilit); günlük sıralama ilk 100 + "Yardımcısız" rozeti; zor bölüm
   banner'ı yerine ilk seferde pencere, sonra ikon; Firebase'de bölüm sıralaması (`levelBoard`, ilk 25, sadece
@@ -28,8 +28,9 @@ _Son güncelleme: 2026-12-24_
 ## Sıradaki adım
 1. Telefonda 22'de Google Play Bağla'yı dene: imza sertifikası değişmiş olabilir
    (logcat "Cert SHA1" → yeni OAuth istemcisi + Play Oyunlar kimlik bilgisi + yayınla, bkz. firebase-setup.md)
-2. AdMob 0 istek: telefon USB'de iken ödüllü reklama dokun, logcat'te `Ads` ve `UserMessagingPlatform` satırlarına bak
-   (istek gidiyor mu). 3 Ocak'ta hesap hâlâ doğrulanmadıysa AdMob desteğine yaz
+2. AdMob: inceleme bitince ödüllü reklamı yeniden dene (kazanma ekranı). 24.12'de telefonda denendi: UMP geçti, SDK
+   başladı, istek gidiyor, cevap hata 3 (no fill). Onaydan sonra da sürerse incele. 3 Ocak'ta hesap hâlâ doğrulanmadıysa
+   AdMob desteğine yaz. Telefon `admobTestDevices`'a eklendi (git dışı), sonraki sürümde geçerli
 3. App Check → Enforce'tan ÖNCE: Firebase proje ayarlarına telefondaki imzanın SHA-256'sını ekle (Play Integrity
    bunu ister; şu an sadece izlemede, bir şey bozulmuyor), sonra istek grafiğine bak
 4. Play ürün adlarının Türkçesi (ürün → Çevirileri yönet); istersen TR ekran görüntüleri
