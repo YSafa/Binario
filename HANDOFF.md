@@ -1,5 +1,5 @@
 # HANDOFF
-_Son güncelleme: 2026-12-20_
+_Son güncelleme: 2026-12-24_
 
 ## Şu anki hedef
 2.1.0 (22) 20.12'de üretimde yayınlandı, 177 ülke. Sırada reklamların açılması (AdMob doğrulaması) ve telefon kontrolü.
@@ -12,8 +12,8 @@ _Son güncelleme: 2026-12-20_
 - Telefon AdMob test cihazı (reklam kimliği ekrandan okundu). Telefondaki imza SHA-1 94:62…, SHA-256 24:7B:EA:26…
   Play Oyunlar + Firebase'de kayıtlı, Google Play bağlantısı 2.1.0'da çalışıyor. App Check: son 7 günde %98 doğrulanmış,
   %2 "invalid" → henüz Enforce edilmedi. Binario Pages derlemesi GitHub 503 yüzünden düştü, yeniden çalıştırıldı
-- AdMob "Verify app": app-ads.txt yerinde ama "eşleşmiyor" diyor; büyük ihtimalle Play'deki yeni site adresi henüz
-  okunmadı (24 saate kadar). Uygulama "Sınırlı reklam sunumu"nda, hesap doğrulanıyor
+- AdMob (24.12): app-ads.txt doğrulaması GEÇTİ, uygulama incelemesi ve hesap doğrulaması sürüyor (hesap üst sınırı
+  ≈ 3 Ocak). Avrupa izin mesajı yayınlandı ("İzin vermeyin" bütün ülkelerde açık). Raporda 0 istek: nedeni belirsiz
 - 2.1.0+22 (`dist/CelestialGrid-2.1.0.aab`): günlük butonu sunucu cevabını bekliyor; bir
   telefonda bir gün bir deneme (profil değişince kilit); günlük sıralama ilk 100 + "Yardımcısız" rozeti; zor bölüm
   banner'ı yerine ilk seferde pencere, sonra ikon; Firebase'de bölüm sıralaması (`levelBoard`, ilk 25, sadece
@@ -21,15 +21,15 @@ _Son güncelleme: 2026-12-20_
 - AdMob: uygulama (mağazada listelenmiyor olarak) + "Rewarded - star dust" + "Interstitial - after win" birimleri.
   Gerçek kimlikler sadece release'te, git dışı `lib/ad_ids.dart` + `android/admob.properties`; kimlikler git
   geçmişinden de silindi (force push). Kullanıcıya `dist/celestial-grid-ids.txt` verildi (Drive'a)
-- Ödeme bilgileri girildi; AdMob hesabı doğrulanıyor (~24 sa). GDPR mesajı taslağında "Yayınla" pasif
+- Ödeme bilgileri girildi
 - Play imza anahtarı döndürülmüştü (`94:62…`): yeni OAuth istemcisi + Play Oyunlar kimlik bilgisi, yayınlandı
 - Türkçe mağaza girişi incelemeye gönderildi
 
 ## Sıradaki adım
 1. Telefonda 22'de Google Play Bağla'yı dene: imza sertifikası değişmiş olabilir
    (logcat "Cert SHA1" → yeni OAuth istemcisi + Play Oyunlar kimlik bilgisi + yayınla, bkz. firebase-setup.md)
-2. AdMob: Uygulama ayarları → "Güncellemeleri kontrol edin" (app-ads.txt, ~24 sa); hesap doğrulanınca GDPR mesajını
-   yayınla; telefonu test cihazı yap (logcat'teki kimlik → `lib/ad_ids.dart` `admobTestDevices`, sonraki sürümde)
+2. AdMob 0 istek: telefon USB'de iken ödüllü reklama dokun, logcat'te `Ads` ve `UserMessagingPlatform` satırlarına bak
+   (istek gidiyor mu). 3 Ocak'ta hesap hâlâ doğrulanmadıysa AdMob desteğine yaz
 3. App Check → Enforce'tan ÖNCE: Firebase proje ayarlarına telefondaki imzanın SHA-256'sını ekle (Play Integrity
    bunu ister; şu an sadece izlemede, bir şey bozulmuyor), sonra istek grafiğine bak
 4. Play ürün adlarının Türkçesi (ürün → Çevirileri yönet); istersen TR ekran görüntüleri
@@ -39,7 +39,7 @@ _Son güncelleme: 2026-12-20_
 
 ## Denenen ve işe yaramayanlar
 - AdMob'da mağazada olmayan (kapalı test) uygulama aranınca bulunmaz → "listelenmiyor" ekle, sonra bağla
-- AdMob GDPR mesajı: hesap doğrulanmadan Yayınla/Taslağı kaydet pasif kalıyor
+- AdMob GDPR mesajında Yayınla, uygulama Play'e bağlanmadan pasifti (hesap doğrulaması gerekmiyor)
 - Play Oyunlar skor tablosu sadece giriş yapanlara ve sayfa başı 25 kişi → bölüm sıralaması Firestore'da
 - İkinci servis kendi `signInAnonymously` yaparsa günlük servisle yarışıp ikinci anonim hesap açar
 - FutureBuilder'a verilen Future, dinlenmeden hata verirse test "unhandled" der → `..ignore()`
