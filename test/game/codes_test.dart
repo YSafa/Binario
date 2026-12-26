@@ -4,6 +4,8 @@ import 'package:binario/game/cosmetics.dart';
 import 'package:binario/game/daily_controller.dart';
 import 'package:binario/game/daily_service.dart';
 import 'package:binario/game/game_controller.dart';
+import 'package:binario/game/level_board.dart';
+import 'package:binario/game/progress.dart';
 import 'package:binario/game/wallet.dart';
 import 'package:binario/storage/game_storage.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -13,11 +15,13 @@ void main() {
   late DateTime now;
   late FakeDailyService service;
   late MemoryStorage storage;
+  late FakeLevelBoardService board;
   late ProviderContainer container;
 
   setUp(() {
     now = DateTime.utc(2026, 12, 7, 12);
     service = FakeDailyService(clock: () => now);
+    board = FakeLevelBoardService();
     storage = MemoryStorage(
       wallet: const Wallet(dust: 100, hintTokens: 1),
       cosmetics: const Cosmetics(owned: {'ocean'}),
@@ -27,6 +31,7 @@ void main() {
         clockProvider.overrideWithValue(() => now),
         storageProvider.overrideWithValue(storage),
         dailyServiceProvider.overrideWithValue(service),
+        levelBoardServiceProvider.overrideWithValue(board),
       ],
     );
     addTearDown(container.dispose);
@@ -78,6 +83,41 @@ void main() {
     );
     expect(storage.loadWallet().dust, 600, reason: 'saved');
     expect(storage.loadAds().adFree, isTrue);
+  });
+
+  test('a code gives lost levels back, without inventing statistics', () async {
+    service.codes['BACK2345'] = FakeCode(
+      const CodeReward(solvedLevel: 177, dust: 2500),
+    );
+    final redeemed = await redeemer().redeem('BACK2345');
+    expect(redeemed.restoredLevel, 178);
+    expect(container.read(progressProvider).currentLevel, 178);
+    expect(container.read(progressProvider).solvedCount, 0);
+    expect(storage.loadProgress().currentLevel, 178, reason: 'saved');
+    expect(container.read(walletProvider).dust, 2600);
+    expect(board.submitted, [177]);
+  });
+
+  test('a level code never takes progress away', () async {
+    container.read(progressProvider.notifier).restoreUpTo(200);
+    service.codes['BACK2345'] = FakeCode(
+      const CodeReward(solvedLevel: 177, dust: 10),
+    );
+    final redeemed = await redeemer().redeem('BACK2345');
+    expect(redeemed.restoredLevel, isNull);
+    expect(container.read(progressProvider).currentLevel, 201);
+    expect(
+      container.read(walletProvider).dust,
+      110,
+      reason: 'dust still given',
+    );
+    expect(board.submitted, isEmpty);
+  });
+
+  test('the level survives the trip through the server form', () {
+    const reward = CodeReward(solvedLevel: 177);
+    expect(reward.isEmpty, isFalse);
+    expect(CodeReward.fromJson(reward.toJson()).solvedLevel, 177);
   });
 
   test('each account uses a code once', () async {

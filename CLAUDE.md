@@ -66,7 +66,8 @@ liderlik tablosu + seri. Bilerek yok: zorluk seçimi, farklı tahta boyutları.
   bölüm hariç). Bağlanınca farklı kayıt → oyuncu seçer; seçmeden asla yüklenmez; reklamsızlık hiç kaybolmaz.
   Ayarlar → Bağlı → bağlantıyı kes (Firebase çıkışı + `CloudSync.forget`)
 - Kodlar: 8 karakter (`RedeemCodes.alphabet`, 0/O/1/I yok), hesap başına bir kez, `maxUses`/`expiresAt`
-  kurallarda. Üretim `server/make_codes.mjs` (kodlar `server/codes/`, git dışı). Mağaza → Kod kullan
+  kurallarda. Üretim `server/make_codes.mjs` (kodlar `server/codes/`, git dışı). Mağaza → Kod kullan. Kaybolan hesap: yedeksiz,
+  elle `--level N` kodu (N'e kadar çözülmüş sayılır, sadece ilerletir, istatistik uydurmaz; 2.2.0+)
 - Release R8 ile küçültülür: reflection sınıfları `android/app/proguard-rules.pro`'da korunur (WorkManager
   silinince 1.7.0-1.7.1 açılmadan kapanıyordu). Android'e dokunan her değişiklikten sonra APK telefonda denenir
 - Performans: sonsuz animasyon yok (`performance_test`), semboller resim önbelleğinde, hücre `RepaintBoundary`,

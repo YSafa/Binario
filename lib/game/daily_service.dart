@@ -411,6 +411,11 @@ class FakeDailyService implements DailyService {
   /// Redeem codes "on the server", by code.
   final codes = <String, FakeCode>{
     // A code to try the shop's code window on Windows.
+    // Gives lost progress back, as for a player who reinstalled the game.
+    'BACK2345': FakeCode(
+      const CodeReward(solvedLevel: 177, dust: 2500),
+      maxUses: 1000,
+    ),
     'TEST2345': FakeCode(
       const CodeReward(
         dust: 500,

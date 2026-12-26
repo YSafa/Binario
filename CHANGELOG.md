@@ -6,7 +6,11 @@ Player-facing changes of Celestial Grid, newest first. Versions follow
 `+` in `pubspec.yaml` goes up by one for every APK/AAB that leaves the
 computer. Work that is not in a shared build yet goes under *Unreleased*.
 
-## Unreleased
+## 2.2.0 — 2026-12-26
+
+### Added
+- Redeem codes can give lost levels back: a player who lost their progress
+  (for example on a phone without Google Play) goes on from where they were.
 
 ### Changed
 - The daily button shows the sun or the moon by the phone's own clock

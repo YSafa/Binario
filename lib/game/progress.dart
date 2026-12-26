@@ -41,4 +41,15 @@ class ProgressController extends Notifier<Progress> {
     );
     ref.read(storageProvider).saveProgress(state);
   }
+
+  /// Unlocks the level after [level] as if all levels up to it were solved
+  /// (a redeem code that gives lost progress back). Returns whether that was
+  /// further than the player already is; otherwise nothing changes. The
+  /// statistics stay as they are: these solves were not made here.
+  bool restoreUpTo(int level) {
+    if (level < state.currentLevel) return false;
+    state = Progress.fromJson({...state.toJson(), 'currentLevel': level + 1});
+    ref.read(storageProvider).saveProgress(state);
+    return true;
+  }
 }

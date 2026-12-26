@@ -37,6 +37,7 @@ class CodeReward {
     this.rewindTokens = 0,
     this.adFree = false,
     this.items = const [],
+    this.solvedLevel = 0,
   });
 
   final int dust;
@@ -53,13 +54,19 @@ class CodeReward {
   /// when the reward is given.
   final List<String> items;
 
+  /// Counts every level up to this one as solved (0 = none), so a player
+  /// who lost their progress goes on from the next level. Never takes
+  /// progress away.
+  final int solvedLevel;
+
   bool get isEmpty =>
       dust == 0 &&
       hintTokens == 0 &&
       undoTokens == 0 &&
       rewindTokens == 0 &&
       !adFree &&
-      items.isEmpty;
+      items.isEmpty &&
+      solvedLevel == 0;
 
   /// Reads the server form; missing, negative or mistyped values count as
   /// nothing.
@@ -79,6 +86,7 @@ class CodeReward {
         for (final id in json['items'] as List<Object?>? ?? const [])
           if (id is String) id,
       ],
+      solvedLevel: count('solvedLevel'),
     );
   }
 
@@ -89,6 +97,7 @@ class CodeReward {
     if (rewindTokens > 0) 'rewindTokens': rewindTokens,
     if (adFree) 'adFree': true,
     if (items.isNotEmpty) 'items': items,
+    if (solvedLevel > 0) 'solvedLevel': solvedLevel,
   };
 }
 

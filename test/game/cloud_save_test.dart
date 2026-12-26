@@ -195,4 +195,11 @@ void main() {
     final sync = await start();
     expect(sync.phoneIsNew, isTrue);
   });
+
+  test('a phone whose levels came from a code does not count as new', () async {
+    storage = MemoryStorage();
+    final sync = await start();
+    container.read(progressProvider.notifier).restoreUpTo(177);
+    expect(sync.phoneIsNew, isFalse);
+  });
 }

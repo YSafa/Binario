@@ -168,6 +168,7 @@ class _RewardDialog extends StatelessWidget {
     final s = context.s;
     final r = redeemed.reward;
     final lines = [
+      if (redeemed.restoredLevel case final level?) s.continueLevel(level),
       if (r.dust > 0) s.codeRewardDust(r.dust),
       for (final (helper, count) in [
         (Helper.hint, r.hintTokens),

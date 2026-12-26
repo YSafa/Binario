@@ -156,8 +156,12 @@ class CloudSync {
   }
 
   /// Whether this phone has nothing worth keeping over a cloud save (no
-  /// level solved yet), so the cloud save can be taken without asking.
-  bool get phoneIsNew => _ref.read(progressProvider).solvedCount == 0;
+  /// level solved or given back by a code yet), so the cloud save can be
+  /// taken without asking.
+  bool get phoneIsNew {
+    final progress = _ref.read(progressProvider);
+    return progress.solvedCount == 0 && progress.currentLevel == 1;
+  }
 
   /// Replaces this phone's data with [save]. The unfinished level is
   /// dropped (it may belong to the other progress). Call it away from the

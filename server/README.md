@@ -10,7 +10,7 @@ The daily puzzle's "server" on the Firebase Spark plan (no Cloud Functions):
   submittedAt).
 - `upload_daily.mjs`: uploads puzzles made by `tool/make_daily.dart`;
   `--check` tells how many days are left.
-- `make_codes.mjs`: makes redeem codes for the shop (dust, helper tokens,
+- `make_codes.mjs`: makes redeem codes for the shop (lost levels, dust, helper tokens,
   ad-free, shop items; how many accounts, last day); `--list` shows how often
   each was used. New codes go to `codes/codes.txt` (git-ignored). Example:
   `npm.cmd run codes -- --dust 500 --adfree --uses 1`

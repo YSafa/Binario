@@ -1,4 +1,5 @@
 import 'package:binario/game/cosmetics.dart';
+import 'package:binario/game/progress.dart';
 import 'package:binario/game/wallet.dart';
 import 'package:binario/storage/game_storage.dart';
 import 'package:binario/ui/app.dart';
@@ -86,6 +87,23 @@ void main() {
     await tester.pumpAndSettle();
     expect(container.read(walletProvider).dust, 800);
     expect(find.byKey(const ValueKey('shop-ad-free')), findsOneWidget);
+  });
+
+  testWidgets('a code that gives lost levels back says where to go on', (
+    tester,
+  ) async {
+    final container = await openShop(tester);
+    await tester.tap(find.byKey(const ValueKey('shop-redeem-code')));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byKey(const ValueKey('code-field')),
+      'BACK-2345',
+    );
+    await tester.tap(find.byKey(const ValueKey('code-redeem')));
+    await tester.pumpAndSettle();
+    expect(find.text('Devam et · Bölüm 178'), findsOneWidget);
+    expect(find.text('+2500 yıldız tozu'), findsOneWidget);
+    expect(container.read(progressProvider).currentLevel, 178);
   });
 
   testWidgets('dust packs are bought in the dust tab', (tester) async {

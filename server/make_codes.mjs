@@ -9,6 +9,9 @@
 // Rewards (any mix, at least one):
 //   --dust N       star dust          --hints N    İpucu tokens
 //   --undos N      Geri al tokens     --rewinds N  Hatasız tokens
+//   --level N      counts levels 1..N as solved, for a player who lost their
+//                  progress (app 2.2.0 or newer: an older app uses the code
+//                  up without giving the levels)
 //   --adfree       no full-screen ads for the account (moves with the cloud save)
 //   --items a,b    shop item ids from lib/game/cosmetics.dart (e.g. ocean,
 //                  star.nova, moon.dusk, color.fb7185)
@@ -87,6 +90,7 @@ const show = (code) => `${code.slice(0, 4)}-${code.slice(4)}`;
 
 function describe(rewards) {
   const parts = [];
+  if (rewards.solvedLevel) parts.push(`${rewards.solvedLevel}. bölüme kadar çözülmüş`);
   if (rewards.dust) parts.push(`${rewards.dust} toz`);
   if (rewards.hintTokens) parts.push(`${rewards.hintTokens} ipucu`);
   if (rewards.undoTokens) parts.push(`${rewards.undoTokens} geri al`);
@@ -121,7 +125,7 @@ function count(opts, name) {
 
 async function make(db, opts) {
   const known = new Set([
-    'dust', 'hints', 'undos', 'rewinds', 'adfree', 'items',
+    'level', 'dust', 'hints', 'undos', 'rewinds', 'adfree', 'items',
     'uses', 'count', 'expires', 'note',
   ]);
   for (const name of Object.keys(opts)) {
@@ -129,6 +133,7 @@ async function make(db, opts) {
   }
   const rewards = {};
   const add = (key, value) => { if (value) rewards[key] = value; };
+  add('solvedLevel', count(opts, 'level'));
   add('dust', count(opts, 'dust'));
   add('hintTokens', count(opts, 'hints'));
   add('undoTokens', count(opts, 'undos'));
