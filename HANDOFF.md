@@ -33,9 +33,8 @@ _Son güncelleme: 2026-12-26_
 ## Sıradaki adım
 0. 2.1.1 (24) 26.12'de yayına girdi, etiket `v2.1.1` atıldı. Test listesini kaldırma değişikliği incelemeye gönderildi;
    onaylanınca arkadaşlar herkese açık yorum yazabilir
-1. Mağaza metni (binairo, takuzu, sudoku kelimeleri; EN + TR) Play Console'da TASLAK kayıtlı: varsayılan mağaza girişi →
-   İleri → "Yapay zekayla üretilmiş öğe beyanı" kullanıcının kararı → Kaydet → Yayın özeti'nden gönder
-   (ikon ve öne çıkan görsel Claude'un yazdığı kodla çizildi, ekran görüntüleri oyunun kendisi)
+1. Mağaza metni (binairo, takuzu, sudoku kelimeleri; EN + TR) 26.12'de test listesiyle birlikte incelemeye gönderildi.
+   İkisi onaylanmadan yeni değişiklik gönderme (inceleme baştan başlar). Yapay zeka beyanı: "etiketleme" (kullanıcı kararı)
 2. Kullanıcı saskin'e kodu versin (`server/codes/codes.txt`, 177. bölüm + 2500 toz; önce 2.1.1'e güncellesin, yoksa
    kod boşa gider). Kod kullanılınca eski `levelBoard/uC1EsHR4OUWHn1iRVcQvAfvYqum1` satırını sil (kullanıcı onayladı)
 4. App Check → Enforce'tan ÖNCE: Firebase proje ayarlarına telefondaki imzanın SHA-256'sını ekle (Play Integrity
