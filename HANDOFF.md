@@ -2,9 +2,12 @@
 _Son güncelleme: 2026-12-26_
 
 ## Şu anki hedef
-2.1.0 (22) 20.12'de üretimde yayınlandı, 177 ülke. Sırada reklamların açılması (AdMob doğrulaması) ve telefon kontrolü.
+2.1.0 (22) yayında. 2.2.0+23 hazır (`dist/CelestialGrid-2.2.0.aab`), Play Console'a yüklenmeyi bekliyor.
 
 ## Son oturumda yapılanlar
+- 26.12: AdMob ONAYLANDI ("Hazır"), telefonda gerçek ödüllü reklam açıldı. Gizlilik/hesap silme adresleri AdMob'da
+  değişti, Play'de incelemede (yeni: `ysafa.github.io/celestial-grid/...`). 2.2.0: kodla bölüm geri verme, küçük
+  meydan okuma penceresi, günlük simgesi telefon saatiyle; 621 test. Test telefonu bu sürümde test reklamı görür
 - Üretim: 22 (2.1.0) onaylandı ve yayında (Play Store'da TR sayfa, 10+ indirme). Etiket `v2.1.0`
 - AdMob: uygulama Play'e bağlandı (URL ile aranınca bulundu, paket adıyla bulunmadı). Doğrulama app-ads.txt
   bekliyor: `YSafa/YSafa.github.io` deposu açıldı (`app-ads.txt` + kısa sayfa, https://ysafa.github.io/app-ads.txt
@@ -26,15 +29,11 @@ _Son güncelleme: 2026-12-26_
 - Türkçe mağaza girişi incelemeye gönderildi
 
 ## Sıradaki adım
-0. Sürümsüz (Unreleased): meydan okuma penceresi küçüldü, günlük simgesi telefon saatine bağlı. Kurtarma kodu planı
-   kullanıcı onayı bekliyor (Google Play'siz telefonda silinen hesabı geri verme). AdMob onayı 26.12'de geldi
+0. 2.2.0+23'ü üretime yükle; yayına girince etiket `v2.2.0`. Sonra kullanıcı saskin'e kodu versin (kod
+   `server/codes/codes.txt`, 177. bölüm + 2500 toz; 2.2.0'dan ÖNCE girilmesin, kod boşa gider). Kod kullanılınca eski
+   `levelBoard/uC1EsHR4OUWHn1iRVcQvAfvYqum1` satırını sil (kullanıcı onayladı)
 1. Telefonda 22'de Google Play Bağla'yı dene: imza sertifikası değişmiş olabilir
    (logcat "Cert SHA1" → yeni OAuth istemcisi + Play Oyunlar kimlik bilgisi + yayınla, bkz. firebase-setup.md)
-2. AdMob: inceleme bitince ödüllü reklamı yeniden dene (kazanma ekranı). 24.12'de telefonda denendi: UMP geçti, SDK
-   başladı, istek gidiyor, cevap hata 3 (no fill). Onaydan sonra da sürerse incele. 3 Ocak'ta hesap hâlâ doğrulanmadıysa
-   AdMob desteğine yaz. Telefon `admobTestDevices`'a eklendi (git dışı), sonraki sürümde geçerli
-3. AdMob incelemesi bitince: gizlilik ve hesap silme adreslerini `ysafa.github.io/celestial-grid/...` yap (Play Console
-   mağaza/uygulama içeriği + veri güvenliği, AdMob, `docs/`, `store/`). Eski `/Binario/` sayfaları yine de kalsın
 4. App Check → Enforce'tan ÖNCE: Firebase proje ayarlarına telefondaki imzanın SHA-256'sını ekle (Play Integrity
    bunu ister; şu an sadece izlemede, bir şey bozulmuyor), sonra istek grafiğine bak
 5. Play ürün adlarının Türkçesi (ürün → Çevirileri yönet); istersen TR ekran görüntüleri
