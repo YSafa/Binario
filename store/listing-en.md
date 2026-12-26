@@ -2,12 +2,13 @@
 
 **App name (30):** Celestial Grid: Stars & Moons
 
-**Short description (80):** Star and moon logic puzzles: endless levels, a daily puzzle and no guessing.
+**Short description (80):** Star and moon logic puzzles like Binairo and Takuzu. Daily puzzle, no guessing.
 
 **Full description:**
 
-Celestial Grid is an endless puzzle game with simple rules, where every level
-is a small logic challenge of its own.
+Celestial Grid is a relaxing logic puzzle game with stars and moons. If you
+enjoy Binairo, Takuzu, binary puzzles or Sudoku, you will feel at home: the
+rules take a minute to learn, and every level is a small brain teaser of its own.
 
 Fill the 6x6 board with stars and moons:
 • No more than two of the same symbol next to each other.
@@ -15,7 +16,8 @@ Fill the 6x6 board with stars and moons:
 • Cells joined by = are the same, cells joined by × are different.
 
 Why Celestial Grid?
-• Endless levels: every level number always gives the same puzzle.
+• Endless levels: every level number always gives the same puzzle, and you can
+  play them offline.
 • No guessing: every puzzle can be solved by logic alone, and the game checks
   this for every level.
 • Daily puzzle: one new puzzle for everyone each day, one try, and a

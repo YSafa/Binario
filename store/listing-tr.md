@@ -2,12 +2,13 @@
 
 **Uygulama adı (30):** Celestial Grid: Yıldız ve Ay
 
-**Kısa açıklama (80):** Yıldız ve aylarla mantık bulmacası: sonsuz bölüm, günlük bulmaca, tahmin yok.
+**Kısa açıklama (80):** Binairo ve Takuzu tarzı mantık bulmacası: yıldızlar, aylar ve günlük bulmaca.
 
 **Tam açıklama:**
 
-Celestial Grid, kuralları basit ama her bölümü ayrı bir mantık oyunu olan sonsuz bir
-bulmaca oyunudur.
+Celestial Grid, yıldız ve aylarla oynanan sakin bir mantık bulmacası ve zeka oyunudur.
+Binairo, Takuzu, ikili bulmaca ya da Sudoku seviyorsan yabancılık çekmezsin: kurallarını
+bir dakikada öğrenirsin, her bölüm ayrı bir bulmacadır.
 
 6x6 tahtayı yıldız ve aylarla doldur:
 • Yan yana en fazla iki aynı sembol olabilir.
@@ -15,7 +16,8 @@ bulmaca oyunudur.
 • = ile bağlı hücreler aynı, × ile bağlı hücreler farklıdır.
 
 Neden Celestial Grid?
-• Sonsuz bölüm: her bölüm numarası her zaman aynı bulmacayı üretir.
+• Sonsuz bölüm: her bölüm numarası her zaman aynı bulmacayı üretir, bölümler
+  internetsiz de oynanır.
 • Tahmin yok: her bulmaca yalnızca mantıkla çözülebilir; oyun bunu her
   bölüm için kontrol eder.
 • Günlük bulmaca: her gün herkese aynı yeni bulmaca, tek deneme ve sıralama.
