@@ -2,7 +2,7 @@
 _Son güncelleme: 2026-12-26_
 
 ## Şu anki hedef
-2.1.0 (22) yayında. 2.1.1 (24) 26.12'de üretim için incelemeye gönderildi (tam dağıtım).
+2.1.1 (24) yayında (26.12.2026, tam dağıtım).
 
 ## Son oturumda yapılanlar
 - 26.12: AdMob ONAYLANDI ("Hazır"), telefonda ödüllü reklam açıldı (test cihazı: "Test Ad"). Gizlilik/hesap silme adresleri AdMob'da
