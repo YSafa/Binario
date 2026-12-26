@@ -39,11 +39,19 @@ _Son güncelleme: 2026-12-26_
    bunu ister; şu an sadece izlemede, bir şey bozulmuyor), sonra istek grafiğine bak
 5. İstersen TR ekran görüntüleri (Play ürün adlarının Türkçesi tamam)
 6. Kullanıcı: IBAN deneme ödemesi gelince Ödeme profili'nde tutarı gir
-- 2.1.2 (acelesi yok, onaylandı): ana menüde isteğe bağlı güncelleme penceresi, Google'ın in-app update'i (flexible;
-   oyun arka plandayken kurulur, bölüm ortasında çıkmaz, kapatana birkaç gün sorulmaz). FCM bildirimi yapılmayacak
-- Araştırma fikirleri (kullanıcı beğendi, uygulama güncellemesi ister): sonucu paylaş (emoji ızgara, cevabı göstermez),
-  Play yorum penceresi (ikisi 2.1.2 için önerildi), geçmiş günlükler (seri/sıralama yok), aylık takvim + rozet,
-  arkadaşa meydan oku (aynı bölüm no), sakin mod (süre gizli)
+- **2.1.2 planı** (yazıldı, başlamak için onay bekliyor; acelesi yok):
+  1. Güncelleme penceresi: Play'de yeni sürüm varsa ana menüde "Güncelle / Sonra". İsteğe bağlı (in-app update, flexible):
+     arkada iner, oyun arka plandayken kurulur. Bölümde çıkmaz, "Sonra" diyene 3 gün sorulmaz. FCM yok
+  2. Sonucu paylaş: günlük kazanma ekranında düğme, telefonun paylaşım penceresi. Metin: tarih, süre, hamle, yardımcısız,
+     seri, Play linki. Tahta/çözüm yok (yıldız-ay ızgarası cevabın kendisi). Emojiler kodda, çeviride değil
+  3. Yorum penceresi: Google'ın kendisi (in-app review). En az 15 çözüm + ilk açılıştan 3 gün sonra, günlük kazanınca ya da
+     rekorda; reklam veya bildirim sorusuyla aynı anda değil, bir sürümde en fazla bir deneme. Önce "beğendin mi" sorulmaz
+  - Ortak: Play yoksa (GBox, Windows, USB kurulum) üçü de sessizce atlar; yeni kayıt anahtarı `allowList`'e; servisler
+    sahte sürümlü (test/Windows); metinler TR+EN, sonra 84 dil; R8 sonrası telefonda dene
+  - Bilinen sınır: güncelleme penceresi ilk kez 2.1.2'den SONRAKİ sürümde görünür; yorum penceresini Google her
+    seferinde göstermez, denemek için Play'den (iç test) kurulum gerekir
+- Sonraki sürümler (kullanıcı beğendi): arkadaşa meydan oku (karşı taraf o bölüme gelmemiş olabilir, çözülmeli), geçmiş
+  günlükler (seri/sıralama yok), aylık takvim + rozet, sakin mod (süre gizli)
 7. Fikirler: daha fazla tema, arka planda süs; bölüm sıralaması 25'ten fazla; rozet sadece ipucuna baksın
    (sunucuda hints ayrı alan gerekir)
 
