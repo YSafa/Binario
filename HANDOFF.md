@@ -31,17 +31,21 @@ _Son güncelleme: 2026-12-26_
 - Türkçe mağaza girişi incelemeye gönderildi
 
 ## Sıradaki adım
-0. 2.1.1 (24) onayını bekle; yayına girince etiket `v2.1.1`. Sonra kullanıcı saskin'e kodu versin (kod
+0. 2.1.1 (24) onayını bekle; yayına girince etiket `v2.1.1` (commit d9cd3f4) ve Yayın özeti'nde
+   bekleyen "Celestial Grid test listesi kaldırılacak" değişikliğini gönder (önce gönderilirse inceleme baştan başlar). Sonra kullanıcı saskin'e kodu versin (kod
    `server/codes/codes.txt`, 177. bölüm + 2500 toz; 2.1.1'den ÖNCE girilmesin, kod boşa gider). Kod kullanılınca eski
    `levelBoard/uC1EsHR4OUWHn1iRVcQvAfvYqum1` satırını sil (kullanıcı onayladı)
 1. Telefonda 22'de Google Play Bağla'yı dene: imza sertifikası değişmiş olabilir
    (logcat "Cert SHA1" → yeni OAuth istemcisi + Play Oyunlar kimlik bilgisi + yayınla, bkz. firebase-setup.md)
 4. App Check → Enforce'tan ÖNCE: Firebase proje ayarlarına telefondaki imzanın SHA-256'sını ekle (Play Integrity
    bunu ister; şu an sadece izlemede, bir şey bozulmuyor), sonra istek grafiğine bak
-5. Play ürün adlarının Türkçesi (ürün → Çevirileri yönet); istersen TR ekran görüntüleri
+5. İstersen TR ekran görüntüleri (Play ürün adlarının Türkçesi tamam)
 6. Kullanıcı: IBAN deneme ödemesi gelince Ödeme profili'nde tutarı gir
 - 2.1.2 (acelesi yok, onaylandı): ana menüde isteğe bağlı güncelleme penceresi, Google'ın in-app update'i (flexible;
    oyun arka plandayken kurulur, bölüm ortasında çıkmaz, kapatana birkaç gün sorulmaz). FCM bildirimi yapılmayacak
+- Araştırma fikirleri (26.12, onay bekliyor): mağaza metnine aranan kelimeler (binairo, takuzu; Play aramasında ilk
+   sayfada sadece kendi adıyla çıkıyor), sonucu paylaş (emoji ızgara, cevabı göstermez), Play yorum penceresi, geçmiş
+   günlükler (seri/sıralama yok), aylık takvim + rozet, arkadaşa meydan oku (aynı bölüm no), sakin mod (süre gizli)
 7. Fikirler: daha fazla tema, arka planda süs; bölüm sıralaması 25'ten fazla; rozet sadece ipucuna baksın
    (sunucuda hints ayrı alan gerekir)
 
