@@ -6,7 +6,7 @@ _Son güncelleme: 2026-12-26_
 
 ## Son oturumda yapılanlar
 - 26.12: AdMob ONAYLANDI ("Hazır"), telefonda ödüllü reklam açıldı (test cihazı: "Test Ad"). Gizlilik/hesap silme adresleri AdMob'da
-  değişti, Play'de incelemede (yeni: `ysafa.github.io/celestial-grid/...`). 2.1.1: kodla bölüm geri verme, küçük
+  ve Play'de değişti, onaylandı (yeni: `ysafa.github.io/celestial-grid/...`). 2.1.1: kodla bölüm geri verme, küçük
   meydan okuma penceresi, günlük simgesi telefon saatiyle; 621 test. Test telefonu bu sürümde test reklamı görür
 - Üretim: 22 (2.1.0) onaylandı ve yayında (Play Store'da TR sayfa, 10+ indirme). Etiket `v2.1.0`
 - AdMob: uygulama Play'e bağlandı (URL ile aranınca bulundu, paket adıyla bulunmadı). Doğrulama app-ads.txt
