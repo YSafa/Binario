@@ -48,6 +48,8 @@ _Son güncelleme: 2026-12-26_
    (sunucuda hints ayrı alan gerekir)
 
 ## Denenen ve işe yaramayanlar
+- GBox'ta Google Play bağlantısı çalışmıyor (kullanıcı bildirdi) → bulut kaydı yok. saskin böyle oynuyor: ilerlemesi yine
+  giderse sıralamadaki bölümüne bak, `make_codes.mjs --level N` ile yeni kod ver, yeni satır gelince eskisini sil
 - AdMob'da mağazada olmayan (kapalı test) uygulama aranınca bulunmaz → "listelenmiyor" ekle, sonra bağla
 - AdMob GDPR mesajında Yayınla, uygulama Play'e bağlanmadan pasifti (hesap doğrulaması gerekmiyor)
 - Play Oyunlar skor tablosu sadece giriş yapanlara ve sayfa başı 25 kişi → bölüm sıralaması Firestore'da
