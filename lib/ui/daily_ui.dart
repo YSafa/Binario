@@ -22,10 +22,11 @@ import 'theme/app_colors.dart';
 import 'theme/app_theme.dart';
 import 'widgets/glass.dart';
 
-/// The daily button's icon at [now]: a sun from 06:00 to 18:00 UTC, a moon
-/// the rest of the day (the day itself changes at 00:00 UTC).
+/// The daily button's icon at [now]: a sun from 06:00 to 18:00 on the
+/// phone's clock, a moon the rest of the day (the daily puzzle itself still
+/// changes at 00:00 UTC).
 IconData dailyTimeIcon(DateTime now) {
-  final hour = now.toUtc().hour;
+  final hour = now.toLocal().hour;
   return hour >= 6 && hour < 18
       ? Icons.wb_sunny_outlined
       : Icons.nightlight_outlined;

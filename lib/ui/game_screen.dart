@@ -652,6 +652,8 @@ class _ChallengeCard extends StatelessWidget {
           const SizedBox(width: 12),
           Expanded(
             child: Column(
+              // Only as tall as the text: a dialog offers the whole screen.
+              mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(

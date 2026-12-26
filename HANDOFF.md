@@ -1,5 +1,5 @@
 # HANDOFF
-_Son güncelleme: 2026-12-25_
+_Son güncelleme: 2026-12-26_
 
 ## Şu anki hedef
 2.1.0 (22) 20.12'de üretimde yayınlandı, 177 ülke. Sırada reklamların açılması (AdMob doğrulaması) ve telefon kontrolü.
@@ -26,6 +26,8 @@ _Son güncelleme: 2026-12-25_
 - Türkçe mağaza girişi incelemeye gönderildi
 
 ## Sıradaki adım
+0. Sürümsüz (Unreleased): meydan okuma penceresi küçüldü, günlük simgesi telefon saatine bağlı. Kurtarma kodu planı
+   kullanıcı onayı bekliyor (Google Play'siz telefonda silinen hesabı geri verme). AdMob onayı 26.12'de geldi
 1. Telefonda 22'de Google Play Bağla'yı dene: imza sertifikası değişmiş olabilir
    (logcat "Cert SHA1" → yeni OAuth istemcisi + Play Oyunlar kimlik bilgisi + yayınla, bkz. firebase-setup.md)
 2. AdMob: inceleme bitince ödüllü reklamı yeniden dene (kazanma ekranı). 24.12'de telefonda denendi: UMP geçti, SDK

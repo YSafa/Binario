@@ -6,6 +6,16 @@ Player-facing changes of Celestial Grid, newest first. Versions follow
 `+` in `pubspec.yaml` goes up by one for every APK/AAB that leaves the
 computer. Work that is not in a shared build yet goes under *Unreleased*.
 
+## Unreleased
+
+### Changed
+- The daily button shows the sun or the moon by the phone's own clock
+  instead of UTC.
+
+### Fixed
+- The window that explains challenge levels filled the whole screen; it is
+  now as small as its text.
+
 ## 2.1.0 — 2026-12-19
 
 ### Added

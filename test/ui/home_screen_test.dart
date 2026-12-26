@@ -2,6 +2,7 @@ import 'package:binario/core/model.dart';
 import 'package:binario/game/game_controller.dart';
 import 'package:binario/storage/game_storage.dart';
 import 'package:binario/ui/app.dart';
+import 'package:binario/ui/widgets/glass.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -63,6 +64,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('challenge-info')), findsOneWidget);
     expect(storage.loadSettings().challengeSeen, isTrue);
+    // A small window, not a card stretched over the screen.
+    final card = find.descendant(
+      of: find.byKey(const ValueKey('challenge-info')),
+      matching: find.byType(GlassCard),
+    );
+    expect(tester.getSize(card).height, lessThan(200));
     await tester.tapAt(const Offset(5, 5));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('challenge-info')), findsNothing);

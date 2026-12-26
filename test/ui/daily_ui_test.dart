@@ -80,32 +80,22 @@ void main() {
     expect(find.textContaining('GÜNLÜK BULMACA · '), findsOneWidget);
   });
 
-  test('a sun by day and a moon by night, in UTC', () {
+  test("a sun by day and a moon by night, on the phone's clock", () {
+    IconData at(int hour, [int minute = 0]) =>
+        dailyTimeIcon(DateTime(2026, 12, 6, hour, minute));
+    expect(at(6), Icons.wb_sunny_outlined);
+    expect(at(17, 59), Icons.wb_sunny_outlined);
+    expect(at(18), Icons.nightlight_outlined);
+    expect(at(5, 59), Icons.nightlight_outlined);
+    // A UTC time is read on the phone's clock too.
     expect(
-      dailyTimeIcon(DateTime.utc(2026, 12, 6, 6)),
+      dailyTimeIcon(DateTime(2026, 12, 6, 6).toUtc()),
       Icons.wb_sunny_outlined,
-    );
-    expect(
-      dailyTimeIcon(DateTime.utc(2026, 12, 6, 17, 59)),
-      Icons.wb_sunny_outlined,
-    );
-    expect(
-      dailyTimeIcon(DateTime.utc(2026, 12, 6, 18)),
-      Icons.nightlight_outlined,
-    );
-    expect(
-      dailyTimeIcon(DateTime.utc(2026, 12, 6, 5, 59)),
-      Icons.nightlight_outlined,
-    );
-    // 22:00 in Turkey (UTC+3) is 19:00 UTC: night.
-    expect(
-      dailyTimeIcon(DateTime.parse('2026-12-06T22:00:00+03:00')),
-      Icons.nightlight_outlined,
     );
   });
 
   testWidgets('the daily button shows the moon at night', (tester) async {
-    now = DateTime.utc(2026, 12, 6, 21);
+    now = DateTime(2026, 12, 6, 21);
     await pumpApp(tester);
     expect(
       find.descendant(
