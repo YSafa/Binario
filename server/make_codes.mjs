@@ -10,7 +10,7 @@
 //   --dust N       star dust          --hints N    İpucu tokens
 //   --undos N      Geri al tokens     --rewinds N  Hatasız tokens
 //   --level N      counts levels 1..N as solved, for a player who lost their
-//                  progress (app 2.2.0 or newer: an older app uses the code
+//                  progress (app 2.1.1 or newer: an older app uses the code
 //                  up without giving the levels)
 //   --adfree       no full-screen ads for the account (moves with the cloud save)
 //   --items a,b    shop item ids from lib/game/cosmetics.dart (e.g. ocean,
