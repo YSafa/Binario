@@ -40,6 +40,8 @@ _Son güncelleme: 2026-12-26_
    bunu ister; şu an sadece izlemede, bir şey bozulmuyor), sonra istek grafiğine bak
 5. Play ürün adlarının Türkçesi (ürün → Çevirileri yönet); istersen TR ekran görüntüleri
 6. Kullanıcı: IBAN deneme ödemesi gelince Ödeme profili'nde tutarı gir
+- 2.1.2 (acelesi yok, onaylandı): ana menüde isteğe bağlı güncelleme penceresi, Google'ın in-app update'i (flexible;
+   oyun arka plandayken kurulur, bölüm ortasında çıkmaz, kapatana birkaç gün sorulmaz). FCM bildirimi yapılmayacak
 7. Fikirler: daha fazla tema, arka planda süs; bölüm sıralaması 25'ten fazla; rozet sadece ipucuna baksın
    (sunucuda hints ayrı alan gerekir)
 
