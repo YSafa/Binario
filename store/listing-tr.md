@@ -42,8 +42,8 @@ Celestial Grid 2.0
 • Yeni günlük bulmaca hazır olunca bildirim
 
 **Kategori:** Oyunlar › Bulmaca
-**Gizlilik politikası:** https://ysafa.github.io/Binario/privacy-policy
-**Hesap silme:** https://ysafa.github.io/Binario/delete-account
+**Gizlilik politikası:** https://ysafa.github.io/celestial-grid/privacy-policy
+**Hesap silme:** https://ysafa.github.io/celestial-grid/delete-account
 
 **Görseller:**
 - Uygulama ikonu 512x512: `store/icon-512.png`

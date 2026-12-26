@@ -1,6 +1,6 @@
 # Celestial Grid — Privacy Policy / Gizlilik Politikası
 
-_Last updated / Son güncelleme: 2026-12-19_
+_Last updated / Son güncelleme: 2026-12-26_
 
 ## English
 
@@ -89,7 +89,7 @@ account** deletes your profile name, streak, cloud save, leaderboard rows
 and the account itself at once. A result for the current day stays on that
 day's leaderboard until you ask us to remove it. To delete without the app,
 or to ask what is stored about you, see
-https://ysafa.github.io/Binario/delete-account or write to
+https://ysafa.github.io/celestial-grid/delete-account or write to
 ysafayildirim@gmail.com.
 
 ### Children
@@ -188,7 +188,7 @@ Hesabımı sil** profil adını, serini, bulut kaydını, sıralamadaki
 satırlarını ve hesabın kendisini tek seferde siler. O günün sonucu, sen
 kaldırılmasını isteyene kadar o günün sıralamasında kalır. Uygulama
 olmadan silmek ya da hakkında neyin saklandığını sormak için:
-https://ysafa.github.io/Binario/delete-account ya da
+https://ysafa.github.io/celestial-grid/delete-account ya da
 ysafayildirim@gmail.com adresine yaz.
 
 ### Çocuklar

@@ -44,9 +44,9 @@ sonrasını (versionCode) artır.
 
 Play bir URL ister. En kolayı: GitHub reposunda Pages'i aç
 (Settings → Pages → `main` / `docs`) ve
-`https://ysafa.github.io/Binario/privacy-policy` adresini kullan. Hesap silme
+`https://ysafa.github.io/celestial-grid/privacy-policy` adresini kullan. Hesap silme
 (Uygulama içeriği → Veri güvenliği → "Hesap silme URL'si"):
-`https://ysafa.github.io/Binario/delete-account`. E-postayla gelen silme
+`https://ysafa.github.io/celestial-grid/delete-account`. E-postayla gelen silme
 talepleri `server/delete_account.mjs` ile silinir.
 
 ## 5. Play Console
