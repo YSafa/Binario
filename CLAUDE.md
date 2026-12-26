@@ -79,8 +79,8 @@ liderlik tablosu + seri. Bilerek yok: zorluk seçimi, farklı tahta boyutları.
 - Sürüm: paylaşılan her APK/AAB öncesi artır (düzeltme patch, özellik minor, `+build` her derlemede +1);
   `pubspec.yaml` + `lib/version.dart` + `CHANGELOG.md` birlikte (test kontrol eder), arada "Unreleased". Etiket `v<sürüm>`
 - GitHub deposu `YSafa/celestial-grid` (eski adı Binario). Play Console/AdMob'daki gizlilik ve hesap silme adresleri
-  `ysafa.github.io/Binario/...` kalır, `YSafa/YSafa.github.io` deposunun `Binario/` klasöründen gelir: `docs/`'taki
-  bu iki sayfa değişince oraya da kopyala. "Binario" adlı yeni depo açma (yönlendirme bozulur)
+  `ysafa.github.io/celestial-grid/...` (`docs/`'tan gelir). Eski `ysafa.github.io/Binario/...` de açık kalır:
+  `docs/`'taki bu iki sayfa değişince `YSafa/YSafa.github.io` deposunun `Binario/` klasörüne de kopyala. "Binario" adlı yeni depo açma (yönlendirme bozulur)
 
 ## Ortam notları
 - PowerShell'de .ps1 çalışmaz (`npm.cmd`, `npx.cmd`). Terminalde `& C:\src\flutter\bin\flutter.bat`

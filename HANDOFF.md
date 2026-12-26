@@ -2,12 +2,14 @@
 _Son güncelleme: 2026-12-26_
 
 ## Şu anki hedef
-2.1.0 (22) yayında. 2.1.1+24 hazır (`dist/CelestialGrid-2.1.1.aab`), Play Console'a yüklenmeyi bekliyor.
+2.1.0 (22) yayında. 2.1.1 (24) 26.12'de üretim için incelemeye gönderildi (tam dağıtım).
 
 ## Son oturumda yapılanlar
 - 26.12: AdMob ONAYLANDI ("Hazır"), telefonda ödüllü reklam açıldı (test cihazı: "Test Ad"). Gizlilik/hesap silme adresleri AdMob'da
   ve Play'de değişti, onaylandı (yeni: `ysafa.github.io/celestial-grid/...`). 2.1.1: kodla bölüm geri verme, küçük
   meydan okuma penceresi, günlük simgesi telefon saatiyle; 621 test. Test telefonu bu sürümde test reklamı görür
+- Play'de herkese açık yorum/puan yok; testçilerin 5 yorumu (hepsi 5 yıldız) "Test geri bildirimleri"nde, gizli.
+  Yeni yorum e-postaları açıldı. Testçi herkese açık yorum için testten ayrılmalı
 - Üretim: 22 (2.1.0) onaylandı ve yayında (Play Store'da TR sayfa, 10+ indirme). Etiket `v2.1.0`
 - AdMob: uygulama Play'e bağlandı (URL ile aranınca bulundu, paket adıyla bulunmadı). Doğrulama app-ads.txt
   bekliyor: `YSafa/YSafa.github.io` deposu açıldı (`app-ads.txt` + kısa sayfa, https://ysafa.github.io/app-ads.txt
@@ -29,8 +31,8 @@ _Son güncelleme: 2026-12-26_
 - Türkçe mağaza girişi incelemeye gönderildi
 
 ## Sıradaki adım
-0. 2.1.1+24'ü üretime yükle; yayına girince etiket `v2.1.1`. Sonra kullanıcı saskin'e kodu versin (kod
-   `server/codes/codes.txt`, 177. bölüm + 2500 toz; 2.1.1'dan ÖNCE girilmesin, kod boşa gider). Kod kullanılınca eski
+0. 2.1.1 (24) onayını bekle; yayına girince etiket `v2.1.1`. Sonra kullanıcı saskin'e kodu versin (kod
+   `server/codes/codes.txt`, 177. bölüm + 2500 toz; 2.1.1'den ÖNCE girilmesin, kod boşa gider). Kod kullanılınca eski
    `levelBoard/uC1EsHR4OUWHn1iRVcQvAfvYqum1` satırını sil (kullanıcı onayladı)
 1. Telefonda 22'de Google Play Bağla'yı dene: imza sertifikası değişmiş olabilir
    (logcat "Cert SHA1" → yeni OAuth istemcisi + Play Oyunlar kimlik bilgisi + yayınla, bkz. firebase-setup.md)
